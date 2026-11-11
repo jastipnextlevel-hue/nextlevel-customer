@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>NEXT LEVEL - Superapp</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b0c10;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* ================= LAYAR 1: OPENING ASLI ================= */
+    #screen-opening {
+      background: url('https://i.postimg.cc/ydT0WjCQ/1794265141180.jpg') no-repeat center top;
+      background-size: cover;
+      justify-content: flex-end;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 16px 14px 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      border: 1.5px solid #ffccd2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #111;
+      line-height: 1.35;
+    }
+
+    .card-title span { color: #f59e0b; }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11px;
+      color: #333;
+      line-height: 1.35;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .feature-item strong { color: #111; }
+
+    .opening-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .opening-input-box {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 12.5px;
+      outline: none;
+      background: #f9fafb;
+      font-weight: 600;
+    }
+
+    .opening-input-box:focus {
+      border-color: #22c55e;
+      background: #ffffff;
+    }
+
+    .btn-chat-driver {
+      display: block;
+      width: 100%;
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
+      cursor: pointer;
+    }
+
+    .btn-chat-driver:active { transform: scale(0.98); }
+
+    /* ================= LAYAR 2: CHAT WHATSAPP ================= */
+    #screen-chat {
+      background-color: #efeae2;
+      background-image: 
+        radial-gradient(#d6cfc7 1px, transparent 1px),
+        repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(0,0,0,0.015) 15px, rgba(0,0,0,0.015) 30px);
+      background-size: 20px 20px, auto;
+    }
+
+    .wa-header {
+      background: #ffffff;
+      color: #111b21;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      z-index: 10;
+    }
+
+    .wa-back-btn {
+      background: none;
+      border: none;
+      color: #54656f;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .wa-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #f0f2f5;
+      border: 1.5px solid #25d366;
+      flex-shrink: 0;
+    }
+
+    .wa-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wa-user-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .wa-user-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111b21;
+      line-height: 1.2;
+    }
+
+    .wa-user-status {
+      font-size: 11.5px;
+      color: #1f9a55;
+      font-weight: 500;
+    }
+
+    .wa-header-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #54656f;
+      font-size: 18px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .wa-date-pill {
+      align-self: center;
+      background: #ffffff;
+      color: #54656f;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 8px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+      margin: 4px 0 6px;
+    }
+
+    .bubble {
+      max-width: 88%;
+      padding: 8px 10px 6px 10px;
+      font-size: 13.5px;
+      line-height: 1.42;
+      position: relative;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      box-shadow: 0 1px 0.5px rgba(11,20,26,0.13);
+    }
+
+    .bubble-in {
+      align-self: flex-start;
+      background: #ffffff;
+      color: #111b21;
+      border-radius: 8px 8px 8px 0px;
+    }
+
+    .bubble-out {
+      align-self: flex-end;
+      background: #e7fed9;
+      color: #111b21;
+      border-radius: 8px 8px 0px 8px;
+    }
+
+    .bubble-meta {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      color: #667781;
+      margin-top: 4px;
+      float: right;
+      padding-left: 10px;
+    }
+
+    .check-blue {
+      color: #53bdeb;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    /* TAMPILAN GAMBAR & VIDEO DI DALAM BUBBLE CHAT */
+    .bubble-media-wrap {
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+
+    .bubble-media-wrap img, 
+    .bubble-media-wrap video {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+      border-radius: 6px;
+    }
+
+    /* TOMBOL-TOMBOL PILIHAN LAYANAN */
+    .wa-options-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .wa-opt-btn {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #00a884;
+      color: #111b21;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0, 168, 132, 0.08);
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    .wa-opt-btn:active {
+      background: #f0fdf4;
+      transform: scale(0.98);
+    }
+
+    .opt-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .opt-badge-klik {
+      background: #e7fed9;
+      color: #075e54;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #86efac;
+      white-space: nowrap;
+    }
+
+    .wa-opt-btn.btn-tanya {
+      border: 1.5px dashed #0284c7;
+      background: #f8fafc;
+    }
+    .wa-opt-btn.btn-tanya .opt-badge-klik {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+
+    /* BOX PERINGATAN BARANG BERHARGA */
+    .notice-box {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #d1d5db;
+      font-size: 12.5px;
+      color: #1f2937;
+      line-height: 1.45;
+    }
+
+    .btn-admin-berharga {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin: 10px 0 8px 0;
+      box-shadow: 0 3px 8px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-admin-berharga:active {
+      transform: scale(0.98);
+      background: #1eb857;
+    }
+
+    /* INPUT BAR WHATSAPP */
+    .wa-bottom-bar {
+      padding: 6px 8px 10px;
+      background: transparent;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .wa-input-pill {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    }
+
+    .wa-icon-btn {
+      font-size: 19px;
+      color: #8696a0;
+      cursor: pointer;
+      line-height: 1;
+      background: none;
+      border: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wa-icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    .wa-textarea {
+      flex: 1;
+      min-height: 22px;
+      max-height: 100px;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      line-height: 1.35;
+      color: #111b21;
+      resize: none;
+      overflow-y: auto;
+    }
+
+    .wa-textarea::placeholder { color: #8696a0; }
+
+    .wa-send-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #00a884;
+      color: #ffffff;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .wa-send-circle:active { transform: scale(0.92); }
+  </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ================= LAYAR 1: OPENING ASLI NEXT LEVEL ================= -->
+  <section id="screen-opening" class="screen active">
+    <div class="info-card">
+      <div class="card-title">
+        <span>✨</span> SUPERAPP SEGALA KEBUTUHAN<br>
+        — SEMUA BISA, SEMUA GOKIL! <span>✨</span>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <span>🔥</span>
+          <div><strong>Beli apapun!</strong> Makanan, minuman, obat, belanja ke pasar, Indomaret, dll diantar ke kamu.</div>
+        </div>
+        <div class="feature-item">
+          <span>📦</span>
+          <div><strong>Jualanmu</strong> kami antar ke pembeli!</div>
+        </div>
+        <div class="feature-item">
+          <span>🏃</span>
+          <div><strong>Ambil pesananmu</strong> dimana aja kapan aja!</div>
+        </div>
+        <div class="feature-item">
+          <span>💰</span>
+          <div><strong>Beli & jual emas</strong>, antar barang berharga & tarik tunai pakai driver khusus!</div>
+        </div>
+        <div class="feature-item">
+          <span>💼</span>
+          <div><strong>Jasa gokil:</strong> ditemenin jalan/RS, gedor kos, antar peliharaan, dll.</div>
+        </div>
+      </div>
+
+      <div class="opening-inputs">
+        <input type="text" id="cust-name-input" class="opening-input-box" placeholder="Nama Kamu (Contoh: Bu Siti / Rizal)">
+        <input type="tel" id="cust-phone-input" class="opening-input-box" placeholder="Nomor WhatsApp (Contoh: 0812...)" inputmode="numeric">
+      </div>
+
+      <button type="button" class="btn-chat-driver" onclick="masukKeChat()">
+        💬 CHAT DRIVER SEKARANG (Pesan / Tanya Dulu) ➔
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= LAYAR 2: CHAT RUANG WHATSAPP ================= -->
+  <section id="screen-chat" class="screen">
+    <header class="wa-header">
+      <button type="button" class="wa-back-btn" onclick="kembaliKeOpening()">←</button>
+      <div class="wa-avatar">
+        <img src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="NL">
+      </div>
+      <div class="wa-user-info">
+        <div class="wa-user-name">Driver NEXT LEVEL</div>
+        <div class="wa-user-status">online</div>
+      </div>
+      <div class="wa-header-icons">
+        <span>⋮</span>
+      </div>
+    </header>
+
+    <main class="chat-messages" id="chat-box">
+      <div class="wa-date-pill">Hari ini</div>
+
+      <!-- Balon Sambutan Awal -->
+      <div class="bubble bubble-in">
+        <div id="greeting-text">
+          Hallo saya <b>admin nextlevel</b> 🙏😊<br>
+          Halo Kak, ada yang bisa dibantu hari ini?<br>
+          <b>Klik aja salah satu tombol jasa di bawah ini ya:</b>
+        </div>
+
+        <div class="wa-options-box">
+          <button type="button" class="wa-opt-btn" onclick="pilihMenu('🛍️🍜🧃🏪 Jastip / Belanja')">
+            <span class="opt-left"><span>🛍️🍜🧃🏪</span> Jastip / Belanja</span>
+            <span class="opt-badge-klik">Klik di Sini ➔</span>
+          </button>
+          
+          <button type="button" class="wa-opt-btn" onclick="pilihMenu('🏍️ Ojek Panggilan')">
+            <span class="opt-left"><span>🏍️</span> Ojek Panggilan</span>
+            <span class="opt-badge-klik">Klik di Sini ➔</span>
+          </button>
+          
+          <button type="button" class="wa-opt-btn" onclick="pilihMenu('📦 Ambil Pesanan (Lunas)')">
+            <span class="opt-left"><span>📦</span> Ambil Pesanan (Lunas)</span>
+            <span class="opt-badge-klik">Klik di Sini ➔</span>
+          </button>
+          
+          <button type="button" class="wa-opt-btn" onclick="pilihMenu('⭐ Orderan Khusus / Jasa Gokil')">
+            <span class="opt-left"><span>⭐</span> Orderan Khusus / Jasa Gokil</span>
+            <span class="opt-badge-klik">Klik di Sini ➔</span>
+          </button>
+          
+          <button type="button" class="wa-opt-btn btn-tanya" onclick="pilihMenu('💬 Mau tanya-tanya dulu (Ongkos/Fee/Lainnya)')">
+            <span class="opt-left"><span>💬</span> Mau tanya-tanya dulu (Ongkos/Fee)</span>
+            <span class="opt-badge-klik">Klik di Sini ➔</span>
+          </button>
+        </div>
+
+        <div class="bubble-meta">
+          <span id="welcome-time">16:02</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bilah Input WhatsApp Lengkap Galeri & Kamera -->
+    <footer class="wa-bottom-bar">
+      <!-- 1. Input Galeri (Foto & Video) -->
+      <input type="file" id="file-galeri" accept="image/*,video/*" style="display:none" onchange="prosesMedia(event)">
+
+      <!-- 2. Input Kamera Langsung (Jepret Foto/Video) -->
+      <input type="file" id="file-kamera" accept="image/*" capture="environment" style="display:none" onchange="prosesMedia(event)">
+
+      <div class="wa-input-pill">
+        <span class="wa-icon-btn">😊</span>
+        <textarea 
+          id="chat-input" 
+          class="wa-textarea" 
+          rows="1" 
+          placeholder="Pesan" 
+          oninput="autoResize(this)"></textarea>
+        
+        <!-- Ikon Klip (Buka Galeri Foto/Video) -->
+        <label for="file-galeri" class="wa-icon-btn" title="Pilih dari Galeri">📎</label>
+
+        <!-- Ikon Kamera (Buka Kamera Langsung) -->
+        <label for="file-kamera" class="wa-icon-btn" title="Ambil Foto Kamera">📷</label>
+      </div>
+
+      <button type="button" class="wa-send-circle" onclick="kirimPesan()">
+        ➤
+      </button>
+    </footer>
+  </section>
+
+</div>
+
+<script>
+  let namaUser = "Pelanggan";
+  let jumlahChatManual = 0;
+
+  const teksBarangBerharga = `
+    <div class="notice-box">
+      📌 <b>Catatan Khusus Barang Berharga:</b><br>
+      Jika pesanan Kakak berupa <b>emas, perhiasan, dokumen penting, barang bernilai tinggi, serta ambil uang atau tarik tunai</b>, demi keamanan maksimal kami sarankan untuk langsung menghubungi Admin Next Level via WhatsApp di nomor 0889-7132-0461:<br>
+      
+      <a href="https://wa.me/6288971320461?text=Halo%20Admin%20Next%20Level,%20saya%20mau%20order%20khusus%20barang%20berharga/tarik%20tunai" class="btn-admin-berharga" target="_blank">
+        <span>💬</span> KLIK DI SINI HUBUNGI ADMIN (0889-7132-0461)
+      </a>
+
+      <i>Khusus barang berharga dan ambil uang atau tarik tunai akan langsung ditangani oleh Driver Pilihan/Khusus yang berintegritas dan bisa dipercaya.</i> 😊
+    </div>
+  `;
+
+  window.onload = function() {
+    const sNama = localStorage.getItem('nl_wa_nama');
+    const sWa = localStorage.getItem('nl_wa_phone');
+    if (sNama) document.getElementById('cust-name-input').value = sNama;
+    if (sWa) document.getElementById('cust-phone-input').value = sWa;
+
+    const now = new Date();
+    const jam = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('welcome-time').innerText = jam;
+  };
+
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+  }
+
+  function getJam() {
+    const now = new Date();
+    return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  }
+
+  function scrollDown() {
+    const box = document.getElementById('chat-box');
+    setTimeout(() => { box.scrollTop = box.scrollHeight; }, 40);
+  }
+
+  function masukKeChat() {
+    const n = document.getElementById('cust-name-input').value.trim();
+    const w = document.getElementById('cust-phone-input').value.trim();
+
+    if (!n) {
+      alert("Silakan masukkan nama Anda terlebih dahulu!");
+      return;
+    }
+
+    namaUser = n;
+    localStorage.setItem('nl_wa_nama', n);
+    localStorage.setItem('nl_wa_phone', w);
+
+    document.getElementById('greeting-text').innerHTML = `Hallo saya <b>admin nextlevel</b> 🙏😊<br>Halo Kak <b>${namaUser}</b>, ada yang bisa dibantu hari ini?<br><b>Klik aja salah satu tombol jasa di bawah ini ya:</b>`;
+
+    document.getElementById('screen-opening').classList.remove('active');
+    document.getElementById('screen-chat').classList.add('active');
+    scrollDown();
+  }
+
+  function kembaliKeOpening() {
+    document.getElementById('screen-chat').classList.remove('active');
+    document.getElementById('screen-opening').classList.add('active');
+  }
+
+  function kirimBubbleUser(teks) {
+    const box = document.getElementById('chat-box');
+    const div = document.createElement('div');
+    div.className = 'bubble bubble-out';
+    div.innerText = teks;
+
+    const meta = document.createElement('div');
+    meta.className = 'bubble-meta';
+    meta.innerHTML = `${getJam()} <span class="check-blue">✓✓</span>`;
+    div.appendChild(meta);
+
+    box.appendChild(div);
+    scrollDown();
+  }
+
+  function kirimBubbleBot(teksHtml) {
+    const box = document.getElementById('chat-box');
+    const div = document.createElement('div');
+    div.className = 'bubble bubble-in';
+    div.innerHTML = `<div>${teksHtml}</div><div class="bubble-meta">${getJam()}</div>`;
+    box.appendChild(div);
+    scrollDown();
+  }
+
+  function pilihMenu(layanan) {
+    kirimBubbleUser(layanan);
+
+    setTimeout(() => {
+      if (layanan.includes('Jastip')) {
+        kirimBubbleBot(`Bentarr yaa Kak, kami infokan ke driver yaa untuk <b>Jastip / Belanja</b> 🛍️🍜🧃🏪<br><br>Mohon infokan rinciannya ya:<br>1. Toko / Tempat Belanja<br>2. Daftar barang belanjaan<br>3. Alamat pengantaran${teksBarangBerharga}`);
+      } else if (layanan.includes('Ojek')) {
+        kirimBubbleBot(`Bentarr yaa Kak, kami siapkan <b>Ojek Panggilan</b> 🏍️💨<br><br>Mohon infokan lokasi jemput & tujuan antarnya ya Kak.`);
+      } else if (layanan.includes('Ambil')) {
+        kirimBubbleBot(`Siap Kak, untuk <b>Ambil Pesanan</b> 📦 mohon infokan lokasi pengambilan dan nomor pesanan yang sudah dibayar yaa.${teksBarangBerharga}`);
+      } else if (layanan.includes('Khusus')) {
+        kirimBubbleBot(`Siap Kak, untuk <b>Orderan Khusus / Jasa Gokil</b> ⭐ silakan ceritakan kebutuhan kakak yaa.${teksBarangBerharga}`);
+      } else {
+        kirimBubbleBot(`Boleh banget Kak <b>${namaUser}</b>! Silakan tanyakan apa saja seputar ongkos, estimasi waktu, atau jenis jasa yang dibutuhkan yaa 😊`);
+      }
+    }, 500);
+  }
+
+  // FUNGSI MEMPROSES MEDIA (FOTO/VIDEO DARI GALERI ATAU KAMERA)
+  function prosesMedia(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      const mediaData = event.target.result;
+      const box = document.getElementById('chat-box');
+      const div = document.createElement('div');
+      div.className = 'bubble bubble-out';
+
+      let mediaHtml = '';
+      if (file.type.startsWith('video/')) {
+        mediaHtml = `
+          <div class="bubble-media-wrap">
+            <video src="${mediaData}" controls playsinline></video>
+          </div>
+        `;
+      } else {
+        mediaHtml = `
+          <div class="bubble-media-wrap">
+            <img src="${mediaData}" alt="Foto Kiriman">
+          </div>
+        `;
+      }
+
+      div.innerHTML = `
+        ${mediaHtml}
+        <div class="bubble-meta">${getJam()} <span class="check-blue">✓✓</span></div>
+      `;
+      box.appendChild(div);
+      scrollDown();
+
+      setTimeout(() => {
+        kirimBubbleBot("Media berhasil dikirim! Driver akan segera memeriksanya yaa 👍");
+      }, 700);
+    };
+
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  }
+
+  function kirimPesan() {
+    const input = document.getElementById('chat-input');
+    const teks = input.value.trim();
+    if (!teks) return;
+
+    kirimBubbleUser(teks);
+    input.value = '';
+    input.style.height = 'auto';
+
+    jumlahChatManual++;
+
+    setTimeout(() => {
+      if (jumlahChatManual === 1) {
+        const pesanPertama = `Oke Kakak, mohon ditunggu sebentar ya. Kalau ada driver yang kosong, nanti drivernya menghubungi Kakak dengan cara:<br>1. Melalui chat room ini.<br>2. Melalui nomor WhatsApp resmi dari Next Level.<br><br>Stay di sini ya.`;
+        kirimBubbleBot(pesanPertama);
+      } else {
+        const pesanAntrian = `Oke Kakak, driver kami sedang dalam antrian. Mohon ditunggu ya. 😊`;
+        kirimBubbleBot(pesanAntrian);
+      }
+    }, 600);
+  }
+</script>
+<!-- ================= SCRIPT KONEKSI FIREBASE RESMI NEXT LEVEL (CUSTOMER) ================= -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+  // 1. Kunci Konfigurasi Firebase Resmi Anda
+  const firebaseConfig = {
+    apiKey: "AIzaSyBom74t2rJgZAyBzTeNfAzCn-sjUOo5RiA",
+    authDomain: "nextlevel-chat.firebaseapp.com",
+    databaseURL: "https://nextlevel-chat-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "nextlevel-chat",
+    storageBucket: "nextlevel-chat.firebasestorage.app",
+    messagingSenderId: "746627471179",
+    appId: "1:746627471179:web:57755e101e5edb0058bace"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  // 2. ID Ruang Pesanan Customer
+  let myOrderId = localStorage.getItem('nl_customer_order_id');
+  if (!myOrderId) {
+    myOrderId = "ord-" + Date.now();
+    localStorage.setItem('nl_customer_order_id', myOrderId);
+  }
+
+  let orderRegisteredInFirebase = false;
+
+  function daftarkanOrderKeFirebase(serviceTitle, firstMsg) {
+    const custName = document.getElementById('cust-name-input') ? document.getElementById('cust-name-input').value.trim() : (namaUser || "Pelanggan");
+    const custPhone = document.getElementById('cust-phone-input') ? document.getElementById('cust-phone-input').value.trim() : (localStorage.getItem('nl_wa_phone') || "-");
+
+    let sIcon = "🛍️";
+    if (serviceTitle.includes("Ojek")) sIcon = "🛵";
+    else if (serviceTitle.includes("Ambil")) sIcon = "📦";
+    else if (serviceTitle.includes("Khusus")) sIcon = "⭐";
+    else if (serviceTitle.includes("tanya")) sIcon = "💬";
+
+    db.ref("chat_orders/" + myOrderId).set({
+      id: myOrderId,
+      customerName: custName || "Pelanggan",
+      phone: custPhone || "-",
+      service: serviceTitle,
+      serviceIcon: sIcon,
+      status: "antrean",
+      time: getJam(),
+      lastMessage: firstMsg || serviceTitle
+    });
+
+    orderRegisteredInFirebase = true;
+  }
+
+  // 3. Sambungkan Pilihan Menu Jasa ke Firebase (Langsung Terkirim ke Driver)
+  const ori_pilihMenu = pilihMenu;
+  pilihMenu = function(layanan) {
+    ori_pilihMenu(layanan);
+
+    daftarkanOrderKeFirebase(layanan, layanan);
+
+    db.ref("chat_orders/" + myOrderId + "/messages").push({
+      sender: "customer",
+      text: layanan,
+      time: getJam()
+    });
+  };
+
+  // 4. Sambungkan Kirim Pesan Teks Customer ke Firebase
+  const ori_kirimPesan = kirimPesan;
+  kirimPesan = function() {
+    const input = document.getElementById('chat-input');
+    const teks = input ? input.value.trim() : '';
+    
+    if (teks) {
+      if (!orderRegisteredInFirebase) {
+        daftarkanOrderKeFirebase("Chat Pelanggan", teks);
+      } else {
+        db.ref("chat_orders/" + myOrderId).update({
+          lastMessage: teks,
+          time: getJam()
+        });
+      }
+
+      db.ref("chat_orders/" + myOrderId + "/messages").push({
+        sender: "customer",
+        text: teks,
+        time: getJam()
+      });
+    }
+
+    ori_kirimPesan();
+  };
+
+  // 5. Sambungkan Kirim Media (Foto/Video) ke Firebase
+  const ori_prosesMedia = prosesMedia;
+  prosesMedia = function(e) {
+    const file = e.target.files ? e.target.files[0] : null;
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const b64 = evt.target.result;
+        if (!orderRegisteredInFirebase) {
+          daftarkanOrderKeFirebase("Kirim Gambar", "📷 [Foto dikirim oleh Pelanggan]");
+        }
+        db.ref("chat_orders/" + myOrderId).update({
+          lastMessage: "📷 [Foto dikirim oleh Pelanggan]",
+          time: getJam()
+        });
+        db.ref("chat_orders/" + myOrderId + "/messages").push({
+          sender: "customer",
+          text: "📷 [Foto dikirim oleh Pelanggan]",
+          media: b64,
+          time: getJam()
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+    ori_prosesMedia(e);
+  };
+
+  // 6. Dengarkan Balasan Chat & Notifikasi dari Driver Secara Realtime
+  let displayedMsgKeys = {};
+
+  db.ref("chat_orders/" + myOrderId + "/messages").on("child_added", (snapshot) => {
+    const msgKey = snapshot.key;
+    const msg = snapshot.val();
+    if (!msg || displayedMsgKeys[msgKey]) return;
+    displayedMsgKeys[msgKey] = true;
+
+    // Jika pesan berasal dari driver, tampilkan seketika di layar chat customer
+    if (msg.sender === "driver") {
+      const box = document.getElementById('chat-box');
+      const div = document.createElement('div');
+      div.className = 'bubble bubble-in';
+
+      let mediaHtml = '';
+      if (msg.media) {
+        mediaHtml = `<div class="bubble-media-wrap"><img src="${msg.media}" alt="Foto Driver" style="cursor:pointer;" onclick="window.open(this.src, '_blank')"></div>`;
+      }
+
+      div.innerHTML = `
+        ${mediaHtml}
+        <div>${(msg.text || '').replace(/\n/g, '<br>')}</div>
+        <div class="bubble-meta">${msg.time || getJam()}</div>
+      `;
+      box.appendChild(div);
+      scrollDown();
+    }
+  });
+
+  // 7. Update Nama Driver di Header Saat Orderan Sudah Diambil
+  db.ref("chat_orders/" + myOrderId).on("value", (snapshot) => {
+    const ord = snapshot.val();
+    if (ord && ord.status === "aktif" && ord.driverName) {
+      const nameEl = document.querySelector('.wa-user-name');
+      if (nameEl) {
+        nameEl.innerText = "Driver: " + ord.driverName + (ord.driverMotor ? " (" + ord.driverMotor + ")" : "");
+      }
+      const statusEl = document.querySelector('.wa-user-status');
+      if (statusEl) {
+        statusEl.innerText = "Sedang Menangani Pesanan Anda";
+      }
+    }
+  });
+</script>
+<!-- ================= AKHIR SCRIPT FIREBASE CUSTOMER ================= -->
+</body>
+</html>

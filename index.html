@@ -3,8 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>NEXT LEVEL - Superapp</title>
+  <meta name="theme-color" content="#075e54">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NEXT LEVEL">
+  <title>NEXT LEVEL - Superapp Pesan Cepat</title>
+
+  <link id="cust-favicon" rel="icon" type="image/png" href="">
+  <link id="cust-apple-icon" rel="apple-touch-icon" href="">
+  <link id="cust-manifest" rel="manifest" href="">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
   <style>
+    :root {
+      --wa-teal: #075e54;
+      --wa-dark-teal: #054c44;
+      --wa-green: #00a884;
+      --wa-bright: #25d366;
+      --nl-red: #b71c1c;
+      --nl-yellow: #facc15;
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -13,24 +36,28 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    body {
+    html, body {
       background-color: #0b0c10;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
     }
 
     .app-wrapper {
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       height: 100vh;
+      height: 100dvh;
+      margin: 0 auto;
       background-color: #ffffff;
       display: flex;
       flex-direction: column;
-      position: relative;
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
       overflow: hidden;
-      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.45);
     }
 
     .screen {
@@ -38,42 +65,100 @@
       width: 100%;
       height: 100%;
       flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .screen.active { display: flex; }
+    .hidden { display: none !important; }
+
+    .conn-bar {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      padding: 5px 10px;
+      display: none;
+      z-index: 900;
+      flex-shrink: 0;
+    }
+    .conn-bar.offline { display: block; background: #dc2626; }
+    .conn-bar.online { display: block; background: #059669; }
+
+    #nlLoader {
+      position: fixed;
+      inset: 0;
+      background: rgba(122, 15, 15, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      text-align: center;
+      padding: 24px;
+    }
+    #nlLoader.show { display: flex; }
+    .loader-ring {
+      width: 38px;
+      height: 38px;
+      border: 4px solid rgba(250, 204, 21, 0.25);
+      border-top-color: #facc15;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse-call { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    .loader-title { color: #fde047; font-size: 15px; font-weight: 900; margin-bottom: 4px; }
+    .loader-sub { color: #ffffff; font-size: 12px; opacity: 0.92; }
+
+    .toast-cust {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fde047;
+      border: 1.5px solid #facc15;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 800;
+      z-index: 9999;
+      display: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
     }
 
-    .screen.active {
-      display: flex;
-    }
-
-    /* ================= LAYAR 1: OPENING ASLI ================= */
     #screen-opening {
       background: url('https://i.postimg.cc/ydT0WjCQ/1794265141180.jpg') no-repeat center top;
       background-size: cover;
       justify-content: flex-end;
-      padding: 16px;
+      padding: 14px;
+      padding-top: calc(14px + var(--safe-top));
       overflow-y: auto;
     }
 
     .info-card {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
-      border-radius: 20px;
-      padding: 16px 14px 14px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      border: 1.5px solid #ffccd2;
+      border-radius: 22px;
+      padding: 16px 14px 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      border: 2px solid #ffccd2;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 6px;
+      margin-top: auto;
     }
 
     .card-title {
       text-align: center;
       font-size: 13px;
-      font-weight: 800;
-      color: #111;
+      font-weight: 900;
+      color: #111827;
       line-height: 1.35;
     }
-
     .card-title span { color: #f59e0b; }
 
     .feature-list {
@@ -81,344 +166,781 @@
       flex-direction: column;
       gap: 5px;
       font-size: 11px;
-      color: #333;
+      color: #334155;
       line-height: 1.35;
     }
+    .feature-item { display: flex; align-items: flex-start; gap: 6px; }
+    .feature-item strong { color: #0f172a; }
 
-    .feature-item {
+    .opening-profile-strip {
       display: flex;
-      align-items: flex-start;
-      gap: 6px;
+      align-items: center;
+      gap: 10px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor: pointer;
     }
-
-    .feature-item strong { color: #111; }
-
-    .opening-inputs {
+    .avatar-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--wa-teal);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 15px;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 2px;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #25d366;
     }
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .opening-input-box {
       width: 100%;
-      padding: 9px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      font-size: 12.5px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      font-size: 13px;
       outline: none;
-      background: #f9fafb;
+      background: #f8fafc;
       font-weight: 600;
+      color: #0f172a;
     }
+    .opening-input-box:focus { border-color: #16a34a; background: #ffffff; }
 
-    .opening-input-box:focus {
-      border-color: #22c55e;
-      background: #ffffff;
-    }
-
-    .btn-chat-driver {
-      display: block;
+    .btn-primary-green {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       width: 100%;
       background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
       color: #ffffff;
       text-align: center;
-      padding: 12px 14px;
+      padding: 13px 14px;
       border-radius: 12px;
       border: none;
       font-size: 13px;
       font-weight: 800;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
       cursor: pointer;
     }
+    .btn-primary-green:active { transform: scale(0.98); }
 
-    .btn-chat-driver:active { transform: scale(0.98); }
+    .btn-secondary-outline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      background: #f8fafc;
+      color: #075e54;
+      border: 1.5px solid #00a884;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-secondary-outline:active { background: #ecfdf5; }
 
-    /* ================= LAYAR 2: CHAT WHATSAPP ================= */
-    #screen-chat {
-      background-color: #efeae2;
-      background-image: 
-        radial-gradient(#d6cfc7 1px, transparent 1px),
-        repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(0,0,0,0.015) 15px, rgba(0,0,0,0.015) 30px);
-      background-size: 20px 20px, auto;
+    .link-restore-nrp {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 3px;
     }
 
-    .wa-header {
-      background: #ffffff;
-      color: #111b21;
+    #screen-home-inbox { background: #ffffff; }
+    .wa-home-header {
+      background: var(--wa-teal);
+      color: #ffffff;
+      padding: calc(12px + var(--safe-top)) 14px 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
+    }
+    .wa-home-profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      min-width: 0;
+      flex: 1;
+    }
+    .wa-home-sub {
+      font-size: 11px;
+      color: #dcf8c6;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wa-home-action-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .install-mini-bar {
+      background: linear-gradient(90deg, #7f1d1d 0%, #b91c1c 100%);
+      color: #ffffff;
       padding: 8px 12px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      z-index: 10;
+      font-size: 10.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      border-bottom: 1.5px solid #facc15;
+    }
+    .btn-install-mini {
+      background: #facc15;
+      color: #7a0f0f;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
+    .notif-enable-bar {
+      background: #eff6ff;
+      border-bottom: 1.5px solid #bfdbfe;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      color: #1e3a8a;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .btn-enable-notif {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .berharga-mini-bar {
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      color: #78350f;
+      flex-shrink: 0;
+    }
+    .berharga-mini-link {
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .cust-inbox-tools {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
+      color: #475569;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .btn-mini-clean {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-mini-restore {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #7dd3fc;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .inbox-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 86px;
+    }
+    .inbox-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+      background: #ffffff;
+    }
+    .inbox-row:active { background: #f0fdf4; }
+    .inbox-row.is-active-order { background: #f8fffb; }
+    .inbox-row.has-unread { background: #ecfdf5; }
+
+    .inbox-row-main { flex: 1; min-width: 0; }
+    .inbox-row-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .inbox-row-title { font-size: 13.5px; font-weight: 800; color: #111b21; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .inbox-row-time { font-size: 10.5px; color: #667781; flex-shrink: 0; }
+    .inbox-row-msg { font-size: 12px; color: #54656f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .inbox-row-msg.unread-bold { color: #0f172a; font-weight: 800; }
+    .inbox-row-bottom { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 5px; }
+
+    .btn-del-inbox-cust {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 10.5px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pill-wait { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .pill-handled { background: #dcfce7; color: #166534; border: 1px solid #86efac; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .pill-done { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .pill-cancel { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .pill-area { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 999px; }
+    .unread-badge { background: #25d366; color: #ffffff; font-size: 10.5px; font-weight: 900; min-width: 21px; height: 21px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .fab-new-order {
+      position: absolute;
+      right: 16px;
+      bottom: 20px;
+      background: linear-gradient(135deg, #00a884 0%, #16a34a 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 28px;
+      padding: 13px 18px;
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(0, 168, 132, 0.45);
+      cursor: pointer;
+      z-index: 30;
+    }
+    .fab-new-order:active { transform: scale(0.96); }
+
+    #screen-order-form {
+      background: linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.72)), url('https://i.postimg.cc/ydT0WjCQ/1794265141180.jpg') no-repeat center top;
+      background-size: cover;
+    }
+    .form-top-bar {
+      background: rgba(7, 94, 84, 0.95);
+      color: #ffffff;
+      padding: calc(10px + var(--safe-top)) 12px 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .form-scroll-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .order-card-glass {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      border: 1.5px solid #e2e8f0;
+    }
+    .service-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .service-chip-btn {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 9px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #1e293b;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .service-chip-btn.selected {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #065f46;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.2);
+    }
+    .service-chip-btn.full-span { grid-column: span 2; }
+
+    .area-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .area-chip-cust {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      color: #1e293b;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .area-chip-cust.selected {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #065f46;
+    }
+
+    .cust-loc-box {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    .loc-btn-row {
+      display: flex;
+      gap: 7px;
+      margin-top: 7px;
+    }
+    .btn-loc-gps-cust {
+      flex: 1;
+      background: #059669;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-loc-map-cust {
+      flex: 1;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .loc-pill-cust {
+      margin-top: 7px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px dashed #94a3b8;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .loc-pill-cust.locked {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #065f46;
+    }
+    #custMapPickerCanvas {
+      width: 100%;
+      height: 300px;
+      border-radius: 12px;
+      border: 2px solid #059669;
+      z-index: 1;
+    }
+
+    .order-textarea {
+      width: 100%;
+      min-height: 115px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+      resize: vertical;
+      margin-top: 6px;
+    }
+    .order-textarea:focus { border-color: #00a884; }
+
+    .guide-box {
+      background: #f0fdf4;
+      border: 1px dashed #16a34a;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #065f46;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+    .berharga-card {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: #78350f;
+      line-height: 1.45;
+    }
+    .btn-admin-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    #screen-chat-room {
+      background-color: #efeae2;
+      background-image:
+        radial-gradient(#d6cfc7 1px, transparent 1px),
+        repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(0, 0, 0, 0.015) 15px, rgba(0, 0, 0, 0.015) 30px);
+      background-size: 20px 20px, auto;
+    }
+    .wa-chat-header {
+      background: var(--wa-teal);
+      color: #ffffff;
+      padding: calc(9px + var(--safe-top)) 10px 9px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+      z-index: 10;
+    }
     .wa-back-btn {
       background: none;
       border: none;
-      color: #54656f;
-      font-size: 20px;
+      color: #ffffff;
+      font-size: 21px;
       cursor: pointer;
-      padding: 4px;
-      display: flex;
-      align-items: center;
+      padding: 4px 6px;
+      line-height: 1;
     }
-
-    .wa-avatar {
+    .wa-driver-avatar {
       width: 40px;
       height: 40px;
       border-radius: 50%;
       overflow: hidden;
-      background: #f0f2f5;
-      border: 1.5px solid #25d366;
+      background: #181818;
+      border: 2px solid #facc15;
       flex-shrink: 0;
     }
+    .wa-driver-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .wa-header-meta { flex: 1; min-width: 0; }
+    .wa-header-name { font-size: 14px; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+    .wa-header-status { font-size: 11px; color: #dcf8c6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .wa-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .wa-user-info {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .wa-user-name {
+    .btn-call-cust {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       font-size: 15px;
-      font-weight: 700;
-      color: #111b21;
-      line-height: 1.2;
-    }
-
-    .wa-user-status {
-      font-size: 11.5px;
-      color: #1f9a55;
-      font-weight: 500;
-    }
-
-    .wa-header-icons {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: #54656f;
-      font-size: 18px;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-call-cust:active { background: #25d366; }
+
+    .cancel-order-bar {
+      background: #fffbeb;
+      border-bottom: 1.5px solid #fcd34d;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: #78350f;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .btn-cancel-order {
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .chat-messages {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      padding: 12px 14px;
+      padding: 12px 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       -webkit-overflow-scrolling: touch;
     }
-
-    .wa-date-pill {
-      align-self: center;
-      background: #ffffff;
-      color: #54656f;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 8px;
-      box-shadow: 0 1px 1px rgba(0,0,0,0.08);
-      margin: 4px 0 6px;
-    }
-
     .bubble {
       max-width: 88%;
-      padding: 8px 10px 6px 10px;
-      font-size: 13.5px;
+      padding: 7px 10px 6px 10px;
+      font-size: 13px;
       line-height: 1.42;
-      position: relative;
-      word-wrap: break-word;
-      white-space: pre-wrap;
-      box-shadow: 0 1px 0.5px rgba(11,20,26,0.13);
+      word-break: break-word;
+      box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.14);
     }
-
+    .bubble a {
+      color: #0284c7;
+      text-decoration: underline;
+      font-weight: 800;
+      word-break: break-all;
+    }
     .bubble-in {
       align-self: flex-start;
       background: #ffffff;
       color: #111b21;
-      border-radius: 8px 8px 8px 0px;
+      border-radius: 9px 9px 9px 0px;
     }
-
+    .bubble-admin {
+      align-self: flex-start;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+      border-radius: 9px 9px 9px 0px;
+    }
     .bubble-out {
       align-self: flex-end;
       background: #e7fed9;
       color: #111b21;
-      border-radius: 8px 8px 0px 8px;
+      border-radius: 9px 9px 0px 9px;
     }
-
+    .bubble-sys {
+      align-self: center;
+      background: #fffbeb;
+      color: #78350f;
+      border: 1px solid #fde68a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 92%;
+      margin: 4px 0;
+    }
+    .bubble-sender {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #075e54;
+      margin-bottom: 2px;
+    }
+    .bubble-admin .bubble-sender { color: #1d4ed8; }
     .bubble-meta {
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       font-size: 10px;
       color: #667781;
-      margin-top: 4px;
-      float: right;
-      padding-left: 10px;
+      margin-top: 3px;
     }
+    .btn-del-msg-cust {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 0 2px;
+      margin-right: auto;
+    }
+    .btn-del-msg-cust:active { color: #dc2626; }
+    .check-gray { color: #8696a0; font-weight: 900; font-size: 11.5px; letter-spacing: -1.5px; margin-right: 2px; }
+    .check-blue { color: #38bdf8; font-weight: 900; font-size: 11.5px; letter-spacing: -1.5px; margin-right: 2px; }
 
-    .check-blue {
-      color: #53bdeb;
-      font-weight: 900;
+    .bubble-media-wrap { width: 100%; border-radius: 7px; overflow: hidden; margin-bottom: 4px; background: #f8fafc; }
+    .bubble-media-wrap img, .bubble-media-wrap video { width: 100%; max-height: 300px; object-fit: contain; display: block; border-radius: 7px; }
+    .bubble-audio { width: 220px; max-width: 100%; height: 34px; margin-bottom: 3px; }
+    .bubble-file-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.06);
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #0f172a;
       font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
-
-    /* TAMPILAN GAMBAR & VIDEO DI DALAM BUBBLE CHAT */
-    .bubble-media-wrap {
-      width: 100%;
-      border-radius: 6px;
-      overflow: hidden;
+    .bubble-loc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 800;
       margin-bottom: 4px;
     }
 
-    .bubble-media-wrap img, 
-    .bubble-media-wrap video {
-      width: 100%;
-      max-height: 240px;
-      object-fit: cover;
-      display: block;
-      border-radius: 6px;
+    .chat-closed-bar {
+      background: #ffffff;
+      border-top: 2px solid #cbd5e1;
+      padding: 12px 14px;
+      text-align: center;
+      flex-shrink: 0;
     }
 
-    /* TOMBOL-TOMBOL PILIHAN LAYANAN */
-    .wa-options-box {
+    .composer-wrap {
+      background: #f0f2f5;
+      border-top: 1px solid #d1d5db;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .vn-bar {
+      background: #fef2f2;
+      color: #b91c1c;
+      padding: 8px 12px;
+      border-bottom: 1px solid #fca5a5;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .vn-bar.active { display: flex; }
+
+    .attach-sheet {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 8px;
+      display: none;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .attach-sheet.open { display: grid; }
+    .attach-btn {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-top: 10px;
-    }
-
-    .wa-opt-btn {
-      width: 100%;
-      background: #ffffff;
-      border: 1.5px solid #00a884;
-      color: #111b21;
-      padding: 9px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 4px rgba(0, 168, 132, 0.08);
-      transition: background 0.15s, transform 0.05s;
-    }
-
-    .wa-opt-btn:active {
-      background: #f0fdf4;
-      transform: scale(0.98);
-    }
-
-    .opt-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .opt-badge-klik {
-      background: #e7fed9;
-      color: #075e54;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid #86efac;
-      white-space: nowrap;
-    }
-
-    .wa-opt-btn.btn-tanya {
-      border: 1.5px dashed #0284c7;
-      background: #f8fafc;
-    }
-    .wa-opt-btn.btn-tanya .opt-badge-klik {
-      background: #e0f2fe;
-      color: #0369a1;
-      border-color: #7dd3fc;
-    }
-
-    /* BOX PERINGATAN BARANG BERHARGA */
-    .notice-box {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed #d1d5db;
-      font-size: 12.5px;
-      color: #1f2937;
-      line-height: 1.45;
-    }
-
-    .btn-admin-berharga {
-      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      background: #25d366;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 10px 14px;
+      gap: 4px;
+      padding: 8px 2px;
       border-radius: 10px;
-      font-size: 12.5px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 9.5px;
       font-weight: 800;
-      margin: 10px 0 8px 0;
-      box-shadow: 0 3px 8px rgba(37, 211, 102, 0.4);
+      color: #1e293b;
+      cursor: pointer;
     }
+    .attach-btn .ico { font-size: 19px; }
 
-    .btn-admin-berharga:active {
-      transform: scale(0.98);
-      background: #1eb857;
-    }
-
-    /* INPUT BAR WHATSAPP */
     .wa-bottom-bar {
-      padding: 6px 8px 10px;
-      background: transparent;
+      padding: 7px 8px 10px 8px;
       display: flex;
       align-items: flex-end;
       gap: 6px;
     }
-
     .wa-input-pill {
       flex: 1;
       background: #ffffff;
       border-radius: 24px;
-      padding: 6px 12px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+      gap: 7px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      min-width: 0;
     }
-
     .wa-icon-btn {
       font-size: 19px;
-      color: #8696a0;
+      color: #54656f;
       cursor: pointer;
-      line-height: 1;
       background: none;
       border: none;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 2px;
+      line-height: 1;
+      flex-shrink: 0;
     }
-
-    .wa-icon-btn:active {
-      transform: scale(0.9);
-    }
-
     .wa-textarea {
       flex: 1;
       min-height: 22px;
-      max-height: 100px;
+      max-height: 96px;
       border: none;
       outline: none;
       background: transparent;
@@ -427,34 +949,184 @@
       color: #111b21;
       resize: none;
       overflow-y: auto;
+      min-width: 0;
     }
-
-    .wa-textarea::placeholder { color: #8696a0; }
-
     .wa-send-circle {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: #00a884;
+      background: var(--wa-green);
       color: #ffffff;
       border: none;
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
       display: flex;
       justify-content: center;
       align-items: center;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+    }
+    .wa-vn-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #075e54;
+      border: 1.5px solid #cbd5e1;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       flex-shrink: 0;
     }
 
-    .wa-send-circle:active { transform: scale(0.92); }
+    .call-overlay-cust {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: linear-gradient(160deg, #064e3b 0%, #0f172a 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 24px 50px 24px;
+      color: #ffffff;
+      text-align: center;
+    }
+    .call-overlay-cust.open { display: flex; }
+    .call-avatar-big {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 3px solid #25d366;
+      overflow: hidden;
+      margin: 0 auto 16px auto;
+      box-shadow: 0 0 0 12px rgba(37, 211, 102, 0.16);
+      animation: pulse-call 1.6s infinite ease-in-out;
+      background: #181818;
+    }
+    .call-avatar-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .call-round-btn {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: none;
+      font-size: 24px;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .custom-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .custom-modal.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      color: #0f172a;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 15px 38px rgba(0, 0, 0, 0.45);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .modal-title { font-size: 14px; font-weight: 900; color: #075e54; }
+    .modal-close { background: none; border: none; font-size: 20px; color: #64748b; cursor: pointer; font-weight: 800; }
+    .confirm-summary-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #1e293b;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 200px;
+      overflow-y: auto;
+      margin: 10px 0;
+    }
+
+    /* TUTORIAL TAMBAH KE LAYAR DEPAN */
+    .install-os-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .install-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0 12px 0;
+    }
+    .install-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-left: 4px solid #16a34a;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #1e293b;
+    }
+    .install-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
   </style>
 </head>
 <body>
 
-<div class="app-wrapper">
+<div id="nlLoader">
+  <div class="loader-ring"></div>
+  <div class="loader-title" id="nlLoaderTitle">Mohon tunggu sebentar...</div>
+  <div class="loader-sub" id="nlLoaderSub">Menghubungkan ke Driver NEXT LEVEL</div>
+</div>
 
-  <!-- ================= LAYAR 1: OPENING ASLI NEXT LEVEL ================= -->
+<div id="toastCust" class="toast-cust">Berhasil!</div>
+
+<div class="app-wrapper" id="appWrapperCust">
+  <div id="connBarCust" class="conn-bar">⚠️ Koneksi terputus — Menyambung ulang...</div>
+
   <section id="screen-opening" class="screen active">
     <div class="info-card">
       <div class="card-title">
@@ -477,7 +1149,7 @@
         </div>
         <div class="feature-item">
           <span>💰</span>
-          <div><strong>Beli & jual emas</strong>, antar barang berharga & tarik tunai pakai driver khusus!</div>
+          <div><strong>Beli &amp; jual emas</strong>, antar barang berharga &amp; tarik tunai pakai driver khusus!</div>
         </div>
         <div class="feature-item">
           <span>💼</span>
@@ -485,448 +1157,2612 @@
         </div>
       </div>
 
-      <div class="opening-inputs">
-        <input type="text" id="cust-name-input" class="opening-input-box" placeholder="Nama Kamu (Contoh: Bu Siti / Rizal)">
-        <input type="tel" id="cust-phone-input" class="opening-input-box" placeholder="Nomor WhatsApp (Contoh: 0812...)" inputmode="numeric">
+      <div id="openingProfileBadge" class="opening-profile-strip hidden" onclick="bukaModalProfilCustomer()">
+        <div class="avatar-circle" id="openingAvatar">NL</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:12.5px; font-weight:800; color:#065f46;" id="openingNameLbl">Pelanggan</div>
+          <div style="font-size:10.5px; color:#047857; font-weight:700;">ID Pelanggan: <b id="openingNrpLbl">-</b> • Ketuk ubah profil</div>
+        </div>
+        <span style="font-size:15px;">✏️</span>
       </div>
 
-      <button type="button" class="btn-chat-driver" onclick="masukKeChat()">
-        💬 CHAT DRIVER SEKARANG (Pesan / Tanya Dulu) ➔
+      <div id="openingNameWrap">
+        <input type="text" id="cust-name-input" class="opening-input-box" placeholder="Nama Panggilan Kakak (Opsional, contoh: Siska / Bu Siti)">
+      </div>
+
+      <button type="button" class="btn-primary-green" onclick="mulaiPesanDariOpening()">
+        🚀 PESAN SEKARANG (Tulis Rincian Pesanan) ➔
       </button>
+
+      <button type="button" id="btnOpeningGoInbox" class="btn-secondary-outline hidden" onclick="bukaHalamanBerandaInbox()">
+        💬 LIHAT BERANDA &amp; RIWAYAT CHAT SAYA
+      </button>
+
+      <div class="link-restore-nrp" onclick="bukaModalRestoreNrp()">
+        🔑 Ganti HP / Punya NRP Pelanggan Lama? Pulihkan di sini
+      </div>
     </div>
   </section>
 
-  <!-- ================= LAYAR 2: CHAT RUANG WHATSAPP ================= -->
-  <section id="screen-chat" class="screen">
-    <header class="wa-header">
-      <button type="button" class="wa-back-btn" onclick="kembaliKeOpening()">←</button>
-      <div class="wa-avatar">
-        <img src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="NL">
+  <section id="screen-home-inbox" class="screen">
+    <header class="wa-home-header">
+      <div class="wa-home-profile-btn" onclick="bukaModalProfilCustomer()">
+        <div class="avatar-circle" id="inboxHeaderAvatar" style="width:40px; height:40px; border-color:#facc15;">NL</div>
+        <div style="min-width:0;">
+          <div style="font-size:14.5px; font-weight:900; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="inboxHeaderName">NEXT LEVEL</div>
+          <div class="wa-home-sub">ID: <b id="inboxHeaderNrp">-</b> • Ketuk edit profil</div>
+        </div>
       </div>
-      <div class="wa-user-info">
-        <div class="wa-user-name">Driver NEXT LEVEL</div>
-        <div class="wa-user-status">online</div>
+      <button type="button" class="wa-home-action-btn" onclick="bukaHalamanOpening()">🏠 Info</button>
+    </header>
+
+    <div id="installMiniBar" class="install-mini-bar hidden">
+      <span>📲 <b>Simpan ke Layar Depan HP</b> biar tidak perlu minta link lagi</span>
+      <button type="button" class="btn-install-mini" onclick="bukaModalPanduanInstall(true)">Pasang</button>
+    </div>
+
+    <div id="notifEnableBar" class="notif-enable-bar hidden">
+      <span>🔔 Aktifkan notifikasi agar langsung bunyi saat driver membalas</span>
+      <button type="button" class="btn-enable-notif" onclick="aktifkanNotifikasiBrowserCust()">Izinkan</button>
+    </div>
+
+    <div class="berharga-mini-bar">
+      <span>💰 <b>Barang Berharga / Tarik Tunai?</b> Hubungi Admin Khusus:</span>
+      <a class="berharga-mini-link" href="https://wa.me/6288971320461?text=Halo%20Admin%20Next%20Level,%20saya%20mau%20order%20khusus%20barang%20berharga/tarik%20tunai" target="_blank">💬 Admin</a>
+    </div>
+
+    <div class="cust-inbox-tools">
+      <span>🧹 Riwayat di layar Anda:</span>
+      <div style="display:flex; gap:5px; align-items:center;">
+        <button type="button" class="btn-mini-clean" onclick="bersihkanRiwayatSelesaiCust()">🗑️ Bersihkan Selesai</button>
+        <button type="button" id="btnRestoreHiddenCust" class="btn-mini-restore hidden" onclick="pulihkanChatTersembunyiCust()">♻️ (<span id="countHiddenCust">0</span>)</button>
       </div>
-      <div class="wa-header-icons">
-        <span>⋮</span>
+    </div>
+
+    <div class="inbox-scroll" id="custOrderListContainer"></div>
+
+    <button type="button" class="fab-new-order" onclick="bukaFormPesananBaru()">
+      <span>➕</span> Pesan Baru
+    </button>
+  </section>
+
+  <section id="screen-order-form" class="screen">
+    <header class="form-top-bar">
+      <button type="button" class="wa-back-btn" onclick="kembaliDariFormPesanan()">←</button>
+      <div>
+        <div style="font-size:14px; font-weight:900;">Tulis Rincian Pesanan</div>
+        <div style="font-size:10.5px; color:#dcf8c6;">Lengkapi area &amp; pesanan agar driver terdekat langsung proses</div>
       </div>
     </header>
 
-    <main class="chat-messages" id="chat-box">
-      <div class="wa-date-pill">Hari ini</div>
-
-      <!-- Balon Sambutan Awal -->
-      <div class="bubble bubble-in">
-        <div id="greeting-text">
-          Hallo saya <b>admin nextlevel</b> 🙏😊<br>
-          Halo Kak, ada yang bisa dibantu hari ini?<br>
-          <b>Klik aja salah satu tombol jasa di bawah ini ya:</b>
+    <div class="form-scroll-body">
+      <div class="order-card-glass">
+        <div style="font-size:12px; font-weight:900; color:#075e54;">1. Pilih Jenis Layanan *</div>
+        <div class="service-chip-grid" id="orderServiceGrid">
+          <button type="button" class="service-chip-btn selected" data-service="🛍️ Jastip / Belanja" data-icon="🛍️" onclick="pilihKategoriOrder(this)">🛍️ Jastip / Belanja</button>
+          <button type="button" class="service-chip-btn" data-service="🏍️ Ojek Panggilan" data-icon="🏍️" onclick="pilihKategoriOrder(this)">🏍️ Ojek Panggilan</button>
+          <button type="button" class="service-chip-btn" data-service="📦 Ambil Pesanan (Lunas)" data-icon="📦" onclick="pilihKategoriOrder(this)">📦 Ambil Pesanan</button>
+          <button type="button" class="service-chip-btn" data-service="⭐ Orderan Khusus / Jasa Gokil" data-icon="⭐" onclick="pilihKategoriOrder(this)">⭐ Jasa Khusus</button>
+          <button type="button" class="service-chip-btn full-span" data-service="💬 Tanya-tanya Dulu (Ongkos / Fee)" data-icon="💬" onclick="pilihKategoriOrder(this)">💬 Mau tanya-tanya dulu (Ongkos / Fee / Area)</button>
         </div>
 
-        <div class="wa-options-box">
-          <button type="button" class="wa-opt-btn" onclick="pilihMenu('🛍️🍜🧃🏪 Jastip / Belanja')">
-            <span class="opt-left"><span>🛍️🍜🧃🏪</span> Jastip / Belanja</span>
-            <span class="opt-badge-klik">Klik di Sini ➔</span>
-          </button>
-          
-          <button type="button" class="wa-opt-btn" onclick="pilihMenu('🏍️ Ojek Panggilan')">
-            <span class="opt-left"><span>🏍️</span> Ojek Panggilan</span>
-            <span class="opt-badge-klik">Klik di Sini ➔</span>
-          </button>
-          
-          <button type="button" class="wa-opt-btn" onclick="pilihMenu('📦 Ambil Pesanan (Lunas)')">
-            <span class="opt-left"><span>📦</span> Ambil Pesanan (Lunas)</span>
-            <span class="opt-badge-klik">Klik di Sini ➔</span>
-          </button>
-          
-          <button type="button" class="wa-opt-btn" onclick="pilihMenu('⭐ Orderan Khusus / Jasa Gokil')">
-            <span class="opt-left"><span>⭐</span> Orderan Khusus / Jasa Gokil</span>
-            <span class="opt-badge-klik">Klik di Sini ➔</span>
-          </button>
-          
-          <button type="button" class="wa-opt-btn btn-tanya" onclick="pilihMenu('💬 Mau tanya-tanya dulu (Ongkos/Fee/Lainnya)')">
-            <span class="opt-left"><span>💬</span> Mau tanya-tanya dulu (Ongkos/Fee)</span>
-            <span class="opt-badge-klik">Klik di Sini ➔</span>
-          </button>
-        </div>
-
-        <div class="bubble-meta">
-          <span id="welcome-time">16:02</span>
+        <div class="guide-box" id="orderFormGuide">
+          <b>Panduan Jastip / Belanja:</b><br>
+          1. Nama Toko / Warung / Pasar<br>
+          2. Daftar barang &amp; jumlahnya<br>
+          3. Alamat pengantaran / patokan rumah
         </div>
       </div>
-    </main>
 
-    <!-- Bilah Input WhatsApp Lengkap Galeri & Kamera -->
-    <footer class="wa-bottom-bar">
-      <!-- 1. Input Galeri (Foto & Video) -->
-      <input type="file" id="file-galeri" accept="image/*,video/*" style="display:none" onchange="prosesMedia(event)">
+      <div class="order-card-glass">
+        <div style="font-size:12px; font-weight:900; color:#075e54;" id="lblOrderAreaTitle">2. Wilayah Lokasi Beli / Toko *</div>
+        <div style="font-size:10.5px; color:#475569; margin-top:3px; line-height:1.35;">
+          Pilih area tempat <b>toko / titik jemput</b> berada (bukan lokasi Anda jika beli dari luar kecamatan), agar driver yang sedang di area tersebut langsung mengambilnya.
+        </div>
 
-      <!-- 2. Input Kamera Langsung (Jepret Foto/Video) -->
-      <input type="file" id="file-kamera" accept="image/*" capture="environment" style="display:none" onchange="prosesMedia(event)">
+        <div class="area-chips-row" id="orderAreaChipGrid">
+          <button type="button" class="area-chip-cust selected" onclick="pilihChipAreaCust(this, 'Batujajar')">Batujajar</button>
+          <button type="button" class="area-chip-cust" onclick="pilihChipAreaCust(this, 'Padalarang')">Padalarang</button>
+          <button type="button" class="area-chip-cust" onclick="pilihChipAreaCust(this, 'Cihampelas')">Cihampelas</button>
+          <button type="button" class="area-chip-cust" onclick="pilihChipAreaCust(this, 'Margaasih')">Margaasih</button>
+          <button type="button" class="area-chip-cust" onclick="pilihChipAreaCust(this, 'Cimahi')">Cimahi</button>
+          <button type="button" class="area-chip-cust" onclick="pilihChipAreaCust(this, 'Bandung')">Bandung</button>
+          <button type="button" class="area-chip-cust" onclick="pilihChipAreaCust(this, 'Lembang')">Lembang</button>
+        </div>
 
-      <div class="wa-input-pill">
-        <span class="wa-icon-btn">😊</span>
-        <textarea 
-          id="chat-input" 
-          class="wa-textarea" 
-          rows="1" 
-          placeholder="Pesan" 
-          oninput="autoResize(this)"></textarea>
-        
-        <!-- Ikon Klip (Buka Galeri Foto/Video) -->
-        <label for="file-galeri" class="wa-icon-btn" title="Pilih dari Galeri">📎</label>
+        <input type="text" id="orderAreaInput" class="opening-input-box" value="Batujajar" placeholder="Atau ketik nama kecamatan/kota lain..." oninput="onInputManualAreaCust()">
 
-        <!-- Ikon Kamera (Buka Kamera Langsung) -->
-        <label for="file-kamera" class="wa-icon-btn" title="Ambil Foto Kamera">📷</label>
+        <button type="button" class="btn-secondary-outline" style="margin-top:8px; padding:8px 10px; font-size:11px;" onclick="deteksiAreaSayaCust()">
+          🎯 Pakai Lokasi Saya Sekarang (Jika Titik Jemput/Beli di Dekat Anda)
+        </button>
+
+        <div class="cust-loc-box" id="custPreLocBox">
+          <div style="font-size:11.5px; font-weight:900; color:#065f46;" id="lblCustLocBoxTitle">📍 Tandai Titik Lokasi Rumah / Antar (Opsional tapi Disarankan)</div>
+          <div style="font-size:10px; color:#047857; margin-top:2px; line-height:1.35;">
+            Agar driver langsung tahu titik rumah Kakak &amp; jarak ongkir terhitung akurat otomatis sejak awal.
+          </div>
+          <div class="loc-btn-row">
+            <button type="button" class="btn-loc-gps-cust" onclick="ambilGpsPreOrderCust()">📍 Pakai GPS Saya</button>
+            <button type="button" class="btn-loc-map-cust" onclick="bukaMapPickerCust()">🗺️ Pilih di Peta</button>
+          </div>
+          <div class="loc-pill-cust" id="custPreLocPill">
+            <span id="custPreLocText">Belum ditandai (bisa juga kirim Shareloc di chat)</span>
+            <button type="button" id="btnHapusPreLoc" class="hidden" onclick="hapusPreOrderLocation()" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:2px 7px; font-size:10px; font-weight:800; cursor:pointer;">Hapus</button>
+          </div>
+        </div>
       </div>
 
-      <button type="button" class="wa-send-circle" onclick="kirimPesan()">
-        ➤
-      </button>
-    </footer>
+      <div class="order-card-glass">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size:12px; font-weight:900; color:#075e54;">3. Tulis Rincian Lengkap *</div>
+          <span id="selectedServiceBadge" style="font-size:10px; font-weight:800; background:#dcfce7; color:#065f46; padding:2px 8px; border-radius:999px;">🛍️ Jastip</span>
+        </div>
+
+        <textarea id="orderDetailInput" class="order-textarea" placeholder="Tulis semua rincian pesanan Kakak di sini dalam satu kolom agar lengkap & jelas untuk driver..."></textarea>
+
+        <div style="margin-top:10px; display:flex; align-items:center; gap:8px;">
+          <label style="flex:1; background:#f1f5f9; border:1.5px dashed #64748b; border-radius:10px; padding:9px; text-align:center; font-size:11.5px; font-weight:800; color:#334155; cursor:pointer;">
+            📷 Lampirkan Foto Referensi (Opsional)
+            <input type="file" id="orderPrePhotoInput" accept="image/*" class="hidden" onchange="handlePreOrderPhoto(event)">
+          </label>
+        </div>
+
+        <div id="orderPrePhotoPreviewWrap" class="hidden" style="margin-top:8px; position:relative; display:inline-block;">
+          <img id="orderPrePhotoPreview" src="" alt="Preview" style="max-width:100%; max-height:150px; border-radius:10px; border:1.5px solid #cbd5e1; display:block;">
+          <button type="button" onclick="hapusPreOrderPhoto()" style="position:absolute; top:6px; right:6px; background:#dc2626; color:#fff; border:none; border-radius:50%; width:26px; height:26px; font-weight:900; cursor:pointer;">✕</button>
+        </div>
+
+        <button type="button" class="btn-primary-green" style="margin-top:12px;" onclick="bukaKonfirmasiKirimOrder()">
+          📤 KIRIM RINCIAN PESANAN ➔
+        </button>
+      </div>
+
+      <div id="orderBerhargaNotice" class="berharga-card">
+        📌 <b>Catatan Khusus Barang Berharga:</b><br>
+        Untuk pesanan berupa <b>emas, perhiasan, dokumen penting, barang bernilai tinggi, atau tarik tunai</b>, demi keamanan maksimal silakan langsung hubungi Admin Next Level (0889-7132-0461) agar ditangani Driver Khusus Pilihan:
+        <a href="https://wa.me/6288971320461?text=Halo%20Admin%20Next%20Level,%20saya%20mau%20order%20khusus%20barang%20berharga/tarik%20tunai" class="btn-admin-wa" target="_blank">
+          💬 HUBUNGI ADMIN KHUSUS (0889-7132-0461)
+        </a>
+      </div>
+    </div>
   </section>
 
+  <section id="screen-chat-room" class="screen">
+    <header class="wa-chat-header">
+      <button type="button" class="wa-back-btn" onclick="keluarDariRuangChatCust()">←</button>
+      <div class="wa-driver-avatar">
+        <img id="chatHeaderAvatar" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="NEXT LEVEL">
+      </div>
+      <div class="wa-header-meta">
+        <div class="wa-header-name" id="chatHeaderName">Menunggu Driver Aktif...</div>
+        <div class="wa-header-status" id="chatHeaderStatus">Mencari driver yang paling siap</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+        <button type="button" id="btnClearRoomCust" class="btn-call-cust" onclick="bersihkanPesanRoomCust()" title="Bersihkan chat di layar saya saja">🗑️</button>
+        <button type="button" id="btnCallDriverHeader" class="btn-call-cust hidden" onclick="mulaiPanggilanSuaraCust()" title="Telepon Suara Driver">📞</button>
+      </div>
+    </header>
+
+    <div id="cancelOrderBanner" class="cancel-order-bar hidden">
+      <span>⏳ Sedang mencarikan driver aktif...</span>
+      <button type="button" class="btn-cancel-order" onclick="batalkanPesananAktif()">❌ Batalkan</button>
+    </div>
+
+    <main class="chat-messages" id="chatMessagesBox"></main>
+
+    <div id="chatClosedBar" class="chat-closed-bar hidden">
+      <div id="chatClosedInfo" style="font-size:12px; font-weight:800; color:#475569; margin-bottom:8px;">Pesanan ini telah selesai.</div>
+      <button type="button" class="btn-primary-green" style="padding:11px;" onclick="bukaFormPesananBaru()">➕ Buat Pesanan Baru</button>
+    </div>
+
+    <footer id="chatComposerWrap" class="composer-wrap">
+      <input type="file" id="custFileGaleri" accept="image/*,video/*" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="kirimMediaCustomer(event)">
+      <input type="file" id="custFileKamera" accept="image/*" capture="environment" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="kirimMediaCustomer(event)">
+      <input type="file" id="custFileVideo" accept="video/*" capture="environment" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="kirimMediaCustomer(event)">
+      <input type="file" id="custFileDoc" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,image/*,video/*" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="kirimMediaCustomer(event)">
+
+      <div id="custVnBar" class="vn-bar">
+        <span>🔴 Merekam Voice Note... <b id="custVnTimer">00:00</b></span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" onclick="batalRekamVnCust()" style="background:#64748b; color:#fff; border:none; border-radius:7px; padding:5px 9px; font-size:11px; font-weight:800; cursor:pointer;">Batal</button>
+          <button type="button" onclick="kirimRekamanVnCust()" style="background:#059669; color:#fff; border:none; border-radius:7px; padding:5px 10px; font-size:11px; font-weight:800; cursor:pointer;">➤ Kirim</button>
+        </div>
+      </div>
+
+      <div id="custAttachMenu" class="attach-sheet">
+        <label for="custFileGaleri" class="attach-btn">
+          <span class="ico">🖼️</span>
+          <span>Galeri</span>
+        </label>
+        <label for="custFileKamera" class="attach-btn">
+          <span class="ico">📷</span>
+          <span>Foto</span>
+        </label>
+        <label for="custFileVideo" class="attach-btn">
+          <span class="ico">🎥</span>
+          <span>Video</span>
+        </label>
+        <label for="custFileDoc" class="attach-btn">
+          <span class="ico">📄</span>
+          <span>File</span>
+        </label>
+        <button type="button" class="attach-btn" onclick="kirimLokasiCustomer()">
+          <span class="ico">📍</span>
+          <span>Lokasi</span>
+        </button>
+      </div>
+
+      <div class="wa-bottom-bar">
+        <div class="wa-input-pill">
+          <button type="button" class="wa-icon-btn" onclick="toggleAttachMenuCust()" title="Lampirkan">📎</button>
+          <textarea id="chatInputText" class="wa-textarea" rows="1" placeholder="Ketik pesan..." oninput="onCustTyping(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();kirimPesanCustomer();}"></textarea>
+          <label for="custFileKamera" class="wa-icon-btn" title="Kamera">📷</label>
+        </div>
+        <button type="button" class="wa-vn-circle" onclick="mulaiRekamVnCust()" title="Rekam Voice Note">🎙️</button>
+        <button type="button" class="wa-send-circle" onclick="kirimPesanCustomer()" title="Kirim">➤</button>
+      </div>
+    </footer>
+  </section>
 </div>
 
-<script>
-  let namaUser = "Pelanggan";
-  let jumlahChatManual = 0;
-
-  const teksBarangBerharga = `
-    <div class="notice-box">
-      📌 <b>Catatan Khusus Barang Berharga:</b><br>
-      Jika pesanan Kakak berupa <b>emas, perhiasan, dokumen penting, barang bernilai tinggi, serta ambil uang atau tarik tunai</b>, demi keamanan maksimal kami sarankan untuk langsung menghubungi Admin Next Level via WhatsApp di nomor 0889-7132-0461:<br>
-      
-      <a href="https://wa.me/6288971320461?text=Halo%20Admin%20Next%20Level,%20saya%20mau%20order%20khusus%20barang%20berharga/tarik%20tunai" class="btn-admin-berharga" target="_blank">
-        <span>💬</span> KLIK DI SINI HUBUNGI ADMIN (0889-7132-0461)
-      </a>
-
-      <i>Khusus barang berharga dan ambil uang atau tarik tunai akan langsung ditangani oleh Driver Pilihan/Khusus yang berintegritas dan bisa dipercaya.</i> 😊
+<div class="call-overlay-cust" id="modalVoiceCallCust">
+  <div style="width:100%;">
+    <div style="font-size:11px; letter-spacing:1.2px; color:#a7f3d0; font-weight:800; margin-bottom:14px;">PANGGILAN SUARA NEXT LEVEL</div>
+    <div class="call-avatar-big">
+      <img src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="Driver NEXT LEVEL">
     </div>
-  `;
+    <div id="callCustPeerName" style="font-size:21px; font-weight:900; margin-bottom:6px;">Driver NEXT LEVEL</div>
+    <div id="callCustStatusLabel" style="font-size:13px; color:#fde047; font-weight:700;">Menghubungkan...</div>
+    <div id="callCustTimerLabel" style="font-size:16px; font-weight:900; color:#ffffff; margin-top:8px; font-family:monospace;">00:00</div>
+  </div>
 
-  window.onload = function() {
-    const sNama = localStorage.getItem('nl_wa_nama');
-    const sWa = localStorage.getItem('nl_wa_phone');
-    if (sNama) document.getElementById('cust-name-input').value = sNama;
-    if (sWa) document.getElementById('cust-phone-input').value = sWa;
+  <div style="width:100%;">
+    <div id="callCustIncomingControls" class="hidden" style="display:flex; justify-content:center; gap:34px;">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+        <button type="button" class="call-round-btn" style="background:#dc2626;" onclick="tolakAtauTutupPanggilanCust()">📵</button>
+        <span style="font-size:11px; font-weight:700;">Tolak</span>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+        <button type="button" class="call-round-btn" style="background:#25d366;" onclick="terimaPanggilanMasukCust()">📞</button>
+        <span style="font-size:11px; font-weight:700;">Terima</span>
+      </div>
+    </div>
 
-    const now = new Date();
-    const jam = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-    document.getElementById('welcome-time').innerText = jam;
-  };
+    <div id="callCustActiveControls" style="display:flex; justify-content:center; gap:34px;">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+        <button type="button" id="btnToggleMuteCallCust" class="call-round-btn" style="background:rgba(255,255,255,0.2);" onclick="toggleMuteCallCust()">🎙️</button>
+        <span id="lblMuteCallCust" style="font-size:11px; font-weight:700;">Bisukan</span>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+        <button type="button" class="call-round-btn" style="background:#dc2626;" onclick="tolakAtauTutupPanggilanCust()">📵</button>
+        <span style="font-size:11px; font-weight:700;">Tutup</span>
+      </div>
+    </div>
+  </div>
+  <audio id="remoteCallAudioCust" autoplay playsinline></audio>
+</div>
 
-  function autoResize(el) {
-    el.style.height = 'auto';
-    el.style.height = Math.min(el.scrollHeight, 100) + 'px';
-  }
+<div class="custom-modal" id="modalCustMapPicker">
+  <div class="modal-box" style="border:2.5px solid #059669; padding:14px;">
+    <div class="modal-head">
+      <div class="modal-title">🗺️ Tandai Titik Lokasi Rumah / Jemput</div>
+      <button type="button" class="modal-close" onclick="tutupMapPickerCust()">✕</button>
+    </div>
+    <p style="font-size:11px; color:#475569; margin-bottom:8px; line-height:1.35;">
+      Ketuk pada peta atau geser penanda biru tepat di lokasi rumah/jemput Kakak, lalu tekan <b>Simpan Lokasi</b>.
+    </p>
+    <div id="custMapPickerCanvas"></div>
+    <div id="custMapCoordsLbl" style="margin:8px 0; padding:6px 8px; background:#f0fdf4; border:1px solid #86efac; border-radius:8px; font-size:11px; font-weight:800; color:#065f46; text-align:center; font-family:monospace;">
+      Koordinat: -
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" onclick="pusatkanMapCustKeGps()" style="background:#0284c7; color:#fff; border:none; border-radius:10px; padding:10px 12px; font-size:11.5px; font-weight:800; cursor:pointer;">🎯 GPS Saya</button>
+      <button type="button" class="btn-primary-green" style="flex:1; padding:10px; font-size:12px;" onclick="simpanTitikMapCust()">✅ SIMPAN LOKASI INI</button>
+    </div>
+  </div>
+</div>
 
-  function getJam() {
-    const now = new Date();
-    return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-  }
+<div class="custom-modal" id="modalInstallGuide">
+  <div class="modal-box" style="border:2.5px solid #b91c1c;">
+    <div class="modal-head">
+      <div class="modal-title" style="color:#991b1b;">📲 Pasang NEXT LEVEL ke Layar Depan</div>
+      <button type="button" class="modal-close" onclick="tundaPanduanInstall()">✕</button>
+    </div>
 
-  function scrollDown() {
-    const box = document.getElementById('chat-box');
-    setTimeout(() => { box.scrollTop = box.scrollHeight; }, 40);
-  }
+    <div id="installOsBadge" class="install-os-badge">📱 Panduan Android (Chrome)</div>
 
-  function masukKeChat() {
-    const n = document.getElementById('cust-name-input').value.trim();
-    const w = document.getElementById('cust-phone-input').value.trim();
+    <p style="font-size:12px; color:#334155; line-height:1.45;">
+      Supaya Kakak <b>tidak perlu minta link lagi</b> tiap mau pesan dan bisa langsung buka seperti aplikasi biasa (layar penuh &amp; lebih cepat), simpan NEXT LEVEL ke layar depan HP ya!
+    </p>
 
-    if (!n) {
-      alert("Silakan masukkan nama Anda terlebih dahulu!");
-      return;
-    }
+    <button type="button" id="btnNativeInstallPwa" class="btn-primary-green hidden" style="margin-top:10px;" onclick="jalankanInstallPwaLangsung()">
+      📲 PASANG APLIKASI SEKARANG (1 KLIK)
+    </button>
 
-    namaUser = n;
-    localStorage.setItem('nl_wa_nama', n);
-    localStorage.setItem('nl_wa_phone', w);
+    <div id="installStepsBox" class="install-step-list"></div>
 
-    document.getElementById('greeting-text').innerHTML = `Hallo saya <b>admin nextlevel</b> 🙏😊<br>Halo Kak <b>${namaUser}</b>, ada yang bisa dibantu hari ini?<br><b>Klik aja salah satu tombol jasa di bawah ini ya:</b>`;
+    <div style="display:flex; flex-direction:column; gap:7px; margin-top:8px;">
+      <button type="button" class="btn-primary-green" style="background:linear-gradient(180deg, #059669 0%, #047857 100%); padding:11px; font-size:12px;" onclick="tandaiSudahInstallCust()">
+        ✅ Saya Sudah Pasang di Layar Depan
+      </button>
+      <button type="button" class="btn-secondary-outline" style="padding:9px; font-size:11.5px;" onclick="tundaPanduanInstall()">
+        Nanti Saja (Ingatkan Besok)
+      </button>
+    </div>
+  </div>
+</div>
 
-    document.getElementById('screen-opening').classList.remove('active');
-    document.getElementById('screen-chat').classList.add('active');
-    scrollDown();
-  }
+<div class="custom-modal" id="modalConfirmOrder">
+  <div class="modal-box" style="border:2px solid #16a34a;">
+    <div class="modal-head">
+      <div class="modal-title">✅ Konfirmasi Kelengkapan Pesanan</div>
+      <button type="button" class="modal-close" onclick="tutupModalKonfirmasiOrder()">✕</button>
+    </div>
+    <p style="font-size:12px; color:#334155; line-height:1.45;">
+      Apakah wilayah &amp; rincian pesanan Kakak di bawah ini <b>sudah lengkap</b> sebelum dikirimkan kepada driver yang aktif?
+    </p>
+    <div style="margin-top:8px; font-size:11.5px; font-weight:800; color:#075e54;" id="confirmServiceText">-</div>
+    <div style="margin-top:4px; font-size:11.5px; font-weight:800; color:#1d4ed8;" id="confirmAreaText">-</div>
+    <div style="margin-top:4px; font-size:11px; font-weight:800; color:#047857;" id="confirmLocText" class="hidden">-</div>
+    <div class="confirm-summary-box" id="confirmDetailText"></div>
+    <div id="confirmPhotoWrap" class="hidden" style="margin-bottom:10px; text-align:center;">
+      <img id="confirmPhotoImg" src="" alt="Lampiran" style="max-width:100%; max-height:130px; border-radius:8px; border:1px solid #cbd5e1;">
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+      <button type="button" id="btnConfirmSendOrder" class="btn-primary-green" onclick="eksekusiKirimOrderKeDriver()">
+        🚀 HUBUNGI DRIVER AKTIF SEKARANG
+      </button>
+      <button type="button" class="btn-secondary-outline" onclick="tutupModalKonfirmasiOrder()">
+        ✏️ Ubah / Lengkapi Rincian Dulu
+      </button>
+    </div>
+  </div>
+</div>
 
-  function kembaliKeOpening() {
-    document.getElementById('screen-chat').classList.remove('active');
-    document.getElementById('screen-opening').classList.add('active');
-  }
+<div class="custom-modal" id="modalCustProfile">
+  <div class="modal-box" style="border:2px solid #075e54;">
+    <div class="modal-head">
+      <div class="modal-title">👤 Profil &amp; ID Pelanggan Anda</div>
+      <button type="button" class="modal-close" onclick="tutupModalProfilCustomer()">✕</button>
+    </div>
 
-  function kirimBubbleUser(teks) {
-    const box = document.getElementById('chat-box');
-    const div = document.createElement('div');
-    div.className = 'bubble bubble-out';
-    div.innerText = teks;
+    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; margin-bottom:14px;">
+      <div class="avatar-circle" id="profAvatarPreview" style="width:76px; height:76px; font-size:24px;">NL</div>
+      <label style="background:#f1f5f9; border:1px solid #cbd5e1; color:#0f172a; font-size:11px; font-weight:800; padding:6px 12px; border-radius:999px; cursor:pointer;">
+        📷 Pasang / Ganti Foto Profil (Opsional)
+        <input type="file" id="profPhotoInput" accept="image/*" class="hidden" onchange="handleUploadFotoProfilCust(event)">
+      </label>
+    </div>
 
-    const meta = document.createElement('div');
-    meta.className = 'bubble-meta';
-    meta.innerHTML = `${getJam()} <span class="check-blue">✓✓</span>`;
-    div.appendChild(meta);
+    <div style="background:#f0fdf4; border:1.5px dashed #16a34a; border-radius:10px; padding:9px 11px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="font-size:10px; color:#047857; font-weight:700;">NRP / ID PELANGGAN PERMANEN:</div>
+        <div style="font-size:16px; font-weight:900; color:#064e3b; letter-spacing:0.5px;" id="profNrpDisplay">-</div>
+      </div>
+      <button type="button" onclick="salinNrpCustomer()" style="background:#16a34a; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:800; cursor:pointer;">📋 Salin</button>
+    </div>
 
-    box.appendChild(div);
-    scrollDown();
-  }
+    <div style="font-size:11px; font-weight:800; color:#334155; margin-bottom:4px;">Nama Panggilan Anda:</div>
+    <input type="text" id="profNameInput" class="opening-input-box" placeholder="Contoh: Siska / Bu Siti" style="margin-bottom:12px;">
 
-  function kirimBubbleBot(teksHtml) {
-    const box = document.getElementById('chat-box');
-    const div = document.createElement('div');
-    div.className = 'bubble bubble-in';
-    div.innerHTML = `<div>${teksHtml}</div><div class="bubble-meta">${getJam()}</div>`;
-    box.appendChild(div);
-    scrollDown();
-  }
+    <button type="button" class="btn-primary-green" onclick="simpanProfilCustomer()">💾 SIMPAN PROFIL</button>
+  </div>
+</div>
 
-  function pilihMenu(layanan) {
-    kirimBubbleUser(layanan);
+<div class="custom-modal" id="modalRestoreNrp">
+  <div class="modal-box" style="border:2px solid #2563eb;">
+    <div class="modal-head">
+      <div class="modal-title" style="color:#1e3a8a;">🔑 Pulihkan ID Pelanggan (NRP Lama)</div>
+      <button type="button" class="modal-close" onclick="tutupModalRestoreNrp()">✕</button>
+    </div>
+    <p style="font-size:11.5px; color:#475569; line-height:1.45; margin-bottom:10px;">
+      Pernah memesan di HP lain atau baru hapus riwayat browser? Masukkan NRP Pelanggan lama Anda (contoh: <b>261121.01</b>) agar seluruh riwayat chat kembali utuh.
+    </p>
+    <input type="text" id="restoreNrpInput" class="opening-input-box" placeholder="Contoh: 261121.01" style="margin-bottom:12px; text-align:center; font-size:15px; font-weight:900;">
+    <button type="button" class="btn-primary-green" style="background:linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);" onclick="eksekusiRestoreNrpCustomer()">
+      🔓 PULIHKAN RIWAYAT SAYA
+    </button>
+  </div>
+</div>
 
-    setTimeout(() => {
-      if (layanan.includes('Jastip')) {
-        kirimBubbleBot(`Bentarr yaa Kak, kami infokan ke driver yaa untuk <b>Jastip / Belanja</b> 🛍️🍜🧃🏪<br><br>Mohon infokan rinciannya ya:<br>1. Toko / Tempat Belanja<br>2. Daftar barang belanjaan<br>3. Alamat pengantaran${teksBarangBerharga}`);
-      } else if (layanan.includes('Ojek')) {
-        kirimBubbleBot(`Bentarr yaa Kak, kami siapkan <b>Ojek Panggilan</b> 🏍️💨<br><br>Mohon infokan lokasi jemput & tujuan antarnya ya Kak.`);
-      } else if (layanan.includes('Ambil')) {
-        kirimBubbleBot(`Siap Kak, untuk <b>Ambil Pesanan</b> 📦 mohon infokan lokasi pengambilan dan nomor pesanan yang sudah dibayar yaa.${teksBarangBerharga}`);
-      } else if (layanan.includes('Khusus')) {
-        kirimBubbleBot(`Siap Kak, untuk <b>Orderan Khusus / Jasa Gokil</b> ⭐ silakan ceritakan kebutuhan kakak yaa.${teksBarangBerharga}`);
-      } else {
-        kirimBubbleBot(`Boleh banget Kak <b>${namaUser}</b>! Silakan tanyakan apa saja seputar ongkos, estimasi waktu, atau jenis jasa yang dibutuhkan yaa 😊`);
-      }
-    }, 500);
-  }
-
-  // FUNGSI MEMPROSES MEDIA (FOTO/VIDEO DARI GALERI ATAU KAMERA)
-  function prosesMedia(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = function(event) {
-      const mediaData = event.target.result;
-      const box = document.getElementById('chat-box');
-      const div = document.createElement('div');
-      div.className = 'bubble bubble-out';
-
-      let mediaHtml = '';
-      if (file.type.startsWith('video/')) {
-        mediaHtml = `
-          <div class="bubble-media-wrap">
-            <video src="${mediaData}" controls playsinline></video>
-          </div>
-        `;
-      } else {
-        mediaHtml = `
-          <div class="bubble-media-wrap">
-            <img src="${mediaData}" alt="Foto Kiriman">
-          </div>
-        `;
-      }
-
-      div.innerHTML = `
-        ${mediaHtml}
-        <div class="bubble-meta">${getJam()} <span class="check-blue">✓✓</span></div>
-      `;
-      box.appendChild(div);
-      scrollDown();
-
-      setTimeout(() => {
-        kirimBubbleBot("Media berhasil dikirim! Driver akan segera memeriksanya yaa 👍");
-      }, 700);
-    };
-
-    reader.readAsDataURL(file);
-    e.target.value = '';
-  }
-
-  function kirimPesan() {
-    const input = document.getElementById('chat-input');
-    const teks = input.value.trim();
-    if (!teks) return;
-
-    kirimBubbleUser(teks);
-    input.value = '';
-    input.style.height = 'auto';
-
-    jumlahChatManual++;
-
-    setTimeout(() => {
-      if (jumlahChatManual === 1) {
-        const pesanPertama = `Oke Kakak, mohon ditunggu sebentar ya. Kalau ada driver yang kosong, nanti drivernya menghubungi Kakak dengan cara:<br>1. Melalui chat room ini.<br>2. Melalui nomor WhatsApp resmi dari Next Level.<br><br>Stay di sini ya.`;
-        kirimBubbleBot(pesanPertama);
-      } else {
-        const pesanAntrian = `Oke Kakak, driver kami sedang dalam antrian. Mohon ditunggu ya. 😊`;
-        kirimBubbleBot(pesanAntrian);
-      }
-    }, 600);
-  }
-</script>
-<!-- ================= SCRIPT KONEKSI FIREBASE RESMI NEXT LEVEL (CUSTOMER) ================= -->
+<div class="custom-modal" id="modalFullImg" onclick="if(event.target.id==='modalFullImg') tutupFullImgCust()">
+  <div style="position:relative; max-width:95%; max-height:90vh; display:flex; flex-direction:column; align-items:center;">
+    <button type="button" onclick="tutupFullImgCust()" style="position:absolute; top:-40px; right:0; background:rgba(0,0,0,0.75); color:#fff; border:2px solid #fff; border-radius:50%; width:34px; height:34px; font-size:16px; font-weight:900; cursor:pointer;">✕</button>
+    <img id="fullImgTarget" src="" alt="Preview" style="max-width:100%; max-height:85vh; object-fit:contain; border-radius:8px;">
+  </div>
+</div>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
 <script>
-  // 1. Kunci Konfigurasi Firebase Resmi Anda
-  const firebaseConfig = {
-    apiKey: "AIzaSyBom74t2rJgZAyBzTeNfAzCn-sjUOo5RiA",
-    authDomain: "nextlevel-chat.firebaseapp.com",
-    databaseURL: "https://nextlevel-chat-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "nextlevel-chat",
-    storageBucket: "nextlevel-chat.firebasestorage.app",
-    messagingSenderId: "746627471179",
-    appId: "1:746627471179:web:57755e101e5edb0058bace"
-  };
+const firebaseConfig = {
+  apiKey: "AIzaSyBom74t2rJgZAyBzTeNfAzCn-sjUOo5RiA",
+  authDomain: "nextlevel-chat.firebaseapp.com",
+  databaseURL: "https://nextlevel-chat-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "nextlevel-chat",
+  storageBucket: "nextlevel-chat.firebasestorage.app",
+  messagingSenderId: "746627471179",
+  appId: "1:746627471179:web:57755e101e5edb0058bace"
+};
 
+if (!firebase.apps.length) {
   firebase.initializeApp(firebaseConfig);
-  const db = firebase.database();
+}
+const db = firebase.database();
 
-  // 2. ID Ruang Pesanan Customer
-  let myOrderId = localStorage.getItem('nl_customer_order_id');
-  if (!myOrderId) {
-    myOrderId = "ord-" + Date.now();
-    localStorage.setItem('nl_customer_order_id', myOrderId);
+const ORDERS_NODE = "chat_orders_v2";
+const MESSAGES_NODE = "chat_messages";
+const CUST_INBOX_LIMIT = 25;
+const ROOM_MSG_LIMIT = 60;
+
+const MAX_MEDIA_BYTES = 3 * 1024 * 1024;
+const MAX_VN_SECONDS = 60;
+const DEFAULT_DRIVER_AVATAR = "https://i.postimg.cc/Dyr12NNx/1794292182201.jpg";
+const RTC_CONFIG = {
+  iceServers: [
+    { urls: "stun:stun.l.google.com:19302" },
+    { urls: "stun:stun1.l.google.com:19302" }
+  ]
+};
+
+let systemConfig = {
+  ntfyGroupTopic: "nextlevel-app-2026",
+  driverAppUrl: "https://nextlevel-driver-rzsb.vercel.app/"
+};
+
+let customerProfile = {
+  nrp: localStorage.getItem('nl_customer_nrp') || '',
+  name: localStorage.getItem('nl_wa_nama') || '',
+  photo: localStorage.getItem('nl_customer_photo') || ''
+};
+
+let selectedServiceTitle = "🛍️ Jastip / Belanja";
+let selectedServiceIcon = "🛍️";
+let selectedPickupArea = localStorage.getItem('nl_cust_last_area') || "Batujajar";
+let preOrderPhotoData = "";
+let preOrderLocation = null;
+let pendingProfilePhotoData = "";
+
+/* PETA PICKER CUSTOMER */
+let custMapInst = null;
+let custMarkerInst = null;
+let custPendingLat = -6.9125;
+let custPendingLng = 107.4882;
+
+/* PANDUAN TAMBAH KE LAYAR DEPAN (PWA) */
+let deferredInstallPrompt = null;
+let installModalShownThisSession = false;
+
+let myOrdersMap = {};
+let myOrderListeners = {};
+let myOrderInitialDone = {};
+let myOrderLastNotifiedTs = {};
+let myProfileRef = null;
+let myOrderIdsRef = null;
+let custInboxRenderTimer = null;
+
+let custHiddenOrders = {};
+let custClearedRoomTs = {};
+let custHiddenMsgs = {};
+let custPrefsRef = null;
+
+let activeOrderId = null;
+let activeOrderData = null;
+let activeMessagesMap = {};
+let activeRoomOrderRef = null;
+let activeRoomMsgRef = null;
+let activeRoomDriverTypingRef = null;
+let activeRoomDriverPresenceRef = null;
+let activeRoomCallRef = null;
+let isDriverTypingNow = false;
+let isDriverOnlineNow = false;
+let custTypingTimer = null;
+
+let custVnRecorder = null;
+let custVnChunks = [];
+let custVnInterval = null;
+let custVnSeconds = 0;
+let custVnCancelled = false;
+let wasCustDisconnected = false;
+let isFirebaseConnectedCust = true;
+
+function toFbKey(nrp) {
+  return String(nrp || '').trim().replace(/\./g, '_').replace(/[#$[\]/]/g, '_');
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* FORMAT TEKS CHAT & BILL: AUTO-LINK BIRU + *TEBAL* ALA WHATSAPP */
+function formatRichTextWithLinks(rawText) {
+  let html = escapeHtml(rawText || '');
+  html = html.replace(/\*([^*\n]+)\*/g, '<b>$1</b>');
+  html = html.replace(/(https?:\/\/[^\s<]+)/gi, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  html = html.replace(/\n/g, '<br>');
+  return html;
+}
+
+function normalizeAreaSlug(areaStr) {
+  return String(areaStr || '')
+    .toLowerCase()
+    .replace(/\b(kecamatan|kec\.?|kabupaten|kab\.?|kota)\b/gi, '')
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'batujajar';
+}
+
+function formatAreaDisplay(areaStr) {
+  const clean = String(areaStr || '')
+    .replace(/\b(kecamatan|kec\.?)\s*/gi, '')
+    .trim();
+  if (!clean) return 'Batujajar';
+  return clean.replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function getJam() {
+  const now = new Date();
+  return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toastCust');
+  if (!t) return;
+  t.innerText = msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 2500);
+}
+
+function setLoader(show, title = "Mohon tunggu sebentar...", sub = "Menghubungkan ke Driver NEXT LEVEL") {
+  const el = document.getElementById('nlLoader');
+  if (!el) return;
+  document.getElementById('nlLoaderTitle').innerText = title;
+  document.getElementById('nlLoaderSub').innerText = sub;
+  el.classList.toggle('show', !!show);
+}
+
+function jadwalkanRenderInboxCust() {
+  if (custInboxRenderTimer) clearTimeout(custInboxRenderTimer);
+  custInboxRenderTimer = setTimeout(() => {
+    custInboxRenderTimer = null;
+    renderCustomerInboxList();
+  }, 70);
+}
+
+/* ==================== DETEKSI & POP-UP TAMBAH KE LAYAR DEPAN ==================== */
+function isStandaloneApp() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+         (window.navigator && window.navigator.standalone === true);
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  perbaruiBarInstallCust();
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  localStorage.setItem('nl_cust_installed_done', 'true');
+  perbaruiBarInstallCust();
+  document.getElementById('modalInstallGuide').classList.remove('open');
+  showToast("🎉 NEXT LEVEL berhasil dipasang ke layar depan!");
+});
+
+function perbaruiBarInstallCust() {
+  const bar = document.getElementById('installMiniBar');
+  if (!bar) return;
+  const hideBar = isStandaloneApp() || localStorage.getItem('nl_cust_installed_done') === 'true';
+  bar.classList.toggle('hidden', hideBar);
+}
+
+function susunKontenTutorialInstall() {
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const isInAppBrowser = /Instagram|FBAN|FBAV|TikTok|Line|Musical_ly/i.test(ua);
+  const badgeEl = document.getElementById('installOsBadge');
+  const stepsEl = document.getElementById('installStepsBox');
+  const nativeBtn = document.getElementById('btnNativeInstallPwa');
+
+  if (nativeBtn) nativeBtn.classList.toggle('hidden', !deferredInstallPrompt);
+
+  if (isInAppBrowser) {
+    if (badgeEl) badgeEl.innerText = '⚠️ Dibuka dari Browser Medsos';
+    if (stepsEl) {
+      stepsEl.innerHTML = `
+        <div class="install-step-item"><div class="install-step-num">1</div><div>Ketuk ikon <b>titik tiga (⋮)</b> di pojok kanan atas layar.</div></div>
+        <div class="install-step-item"><div class="install-step-num">2</div><div>Pilih <b>"Buka di Chrome"</b> atau <b>"Buka di Browser"</b>.</div></div>
+        <div class="install-step-item"><div class="install-step-num">3</div><div>Setelah terbuka di Chrome, ketuk <b>⋮ ➔ Tambahkan ke layar utama</b> agar ikon NEXT LEVEL muncul di depan HP.</div></div>
+      `;
+    }
+  } else if (isIOS) {
+    if (badgeEl) badgeEl.innerText = '🍎 Panduan iPhone / Safari';
+    if (stepsEl) {
+      stepsEl.innerHTML = `
+        <div class="install-step-item"><div class="install-step-num">1</div><div>Ketuk tombol <b>Bagikan (ikon kotak panah ke atas ⬆️)</b> di bagian bawah layar Safari.</div></div>
+        <div class="install-step-item"><div class="install-step-num">2</div><div>Geser ke bawah lalu pilih <b>"Tambahkan ke Layar Utama"</b> (Add to Home Screen).</div></div>
+        <div class="install-step-item"><div class="install-step-num">3</div><div>Ketuk <b>"Tambah"</b> di pojok kanan atas. Selesai!</div></div>
+      `;
+    }
+  } else {
+    if (badgeEl) badgeEl.innerText = '📱 Panduan Android (Chrome)';
+    if (stepsEl) {
+      stepsEl.innerHTML = `
+        <div class="install-step-item"><div class="install-step-num">1</div><div>Ketuk ikon <b>titik tiga (⋮)</b> di pojok kanan atas Google Chrome.</div></div>
+        <div class="install-step-item"><div class="install-step-num">2</div><div>Pilih menu <b>"Tambahkan ke layar utama"</b> (atau <b>"Instal aplikasi"</b>).</div></div>
+        <div class="install-step-item"><div class="install-step-num">3</div><div>Ketuk <b>"Tambahkan / Instal"</b>. Ikon NEXT LEVEL akan langsung tampil di layar depan HP Kakak!</div></div>
+      `;
+    }
   }
+}
 
-  let orderRegisteredInFirebase = false;
-
-  function daftarkanOrderKeFirebase(serviceTitle, firstMsg) {
-    const custName = document.getElementById('cust-name-input') ? document.getElementById('cust-name-input').value.trim() : (namaUser || "Pelanggan");
-    const custPhone = document.getElementById('cust-phone-input') ? document.getElementById('cust-phone-input').value.trim() : (localStorage.getItem('nl_wa_phone') || "-");
-
-    let sIcon = "🛍️";
-    if (serviceTitle.includes("Ojek")) sIcon = "🛵";
-    else if (serviceTitle.includes("Ambil")) sIcon = "📦";
-    else if (serviceTitle.includes("Khusus")) sIcon = "⭐";
-    else if (serviceTitle.includes("tanya")) sIcon = "💬";
-
-    db.ref("chat_orders/" + myOrderId).set({
-      id: myOrderId,
-      customerName: custName || "Pelanggan",
-      phone: custPhone || "-",
-      service: serviceTitle,
-      serviceIcon: sIcon,
-      status: "antrean",
-      time: getJam(),
-      lastMessage: firstMsg || serviceTitle
-    });
-
-    orderRegisteredInFirebase = true;
+function bukaModalPanduanInstall(forceManual = false) {
+  if (!forceManual) {
+    if (isStandaloneApp()) return;
+    if (localStorage.getItem('nl_cust_installed_done') === 'true') return;
+    if (installModalShownThisSession) return;
+    const snoozeUntil = parseInt(localStorage.getItem('nl_cust_install_snooze') || '0', 10);
+    if (snoozeUntil > Date.now()) return;
+    installModalShownThisSession = true;
   }
+  susunKontenTutorialInstall();
+  document.getElementById('modalInstallGuide').classList.add('open');
+}
 
-  // 3. Sambungkan Pilihan Menu Jasa ke Firebase (Langsung Terkirim ke Driver)
-  const ori_pilihMenu = pilihMenu;
-  pilihMenu = function(layanan) {
-    ori_pilihMenu(layanan);
+async function jalankanInstallPwaLangsung() {
+  if (!deferredInstallPrompt) return;
+  try {
+    deferredInstallPrompt.prompt();
+    const res = await deferredInstallPrompt.userChoice;
+    if (res && res.outcome === 'accepted') {
+      localStorage.setItem('nl_cust_installed_done', 'true');
+      document.getElementById('modalInstallGuide').classList.remove('open');
+      perbaruiBarInstallCust();
+    }
+    deferredInstallPrompt = null;
+  } catch (e) {}
+}
 
-    daftarkanOrderKeFirebase(layanan, layanan);
+function tandaiSudahInstallCust() {
+  localStorage.setItem('nl_cust_installed_done', 'true');
+  document.getElementById('modalInstallGuide').classList.remove('open');
+  perbaruiBarInstallCust();
+  showToast("✅ Mantap! NEXT LEVEL siap dipakai kapan saja");
+}
 
-    db.ref("chat_orders/" + myOrderId + "/messages").push({
-      sender: "customer",
-      text: layanan,
-      time: getJam()
-    });
+function tundaPanduanInstall() {
+  localStorage.setItem('nl_cust_install_snooze', String(Date.now() + 24 * 60 * 60 * 1000));
+  document.getElementById('modalInstallGuide').classList.remove('open');
+}
+
+/* ==================== PRE-ORDER LOKASI CUSTOMER (GPS / PETA) ==================== */
+function renderStatusPreOrderLocation() {
+  const pill = document.getElementById('custPreLocPill');
+  const txt = document.getElementById('custPreLocText');
+  const btnDel = document.getElementById('btnHapusPreLoc');
+  if (!pill || !txt || !btnDel) return;
+  if (preOrderLocation && preOrderLocation.lat && preOrderLocation.lng) {
+    pill.classList.add('locked');
+    txt.innerText = `✅ [${preOrderLocation.src}] ${Number(preOrderLocation.lat).toFixed(5)}, ${Number(preOrderLocation.lng).toFixed(5)}`;
+    btnDel.classList.remove('hidden');
+  } else {
+    pill.classList.remove('locked');
+    txt.innerText = 'Belum ditandai (bisa juga kirim Shareloc di chat)';
+    btnDel.classList.add('hidden');
+  }
+}
+
+function hapusPreOrderLocation() {
+  preOrderLocation = null;
+  renderStatusPreOrderLocation();
+}
+
+function ambilGpsPreOrderCust() {
+  if (!navigator.geolocation) {
+    alert("⚠️ Browser tidak mendukung GPS. Gunakan tombol 'Pilih di Peta'.");
+    return;
+  }
+  showToast("📍 Mengambil titik lokasi GPS Anda...");
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      preOrderLocation = {
+        lat: Number(pos.coords.latitude.toFixed(6)),
+        lng: Number(pos.coords.longitude.toFixed(6)),
+        src: 'GPS'
+      };
+      renderStatusPreOrderLocation();
+      showToast("✅ Titik lokasi berhasil dikunci!");
+    },
+    () => {
+      alert("❌ Gagal membaca GPS. Pastikan izin lokasi HP aktif & dibuka dari link Vercel (HTTPS), atau gunakan tombol 'Pilih di Peta'.");
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+}
+
+function updateCustMapMarker(lat, lng) {
+  custPendingLat = Number(lat);
+  custPendingLng = Number(lng);
+  const lbl = document.getElementById('custMapCoordsLbl');
+  if (lbl) lbl.innerText = `Koordinat: ${custPendingLat.toFixed(6)}, ${custPendingLng.toFixed(6)}`;
+  if (custMarkerInst) custMarkerInst.setLatLng([custPendingLat, custPendingLng]);
+}
+
+function bukaMapPickerCust() {
+  if (typeof L === 'undefined') {
+    alert("⚠️ Peta gagal dimuat (cek sinyal internet). Anda bisa kirim Shareloc nanti di ruang chat.");
+    return;
+  }
+  custPendingLat = (preOrderLocation && preOrderLocation.lat) ? Number(preOrderLocation.lat) : -6.9125;
+  custPendingLng = (preOrderLocation && preOrderLocation.lng) ? Number(preOrderLocation.lng) : 107.4882;
+  document.getElementById('modalCustMapPicker').classList.add('open');
+
+  setTimeout(() => {
+    if (!custMapInst) {
+      custMapInst = L.map('custMapPickerCanvas').setView([custPendingLat, custPendingLng], 15);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap'
+      }).addTo(custMapInst);
+      custMarkerInst = L.marker([custPendingLat, custPendingLng], { draggable: true }).addTo(custMapInst);
+      custMarkerInst.on('dragend', () => {
+        const p = custMarkerInst.getLatLng();
+        updateCustMapMarker(p.lat, p.lng);
+      });
+      custMapInst.on('click', (e) => {
+        updateCustMapMarker(e.latlng.lat, e.latlng.lng);
+      });
+    } else {
+      custMapInst.setView([custPendingLat, custPendingLng], 15);
+      custMarkerInst.setLatLng([custPendingLat, custPendingLng]);
+    }
+    updateCustMapMarker(custPendingLat, custPendingLng);
+    custMapInst.invalidateSize();
+  }, 150);
+}
+
+function pusatkanMapCustKeGps() {
+  if (!navigator.geolocation) { showToast("⚠️ GPS tidak didukung"); return; }
+  showToast("🎯 Mencari posisi Anda...");
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      updateCustMapMarker(pos.coords.latitude, pos.coords.longitude);
+      if (custMapInst) custMapInst.setView([pos.coords.latitude, pos.coords.longitude], 16);
+      showToast("✅ Peta dipusatkan ke posisi Anda");
+    },
+    () => { showToast("❌ Gagal membaca GPS"); },
+    { enableHighAccuracy: true, timeout: 9000 }
+  );
+}
+
+function tutupMapPickerCust() {
+  document.getElementById('modalCustMapPicker').classList.remove('open');
+}
+
+function simpanTitikMapCust() {
+  preOrderLocation = {
+    lat: Number(custPendingLat.toFixed(6)),
+    lng: Number(custPendingLng.toFixed(6)),
+    src: 'PIN PETA'
   };
+  renderStatusPreOrderLocation();
+  tutupMapPickerCust();
+  showToast("✅ Titik lokasi disimpan!");
+}
 
-  // 4. Sambungkan Kirim Pesan Teks Customer ke Firebase
-  const ori_kirimPesan = kirimPesan;
-  kirimPesan = function() {
-    const input = document.getElementById('chat-input');
-    const teks = input ? input.value.trim() : '';
-    
-    if (teks) {
-      if (!orderRegisteredInFirebase) {
-        daftarkanOrderKeFirebase("Chat Pelanggan", teks);
-      } else {
-        db.ref("chat_orders/" + myOrderId).update({
-          lastMessage: teks,
-          time: getJam()
+/* ==================== PREFERENSI HAPUS & LAYOUT ==================== */
+function getCustPrefsLocalKey(nrp) {
+  return 'nl_cust_prefs_' + toFbKey(nrp || 'guest');
+}
+
+function simpanPrefsCustLocal(nrp) {
+  if (!nrp) return;
+  try {
+    localStorage.setItem(getCustPrefsLocalKey(nrp), JSON.stringify({
+      hiddenOrders: custHiddenOrders,
+      clearedRoomTs: custClearedRoomTs,
+      hiddenMsgs: custHiddenMsgs
+    }));
+  } catch (e) {}
+}
+
+function muatPreferensiHapusCustomer(nrp) {
+  if (custPrefsRef) { custPrefsRef.off(); custPrefsRef = null; }
+  custHiddenOrders = {};
+  custClearedRoomTs = {};
+  custHiddenMsgs = {};
+  if (!nrp) return;
+
+  try {
+    const cached = localStorage.getItem(getCustPrefsLocalKey(nrp));
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      custHiddenOrders = parsed.hiddenOrders || {};
+      custClearedRoomTs = parsed.clearedRoomTs || {};
+      custHiddenMsgs = parsed.hiddenMsgs || {};
+    }
+  } catch (e) {}
+
+  const key = toFbKey(nrp);
+  custPrefsRef = db.ref('customer_prefs/' + key);
+  custPrefsRef.on('value', (snap) => {
+    const val = snap.val() || {};
+    custHiddenOrders = val.hiddenOrders || {};
+    custClearedRoomTs = val.clearedRoomTs || {};
+    custHiddenMsgs = val.hiddenMsgs || {};
+    simpanPrefsCustLocal(nrp);
+    jadwalkanRenderInboxCust();
+    if (activeOrderId) renderChatMessagesCust();
+  });
+}
+
+function sesuaikanTinggiLayarCust() {
+  const wrap = document.getElementById('appWrapperCust');
+  if (!wrap) return;
+  if (window.visualViewport) {
+    const vh = Math.round(window.visualViewport.height);
+    const offsetTop = Math.round(window.visualViewport.offsetTop || 0);
+    wrap.style.height = vh + 'px';
+    wrap.style.top = offsetTop + 'px';
+    const box = document.getElementById('chatMessagesBox');
+    if (box && (window.innerHeight - vh) > 120) {
+      setTimeout(() => { box.scrollTop = box.scrollHeight; }, 60);
+    }
+  }
+}
+
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', sesuaikanTinggiLayarCust);
+  window.visualViewport.addEventListener('scroll', sesuaikanTinggiLayarCust);
+}
+
+function renderCheckCust(delivered, read) {
+  if (read) return `<span class="check-blue" title="Dibaca">✓✓</span>`;
+  if (delivered !== false) return `<span class="check-gray" title="Terkirim">✓✓</span>`;
+  return `<span class="check-gray" title="Mengirim...">✓</span>`;
+}
+
+function bunyiNotifPesanMasukCust() {
+  try {
+    if ('vibrate' in navigator) navigator.vibrate([180, 90, 180]);
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    [880, 1175].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.11);
+      gain.gain.setValueAtTime(0.22, ctx.currentTime + idx * 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.11 + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.11);
+      osc.stop(ctx.currentTime + idx * 0.11 + 0.14);
+    });
+  } catch (e) {}
+}
+
+function perbaruiBannerIzinNotifCust() {
+  const bar = document.getElementById('notifEnableBar');
+  if (!bar) return;
+  if ('Notification' in window && Notification.permission === 'default') {
+    bar.classList.remove('hidden');
+  } else {
+    bar.classList.add('hidden');
+  }
+}
+
+function aktifkanNotifikasiBrowserCust() {
+  if (!('Notification' in window)) {
+    showToast("Browser ini belum mendukung notifikasi push");
+    return;
+  }
+  Notification.requestPermission().then((perm) => {
+    perbaruiBannerIzinNotifCust();
+    if (perm === 'granted') {
+      bunyiNotifPesanMasukCust();
+      showToast("✅ Notifikasi balasan driver aktif!");
+      try {
+        new Notification("NEXT LEVEL Aktif 🔔", {
+          body: "Anda akan langsung mendapat pemberitahuan saat driver mengambil atau membalas pesanan.",
+          icon: generateCustPngIcon(192)
         });
-      }
+      } catch (e) {}
+    } else {
+      showToast("Izin notifikasi belum diaktifkan");
+    }
+  }).catch(() => {});
+}
 
-      db.ref("chat_orders/" + myOrderId + "/messages").push({
+function kirimNotifBrowserKeCustomer(judul, isi, orderId) {
+  bunyiNotifPesanMasukCust();
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try {
+      const n = new Notification(judul, {
+        body: isi,
+        icon: generateCustPngIcon(192),
+        tag: orderId || 'nextlevel-chat'
+      });
+      n.onclick = () => {
+        window.focus();
+        if (orderId) bukaRuangChatCust(orderId);
+        n.close();
+      };
+    } catch (e) {}
+  }
+}
+
+function generateCustPngIcon(size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#075e54';
+  ctx.fillRect(0, 0, size, size);
+  const cx = size / 2;
+  const cy = size / 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.37, 0, Math.PI * 2);
+  ctx.fillStyle = '#141414';
+  ctx.fill();
+  ctx.lineWidth = size * 0.025;
+  ctx.strokeStyle = '#facc15';
+  ctx.stroke();
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(-14 * Math.PI / 180);
+  ctx.fillStyle = '#facc15';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `italic 900 ${Math.round(size * 0.19)}px sans-serif`;
+  ctx.fillText('Next', 0, -size * 0.085);
+  ctx.fillText('Level', 0, size * 0.095);
+  ctx.restore();
+  return canvas.toDataURL('image/png');
+}
+
+function pasangPwaManifestCust() {
+  try {
+    const icon192 = generateCustPngIcon(192);
+    const icon512 = generateCustPngIcon(512);
+    const f = document.getElementById('cust-favicon');
+    const a = document.getElementById('cust-apple-icon');
+    const m = document.getElementById('cust-manifest');
+    if (f) f.href = icon192;
+    if (a) a.href = icon192;
+    if (m) {
+      const manifestObj = {
+        name: "NEXT LEVEL - Pesan Cepat",
+        short_name: "NEXT LEVEL",
+        start_url: window.location.origin + window.location.pathname,
+        display: "standalone",
+        background_color: "#0b0c10",
+        theme_color: "#075e54",
+        icons: [
+          { src: icon192, sizes: "192x192", type: "image/png" },
+          { src: icon512, sizes: "512x512", type: "image/png" }
+        ]
+      };
+      m.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+    }
+  } catch (e) {}
+}
+
+function kompresGambar(file, maxW = 900, quality = 0.68, square = false) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        if (square) {
+          canvas.width = maxW;
+          canvas.height = maxW;
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          canvas.getContext('2d').drawImage(img, sx, sy, minSide, minSide, 0, 0, maxW, maxW);
+        } else {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        }
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function kirimNotifNtfy(topic, title, bodyText, clickUrl, priority = "high") {
+  if (!topic) return;
+  const cleanTopic = String(topic).trim().replace(/[^a-zA-Z0-9_-]/g, '');
+  if (!cleanTopic) return;
+  const safeTitle = String(title || "ORDER BARU NEXT LEVEL").replace(/[^\x20-\x7E]/g, '').replace(/\s+/g, ' ').trim() || "ORDER BARU NEXT LEVEL";
+  const headers = {
+    "Title": safeTitle,
+    "Priority": priority,
+    "Tags": "motorcycle,bell"
+  };
+  if (clickUrl) headers["Click"] = String(clickUrl).replace(/[^\x20-\x7E]/g, '').trim();
+  fetch("https://ntfy.sh/" + encodeURIComponent(cleanTopic), {
+    method: "POST",
+    headers: headers,
+    body: bodyText || "Ada pesan baru dari customer NEXT LEVEL"
+  }).catch(() => {});
+}
+
+function switchScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+  if (id !== 'screen-chat-room') {
+    setCustomerPresence(false);
+  }
+  sesuaikanTinggiLayarCust();
+}
+
+db.ref(".info/connected").on("value", (snap) => {
+  isFirebaseConnectedCust = (snap.val() !== false);
+  const bar = document.getElementById('connBarCust');
+  if (!bar) return;
+  if (snap.val() === false) {
+    wasCustDisconnected = true;
+    bar.className = 'conn-bar offline';
+    bar.innerText = '⚠️ Koneksi terputus — Menyambung ulang...';
+  } else if (wasCustDisconnected) {
+    bar.className = 'conn-bar online';
+    bar.innerText = '✅ Koneksi tersambung kembali!';
+    setTimeout(() => { bar.className = 'conn-bar'; }, 2600);
+  }
+});
+
+db.ref("system_config").on("value", (snap) => {
+  const val = snap.val();
+  if (val) {
+    if (val.ntfyGroupTopic) systemConfig.ntfyGroupTopic = val.ntfyGroupTopic;
+    if (val.driverAppUrl) systemConfig.driverAppUrl = val.driverAppUrl;
+  }
+});
+
+function getCustomerAvatarContent(photo, name, nrp) {
+  if (photo) return `<img src="${photo}" alt="PP">`;
+  if (nrp && nrp.includes('.')) return escapeHtml(nrp.split('.').pop().slice(-2));
+  if (name) return escapeHtml(name.trim().slice(0, 2).toUpperCase());
+  return 'NL';
+}
+
+function getCustomerDisplayLabel() {
+  const nm = (customerProfile.name || '').trim();
+  const nrp = (customerProfile.nrp || '').trim();
+  if (nm && nrp) return `${nm} - ${nrp}`;
+  return nm || nrp || 'Pelanggan NEXT LEVEL';
+}
+
+function renderProfileElements() {
+  const avatarHtml = getCustomerAvatarContent(customerProfile.photo, customerProfile.name, customerProfile.nrp);
+  const hasNrp = !!customerProfile.nrp;
+
+  const opBadge = document.getElementById('openingProfileBadge');
+  const opNameWrap = document.getElementById('openingNameWrap');
+  const btnGoInbox = document.getElementById('btnOpeningGoInbox');
+
+  if (opBadge) opBadge.classList.toggle('hidden', !hasNrp);
+  if (opNameWrap) opNameWrap.classList.toggle('hidden', hasNrp);
+  if (btnGoInbox) btnGoInbox.classList.toggle('hidden', !hasNrp);
+
+  if (document.getElementById('openingAvatar')) document.getElementById('openingAvatar').innerHTML = avatarHtml;
+  if (document.getElementById('openingNameLbl')) document.getElementById('openingNameLbl').innerText = customerProfile.name || 'Pelanggan NEXT LEVEL';
+  if (document.getElementById('openingNrpLbl')) document.getElementById('openingNrpLbl').innerText = customerProfile.nrp || '-';
+
+  if (document.getElementById('inboxHeaderAvatar')) document.getElementById('inboxHeaderAvatar').innerHTML = avatarHtml;
+  if (document.getElementById('inboxHeaderName')) document.getElementById('inboxHeaderName').innerText = customerProfile.name || 'NEXT LEVEL';
+  if (document.getElementById('inboxHeaderNrp')) document.getElementById('inboxHeaderNrp').innerText = customerProfile.nrp || '-';
+
+  const nameInp = document.getElementById('cust-name-input');
+  if (nameInp && customerProfile.name && !nameInp.value) nameInp.value = customerProfile.name;
+}
+
+async function pastikanCustomerNrpTersedia() {
+  if (customerProfile.nrp) return customerProfile.nrp;
+  const d = new Date();
+  const yy = String(d.getFullYear()).slice(-2);
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  const prefix = yy + mm + dd;
+
+  const counterRef = db.ref('counters/customer_nrp/' + prefix);
+  const res = await counterRef.transaction((cur) => (cur || 0) + 1);
+  const seq = String(res.snapshot.val()).padStart(2, '0');
+  const newNrp = `${prefix}.${seq}`;
+  const key = toFbKey(newNrp);
+
+  customerProfile.nrp = newNrp;
+  localStorage.setItem('nl_customer_nrp', newNrp);
+
+  await db.ref('customers/' + key).set({
+    nrp: newNrp,
+    name: customerProfile.name || '',
+    photo: customerProfile.photo || '',
+    createdAt: Date.now(),
+    updatedAt: Date.now()
+  });
+
+  mulaiDengarkanProfilDanOrderCustomer();
+  renderProfileElements();
+  return newNrp;
+}
+
+function bersihkanListenerProfilDanOrder() {
+  if (myProfileRef) { myProfileRef.off(); myProfileRef = null; }
+  if (myOrderIdsRef) { myOrderIdsRef.off(); myOrderIdsRef = null; }
+  Object.keys(myOrderListeners).forEach(oid => {
+    if (myOrderListeners[oid]) myOrderListeners[oid].off();
+  });
+  myOrderListeners = {};
+  myOrdersMap = {};
+  myOrderInitialDone = {};
+  myOrderLastNotifiedTs = {};
+}
+
+function mulaiDengarkanProfilDanOrderCustomer() {
+  if (!customerProfile.nrp) return;
+  bersihkanListenerProfilDanOrder();
+  muatPreferensiHapusCustomer(customerProfile.nrp);
+  const key = toFbKey(customerProfile.nrp);
+
+  myProfileRef = db.ref('customers/' + key);
+  myProfileRef.on('value', (snap) => {
+    const val = snap.val();
+    if (!val) return;
+    if (typeof val.name === 'string') {
+      customerProfile.name = val.name;
+      localStorage.setItem('nl_wa_nama', val.name);
+    }
+    if (typeof val.photo === 'string') {
+      customerProfile.photo = val.photo;
+      localStorage.setItem('nl_customer_photo', val.photo);
+    }
+    renderProfileElements();
+  });
+
+  myOrderIdsRef = db.ref(`customers/${key}/orderIds`).limitToLast(CUST_INBOX_LIMIT);
+  myOrderIdsRef.on('value', (snap) => {
+    const idsObj = snap.val() || {};
+    const orderIds = Object.keys(idsObj);
+
+    Object.keys(myOrderListeners).forEach(existingId => {
+      if (!idsObj[existingId]) {
+        myOrderListeners[existingId].off();
+        delete myOrderListeners[existingId];
+        delete myOrdersMap[existingId];
+      }
+    });
+
+    orderIds.forEach(oid => {
+      if (!myOrderListeners[oid]) {
+        const ref = db.ref(`${ORDERS_NODE}/${oid}`);
+        ref.on('value', (ordSnap) => {
+          const ordVal = ordSnap.val();
+          if (ordVal) {
+            const prevOrd = myOrdersMap[oid];
+            myOrdersMap[oid] = { ...ordVal, id: oid };
+
+            const lastTs = ordVal.lastTimestamp || ordVal.createdAt || 0;
+            if (!myOrderInitialDone[oid]) {
+              myOrderInitialDone[oid] = true;
+              myOrderLastNotifiedTs[oid] = lastTs;
+            } else {
+              const isFromOther = ordVal.lastSender && ordVal.lastSender !== 'customer';
+              const statusBaruAktif = prevOrd && prevOrd.status === 'antrean' && ordVal.status === 'aktif';
+              const isCurrentlyViewingRoom = (activeOrderId === oid && document.visibilityState === 'visible' && document.getElementById('screen-chat-room').classList.contains('active'));
+
+              if ((isFromOther || statusBaruAktif) && lastTs > (myOrderLastNotifiedTs[oid] || 0)) {
+                myOrderLastNotifiedTs[oid] = lastTs;
+                if (!isCurrentlyViewingRoom) {
+                  const titleNotif = ordVal.driverName ? `NEXT LEVEL • ${ordVal.driverName}` : 'NEXT LEVEL';
+                  kirimNotifBrowserKeCustomer(titleNotif, ordVal.lastMessage || 'Ada pembaruan pesanan Anda', oid);
+                }
+              }
+            }
+
+            if (ordVal.call && ordVal.call.status === 'ringing' && ordVal.call.from === 'driver') {
+              tanganiSinyalCallDiCust(oid, ordVal.call, ordVal.driverName);
+            }
+          } else {
+            delete myOrdersMap[oid];
+          }
+          jadwalkanRenderInboxCust();
+        });
+        myOrderListeners[oid] = ref;
+      }
+    });
+
+    jadwalkanRenderInboxCust();
+  });
+}
+
+/* ==================== FITUR HAPUS RIWAYAT & PESAN ==================== */
+function hapusOrderDariInboxCust(orderId, ev) {
+  if (ev) ev.stopPropagation();
+  const ord = myOrdersMap[orderId];
+  if (ord && (ord.status === 'antrean' || ord.status === 'aktif')) {
+    alert("⚠️ Pesanan ini masih berlangsung. Selesaikan atau batalkan dulu sebelum menghapus dari beranda.");
+    return;
+  }
+  if (!confirm("🗑️ Hapus riwayat chat ini dari layar Anda?\n\n(Hanya disembunyikan di HP Anda saja.)")) return;
+  custHiddenOrders[orderId] = true;
+  simpanPrefsCustLocal(customerProfile.nrp);
+  if (customerProfile.nrp) {
+    db.ref(`customer_prefs/${toFbKey(customerProfile.nrp)}/hiddenOrders/${orderId}`).set(true).catch(() => {});
+  }
+  renderCustomerInboxList();
+  showToast("🗑️ Riwayat disembunyikan dari layar Anda");
+}
+
+function bersihkanRiwayatSelesaiCust() {
+  const candidates = Object.values(myOrdersMap).filter(o => !custHiddenOrders[o.id] && (o.status === 'selesai' || o.status === 'dibatalkan'));
+  if (candidates.length === 0) {
+    showToast("Tidak ada riwayat selesai yang perlu dibersihkan");
+    return;
+  }
+  if (!confirm(`🧹 Bersihkan ${candidates.length} riwayat selesai/batal dari layar Anda?`)) return;
+  const nrpKey = customerProfile.nrp ? toFbKey(customerProfile.nrp) : '';
+  const updates = {};
+  candidates.forEach(o => {
+    custHiddenOrders[o.id] = true;
+    if (nrpKey) updates[`customer_prefs/${nrpKey}/hiddenOrders/${o.id}`] = true;
+  });
+  simpanPrefsCustLocal(customerProfile.nrp);
+  if (nrpKey && Object.keys(updates).length > 0) {
+    db.ref().update(updates).catch(() => {});
+  }
+  renderCustomerInboxList();
+  showToast(`🧹 ${candidates.length} riwayat dibersihkan!`);
+}
+
+function pulihkanChatTersembunyiCust() {
+  const count = Object.keys(custHiddenOrders || {}).length;
+  if (count === 0) return;
+  if (!confirm(`♻️ Tampilkan kembali ${count} riwayat chat yang sebelumnya Anda sembunyikan?`)) return;
+  custHiddenOrders = {};
+  simpanPrefsCustLocal(customerProfile.nrp);
+  if (customerProfile.nrp) {
+    db.ref(`customer_prefs/${toFbKey(customerProfile.nrp)}/hiddenOrders`).remove().catch(() => {});
+  }
+  renderCustomerInboxList();
+  showToast("♻️ Riwayat chat ditampilkan kembali");
+}
+
+function bersihkanPesanRoomCust() {
+  if (!activeOrderId) return;
+  if (!confirm("🧹 Bersihkan isi pesan di ruang chat ini?\n\nHanya bersih di HP Anda saja (Driver tetap dapat melihat detail pesanan).")) return;
+  const nowTs = Date.now();
+  custClearedRoomTs[activeOrderId] = nowTs;
+  simpanPrefsCustLocal(customerProfile.nrp);
+  if (customerProfile.nrp) {
+    db.ref(`customer_prefs/${toFbKey(customerProfile.nrp)}/clearedRoomTs/${activeOrderId}`).set(nowTs).catch(() => {});
+  }
+  renderChatMessagesCust();
+  showToast("🧹 Isi chat dibersihkan di layar Anda");
+}
+
+function hapusPesanBubbleCust(msgKey) {
+  if (!activeOrderId || !msgKey) return;
+  if (!confirm("🗑️ Hapus pesan ini dari layar Anda saja?")) return;
+  if (!custHiddenMsgs[activeOrderId]) custHiddenMsgs[activeOrderId] = {};
+  custHiddenMsgs[activeOrderId][msgKey] = true;
+  simpanPrefsCustLocal(customerProfile.nrp);
+  if (customerProfile.nrp) {
+    db.ref(`customer_prefs/${toFbKey(customerProfile.nrp)}/hiddenMsgs/${activeOrderId}/${msgKey}`).set(true).catch(() => {});
+  }
+  renderChatMessagesCust();
+  showToast("🗑️ Pesan dihapus dari layar Anda");
+}
+
+function renderCustomerInboxList() {
+  const container = document.getElementById('custOrderListContainer');
+  if (!container) return;
+
+  const hiddenCount = Object.keys(custHiddenOrders || {}).length;
+  const btnRestore = document.getElementById('btnRestoreHiddenCust');
+  const cntHidden = document.getElementById('countHiddenCust');
+  if (btnRestore && cntHidden) {
+    cntHidden.innerText = hiddenCount;
+    btnRestore.classList.toggle('hidden', hiddenCount === 0);
+  }
+
+  const list = Object.values(myOrdersMap)
+    .filter(o => !custHiddenOrders[o.id])
+    .sort((a, b) => (b.lastTimestamp || b.createdAt || 0) - (a.lastTimestamp || a.createdAt || 0));
+
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center; padding:48px 20px; color:#64748b;">
+        <div style="font-size:40px; margin-bottom:10px;">🛵💬</div>
+        <div style="font-size:14px; font-weight:800; color:#1e293b; margin-bottom:6px;">Belum Ada Riwayat Pesanan</div>
+        <div style="font-size:12px; line-height:1.45; margin-bottom:16px;">Tekan tombol <b>+ Pesan Baru</b> di kanan bawah untuk langsung memesan dan terhubung dengan driver aktif NEXT LEVEL.</div>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = list.map((ord) => {
+    const isWait = ord.status === 'antrean';
+    const isActive = ord.status === 'aktif';
+    const isDone = ord.status === 'selesai';
+    const isCancel = ord.status === 'dibatalkan';
+    const unread = parseInt(ord.unreadCustomer || 0, 10);
+    const drvName = escapeHtml(ord.driverName || 'Driver NEXT LEVEL');
+    const areaBadge = ord.pickupArea ? `<span class="pill-area">📍 ${escapeHtml(ord.pickupArea)}</span>` : '';
+
+    let statusPill = '';
+    const titleLabel = escapeHtml(ord.service || 'Pesanan NEXT LEVEL');
+    if (isWait) {
+      statusPill = `<span class="pill-wait">⏳ Menunggu Driver Aktif...</span>`;
+    } else if (isActive) {
+      statusPill = `<span class="pill-handled">🛵 Sedang di-handle: ${drvName}</span>`;
+    } else if (isDone) {
+      statusPill = `<span class="pill-done">✅ Selesai • Di-handle: ${drvName}</span>`;
+    } else if (isCancel) {
+      statusPill = `<span class="pill-cancel">❌ Dibatalkan</span>`;
+    }
+
+    const lastCheckPrefix = (ord.lastSender === 'customer')
+      ? renderCheckCust(ord.lastDelivered !== false, !!ord.lastRead) + ' '
+      : '';
+
+    const delBtn = (isDone || isCancel)
+      ? `<button type="button" class="btn-del-inbox-cust" onclick="hapusOrderDariInboxCust('${ord.id}', event)" title="Hapus dari layar saya">🗑️</button>`
+      : '';
+
+    return `
+      <div class="inbox-row ${unread > 0 ? 'has-unread' : (isActive || isWait ? 'is-active-order' : '')}" onclick="bukaRuangChatCust('${ord.id}')">
+        <div class="wa-driver-avatar" style="width:46px; height:46px;">
+          <img src="${DEFAULT_DRIVER_AVATAR}" alt="NL">
+        </div>
+        <div class="inbox-row-main">
+          <div class="inbox-row-top">
+            <div class="inbox-row-title">${titleLabel}</div>
+            <div class="inbox-row-time" style="color:${unread > 0 ? '#00a884' : '#667781'}; font-weight:${unread > 0 ? '900' : '600'};">${escapeHtml(ord.time || '')}</div>
+          </div>
+          <div class="inbox-row-msg ${unread > 0 ? 'unread-bold' : ''}">${lastCheckPrefix}${escapeHtml(ord.lastMessage || '')}</div>
+          <div class="inbox-row-bottom">
+            <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">${statusPill} ${areaBadge}</div>
+            <div style="display:flex; align-items:center; gap:5px;">
+              ${unread > 0 ? `<span class="unread-badge">${unread}</span>` : ''}
+              ${delBtn}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function mulaiPesanDariOpening() {
+  const inp = document.getElementById('cust-name-input');
+  if (inp && inp.value.trim()) {
+    customerProfile.name = inp.value.trim();
+    localStorage.setItem('nl_wa_nama', customerProfile.name);
+    if (customerProfile.nrp) {
+      db.ref('customers/' + toFbKey(customerProfile.nrp)).update({
+        name: customerProfile.name,
+        updatedAt: Date.now()
+      });
+    }
+  }
+  if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission().then(perbaruiBannerIzinNotifCust).catch(() => {});
+  }
+  bukaFormPesananBaru();
+}
+
+function bukaHalamanOpening() {
+  renderProfileElements();
+  switchScreen('screen-opening');
+}
+
+function bukaHalamanBerandaInbox() {
+  renderProfileElements();
+  perbaruiBarInstallCust();
+  perbaruiBannerIzinNotifCust();
+  renderCustomerInboxList();
+  switchScreen('screen-home-inbox');
+}
+
+function sinkronkanChipAreaCust() {
+  const inp = document.getElementById('orderAreaInput');
+  if (inp) inp.value = selectedPickupArea;
+  const targetSlug = normalizeAreaSlug(selectedPickupArea);
+  document.querySelectorAll('#orderAreaChipGrid .area-chip-cust').forEach(btn => {
+    btn.classList.toggle('selected', normalizeAreaSlug(btn.innerText) === targetSlug);
+  });
+}
+
+function pilihChipAreaCust(btn, nama) {
+  selectedPickupArea = formatAreaDisplay(nama);
+  localStorage.setItem('nl_cust_last_area', selectedPickupArea);
+  sinkronkanChipAreaCust();
+}
+
+function onInputManualAreaCust() {
+  const inp = document.getElementById('orderAreaInput');
+  const val = inp ? inp.value.trim() : '';
+  selectedPickupArea = val ? formatAreaDisplay(val) : '';
+  const targetSlug = normalizeAreaSlug(val);
+  document.querySelectorAll('#orderAreaChipGrid .area-chip-cust').forEach(btn => {
+    btn.classList.toggle('selected', val && normalizeAreaSlug(btn.innerText) === targetSlug);
+  });
+}
+
+function deteksiAreaSayaCust() {
+  if (!navigator.geolocation) {
+    alert("⚠️ Browser HP tidak mendukung deteksi GPS. Silakan pilih atau ketik kecamatan secara manual.");
+    return;
+  }
+  showToast("🎯 Mendeteksi kecamatan lokasi Anda...");
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      try {
+        const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&accept-language=id`);
+        if (!resp.ok) throw new Error('geocode fail');
+        const data = await resp.json();
+        const addr = (data && data.address) ? data.address : {};
+        const detected = addr.municipality || addr.city_district || addr.suburb || addr.county || addr.town || addr.city || addr.village || '';
+        if (detected) {
+          selectedPickupArea = formatAreaDisplay(detected);
+          localStorage.setItem('nl_cust_last_area', selectedPickupArea);
+          sinkronkanChipAreaCust();
+          showToast(`✅ Terdeteksi: ${selectedPickupArea}`);
+        } else {
+          alert("⚠️ Nama kecamatan belum terbaca. Silakan pilih/ketik manual.");
+        }
+      } catch (e) {
+        alert("⚠️ Gagal mendeteksi nama kecamatan otomatis. Silakan pilih atau ketik manual.");
+      }
+    },
+    () => { alert("❌ Izin lokasi belum diaktifkan. Silakan pilih/ketik kecamatan secara manual."); },
+    { enableHighAccuracy: false, timeout: 9000, maximumAge: 60000 }
+  );
+}
+
+function bukaFormPesananBaru() {
+  document.getElementById('orderDetailInput').value = '';
+  hapusPreOrderPhoto();
+  hapusPreOrderLocation();
+  sinkronkanChipAreaCust();
+  switchScreen('screen-order-form');
+}
+
+function kembaliDariFormPesanan() {
+  if (customerProfile.nrp) {
+    bukaHalamanBerandaInbox();
+  } else {
+    bukaHalamanOpening();
+  }
+}
+
+function pilihKategoriOrder(btn) {
+  document.querySelectorAll('#orderServiceGrid .service-chip-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedServiceTitle = btn.getAttribute('data-service') || '🛍️ Jastip / Belanja';
+  selectedServiceIcon = btn.getAttribute('data-icon') || '🛍️';
+
+  const badge = document.getElementById('selectedServiceBadge');
+  if (badge) badge.innerText = selectedServiceTitle.split('(')[0].trim();
+
+  const areaTitle = document.getElementById('lblOrderAreaTitle');
+  const locTitle = document.getElementById('lblCustLocBoxTitle');
+  const guide = document.getElementById('orderFormGuide');
+  const berharga = document.getElementById('orderBerhargaNotice');
+
+  if (selectedServiceTitle.includes('Jastip')) {
+    if (areaTitle) areaTitle.innerText = '2. Wilayah Lokasi Beli / Toko *';
+    if (locTitle) locTitle.innerText = '📍 Tandai Titik Lokasi Rumah / Antar (Opsional tapi Disarankan)';
+    if (guide) guide.innerHTML = `<b>Panduan Jastip / Belanja:</b><br>1. Nama Toko / Warung / Pasar<br>2. Daftar barang &amp; jumlahnya<br>3. Alamat pengantaran / patokan rumah`;
+  } else if (selectedServiceTitle.includes('Ojek')) {
+    if (areaTitle) areaTitle.innerText = '2. Wilayah Titik Penjemputan *';
+    if (locTitle) locTitle.innerText = '📍 Tandai Titik Penjemputan Anda (Opsional tapi Disarankan)';
+    if (guide) guide.innerHTML = `<b>Panduan Ojek Panggilan:</b><br>1. Titik penjemputan / patokan<br>2. Alamat tujuan antar<br>3. Jam berangkat (sekarang / nanti)`;
+  } else if (selectedServiceTitle.includes('Ambil')) {
+    if (areaTitle) areaTitle.innerText = '2. Wilayah Lokasi Pengambilan Barang *';
+    if (locTitle) locTitle.innerText = '📍 Tandai Titik Lokasi Rumah / Antar (Opsional tapi Disarankan)';
+    if (guide) guide.innerHTML = `<b>Panduan Ambil Pesanan (Lunas):</b><br>1. Lokasi pengambilan &amp; nama toko/pengirim<br>2. Kode/nama pesanan yang sudah dibayar<br>3. Alamat pengantaran`;
+  } else if (selectedServiceTitle.includes('Khusus')) {
+    if (areaTitle) areaTitle.innerText = '2. Wilayah Lokasi Tugas / Penjemputan *';
+    if (locTitle) locTitle.innerText = '📍 Tandai Titik Lokasi Anda (Opsional)';
+    if (guide) guide.innerHTML = `<b>Panduan Orderan Khusus / Jasa Gokil:</b><br>Ceritakan detail kebutuhan Kakak, lokasi, waktu, serta instruksi khusus agar driver langsung paham.`;
+  } else {
+    if (areaTitle) areaTitle.innerText = '2. Wilayah / Kecamatan Rencana Order *';
+    if (locTitle) locTitle.innerText = '📍 Tandai Titik Lokasi Anda (Opsional)';
+    if (guide) guide.innerHTML = `<b>Panduan Tanya-tanya:</b><br>Tulis pertanyaan Kakak seputar perkiraan ongkos (tulis rute dari mana ke mana), fee belanja, atau ketersediaan driver.`;
+  }
+  if (berharga) {
+    berharga.classList.toggle('hidden', selectedServiceTitle.includes('Ojek'));
+  }
+}
+
+async function handlePreOrderPhoto(e) {
+  const file = e.target.files ? e.target.files[0] : null;
+  if (!file) return;
+  try {
+    showToast("⏳ Menyiapkan foto...");
+    preOrderPhotoData = await kompresGambar(file, 900, 0.68, false);
+    document.getElementById('orderPrePhotoPreview').src = preOrderPhotoData;
+    document.getElementById('orderPrePhotoPreviewWrap').classList.remove('hidden');
+  } catch (err) {
+    alert("❌ Gagal membaca foto.");
+  }
+  e.target.value = '';
+}
+
+function hapusPreOrderPhoto() {
+  preOrderPhotoData = "";
+  const wrap = document.getElementById('orderPrePhotoPreviewWrap');
+  const img = document.getElementById('orderPrePhotoPreview');
+  if (wrap) wrap.classList.add('hidden');
+  if (img) img.src = '';
+}
+
+function bukaKonfirmasiKirimOrder() {
+  const areaRaw = (document.getElementById('orderAreaInput').value || '').trim();
+  if (!areaRaw) {
+    alert("⚠️ Pilih atau ketik dulu wilayah lokasi beli/jemput (misal: Batujajar / Cimahi / Bandung).");
+    document.getElementById('orderAreaInput').focus();
+    return;
+  }
+  selectedPickupArea = formatAreaDisplay(areaRaw);
+  localStorage.setItem('nl_cust_last_area', selectedPickupArea);
+
+  const detail = (document.getElementById('orderDetailInput').value || '').trim();
+  if (!detail && !preOrderPhotoData) {
+    alert("⚠️ Silakan tulis rincian pesanan Kakak terlebih dahulu agar driver bisa langsung memproses.");
+    document.getElementById('orderDetailInput').focus();
+    return;
+  }
+  document.getElementById('confirmServiceText').innerText = "Layanan: " + selectedServiceTitle;
+  document.getElementById('confirmAreaText').innerText = "📍 Wilayah Beli / Jemput: " + selectedPickupArea;
+  const locEl = document.getElementById('confirmLocText');
+  if (locEl) {
+    if (preOrderLocation && preOrderLocation.lat && preOrderLocation.lng) {
+      locEl.innerText = `🏠 Titik Lokasi Dilampirkan (${preOrderLocation.src})`;
+      locEl.classList.remove('hidden');
+    } else {
+      locEl.classList.add('hidden');
+    }
+  }
+  document.getElementById('confirmDetailText').innerText = detail || "(Lampiran foto pesanan)";
+  const photoWrap = document.getElementById('confirmPhotoWrap');
+  const photoImg = document.getElementById('confirmPhotoImg');
+  if (preOrderPhotoData) {
+    photoImg.src = preOrderPhotoData;
+    photoWrap.classList.remove('hidden');
+  } else {
+    photoWrap.classList.add('hidden');
+  }
+  document.getElementById('modalConfirmOrder').classList.add('open');
+}
+
+function tutupModalKonfirmasiOrder() {
+  document.getElementById('modalConfirmOrder').classList.remove('open');
+}
+
+async function eksekusiKirimOrderKeDriver() {
+  const btn = document.getElementById('btnConfirmSendOrder');
+  if (btn) btn.disabled = true;
+  tutupModalKonfirmasiOrder();
+  setLoader(true, "Menghubungi Driver Aktif...", `Mengarahkan pesanan area ${selectedPickupArea} secara real-time`);
+
+  try {
+    const nrp = await pastikanCustomerNrpTersedia();
+    const nrpKey = toFbKey(nrp);
+    const detail = (document.getElementById('orderDetailInput').value || '').trim();
+    const areaDisp = formatAreaDisplay(selectedPickupArea);
+    const areaSlug = normalizeAreaSlug(areaDisp);
+    const nowTs = Date.now();
+    const jam = getJam();
+    const newOrderId = `ord-${nowTs}-${Math.floor(100 + Math.random() * 900)}`;
+
+    const firstMsgPreview = detail ? detail.slice(0, 120) : "📷 Foto rincian pesanan";
+    const orderPayload = {
+      id: newOrderId,
+      customerNrp: nrp,
+      customerName: customerProfile.name || nrp,
+      customerPhoto: customerProfile.photo || '',
+      customerLocation: preOrderLocation ? { lat: preOrderLocation.lat, lng: preOrderLocation.lng, src: preOrderLocation.src } : null,
+      service: selectedServiceTitle,
+      serviceIcon: selectedServiceIcon,
+      pickupArea: areaDisp,
+      pickupAreaSlug: areaSlug,
+      status: "antrean",
+      assignedTo: null,
+      driverNrp: null,
+      driverName: null,
+      driverMotor: null,
+      time: jam,
+      createdAt: nowTs,
+      lastTimestamp: nowTs,
+      lastMessage: firstMsgPreview,
+      lastSender: "customer",
+      lastDelivered: true,
+      lastRead: false,
+      unreadDriver: 1,
+      unreadCustomer: 0
+    };
+
+    await db.ref(`${ORDERS_NODE}/${newOrderId}`).set(orderPayload);
+
+    const firstMsgObj = {
+      sender: "customer",
+      senderName: getCustomerDisplayLabel(),
+      text: `[${selectedServiceTitle} • Area: ${areaDisp}]\n${detail}`,
+      time: jam,
+      timestamp: nowTs,
+      delivered: true,
+      read: false
+    };
+    if (preOrderPhotoData) {
+      firstMsgObj.media = preOrderPhotoData;
+      firstMsgObj.mediaType = "image";
+    }
+    await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push(firstMsgObj);
+
+    if (preOrderLocation && preOrderLocation.lat && preOrderLocation.lng) {
+      await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
         sender: "customer",
-        text: teks,
-        time: getJam()
+        senderName: getCustomerDisplayLabel(),
+        text: "📍 Titik lokasi saya (otomatis terhubung ke kalkulator jarak driver)",
+        mediaType: "location",
+        lat: String(preOrderLocation.lat),
+        lng: String(preOrderLocation.lng),
+        time: jam,
+        timestamp: nowTs + 5,
+        delivered: true,
+        read: false
       });
     }
 
-    ori_kirimPesan();
-  };
+    await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
+      sender: "system",
+      senderName: "Sistem NEXT LEVEL",
+      text: `Pesanan area ${areaDisp} sudah terkirim ke driver NEXT LEVEL yang sedang aktif. Mohon tunggu sebentar, driver yang paling siap akan segera mengambil pesanan Anda! 🙏🛵`,
+      time: jam,
+      timestamp: nowTs + 10,
+      delivered: true,
+      read: true
+    });
 
-  // 5. Sambungkan Kirim Media (Foto/Video) ke Firebase
-  const ori_prosesMedia = prosesMedia;
-  prosesMedia = function(e) {
-    const file = e.target.files ? e.target.files[0] : null;
-    if (file) {
+    await db.ref(`customers/${nrpKey}/orderIds/${newOrderId}`).set(nowTs);
+
+    const baseUrl = (systemConfig.driverAppUrl || "https://nextlevel-driver-rzsb.vercel.app/").replace(/\/$/, '');
+    const notifTitle = `[${areaDisp.toUpperCase()}] ORDER BARU: ${selectedServiceTitle}`;
+    const notifBody = `Dari ${getCustomerDisplayLabel()}\n${firstMsgPreview}`;
+
+    kirimNotifNtfy(systemConfig.ntfyGroupTopic || "nextlevel-app-2026", notifTitle, notifBody, baseUrl + "/?page=chat-inbox", "urgent");
+    kirimNotifNtfy("nextlevel-area-" + areaSlug, notifTitle, notifBody, baseUrl + "/?page=chat-inbox", "urgent");
+
+    document.getElementById('orderDetailInput').value = '';
+    hapusPreOrderPhoto();
+    hapusPreOrderLocation();
+    myOrderInitialDone[newOrderId] = true;
+    myOrderLastNotifiedTs[newOrderId] = nowTs;
+    myOrdersMap[newOrderId] = orderPayload;
+    bukaRuangChatCust(newOrderId);
+
+    setTimeout(() => {
+      bukaModalPanduanInstall(false);
+    }, 1800);
+  } catch (err) {
+    alert("❌ Gagal mengirim pesanan karena kendala jaringan. Silakan coba lagi.");
+  } finally {
+    setLoader(false);
+    if (btn) btn.disabled = false;
+  }
+}
+
+function bersihkanListenerRuangChatCust() {
+  setCustomerPresence(false);
+  if (activeRoomOrderRef) { activeRoomOrderRef.off(); activeRoomOrderRef = null; }
+  if (activeRoomMsgRef) { activeRoomMsgRef.off(); activeRoomMsgRef = null; }
+  if (activeRoomDriverTypingRef) { activeRoomDriverTypingRef.off(); activeRoomDriverTypingRef = null; }
+  if (activeRoomDriverPresenceRef) { activeRoomDriverPresenceRef.off(); activeRoomDriverPresenceRef = null; }
+  if (activeRoomCallRef) { activeRoomCallRef.off(); activeRoomCallRef = null; }
+  isDriverTypingNow = false;
+  isDriverOnlineNow = false;
+}
+
+function setCustomerPresence(online) {
+  if (!activeOrderId) return;
+  db.ref(`${ORDERS_NODE}/${activeOrderId}/presence/customer`).set(!!online);
+  if (!online) {
+    db.ref(`${ORDERS_NODE}/${activeOrderId}/typing/customer`).set(false);
+  }
+}
+
+function keluarDariRuangChatCust() {
+  bersihkanListenerRuangChatCust();
+  activeOrderId = null;
+  activeOrderData = null;
+  bukaHalamanBerandaInbox();
+}
+
+function updateChatRoomHeaderCust() {
+  if (!activeOrderData) return;
+  const nameEl = document.getElementById('chatHeaderName');
+  const statusEl = document.getElementById('chatHeaderStatus');
+  const cancelBar = document.getElementById('cancelOrderBanner');
+  const composer = document.getElementById('chatComposerWrap');
+  const closedBar = document.getElementById('chatClosedBar');
+  const closedInfo = document.getElementById('chatClosedInfo');
+  const btnCall = document.getElementById('btnCallDriverHeader');
+
+  const st = activeOrderData.status || 'antrean';
+  const drvName = activeOrderData.driverName || '';
+  const drvMotor = activeOrderData.driverMotor || '';
+  const areaTxt = activeOrderData.pickupArea ? ` • 📍${activeOrderData.pickupArea}` : '';
+
+  if (btnCall) btnCall.classList.toggle('hidden', st !== 'aktif');
+
+  if (st === 'antrean') {
+    nameEl.innerText = "Menunggu Driver Aktif...";
+    statusEl.innerText = "Mencari driver terdekat" + areaTxt;
+    cancelBar.classList.remove('hidden');
+    composer.classList.remove('hidden');
+    closedBar.classList.add('hidden');
+  } else if (st === 'aktif') {
+    nameEl.innerText = drvName ? `${drvName}${drvMotor ? ' (' + drvMotor + ')' : ''}` : "Driver NEXT LEVEL";
+    if (isDriverTypingNow) {
+      statusEl.innerHTML = `<span style="color:#fde047; font-weight:800;">sedang mengetik...</span>`;
+    } else if (isDriverOnlineNow) {
+      statusEl.innerText = "🟢 Online • Sedang menangani pesanan Anda";
+    } else {
+      statusEl.innerText = "Sedang menangani pesanan Anda" + areaTxt;
+    }
+    cancelBar.classList.add('hidden');
+    composer.classList.remove('hidden');
+    closedBar.classList.add('hidden');
+  } else if (st === 'selesai') {
+    nameEl.innerText = drvName ? `${drvName} (Selesai)` : "Pesanan Selesai";
+    statusEl.innerText = "Arsip Riwayat Chat NEXT LEVEL";
+    cancelBar.classList.add('hidden');
+    composer.classList.add('hidden');
+    closedBar.classList.remove('hidden');
+    closedInfo.innerText = `✅ Pesanan ini telah selesai ditangani oleh ${drvName || 'Driver NEXT LEVEL'}.`;
+  } else if (st === 'dibatalkan') {
+    nameEl.innerText = "Pesanan Dibatalkan";
+    statusEl.innerText = "Arsip Riwayat Chat";
+    cancelBar.classList.add('hidden');
+    composer.classList.add('hidden');
+    closedBar.classList.remove('hidden');
+    closedInfo.innerText = "❌ Pesanan ini telah dibatalkan.";
+  }
+}
+
+function bukaRuangChatCust(orderId) {
+  bersihkanListenerRuangChatCust();
+  activeOrderId = orderId;
+  activeOrderData = myOrdersMap[orderId] || { id: orderId, status: 'antrean' };
+  activeMessagesMap = {};
+
+  switchScreen('screen-chat-room');
+  updateChatRoomHeaderCust();
+  setCustomerPresence(true);
+  document.getElementById('chatMessagesBox').innerHTML = `<div class="bubble-sys">⏳ Memuat pesan...</div>`;
+
+  activeRoomOrderRef = db.ref(`${ORDERS_NODE}/${orderId}`);
+  activeRoomOrderRef.on('value', (snap) => {
+    const val = snap.val();
+    if (!val || activeOrderId !== orderId) return;
+    activeOrderData = { ...val, id: orderId };
+    updateChatRoomHeaderCust();
+    markDriverMessagesAsRead();
+  });
+
+  activeRoomMsgRef = db.ref(`${MESSAGES_NODE}/${orderId}`).limitToLast(ROOM_MSG_LIMIT);
+  activeRoomMsgRef.on('child_added', (snap) => {
+    const val = snap.val();
+    if (!val || activeOrderId !== orderId) return;
+    activeMessagesMap[snap.key] = { ...val, _key: snap.key };
+    renderChatMessagesCust();
+    markDriverMessagesAsRead();
+  });
+  activeRoomMsgRef.on('child_changed', (snap) => {
+    const val = snap.val();
+    if (!val || activeOrderId !== orderId) return;
+    activeMessagesMap[snap.key] = { ...val, _key: snap.key };
+    renderChatMessagesCust();
+  });
+
+  activeRoomDriverTypingRef = db.ref(`${ORDERS_NODE}/${orderId}/typing/driver`);
+  activeRoomDriverTypingRef.on('value', (snap) => {
+    isDriverTypingNow = !!snap.val();
+    updateChatRoomHeaderCust();
+  });
+
+  activeRoomDriverPresenceRef = db.ref(`${ORDERS_NODE}/${orderId}/presence/driver`);
+  activeRoomDriverPresenceRef.on('value', (snap) => {
+    isDriverOnlineNow = !!snap.val();
+    updateChatRoomHeaderCust();
+  });
+
+  activeRoomCallRef = db.ref(`${ORDERS_NODE}/${orderId}/call`);
+  activeRoomCallRef.on('value', (snap) => {
+    tanganiSinyalCallDiCust(orderId, snap.val(), activeOrderData && activeOrderData.driverName);
+  });
+}
+
+function markDriverMessagesAsRead() {
+  if (!activeOrderId) return;
+  if (document.visibilityState !== 'visible') return;
+  const room = document.getElementById('screen-chat-room');
+  if (!room || !room.classList.contains('active')) return;
+
+  const updates = {};
+  let hasUnread = false;
+  Object.keys(activeMessagesMap).forEach(k => {
+    const m = activeMessagesMap[k];
+    if (m && (m.sender === 'driver' || m.sender === 'admin') && !m.read) {
+      updates[`${MESSAGES_NODE}/${activeOrderId}/${k}/delivered`] = true;
+      updates[`${MESSAGES_NODE}/${activeOrderId}/${k}/read`] = true;
+      updates[`${MESSAGES_NODE}/${activeOrderId}/${k}/readAt`] = Date.now();
+      hasUnread = true;
+    }
+  });
+  if (hasUnread) {
+    updates[`${ORDERS_NODE}/${activeOrderId}/unreadCustomer`] = 0;
+    if (activeOrderData && (activeOrderData.lastSender === 'driver' || activeOrderData.lastSender === 'admin')) {
+      updates[`${ORDERS_NODE}/${activeOrderId}/lastDelivered`] = true;
+      updates[`${ORDERS_NODE}/${activeOrderId}/lastRead`] = true;
+    }
+    db.ref().update(updates);
+  } else if (activeOrderData && parseInt(activeOrderData.unreadCustomer || 0, 10) > 0) {
+    db.ref(`${ORDERS_NODE}/${activeOrderId}/unreadCustomer`).set(0);
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    if (activeOrderId) {
+      setCustomerPresence(true);
+      markDriverMessagesAsRead();
+    }
+  } else {
+    setCustomerPresence(false);
+  }
+});
+
+function renderChatMessagesCust() {
+  const box = document.getElementById('chatMessagesBox');
+  if (!box) return;
+  const clearedTs = parseInt(custClearedRoomTs[activeOrderId] || 0, 10);
+  const hiddenMap = custHiddenMsgs[activeOrderId] || {};
+
+  const msgs = Object.values(activeMessagesMap)
+    .filter(m => m && !hiddenMap[m._key] && (m.timestamp || 0) > clearedTs)
+    .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+  if (msgs.length === 0) {
+    box.innerHTML = `<div class="bubble-sys">${clearedTs > 0 ? '🧹 Chat sebelumnya sudah Anda bersihkan di layar ini.' : 'Belum ada pesan di ruang chat ini.'}</div>`;
+    return;
+  }
+
+  box.innerHTML = msgs.map(m => {
+    if (m.sender === 'system') {
+      return `<div class="bubble-sys">${formatRichTextWithLinks(m.text || '')}</div>`;
+    }
+    const isOut = m.sender === 'customer';
+    const cls = isOut ? 'bubble-out' : (m.sender === 'admin' ? 'bubble-admin' : 'bubble-in');
+    const senderTitle = !isOut
+      ? `<div class="bubble-sender">${m.sender === 'admin' ? '~ Admin NEXT LEVEL' : '~ ' + escapeHtml(m.senderName || (activeOrderData && activeOrderData.driverName) || 'Driver NEXT LEVEL')}</div>`
+      : '';
+
+    let mediaHtml = '';
+    if (m.media) {
+      if (m.mediaType === 'video') {
+        mediaHtml = `<div class="bubble-media-wrap"><video src="${m.media}" controls playsinline></video></div>`;
+      } else if (m.mediaType === 'audio') {
+        mediaHtml = `<div><audio class="bubble-audio" src="${m.media}" controls></audio></div>`;
+      } else if (m.mediaType === 'file') {
+        mediaHtml = `<a class="bubble-file-link" href="${m.media}" download="${escapeHtml(m.fileName || 'dokumen')}">📄 <span>${escapeHtml(m.fileName || 'Unduh File')}</span></a>`;
+      } else {
+        mediaHtml = `<div class="bubble-media-wrap"><img src="${m.media}" alt="Foto" style="cursor:pointer;" onclick="bukaFullImgCust(this.src)"></div>`;
+      }
+    }
+    if (m.mediaType === 'location' && m.lat && m.lng) {
+      const mapsUrl = `https://www.google.com/maps?q=${m.lat},${m.lng}`;
+      mediaHtml += `<a class="bubble-loc-link" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">📍 <span>Buka Lokasi di Google Maps ➔</span></a>`;
+    }
+
+    const checkHtml = isOut ? renderCheckCust(m.delivered !== false, !!m.read) : '';
+
+    return `
+      <div class="bubble ${cls}">
+        ${senderTitle}
+        ${mediaHtml}
+        ${m.text ? `<div>${formatRichTextWithLinks(m.text)}</div>` : ''}
+        <div class="bubble-meta">
+          <button type="button" class="btn-del-msg-cust" onclick="hapusPesanBubbleCust('${m._key}')" title="Hapus di layar saya">🗑️</button>
+          <span>${escapeHtml(m.time || '')}</span>
+          ${checkHtml}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  box.scrollTop = box.scrollHeight;
+}
+
+function onCustTyping(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 96) + 'px';
+  if (!activeOrderId) return;
+  db.ref(`${ORDERS_NODE}/${activeOrderId}/typing/customer`).set(true);
+  if (custTypingTimer) clearTimeout(custTypingTimer);
+  custTypingTimer = setTimeout(() => {
+    if (activeOrderId) db.ref(`${ORDERS_NODE}/${activeOrderId}/typing/customer`).set(false);
+  }, 2000);
+}
+
+function pushPesanCustomer(payload) {
+  if (!activeOrderId || !activeOrderData) return;
+  if (activeOrderData.status === 'selesai' || activeOrderData.status === 'dibatalkan') return;
+
+  const targetOrderId = activeOrderId;
+  const jam = getJam();
+  const nowTs = Date.now();
+  const msgObj = {
+    sender: "customer",
+    senderName: getCustomerDisplayLabel(),
+    text: payload.text || '',
+    time: jam,
+    timestamp: nowTs,
+    delivered: false,
+    read: false
+  };
+  if (payload.media) msgObj.media = payload.media;
+  if (payload.mediaType) msgObj.mediaType = payload.mediaType;
+  if (payload.fileName) msgObj.fileName = payload.fileName;
+  if (payload.lat) msgObj.lat = payload.lat;
+  if (payload.lng) msgObj.lng = payload.lng;
+
+  const newRef = db.ref(`${MESSAGES_NODE}/${targetOrderId}`).push();
+  newRef.set(msgObj).then(() => {
+    newRef.update({ delivered: true });
+    db.ref(`${ORDERS_NODE}/${targetOrderId}`).update({ lastDelivered: true });
+  }).catch(() => {});
+
+  const orderUpdatePayload = {
+    lastMessage: payload.preview || payload.text || 'Media terkirim',
+    lastSender: "customer",
+    lastDelivered: isFirebaseConnectedCust,
+    lastRead: false,
+    lastTimestamp: nowTs,
+    time: jam
+  };
+  if (payload.mediaType === 'location' && payload.lat && payload.lng) {
+    orderUpdatePayload.customerLocation = { lat: parseFloat(payload.lat), lng: parseFloat(payload.lng), src: 'SHARELOC' };
+  }
+  db.ref(`${ORDERS_NODE}/${targetOrderId}`).update(orderUpdatePayload);
+  db.ref(`${ORDERS_NODE}/${targetOrderId}/unreadDriver`).transaction(c => (c || 0) + 1);
+  db.ref(`${ORDERS_NODE}/${targetOrderId}/typing/customer`).set(false);
+
+  if (activeOrderData.status === 'aktif' && activeOrderData.driverNrp) {
+    const baseUrl = (systemConfig.driverAppUrl || "https://nextlevel-driver-rzsb.vercel.app/").replace(/\/$/, '');
+    kirimNotifNtfy(
+      `nextlevel-drv-${activeOrderData.driverNrp}`,
+      `Chat dari ${getCustomerDisplayLabel()}`,
+      payload.preview || payload.text || 'Customer mengirim media baru',
+      `${baseUrl}/?page=chat-room&orderId=${encodeURIComponent(targetOrderId)}`,
+      "high"
+    );
+  }
+}
+
+function kirimPesanCustomer() {
+  const inp = document.getElementById('chatInputText');
+  const txt = inp ? inp.value.trim() : '';
+  if (!txt) return;
+  pushPesanCustomer({ text: txt, preview: txt });
+  inp.value = '';
+  inp.style.height = 'auto';
+}
+
+function toggleAttachMenuCust() {
+  const menu = document.getElementById('custAttachMenu');
+  if (menu) menu.classList.toggle('open');
+}
+
+async function kirimMediaCustomer(e) {
+  const file = e.target.files ? e.target.files[0] : null;
+  if (!file) return;
+  const menu = document.getElementById('custAttachMenu');
+  if (menu) menu.classList.remove('open');
+
+  try {
+    if (file.type.startsWith('image/')) {
+      showToast("⏳ Mengompres & mengirim foto...");
+      const compressed = await kompresGambar(file, 900, 0.68, false);
+      pushPesanCustomer({ text: '', media: compressed, mediaType: 'image', preview: '📷 Foto' });
+    } else if (file.type.startsWith('video/')) {
+      if (file.size > MAX_MEDIA_BYTES) {
+        alert("⚠️ Ukuran video maksimal 3 MB agar chat tetap lancar tanpa lag. Silakan kirim video berdurasi lebih singkat.");
+        e.target.value = '';
+        return;
+      }
+      showToast("⏳ Mengirim video...");
       const reader = new FileReader();
-      reader.onload = function(evt) {
-        const b64 = evt.target.result;
-        if (!orderRegisteredInFirebase) {
-          daftarkanOrderKeFirebase("Kirim Gambar", "📷 [Foto dikirim oleh Pelanggan]");
-        }
-        db.ref("chat_orders/" + myOrderId).update({
-          lastMessage: "📷 [Foto dikirim oleh Pelanggan]",
-          time: getJam()
-        });
-        db.ref("chat_orders/" + myOrderId + "/messages").push({
-          sender: "customer",
-          text: "📷 [Foto dikirim oleh Pelanggan]",
-          media: b64,
-          time: getJam()
-        });
+      reader.onload = (ev) => {
+        pushPesanCustomer({ text: '', media: ev.target.result, mediaType: 'video', preview: '🎥 Video' });
+      };
+      reader.readAsDataURL(file);
+    } else {
+      if (file.size > MAX_MEDIA_BYTES) {
+        alert("⚠️ Ukuran file maksimal 3 MB agar chat tetap cepat dan tidak lag.");
+        e.target.value = '';
+        return;
+      }
+      showToast("⏳ Mengirim file...");
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        pushPesanCustomer({ text: '', media: ev.target.result, mediaType: 'file', fileName: file.name, preview: '📄 ' + file.name });
       };
       reader.readAsDataURL(file);
     }
-    ori_prosesMedia(e);
+  } catch (err) {
+    alert("❌ Gagal memproses file media.");
+  }
+  e.target.value = '';
+}
+
+function kirimLokasiCustomer() {
+  const menu = document.getElementById('custAttachMenu');
+  if (menu) menu.classList.remove('open');
+  if (!navigator.geolocation) {
+    alert("⚠️ Perangkat tidak mendukung fitur GPS Shareloc.");
+    return;
+  }
+  showToast("📍 Mengambil titik lokasi GPS...");
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      pushPesanCustomer({
+        text: "📍 Titik lokasi saya saat ini",
+        mediaType: 'location',
+        lat: pos.coords.latitude.toFixed(6),
+        lng: pos.coords.longitude.toFixed(6),
+        preview: '📍 Shareloc GPS'
+      });
+    },
+    () => { alert("❌ Gagal membaca GPS. Pastikan izin lokasi browser aktif & dibuka dari link Vercel (HTTPS)."); },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+}
+
+async function mulaiRekamVnCust() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    alert("⚠️ Browser HP Anda belum mendukung rekam Voice Note langsung. Pastikan buka lewat link HTTPS Vercel.");
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    custVnChunks = [];
+    custVnCancelled = false;
+    custVnSeconds = 0;
+    custVnRecorder = new MediaRecorder(stream);
+    custVnRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) custVnChunks.push(ev.data); };
+    custVnRecorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      clearInterval(custVnInterval);
+      document.getElementById('custVnBar').classList.remove('active');
+      if (custVnCancelled || custVnChunks.length === 0) return;
+      const blob = new Blob(custVnChunks, { type: custVnRecorder.mimeType || 'audio/webm' });
+      if (blob.size > MAX_MEDIA_BYTES) {
+        alert("⚠️ Voice Note melebihi batas 3 MB.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        pushPesanCustomer({
+          text: `🎙️ Voice Note (${custVnSeconds} dtk)`,
+          media: ev.target.result,
+          mediaType: 'audio',
+          preview: '🎙️ Voice Note'
+        });
+      };
+      reader.readAsDataURL(blob);
+    };
+    custVnRecorder.start();
+    document.getElementById('custVnBar').classList.add('active');
+    document.getElementById('custVnTimer').innerText = '00:00';
+    custVnInterval = setInterval(() => {
+      custVnSeconds++;
+      const mm = String(Math.floor(custVnSeconds / 60)).padStart(2, '0');
+      const ss = String(custVnSeconds % 60).padStart(2, '0');
+      document.getElementById('custVnTimer').innerText = `${mm}:${ss}`;
+      if (custVnSeconds >= MAX_VN_SECONDS) kirimRekamanVnCust();
+    }, 1000);
+  } catch (e) {
+    alert("❌ Izin mikrofon ditolak. Aktifkan izin mikrofon untuk mengirim Voice Note.");
+  }
+}
+
+function batalRekamVnCust() {
+  custVnCancelled = true;
+  if (custVnRecorder && custVnRecorder.state !== 'inactive') custVnRecorder.stop();
+}
+
+function kirimRekamanVnCust() {
+  custVnCancelled = false;
+  if (custVnRecorder && custVnRecorder.state !== 'inactive') custVnRecorder.stop();
+}
+
+function batalkanPesananAktif() {
+  if (!activeOrderId || !activeOrderData || activeOrderData.status !== 'antrean') return;
+  if (!confirm("❌ Yakin ingin membatalkan pesanan ini?")) return;
+  const targetOrderId = activeOrderId;
+  const nowTs = Date.now();
+  const jam = getJam();
+
+  setLoader(true, "Membatalkan Pesanan...", "Memeriksa status antrean driver");
+  let selesaiBatal = false;
+  const guardBatal = setTimeout(() => {
+    if (!selesaiBatal) {
+      selesaiBatal = true;
+      setLoader(false);
+      alert("⚠️ Koneksi lambat. Coba tekan Batalkan sekali lagi.");
+    }
+  }, 8500);
+
+  db.ref(`${ORDERS_NODE}/${targetOrderId}/assignedTo`).transaction((current) => {
+    if (current === null) {
+      return { cancelled: true, at: nowTs };
+    }
+    return;
+  }, (error, committed) => {
+    clearTimeout(guardBatal);
+    if (selesaiBatal) return;
+    selesaiBatal = true;
+    setLoader(false);
+
+    if (error) {
+      alert("❌ Gagal membatalkan karena koneksi. Coba lagi.");
+      return;
+    }
+    if (!committed) {
+      alert("⚠️ Pesanan baru saja diambil oleh driver! Silakan konfirmasi pembatalan langsung di chat.");
+      return;
+    }
+    db.ref(`${ORDERS_NODE}/${targetOrderId}`).update({
+      status: 'dibatalkan',
+      lastMessage: '❌ Pesanan dibatalkan oleh customer',
+      lastSender: 'system',
+      lastTimestamp: nowTs,
+      time: jam,
+      unreadDriver: 0
+    });
+    db.ref(`${MESSAGES_NODE}/${targetOrderId}`).push({
+      sender: 'system',
+      senderName: 'Sistem NEXT LEVEL',
+      text: '❌ Pesanan dibatalkan oleh customer.',
+      time: jam,
+      timestamp: nowTs,
+      delivered: true,
+      read: true
+    });
+    showToast("Pesanan berhasil dibatalkan");
+  });
+}
+
+/* ==================== TELEPON SUARA WEBRTC (CUSTOMER) ==================== */
+let custRtcPc = null;
+let custLocalStream = null;
+let custCallOrderId = null;
+let custCallRole = null;
+let custCallCandRef = null;
+let custCallWatchRef = null;
+let custCallTimerInt = null;
+let custCallSeconds = 0;
+let custCallMuted = false;
+let custCallRingTimer = null;
+let custCallAnswerApplied = false;
+
+function mulaiNadaDeringCust() {
+  hentikanNadaDeringCust();
+  const bunyi = () => {
+    try {
+      if ('vibrate' in navigator) navigator.vibrate([300, 200, 300]);
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      [520, 660].forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.frequency.setValueAtTime(f, ctx.currentTime + idx * 0.22);
+        g.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.22);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.22 + 0.2);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.22);
+        osc.stop(ctx.currentTime + idx * 0.22 + 0.2);
+      });
+    } catch (e) {}
   };
+  bunyi();
+  custCallRingTimer = setInterval(bunyi, 2200);
+}
 
-  // 6. Dengarkan Balasan Chat & Notifikasi dari Driver Secara Realtime
-  let displayedMsgKeys = {};
+function hentikanNadaDeringCust() {
+  if (custCallRingTimer) { clearInterval(custCallRingTimer); custCallRingTimer = null; }
+  if ('vibrate' in navigator) navigator.vibrate(0);
+}
 
-  db.ref("chat_orders/" + myOrderId + "/messages").on("child_added", (snapshot) => {
-    const msgKey = snapshot.key;
-    const msg = snapshot.val();
-    if (!msg || displayedMsgKeys[msgKey]) return;
-    displayedMsgKeys[msgKey] = true;
+function mulaiTimerCallCust() {
+  if (custCallTimerInt) clearInterval(custCallTimerInt);
+  custCallSeconds = 0;
+  document.getElementById('callCustTimerLabel').innerText = '00:00';
+  custCallTimerInt = setInterval(() => {
+    custCallSeconds++;
+    const mm = String(Math.floor(custCallSeconds / 60)).padStart(2, '0');
+    const ss = String(custCallSeconds % 60).padStart(2, '0');
+    document.getElementById('callCustTimerLabel').innerText = `${mm}:${ss}`;
+  }, 1000);
+}
 
-    // Jika pesan berasal dari driver, tampilkan seketika di layar chat customer
-    if (msg.sender === "driver") {
-      const box = document.getElementById('chat-box');
-      const div = document.createElement('div');
-      div.className = 'bubble bubble-in';
+function bersihkanSesiCallCust(tutupModal = true) {
+  hentikanNadaDeringCust();
+  if (custCallTimerInt) { clearInterval(custCallTimerInt); custCallTimerInt = null; }
+  if (custCallCandRef) { custCallCandRef.off(); custCallCandRef = null; }
+  if (custCallWatchRef) { custCallWatchRef.off(); custCallWatchRef = null; }
+  if (custRtcPc) { try { custRtcPc.close(); } catch (e) {} custRtcPc = null; }
+  if (custLocalStream) { custLocalStream.getTracks().forEach(t => t.stop()); custLocalStream = null; }
+  const audioEl = document.getElementById('remoteCallAudioCust');
+  if (audioEl) audioEl.srcObject = null;
+  custCallOrderId = null;
+  custCallRole = null;
+  custCallMuted = false;
+  custCallAnswerApplied = false;
+  if (tutupModal) document.getElementById('modalVoiceCallCust').classList.remove('open');
+}
 
-      let mediaHtml = '';
-      if (msg.media) {
-        mediaHtml = `<div class="bubble-media-wrap"><img src="${msg.media}" alt="Foto Driver" style="cursor:pointer;" onclick="window.open(this.src, '_blank')"></div>`;
-      }
+function tampilkanOverlayCallCust(namaDriver, statusText, isIncoming) {
+  document.getElementById('callCustPeerName').innerText = namaDriver || 'Driver NEXT LEVEL';
+  document.getElementById('callCustStatusLabel').innerText = statusText;
+  document.getElementById('callCustTimerLabel').innerText = '00:00';
+  document.getElementById('callCustIncomingControls').classList.toggle('hidden', !isIncoming);
+  document.getElementById('callCustActiveControls').classList.toggle('hidden', isIncoming);
+  document.getElementById('btnToggleMuteCallCust').style.background = 'rgba(255,255,255,0.2)';
+  document.getElementById('lblMuteCallCust').innerText = 'Bisukan';
+  document.getElementById('modalVoiceCallCust').classList.add('open');
+}
 
-      div.innerHTML = `
-        ${mediaHtml}
-        <div>${(msg.text || '').replace(/\n/g, '<br>')}</div>
-        <div class="bubble-meta">${msg.time || getJam()}</div>
-      `;
-      box.appendChild(div);
-      scrollDown();
+function pasangWatcherStatusCallCust(orderId) {
+  if (custCallWatchRef) custCallWatchRef.off();
+  custCallWatchRef = db.ref(`${ORDERS_NODE}/${orderId}/call`);
+  custCallWatchRef.on('value', (snap) => {
+    const val = snap.val();
+    if (!val) return;
+    if (val.status === 'ended' && custCallOrderId === orderId) {
+      bersihkanSesiCallCust(true);
+      showToast('📵 Panggilan berakhir');
+    } else if (val.status === 'connected' && custCallRole === 'caller' && custCallOrderId === orderId && val.answer && custRtcPc && !custCallAnswerApplied) {
+      custCallAnswerApplied = true;
+      hentikanNadaDeringCust();
+      document.getElementById('callCustStatusLabel').innerText = '🔊 Tersambung';
+      custRtcPc.setRemoteDescription(new RTCSessionDescription(val.answer)).catch(() => {});
+      mulaiTimerCallCust();
     }
   });
+}
 
-  // 7. Update Nama Driver di Header Saat Orderan Sudah Diambil
-  db.ref("chat_orders/" + myOrderId).on("value", (snapshot) => {
-    const ord = snapshot.val();
-    if (ord && ord.status === "aktif" && ord.driverName) {
-      const nameEl = document.querySelector('.wa-user-name');
-      if (nameEl) {
-        nameEl.innerText = "Driver: " + ord.driverName + (ord.driverMotor ? " (" + ord.driverMotor + ")" : "");
+async function mulaiPanggilanSuaraCust() {
+  if (!activeOrderId || !activeOrderData || activeOrderData.status !== 'aktif') return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof RTCPeerConnection === 'undefined') {
+    alert("⚠️ Fitur telepon suara memerlukan akses HTTPS (link resmi Vercel) dan browser modern.");
+    return;
+  }
+  try {
+    bersihkanSesiCallCust(false);
+    custLocalStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    custCallOrderId = activeOrderId;
+    custCallRole = 'caller';
+    custCallAnswerApplied = false;
+
+    tampilkanOverlayCallCust(activeOrderData.driverName || 'Driver NEXT LEVEL', 'Memanggil driver...', false);
+    mulaiNadaDeringCust();
+
+    custRtcPc = new RTCPeerConnection(RTC_CONFIG);
+    custLocalStream.getTracks().forEach(t => custRtcPc.addTrack(t, custLocalStream));
+    custRtcPc.ontrack = (ev) => {
+      const audioEl = document.getElementById('remoteCallAudioCust');
+      if (audioEl && ev.streams[0]) { audioEl.srcObject = ev.streams[0]; audioEl.play().catch(() => {}); }
+    };
+    custRtcPc.onicecandidate = (ev) => {
+      if (ev.candidate && custCallOrderId) {
+        db.ref(`${ORDERS_NODE}/${custCallOrderId}/call/callerCandidates`).push(ev.candidate.toJSON());
       }
-      const statusEl = document.querySelector('.wa-user-status');
-      if (statusEl) {
-        statusEl.innerText = "Sedang Menangani Pesanan Anda";
+    };
+    custRtcPc.onconnectionstatechange = () => {
+      if (!custRtcPc) return;
+      if (custRtcPc.connectionState === 'connected') {
+        hentikanNadaDeringCust();
+        document.getElementById('callCustStatusLabel').innerText = '🔊 Tersambung';
+        mulaiTimerCallCust();
+      } else if (custRtcPc.connectionState === 'failed' || custRtcPc.connectionState === 'disconnected') {
+        document.getElementById('callCustStatusLabel').innerText = 'Koneksi suara terputus';
       }
+    };
+
+    const offer = await custRtcPc.createOffer();
+    await custRtcPc.setLocalDescription(offer);
+
+    await db.ref(`${ORDERS_NODE}/${custCallOrderId}/call`).set({
+      from: 'customer',
+      callerName: getCustomerDisplayLabel(),
+      status: 'ringing',
+      offer: { type: offer.type, sdp: offer.sdp },
+      createdAt: Date.now()
+    });
+
+    if (activeOrderData.driverNrp) {
+      const baseUrl = (systemConfig.driverAppUrl || "https://nextlevel-driver-rzsb.vercel.app/").replace(/\/$/, '');
+      kirimNotifNtfy(
+        `nextlevel-drv-${activeOrderData.driverNrp}`,
+        `PANGGILAN SUARA: ${getCustomerDisplayLabel()}`,
+        'Customer sedang menelepon Anda. Ketuk untuk mengangkat panggilan!',
+        `${baseUrl}/?page=chat-room&orderId=${encodeURIComponent(custCallOrderId)}`,
+        "urgent"
+      );
     }
-  });
+
+    pasangWatcherStatusCallCust(custCallOrderId);
+    custCallCandRef = db.ref(`${ORDERS_NODE}/${custCallOrderId}/call/calleeCandidates`);
+    custCallCandRef.on('child_added', (snap) => {
+      const cand = snap.val();
+      if (cand && custRtcPc && custRtcPc.remoteDescription) {
+        custRtcPc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
+      }
+    });
+  } catch (err) {
+    bersihkanSesiCallCust(true);
+    alert("❌ Izin mikrofon ditolak atau browser belum mendukung. Pastikan buka dari link HTTPS Vercel.");
+  }
+}
+
+async function terimaPanggilanMasukCust() {
+  if (!custCallOrderId) return;
+  try {
+    hentikanNadaDeringCust();
+    const snap = await db.ref(`${ORDERS_NODE}/${custCallOrderId}/call`).once('value');
+    const callData = snap.val();
+    if (!callData || !callData.offer || callData.status === 'ended') {
+      bersihkanSesiCallCust(true);
+      return;
+    }
+
+    custLocalStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    custCallRole = 'callee';
+    document.getElementById('callCustIncomingControls').classList.add('hidden');
+    document.getElementById('callCustActiveControls').classList.remove('hidden');
+    document.getElementById('callCustStatusLabel').innerText = 'Menyambungkan suara...';
+
+    custRtcPc = new RTCPeerConnection(RTC_CONFIG);
+    custLocalStream.getTracks().forEach(t => custRtcPc.addTrack(t, custLocalStream));
+    custRtcPc.ontrack = (ev) => {
+      const audioEl = document.getElementById('remoteCallAudioCust');
+      if (audioEl && ev.streams[0]) { audioEl.srcObject = ev.streams[0]; audioEl.play().catch(() => {}); }
+    };
+    custRtcPc.onicecandidate = (ev) => {
+      if (ev.candidate && custCallOrderId) {
+        db.ref(`${ORDERS_NODE}/${custCallOrderId}/call/calleeCandidates`).push(ev.candidate.toJSON());
+      }
+    };
+    custRtcPc.onconnectionstatechange = () => {
+      if (!custRtcPc) return;
+      if (custRtcPc.connectionState === 'connected') {
+        document.getElementById('callCustStatusLabel').innerText = '🔊 Tersambung';
+        mulaiTimerCallCust();
+      }
+    };
+
+    await custRtcPc.setRemoteDescription(new RTCSessionDescription(callData.offer));
+    const answer = await custRtcPc.createAnswer();
+    await custRtcPc.setLocalDescription(answer);
+
+    await db.ref(`${ORDERS_NODE}/${custCallOrderId}/call`).update({
+      status: 'connected',
+      answer: { type: answer.type, sdp: answer.sdp },
+      answeredAt: Date.now()
+    });
+
+    pasangWatcherStatusCallCust(custCallOrderId);
+    custCallCandRef = db.ref(`${ORDERS_NODE}/${custCallOrderId}/call/callerCandidates`);
+    custCallCandRef.on('child_added', (snap) => {
+      const cand = snap.val();
+      if (cand && custRtcPc) custRtcPc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
+    });
+  } catch (err) {
+    tolakAtauTutupPanggilanCust();
+    alert("❌ Gagal menerima panggilan. Pastikan izin mikrofon aktif dan dibuka dari link HTTPS Vercel.");
+  }
+}
+
+function tolakAtauTutupPanggilanCust() {
+  const oid = custCallOrderId;
+  bersihkanSesiCallCust(true);
+  if (oid) {
+    db.ref(`${ORDERS_NODE}/${oid}/call`).update({ status: 'ended', endedAt: Date.now() }).catch(() => {});
+  }
+}
+
+function toggleMuteCallCust() {
+  if (!custLocalStream) return;
+  custCallMuted = !custCallMuted;
+  custLocalStream.getAudioTracks().forEach(t => { t.enabled = !custCallMuted; });
+  document.getElementById('btnToggleMuteCallCust').style.background = custCallMuted ? '#f59e0b' : 'rgba(255,255,255,0.2)';
+  document.getElementById('lblMuteCallCust').innerText = custCallMuted ? 'Suara Mati' : 'Bisukan';
+}
+
+function tanganiSinyalCallDiCust(orderId, callData, fallbackDriverName) {
+  if (!callData) return;
+  const isFresh = (Date.now() - (callData.createdAt || 0)) < 90000;
+
+  if (callData.status === 'ringing' && callData.from === 'driver' && isFresh) {
+    if (custCallOrderId !== orderId && !custRtcPc) {
+      custCallOrderId = orderId;
+      custCallRole = 'callee';
+      const peerName = callData.callerName || fallbackDriverName || 'Driver NEXT LEVEL';
+      tampilkanOverlayCallCust(peerName, '📞 Panggilan Suara Masuk...', true);
+      mulaiNadaDeringCust();
+      pasangWatcherStatusCallCust(orderId);
+      kirimNotifBrowserKeCustomer(`📞 Telepon dari ${peerName}`, 'Ketuk untuk mengangkat panggilan suara NEXT LEVEL', orderId);
+    }
+  } else if (callData.status === 'ended' && custCallOrderId === orderId) {
+    bersihkanSesiCallCust(true);
+    showToast('📵 Panggilan berakhir');
+  }
+}
+
+/* ==================== PROFIL & RESTORE NRP ==================== */
+function bukaModalProfilCustomer() {
+  pendingProfilePhotoData = customerProfile.photo || '';
+  document.getElementById('profAvatarPreview').innerHTML = getCustomerAvatarContent(pendingProfilePhotoData, customerProfile.name, customerProfile.nrp);
+  document.getElementById('profNrpDisplay').innerText = customerProfile.nrp || '(Otomatis saat pesan pertama)';
+  document.getElementById('profNameInput').value = customerProfile.name || '';
+  document.getElementById('modalCustProfile').classList.add('open');
+}
+
+function tutupModalProfilCustomer() {
+  document.getElementById('modalCustProfile').classList.remove('open');
+}
+
+async function handleUploadFotoProfilCust(e) {
+  const file = e.target.files ? e.target.files[0] : null;
+  if (!file) return;
+  try {
+    pendingProfilePhotoData = await kompresGambar(file, 160, 0.72, true);
+    document.getElementById('profAvatarPreview').innerHTML = `<img src="${pendingProfilePhotoData}" alt="PP">`;
+  } catch (err) {
+    alert("❌ Gagal memproses foto profil.");
+  }
+  e.target.value = '';
+}
+
+function salinNrpCustomer() {
+  if (!customerProfile.nrp) { showToast("NRP belum tercetak"); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(customerProfile.nrp).then(() => showToast("✅ NRP Pelanggan disalin!"));
+  } else {
+    const el = document.createElement('textarea');
+    el.value = customerProfile.nrp;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    showToast("✅ NRP Pelanggan disalin!");
+  }
+}
+
+async function simpanProfilCustomer() {
+  const newName = (document.getElementById('profNameInput').value || '').trim();
+  customerProfile.name = newName;
+  customerProfile.photo = pendingProfilePhotoData || '';
+  localStorage.setItem('nl_wa_nama', customerProfile.name);
+  localStorage.setItem('nl_customer_photo', customerProfile.photo);
+
+  if (customerProfile.nrp) {
+    const key = toFbKey(customerProfile.nrp);
+    const updates = {};
+    updates[`customers/${key}/name`] = customerProfile.name;
+    updates[`customers/${key}/photo`] = customerProfile.photo;
+    updates[`customers/${key}/updatedAt`] = Date.now();
+    Object.keys(myOrdersMap).forEach(oid => {
+      updates[`${ORDERS_NODE}/${oid}/customerName`] = customerProfile.name || customerProfile.nrp;
+      updates[`${ORDERS_NODE}/${oid}/customerPhoto`] = customerProfile.photo;
+    });
+    await db.ref().update(updates);
+  }
+
+  renderProfileElements();
+  tutupModalProfilCustomer();
+  showToast("✅ Profil berhasil disimpan!");
+}
+
+function bukaModalRestoreNrp() {
+  document.getElementById('restoreNrpInput').value = customerProfile.nrp || '';
+  document.getElementById('modalRestoreNrp').classList.add('open');
+}
+
+function tutupModalRestoreNrp() {
+  document.getElementById('modalRestoreNrp').classList.remove('open');
+}
+
+async function eksekusiRestoreNrpCustomer() {
+  const nrpInput = (document.getElementById('restoreNrpInput').value || '').trim();
+  if (!nrpInput) { alert("⚠️ Masukkan NRP Pelanggan lama Anda (contoh: 261121.01)"); return; }
+  setLoader(true, "Memulihkan Akun...", "Mencari riwayat pesanan NRP " + nrpInput);
+  try {
+    const snap = await db.ref('customers/' + toFbKey(nrpInput)).once('value');
+    if (!snap.exists()) {
+      alert("❌ NRP Pelanggan tersebut tidak ditemukan. Periksa kembali angka dan titiknya.");
+      return;
+    }
+    const data = snap.val();
+    customerProfile.nrp = data.nrp || nrpInput;
+    customerProfile.name = data.name || '';
+    customerProfile.photo = data.photo || '';
+    localStorage.setItem('nl_customer_nrp', customerProfile.nrp);
+    localStorage.setItem('nl_wa_nama', customerProfile.name);
+    localStorage.setItem('nl_customer_photo', customerProfile.photo);
+
+    mulaiDengarkanProfilDanOrderCustomer();
+    renderProfileElements();
+    tutupModalRestoreNrp();
+    bukaHalamanBerandaInbox();
+    showToast("✅ ID & Riwayat berhasil dipulihkan!");
+  } catch (err) {
+    alert("❌ Gagal menghubungi server. Coba lagi.");
+  } finally {
+    setLoader(false);
+  }
+}
+
+function bukaFullImgCust(src) {
+  document.getElementById('fullImgTarget').src = src;
+  document.getElementById('modalFullImg').classList.add('open');
+}
+
+function tutupFullImgCust() {
+  document.getElementById('modalFullImg').classList.remove('open');
+}
+
+window.addEventListener('beforeunload', () => {
+  setCustomerPresence(false);
+  tolakAtauTutupPanggilanCust();
+});
+
+window.onload = function() {
+  pasangPwaManifestCust();
+  renderProfileElements();
+  perbaruiBarInstallCust();
+  perbaruiBannerIzinNotifCust();
+  sesuaikanTinggiLayarCust();
+  if (customerProfile.nrp) {
+    mulaiDengarkanProfilDanOrderCustomer();
+    bukaHalamanBerandaInbox();
+  } else {
+    switchScreen('screen-opening');
+  }
+};
 </script>
-<!-- ================= AKHIR SCRIPT FIREBASE CUSTOMER ================= -->
 </body>
 </html>

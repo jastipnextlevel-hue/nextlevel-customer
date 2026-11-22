@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#075e54">
+  <meta name="theme-color" content="#ffffff">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="NEXT LEVEL">
-  <title>NEXT LEVEL - Superapp Pesan Cepat</title>
+  <title>Next Level - Pesan Cepat</title>
 
   <link id="cust-favicon" rel="icon" type="image/png" href="">
   <link id="cust-apple-icon" rel="apple-touch-icon" href="">
@@ -23,6 +23,7 @@
       --wa-dark-teal: #054c44;
       --wa-green: #00a884;
       --wa-bright: #25d366;
+      --wa-fab: #1daa61;
       --nl-red: #b71c1c;
       --nl-yellow: #facc15;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -114,7 +115,7 @@
 
     .toast-cust {
       position: fixed;
-      bottom: 76px;
+      bottom: 80px;
       left: 50%;
       transform: translateX(-50%);
       background: #1e293b;
@@ -130,44 +131,55 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
     }
 
+    /* ==================== HALAMAN PEMBUKA (LOGO NAIK & UTUH) ==================== */
     #screen-opening {
-      background: url('https://i.postimg.cc/ydT0WjCQ/1794265141180.jpg') no-repeat center top;
-      background-size: cover;
-      justify-content: flex-end;
-      padding: 14px;
-      padding-top: calc(14px + var(--safe-top));
+      background-color: #c7161c;
+      background-image: url('https://i.postimg.cc/ydT0WjCQ/1794265141180.jpg');
+      background-repeat: no-repeat;
+      background-position: center -56px;
+      background-size: 100% auto;
+      background-attachment: local;
+      justify-content: flex-start;
+      padding: 0 12px 14px 12px;
       overflow-y: auto;
     }
 
+    .opening-hero-spacer {
+      width: 100%;
+      min-height: clamp(248px, 37vh, 318px);
+      flex: 1 0 auto;
+      pointer-events: none;
+    }
+
     .info-card {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-radius: 22px;
-      padding: 16px 14px 16px;
+      padding: 13px 13px 14px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
       border: 2px solid #ffccd2;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: auto;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .card-title {
       text-align: center;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 900;
       color: #111827;
-      line-height: 1.35;
+      line-height: 1.3;
     }
     .card-title span { color: #f59e0b; }
 
     .feature-list {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 11px;
+      gap: 4px;
+      font-size: 10.8px;
       color: #334155;
-      line-height: 1.35;
+      line-height: 1.32;
     }
     .feature-item { display: flex; align-items: flex-start; gap: 6px; }
     .feature-item strong { color: #0f172a; }
@@ -175,21 +187,21 @@
     .opening-profile-strip {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       background: #ecfdf5;
       border: 1.5px solid #6ee7b7;
       border-radius: 12px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       cursor: pointer;
     }
     .avatar-circle {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: var(--wa-teal);
       color: #ffffff;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -201,16 +213,48 @@
 
     .opening-input-box {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1.5px solid #cbd5e1;
       border-radius: 11px;
-      font-size: 13px;
+      font-size: 12.5px;
       outline: none;
       background: #f8fafc;
       font-weight: 600;
       color: #0f172a;
     }
     .opening-input-box:focus { border-color: #16a34a; background: #ffffff; }
+
+    /* TOMBOL KUNING + LOGO WHATSAPP DI HALAMAN PEMBUKA */
+    .btn-primary-yellow-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+      color: #111827;
+      text-align: center;
+      padding: 12px 13px;
+      border-radius: 13px;
+      border: 1.5px solid #ca8a04;
+      font-size: 12.5px;
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.45);
+      cursor: pointer;
+    }
+    .btn-primary-yellow-wa:active { transform: scale(0.98); }
+    .wa-btn-logo-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #25d366;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+    }
+    .wa-btn-logo-badge svg { width: 15px; height: 15px; fill: #ffffff; display: block; }
 
     .btn-primary-green {
       display: flex;
@@ -221,7 +265,7 @@
       background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
       color: #ffffff;
       text-align: center;
-      padding: 13px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: none;
       font-size: 13px;
@@ -240,9 +284,9 @@
       background: #f8fafc;
       color: #075e54;
       border: 1.5px solid #00a884;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 11px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -250,232 +294,228 @@
 
     .link-restore-nrp {
       text-align: center;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #475569;
       text-decoration: underline;
       cursor: pointer;
-      padding: 3px;
+      padding: 2px;
     }
 
+    /* ==================== BERANDA PUTIH BERSIH ALA WHATSAPP ==================== */
     #screen-home-inbox { background: #ffffff; }
+
     .wa-home-header {
-      background: var(--wa-teal);
-      color: #ffffff;
-      padding: calc(12px + var(--safe-top)) 14px 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-      flex-shrink: 0;
-    }
-    .wa-home-profile-btn {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      cursor: pointer;
-      min-width: 0;
-      flex: 1;
-    }
-    .wa-home-sub {
-      font-size: 11px;
-      color: #dcf8c6;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .wa-home-action-btn {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 9px;
-      padding: 6px 9px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .install-mini-bar {
-      background: linear-gradient(90deg, #7f1d1d 0%, #b91c1c 100%);
-      color: #ffffff;
-      padding: 8px 12px;
+      background: #ffffff;
+      color: #0b141a;
+      padding: calc(12px + var(--safe-top)) 10px 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 10.5px;
-      font-weight: 700;
       flex-shrink: 0;
-      border-bottom: 1.5px solid #facc15;
+      position: relative;
+      z-index: 40;
     }
-    .btn-install-mini {
-      background: #facc15;
-      color: #7a0f0f;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 10px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .notif-enable-bar {
-      background: #eff6ff;
-      border-bottom: 1.5px solid #bfdbfe;
-      padding: 8px 12px;
+    .wa-brand-wrap {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 10.5px;
-      color: #1e3a8a;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    .btn-enable-notif {
-      background: #2563eb;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 10px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .berharga-mini-bar {
-      background: #fffbeb;
-      border-bottom: 1px solid #fde68a;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 10.5px;
-      color: #78350f;
-      flex-shrink: 0;
-    }
-    .berharga-mini-link {
-      background: #16a34a;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 5px 9px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-
-    .cust-inbox-tools {
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 6px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 6px;
-      font-size: 10.5px;
-      color: #475569;
-      font-weight: 700;
+      min-width: 0;
+    }
+    .wa-brand-text {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: #0b141a;
+      line-height: 1;
+    }
+    .wa-brand-x {
+      font-size: 16px;
+      font-weight: 800;
+      color: #667781;
+      line-height: 1;
+    }
+    .wa-brand-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #25d366;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
-    .btn-mini-clean {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
-      border-radius: 7px;
-      padding: 4px 8px;
-      font-size: 10px;
-      font-weight: 800;
+    .wa-brand-logo svg { width: 15px; height: 15px; fill: #ffffff; display: block; }
+
+    .wa-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .wa-header-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      color: #0b141a;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
-    .btn-mini-restore {
-      background: #e0f2fe;
-      color: #075985;
-      border: 1px solid #7dd3fc;
-      border-radius: 7px;
-      padding: 4px 8px;
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
+    .wa-header-icon-btn:active { background: #f0f2f5; }
+
+    .wa-menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
     }
+    .wa-menu-backdrop.open { display: block; }
+
+    .wa-dropdown-menu {
+      position: absolute;
+      top: calc(52px + var(--safe-top));
+      right: 12px;
+      width: 248px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+      border: 1px solid #e2e8f0;
+      padding: 6px 0;
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+    }
+    .wa-dropdown-menu.open { display: flex; }
+
+    .wa-drop-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      text-align: left;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #111b21;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .wa-drop-item:active { background: #f0f2f5; }
+    .wa-drop-sub {
+      font-size: 10.5px;
+      color: #667781;
+      font-weight: 600;
+      display: block;
+      margin-top: 1px;
+    }
+    .wa-drop-divider {
+      height: 1px;
+      background: #f1f5f9;
+      margin: 4px 0;
+    }
+
+    .wa-search-bar-wrap {
+      background: #ffffff;
+      padding: 4px 14px 10px 14px;
+      flex-shrink: 0;
+    }
+    .wa-search-pill {
+      background: #f0f2f5;
+      border-radius: 999px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wa-search-pill input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: #111b21;
+      font-weight: 500;
+    }
+    .wa-search-pill input::placeholder { color: #667781; }
 
     .inbox-scroll {
       flex: 1;
       overflow-y: auto;
-      padding-bottom: 86px;
+      background: #ffffff;
+      padding-bottom: 90px;
     }
     .inbox-row {
       display: flex;
       align-items: center;
-      gap: 11px;
-      padding: 12px 14px;
-      border-bottom: 1px solid #f1f5f9;
+      gap: 12px;
+      padding: 11px 16px;
       cursor: pointer;
       background: #ffffff;
     }
-    .inbox-row:active { background: #f0fdf4; }
-    .inbox-row.is-active-order { background: #f8fffb; }
-    .inbox-row.has-unread { background: #ecfdf5; }
+    .inbox-row:active { background: #f5f6f6; }
 
     .inbox-row-main { flex: 1; min-width: 0; }
     .inbox-row-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .inbox-row-title { font-size: 13.5px; font-weight: 800; color: #111b21; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .inbox-row-time { font-size: 10.5px; color: #667781; flex-shrink: 0; }
-    .inbox-row-msg { font-size: 12px; color: #54656f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .inbox-row-msg.unread-bold { color: #0f172a; font-weight: 800; }
-    .inbox-row-bottom { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 5px; }
+    .inbox-row-title { font-size: 15px; font-weight: 700; color: #111b21; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .inbox-row-time { font-size: 11.5px; color: #667781; flex-shrink: 0; }
+    .inbox-row-msg { font-size: 13px; color: #667781; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .inbox-row-msg.unread-bold { color: #111b21; font-weight: 700; }
+    .inbox-row-bottom { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 4px; }
 
     .btn-del-inbox-cust {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: 1px solid #fca5a5;
+      background: #f8fafc;
+      color: #94a3b8;
+      border: 1px solid #e2e8f0;
       border-radius: 6px;
-      padding: 3px 7px;
+      padding: 2px 6px;
       font-size: 10.5px;
-      font-weight: 900;
       cursor: pointer;
       flex-shrink: 0;
     }
+    .btn-del-inbox-cust:active { background: #fee2e2; color: #b91c1c; }
 
-    .pill-wait { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
-    .pill-handled { background: #dcfce7; color: #166534; border: 1px solid #86efac; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
-    .pill-done { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
-    .pill-cancel { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
-    .pill-area { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 999px; }
-    .unread-badge { background: #25d366; color: #ffffff; font-size: 10.5px; font-weight: 900; min-width: 21px; height: 21px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .pill-wait { background: #fef3c7; color: #92400e; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .pill-handled { background: #dcfce7; color: #166534; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .pill-done { background: #f1f5f9; color: #64748b; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .pill-cancel { background: #fee2e2; color: #991b1b; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .pill-area { background: #f0f2f5; color: #475569; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px; }
+    .unread-badge { background: #1daa61; color: #ffffff; font-size: 11px; font-weight: 800; min-width: 21px; height: 21px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
     .fab-new-order {
       position: absolute;
       right: 16px;
-      bottom: 20px;
-      background: linear-gradient(135deg, #00a884 0%, #16a34a 100%);
+      bottom: 22px;
+      background: var(--wa-fab);
       color: #ffffff;
       border: none;
-      border-radius: 28px;
+      border-radius: 16px;
       padding: 13px 18px;
-      font-size: 13px;
-      font-weight: 900;
+      font-size: 13.5px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       gap: 7px;
-      box-shadow: 0 8px 20px rgba(0, 168, 132, 0.45);
+      box-shadow: 0 6px 18px rgba(29, 170, 97, 0.42);
       cursor: pointer;
       z-index: 30;
     }
     .fab-new-order:active { transform: scale(0.96); }
 
+    /* ==================== FORM PESAN BARU ==================== */
     #screen-order-form {
       background: linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.72)), url('https://i.postimg.cc/ydT0WjCQ/1794265141180.jpg') no-repeat center top;
       background-size: cover;
     }
     .form-top-bar {
-      background: rgba(7, 94, 84, 0.95);
+      background: rgba(7, 94, 84, 0.96);
       color: #ffffff;
       padding: calc(10px + var(--safe-top)) 12px 10px 12px;
       display: flex;
@@ -492,7 +532,7 @@
       gap: 12px;
     }
     .order-card-glass {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       border-radius: 18px;
       padding: 14px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
@@ -601,13 +641,6 @@
       background: #dcfce7;
       color: #065f46;
     }
-    #custMapPickerCanvas {
-      width: 100%;
-      height: 300px;
-      border-radius: 12px;
-      border: 2px solid #059669;
-      z-index: 1;
-    }
 
     .order-textarea {
       width: 100%;
@@ -659,6 +692,7 @@
       margin-top: 8px;
     }
 
+    /* ==================== RUANG CHAT ALA WHATSAPP ==================== */
     #screen-chat-room {
       background-color: #efeae2;
       background-image:
@@ -667,28 +701,28 @@
       background-size: 20px 20px, auto;
     }
     .wa-chat-header {
-      background: var(--wa-teal);
-      color: #ffffff;
-      padding: calc(9px + var(--safe-top)) 10px 9px 8px;
+      background: #ffffff;
+      color: #111b21;
+      padding: calc(9px + var(--safe-top)) 10px 9px 6px;
       display: flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+      border-bottom: 1px solid #e9edef;
       flex-shrink: 0;
       z-index: 10;
     }
     .wa-back-btn {
       background: none;
       border: none;
-      color: #ffffff;
-      font-size: 21px;
+      color: inherit;
+      font-size: 22px;
       cursor: pointer;
       padding: 4px 6px;
       line-height: 1;
     }
     .wa-driver-avatar {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       overflow: hidden;
       background: #181818;
@@ -697,28 +731,28 @@
     }
     .wa-driver-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .wa-header-meta { flex: 1; min-width: 0; }
-    .wa-header-name { font-size: 14px; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
-    .wa-header-status { font-size: 11px; color: #dcf8c6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wa-header-name { font-size: 15px; font-weight: 700; color: #111b21; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+    .wa-header-status { font-size: 11.5px; color: #667781; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .btn-call-cust {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #ffffff;
-      width: 34px;
-      height: 34px;
+      background: transparent;
+      border: none;
+      color: #111b21;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      font-size: 15px;
+      font-size: 17px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .btn-call-cust:active { background: #25d366; }
+    .btn-call-cust:active { background: #f0f2f5; }
 
     .cancel-order-bar {
       background: #fffbeb;
-      border-bottom: 1.5px solid #fcd34d;
+      border-bottom: 1px solid #fde68a;
       padding: 7px 12px;
       display: flex;
       align-items: center;
@@ -754,7 +788,7 @@
     .bubble {
       max-width: 88%;
       padding: 7px 10px 6px 10px;
-      font-size: 13px;
+      font-size: 13.5px;
       line-height: 1.42;
       word-break: break-word;
       box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.14);
@@ -769,37 +803,38 @@
       align-self: flex-start;
       background: #ffffff;
       color: #111b21;
-      border-radius: 9px 9px 9px 0px;
+      border-radius: 10px 10px 10px 0px;
     }
     .bubble-admin {
       align-self: flex-start;
       background: #eff6ff;
       color: #1e3a8a;
       border: 1px solid #93c5fd;
-      border-radius: 9px 9px 9px 0px;
+      border-radius: 10px 10px 10px 0px;
     }
     .bubble-out {
       align-self: flex-end;
-      background: #e7fed9;
+      background: #d9fdd3;
       color: #111b21;
-      border-radius: 9px 9px 0px 9px;
+      border-radius: 10px 10px 0px 10px;
     }
     .bubble-sys {
       align-self: center;
-      background: #fffbeb;
-      color: #78350f;
-      border: 1px solid #fde68a;
+      background: #ffffff;
+      color: #54656f;
+      border: 1px solid #e2e8f0;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 5px 12px;
       border-radius: 10px;
       text-align: center;
       max-width: 92%;
       margin: 4px 0;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.06);
     }
     .bubble-sender {
-      font-size: 10.5px;
-      font-weight: 900;
+      font-size: 11px;
+      font-weight: 800;
       color: #075e54;
       margin-bottom: 2px;
     }
@@ -859,38 +894,40 @@
 
     .chat-closed-bar {
       background: #ffffff;
-      border-top: 2px solid #cbd5e1;
+      border-top: 1px solid #e2e8f0;
       padding: 12px 14px;
       text-align: center;
       flex-shrink: 0;
     }
 
+    /* COMPOSER WHATSAPP (EMOJI + LAMPIRAN WARNA-WARNI + MIC <-> KIRIM) */
     .composer-wrap {
-      background: #f0f2f5;
-      border-top: 1px solid #d1d5db;
+      background: transparent;
       flex-shrink: 0;
       position: relative;
     }
     .vn-bar {
-      background: #fef2f2;
-      color: #b91c1c;
-      padding: 8px 12px;
-      border-bottom: 1px solid #fca5a5;
+      background: #ffffff;
+      color: #dc2626;
+      padding: 9px 14px;
+      border-top: 1px solid #fca5a5;
       display: none;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
     }
     .vn-bar.active { display: flex; }
 
     .attach-sheet {
       background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 10px 8px;
+      border-top: 1px solid #e2e8f0;
+      border-radius: 18px 18px 0 0;
+      padding: 16px 12px 14px 12px;
       display: none;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 5px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px 6px;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
     }
     .attach-sheet.open { display: grid; }
     .attach-btn {
@@ -898,20 +935,77 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 8px 2px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #1e293b;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: #3b4a54;
       cursor: pointer;
     }
-    .attach-btn .ico { font-size: 19px; }
+    .attach-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+    }
+    .attach-btn:active .attach-circle { transform: scale(0.93); }
+
+    .emoji-drawer {
+      background: #f0f2f5;
+      border-top: 1px solid #d1d7db;
+      height: 235px;
+      display: none;
+      flex-direction: column;
+    }
+    .emoji-drawer.open { display: flex; }
+    .emoji-tabs {
+      display: flex;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 2px 6px;
+    }
+    .emoji-tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 8px 4px;
+      font-size: 17px;
+      cursor: pointer;
+      opacity: 0.6;
+    }
+    .emoji-tab-btn.active {
+      opacity: 1;
+      border-bottom-color: #00a884;
+    }
+    .emoji-grid {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 4px;
+      align-content: start;
+    }
+    .emoji-cell {
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      padding: 4px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .emoji-cell:active { background: #dce2e6; transform: scale(1.15); }
 
     .wa-bottom-bar {
-      padding: 7px 8px 10px 8px;
+      padding: 6px 8px 9px 8px;
       display: flex;
       align-items: flex-end;
       gap: 6px;
@@ -919,68 +1013,199 @@
     .wa-input-pill {
       flex: 1;
       background: #ffffff;
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 6px 10px;
       display: flex;
-      align-items: center;
-      gap: 7px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      align-items: flex-end;
+      gap: 6px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
       min-width: 0;
     }
     .wa-icon-btn {
-      font-size: 19px;
+      font-size: 21px;
       color: #54656f;
       cursor: pointer;
       background: none;
       border: none;
-      padding: 2px;
+      padding: 3px 3px 4px 3px;
       line-height: 1;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .wa-textarea {
       flex: 1;
-      min-height: 22px;
-      max-height: 96px;
+      min-height: 26px;
+      max-height: 100px;
       border: none;
       outline: none;
       background: transparent;
-      font-size: 14px;
-      line-height: 1.35;
+      font-size: 15px;
+      line-height: 1.38;
       color: #111b21;
       resize: none;
       overflow-y: auto;
       min-width: 0;
+      padding: 3px 0;
     }
     .wa-send-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--wa-fab);
+      color: #ffffff;
+      border: none;
+      font-size: 19px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+    .wa-send-circle:active { transform: scale(0.94); }
+    .wa-send-circle svg { width: 21px; height: 21px; fill: #ffffff; display: block; }
+
+    /* ==================== LAYAR PENUH KIRIM LOKASI ALA WHATSAPP ==================== */
+    .loc-picker-full {
+      position: fixed;
+      inset: 0;
+      z-index: 650;
+      background: #ffffff;
+      display: none;
+      flex-direction: column;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .loc-picker-full.open { display: flex; }
+
+    .loc-top-bar {
+      background: #ffffff;
+      color: #111b21;
+      padding: calc(10px + var(--safe-top)) 10px 10px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+    .loc-search-row {
+      background: #ffffff;
+      padding: 8px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      display: none;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .loc-search-row.open { display: flex; }
+    .loc-search-row input {
+      flex: 1;
+      background: #f0f2f5;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      outline: none;
+      color: #111b21;
+    }
+    .loc-search-row button {
+      background: #1daa61;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .loc-map-stage {
+      position: relative;
+      width: 100%;
+      height: 45vh;
+      min-height: 240px;
+      flex-shrink: 0;
+      background: #e5e7eb;
+    }
+    #custMapPickerCanvas {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .map-center-pin {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -100%);
+      z-index: 400;
+      pointer-events: none;
+      font-size: 34px;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35));
+    }
+    .map-float-controls {
+      position: absolute;
+      right: 12px;
+      bottom: 14px;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .map-float-btn {
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: var(--wa-green);
-      color: #ffffff;
-      border: none;
-      font-size: 17px;
-      cursor: pointer;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
-      flex-shrink: 0;
-    }
-    .wa-vn-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
       background: #ffffff;
-      color: #075e54;
-      border: 1.5px solid #cbd5e1;
-      font-size: 16px;
-      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      font-size: 18px;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #111b21;
+    }
+    .map-float-btn:active { background: #f1f5f9; }
+
+    .loc-sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      background: #ffffff;
+      padding: 8px 0 18px 0;
+    }
+    .loc-action-row {
+      width: 100%;
+      background: #ffffff;
+      border: none;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: left;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .loc-action-row:active { background: #f0fdf4; }
+    .loc-action-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
       flex-shrink: 0;
+      color: #ffffff;
+    }
+    .loc-section-label {
+      padding: 10px 16px 4px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #667781;
     }
 
+    /* ==================== TELEPON & MODAL LAIN ==================== */
     .call-overlay-cust {
       position: fixed;
       inset: 0;
@@ -1067,7 +1292,6 @@
       margin: 10px 0;
     }
 
-    /* TUTORIAL TAMBAH KE LAYAR DEPAN */
     .install-os-badge {
       display: inline-block;
       background: #fef3c7;
@@ -1128,6 +1352,8 @@
   <div id="connBarCust" class="conn-bar">⚠️ Koneksi terputus — Menyambung ulang...</div>
 
   <section id="screen-opening" class="screen active">
+    <div class="opening-hero-spacer"></div>
+
     <div class="info-card">
       <div class="card-title">
         <span>✨</span> SUPERAPP SEGALA KEBUTUHAN<br>
@@ -1160,18 +1386,21 @@
       <div id="openingProfileBadge" class="opening-profile-strip hidden" onclick="bukaModalProfilCustomer()">
         <div class="avatar-circle" id="openingAvatar">NL</div>
         <div style="flex:1; min-width:0;">
-          <div style="font-size:12.5px; font-weight:800; color:#065f46;" id="openingNameLbl">Pelanggan</div>
-          <div style="font-size:10.5px; color:#047857; font-weight:700;">ID Pelanggan: <b id="openingNrpLbl">-</b> • Ketuk ubah profil</div>
+          <div style="font-size:12px; font-weight:800; color:#065f46;" id="openingNameLbl">Pelanggan</div>
+          <div style="font-size:10px; color:#047857; font-weight:700;">ID Pelanggan: <b id="openingNrpLbl">-</b> • Ketuk ubah profil</div>
         </div>
-        <span style="font-size:15px;">✏️</span>
+        <span style="font-size:14px;">✏️</span>
       </div>
 
       <div id="openingNameWrap">
         <input type="text" id="cust-name-input" class="opening-input-box" placeholder="Nama Panggilan Kakak (Opsional, contoh: Siska / Bu Siti)">
       </div>
 
-      <button type="button" class="btn-primary-green" onclick="mulaiPesanDariOpening()">
-        🚀 PESAN SEKARANG (Tulis Rincian Pesanan) ➔
+      <button type="button" class="btn-primary-yellow-wa" onclick="mulaiPesanDariOpening()">
+        <span class="wa-btn-logo-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.59 20.15 12.05 20.15C10.56 20.15 9.11 19.74 7.85 18.98L7.55 18.8L4.43 19.62L5.26 16.55L5.06 16.24C4.24 14.93 3.81 13.44 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.11 7.39 7.9 7.62C7.69 7.86 7.1 8.42 7.1 9.55C7.1 10.68 7.93 11.77 8.05 11.92C8.17 12.08 9.66 14.38 11.9 15.34C13.79 16.15 14.17 15.99 14.58 15.95C14.99 15.91 15.89 15.42 16.07 14.89C16.26 14.36 16.26 13.91 16.2 13.82C16.15 13.73 16 13.67 15.76 13.55C15.53 13.43 14.41 12.88 14.2 12.8C13.99 12.72 13.84 12.68 13.68 12.92C13.53 13.16 13.09 13.68 12.96 13.84C12.83 14 12.7 14.02 12.46 13.9C12.23 13.78 11.48 13.53 10.59 12.73C9.89 12.11 9.42 11.35 9.28 11.11C9.15 10.87 9.27 10.74 9.39 10.62C9.5 10.5 9.64 10.31 9.77 10.15C9.9 9.99 9.94 9.87 10.03 9.71C10.12 9.55 10.08 9.41 10.01 9.29C9.95 9.17 9.45 7.94 9.23 7.44C9.03 6.96 8.82 7.03 8.67 7.03C8.54 7.03 8.39 7.33 8.53 7.33Z"/></svg>
+        </span>
+        <span>PESAN SEKARANG (Tulis Rincian Pesanan) ➔</span>
       </button>
 
       <button type="button" id="btnOpeningGoInbox" class="btn-secondary-outline hidden" onclick="bukaHalamanBerandaInbox()">
@@ -1186,36 +1415,62 @@
 
   <section id="screen-home-inbox" class="screen">
     <header class="wa-home-header">
-      <div class="wa-home-profile-btn" onclick="bukaModalProfilCustomer()">
-        <div class="avatar-circle" id="inboxHeaderAvatar" style="width:40px; height:40px; border-color:#facc15;">NL</div>
-        <div style="min-width:0;">
-          <div style="font-size:14.5px; font-weight:900; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="inboxHeaderName">NEXT LEVEL</div>
-          <div class="wa-home-sub">ID: <b id="inboxHeaderNrp">-</b> • Ketuk edit profil</div>
-        </div>
+      <div class="wa-brand-wrap">
+        <span class="wa-brand-text">Next Level</span>
+        <span class="wa-brand-x">×</span>
+        <span class="wa-brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.59 20.15 12.05 20.15C10.56 20.15 9.11 19.74 7.85 18.98L7.55 18.8L4.43 19.62L5.26 16.55L5.06 16.24C4.24 14.93 3.81 13.44 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.11 7.39 7.9 7.62C7.69 7.86 7.1 8.42 7.1 9.55C7.1 10.68 7.93 11.77 8.05 11.92C8.17 12.08 9.66 14.38 11.9 15.34C13.79 16.15 14.17 15.99 14.58 15.95C14.99 15.91 15.89 15.42 16.07 14.89C16.26 14.36 16.26 13.91 16.2 13.82C16.15 13.73 16 13.67 15.76 13.55C15.53 13.43 14.41 12.88 14.2 12.8C13.99 12.72 13.84 12.68 13.68 12.92C13.53 13.16 13.09 13.68 12.96 13.84C12.83 14 12.7 14.02 12.46 13.9C12.23 13.78 11.48 13.53 10.59 12.73C9.89 12.11 9.42 11.35 9.28 11.11C9.15 10.87 9.27 10.74 9.39 10.62C9.5 10.5 9.64 10.31 9.77 10.15C9.9 9.99 9.94 9.87 10.03 9.71C10.12 9.55 10.08 9.41 10.01 9.29C9.95 9.17 9.45 7.94 9.23 7.44C9.03 6.96 8.82 7.03 8.67 7.03C8.54 7.03 8.39 7.33 8.53 7.33Z"/></svg>
+        </span>
       </div>
-      <button type="button" class="wa-home-action-btn" onclick="bukaHalamanOpening()">🏠 Info</button>
+      <div class="wa-header-actions">
+        <button type="button" class="wa-header-icon-btn" onclick="toggleHomeMenuCust()" aria-label="Menu">⋮</button>
+      </div>
     </header>
 
-    <div id="installMiniBar" class="install-mini-bar hidden">
-      <span>📲 <b>Simpan ke Layar Depan HP</b> biar tidak perlu minta link lagi</span>
-      <button type="button" class="btn-install-mini" onclick="bukaModalPanduanInstall(true)">Pasang</button>
+    <div id="waMenuBackdrop" class="wa-menu-backdrop" onclick="tutupHomeMenuCust()"></div>
+    <div id="waHomeDropdown" class="wa-dropdown-menu">
+      <button type="button" class="wa-drop-item" onclick="tutupHomeMenuCust(); bukaModalProfilCustomer();">
+        <span>👤</span>
+        <div>
+          Edit Profil &amp; ID Pelanggan
+          <span class="wa-drop-sub" id="dropProfileMeta">ID: -</span>
+        </div>
+      </button>
+      <button type="button" class="wa-drop-item" onclick="tutupHomeMenuCust(); bukaHalamanOpening();">
+        <span>🏠</span>
+        <span>Info Layanan Next Level</span>
+      </button>
+      <a class="wa-drop-item" href="https://wa.me/6288971320461?text=Halo%20Admin%20Next%20Level,%20saya%20mau%20order%20khusus%20barang%20berharga/tarik%20tunai" target="_blank" onclick="tutupHomeMenuCust();">
+        <span>💰</span>
+        <div>
+          Order Barang Berharga
+          <span class="wa-drop-sub">Hubungi Admin Khusus</span>
+        </div>
+      </a>
+      <div class="wa-drop-divider"></div>
+      <button type="button" class="wa-drop-item" onclick="tutupHomeMenuCust(); bersihkanRiwayatSelesaiCust();">
+        <span>🧹</span>
+        <span>Bersihkan Riwayat Selesai</span>
+      </button>
+      <button type="button" id="btnRestoreHiddenCust" class="wa-drop-item hidden" onclick="tutupHomeMenuCust(); pulihkanChatTersembunyiCust();">
+        <span>♻️</span>
+        <span>Pulihkan Chat (<span id="countHiddenCust">0</span>)</span>
+      </button>
+      <div class="wa-drop-divider"></div>
+      <button type="button" id="btnDropEnableNotif" class="wa-drop-item hidden" onclick="tutupHomeMenuCust(); aktifkanNotifikasiBrowserCust();">
+        <span>🔔</span>
+        <span>Aktifkan Notifikasi Balasan</span>
+      </button>
+      <button type="button" id="btnDropInstallPwa" class="wa-drop-item hidden" onclick="tutupHomeMenuCust(); bukaModalPanduanInstall(true);">
+        <span>📲</span>
+        <span>Pasang ke Layar Depan HP</span>
+      </button>
     </div>
 
-    <div id="notifEnableBar" class="notif-enable-bar hidden">
-      <span>🔔 Aktifkan notifikasi agar langsung bunyi saat driver membalas</span>
-      <button type="button" class="btn-enable-notif" onclick="aktifkanNotifikasiBrowserCust()">Izinkan</button>
-    </div>
-
-    <div class="berharga-mini-bar">
-      <span>💰 <b>Barang Berharga / Tarik Tunai?</b> Hubungi Admin Khusus:</span>
-      <a class="berharga-mini-link" href="https://wa.me/6288971320461?text=Halo%20Admin%20Next%20Level,%20saya%20mau%20order%20khusus%20barang%20berharga/tarik%20tunai" target="_blank">💬 Admin</a>
-    </div>
-
-    <div class="cust-inbox-tools">
-      <span>🧹 Riwayat di layar Anda:</span>
-      <div style="display:flex; gap:5px; align-items:center;">
-        <button type="button" class="btn-mini-clean" onclick="bersihkanRiwayatSelesaiCust()">🗑️ Bersihkan Selesai</button>
-        <button type="button" id="btnRestoreHiddenCust" class="btn-mini-restore hidden" onclick="pulihkanChatTersembunyiCust()">♻️ (<span id="countHiddenCust">0</span>)</button>
+    <div class="wa-search-bar-wrap">
+      <div class="wa-search-pill">
+        <span style="color:#667781; font-size:15px;">🔍</span>
+        <input type="text" id="custInboxSearchInput" placeholder="Cari pesanan, driver, atau area..." oninput="renderCustomerInboxList()">
       </div>
     </div>
 
@@ -1283,10 +1538,10 @@
           </div>
           <div class="loc-btn-row">
             <button type="button" class="btn-loc-gps-cust" onclick="ambilGpsPreOrderCust()">📍 Pakai GPS Saya</button>
-            <button type="button" class="btn-loc-map-cust" onclick="bukaMapPickerCust()">🗺️ Pilih di Peta</button>
+            <button type="button" class="btn-loc-map-cust" onclick="bukaMapPickerCust('preorder')">🗺️ Pilih di Peta</button>
           </div>
           <div class="loc-pill-cust" id="custPreLocPill">
-            <span id="custPreLocText">Belum ditandai (bisa juga kirim Shareloc di chat)</span>
+            <span id="custPreLocText">Belum ditandai (bisa juga kirim Lokasi di chat)</span>
             <button type="button" id="btnHapusPreLoc" class="hidden" onclick="hapusPreOrderLocation()" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:2px 7px; font-size:10px; font-weight:800; cursor:pointer;">Hapus</button>
           </div>
         </div>
@@ -1330,16 +1585,16 @@
   <section id="screen-chat-room" class="screen">
     <header class="wa-chat-header">
       <button type="button" class="wa-back-btn" onclick="keluarDariRuangChatCust()">←</button>
-      <div class="wa-driver-avatar">
+      <div class="wa-driver-avatar" style="width:38px; height:38px;">
         <img id="chatHeaderAvatar" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="NEXT LEVEL">
       </div>
       <div class="wa-header-meta">
         <div class="wa-header-name" id="chatHeaderName">Menunggu Driver Aktif...</div>
         <div class="wa-header-status" id="chatHeaderStatus">Mencari driver yang paling siap</div>
       </div>
-      <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-        <button type="button" id="btnClearRoomCust" class="btn-call-cust" onclick="bersihkanPesanRoomCust()" title="Bersihkan chat di layar saya saja">🗑️</button>
+      <div style="display:flex; align-items:center; gap:2px; flex-shrink:0;">
         <button type="button" id="btnCallDriverHeader" class="btn-call-cust hidden" onclick="mulaiPanggilanSuaraCust()" title="Telepon Suara Driver">📞</button>
+        <button type="button" id="btnClearRoomCust" class="btn-call-cust" onclick="bersihkanPesanRoomCust()" title="Bersihkan chat di layar saya saja">🗑️</button>
       </div>
     </header>
 
@@ -1348,7 +1603,7 @@
       <button type="button" class="btn-cancel-order" onclick="batalkanPesananAktif()">❌ Batalkan</button>
     </div>
 
-    <main class="chat-messages" id="chatMessagesBox"></main>
+    <main class="chat-messages" id="chatMessagesBox" onclick="tutupPanelChatBawahCust()"></main>
 
     <div id="chatClosedBar" class="chat-closed-bar hidden">
       <div id="chatClosedInfo" style="font-size:12px; font-weight:800; color:#475569; margin-bottom:8px;">Pesanan ini telah selesai.</div>
@@ -1364,45 +1619,104 @@
       <div id="custVnBar" class="vn-bar">
         <span>🔴 Merekam Voice Note... <b id="custVnTimer">00:00</b></span>
         <div style="display:flex; gap:6px;">
-          <button type="button" onclick="batalRekamVnCust()" style="background:#64748b; color:#fff; border:none; border-radius:7px; padding:5px 9px; font-size:11px; font-weight:800; cursor:pointer;">Batal</button>
-          <button type="button" onclick="kirimRekamanVnCust()" style="background:#059669; color:#fff; border:none; border-radius:7px; padding:5px 10px; font-size:11px; font-weight:800; cursor:pointer;">➤ Kirim</button>
+          <button type="button" onclick="batalRekamVnCust()" style="background:#64748b; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11.5px; font-weight:800; cursor:pointer;">Batal</button>
+          <button type="button" onclick="kirimRekamanVnCust()" style="background:#1daa61; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:11.5px; font-weight:800; cursor:pointer;">➤ Kirim</button>
         </div>
       </div>
 
       <div id="custAttachMenu" class="attach-sheet">
         <label for="custFileGaleri" class="attach-btn">
-          <span class="ico">🖼️</span>
+          <span class="attach-circle" style="background:#7c3aed;">🖼️</span>
           <span>Galeri</span>
         </label>
         <label for="custFileKamera" class="attach-btn">
-          <span class="ico">📷</span>
-          <span>Foto</span>
+          <span class="attach-circle" style="background:#ec4899;">📷</span>
+          <span>Kamera</span>
         </label>
-        <label for="custFileVideo" class="attach-btn">
-          <span class="ico">🎥</span>
-          <span>Video</span>
-        </label>
-        <label for="custFileDoc" class="attach-btn">
-          <span class="ico">📄</span>
-          <span>File</span>
-        </label>
-        <button type="button" class="attach-btn" onclick="kirimLokasiCustomer()">
-          <span class="ico">📍</span>
+        <button type="button" class="attach-btn" onclick="bukaMapPickerCust('chat')">
+          <span class="attach-circle" style="background:#10b981;">📍</span>
           <span>Lokasi</span>
         </button>
+        <label for="custFileDoc" class="attach-btn">
+          <span class="attach-circle" style="background:#2563eb;">📄</span>
+          <span>Dokumen</span>
+        </label>
+        <label for="custFileVideo" class="attach-btn">
+          <span class="attach-circle" style="background:#f97316;">🎥</span>
+          <span>Video</span>
+        </label>
+      </div>
+
+      <div id="custEmojiDrawer" class="emoji-drawer">
+        <div class="emoji-tabs" id="custEmojiTabs">
+          <button type="button" class="emoji-tab-btn active" onclick="renderEmojiKategoriCust('ekspresi', this)">😀</button>
+          <button type="button" class="emoji-tab-btn" onclick="renderEmojiKategoriCust('tangan', this)">🙏</button>
+          <button type="button" class="emoji-tab-btn" onclick="renderEmojiKategoriCust('makanan', this)">🍔</button>
+          <button type="button" class="emoji-tab-btn" onclick="renderEmojiKategoriCust('antar', this)">🛵</button>
+          <button type="button" class="emoji-tab-btn" onclick="renderEmojiKategoriCust('simbol', this)">❤️</button>
+        </div>
+        <div class="emoji-grid" id="custEmojiGrid"></div>
       </div>
 
       <div class="wa-bottom-bar">
         <div class="wa-input-pill">
+          <button type="button" id="btnCustEmojiToggle" class="wa-icon-btn" onclick="toggleEmojiDrawerCust()" title="Emoticon">😊</button>
+          <textarea id="chatInputText" class="wa-textarea" rows="1" placeholder="Ketik pesan" onfocus="tutupPanelChatBawahCust()" oninput="onCustTyping(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();kirimPesanCustomer();}"></textarea>
           <button type="button" class="wa-icon-btn" onclick="toggleAttachMenuCust()" title="Lampirkan">📎</button>
-          <textarea id="chatInputText" class="wa-textarea" rows="1" placeholder="Ketik pesan..." oninput="onCustTyping(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();kirimPesanCustomer();}"></textarea>
-          <label for="custFileKamera" class="wa-icon-btn" title="Kamera">📷</label>
+          <label for="custFileKamera" id="btnCustCamInline" class="wa-icon-btn" title="Kamera">📷</label>
         </div>
-        <button type="button" class="wa-vn-circle" onclick="mulaiRekamVnCust()" title="Rekam Voice Note">🎙️</button>
-        <button type="button" class="wa-send-circle" onclick="kirimPesanCustomer()" title="Kirim">➤</button>
+        <button type="button" id="btnCustSmartAction" class="wa-send-circle" onclick="aksiTombolPintarCust()" title="Rekam Voice Note">
+          <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
+        </button>
       </div>
     </footer>
   </section>
+</div>
+
+<div class="loc-picker-full" id="modalCustMapPicker">
+  <header class="loc-top-bar">
+    <button type="button" class="wa-back-btn" onclick="tutupMapPickerCust()">←</button>
+    <div style="flex:1; min-width:0;">
+      <div style="font-size:17px; font-weight:700; color:#111b21;" id="custLocPickerTitle">Kirim lokasi</div>
+    </div>
+    <button type="button" class="wa-header-icon-btn" onclick="toggleLocSearchCust()" title="Cari Tempat">🔍</button>
+    <button type="button" class="wa-header-icon-btn" onclick="pusatkanMapCustKeGps(true)" title="Perbarui GPS">↻</button>
+  </header>
+
+  <div class="loc-search-row" id="custLocSearchRow">
+    <input type="text" id="custLocSearchInput" placeholder="Cari jalan, perumahan, pasar, toko..." onkeydown="if(event.key==='Enter'){event.preventDefault();cariTempatDiPetaCust();}">
+    <button type="button" onclick="cariTempatDiPetaCust()">Cari</button>
+  </div>
+
+  <div class="loc-map-stage">
+    <div id="custMapPickerCanvas"></div>
+    <div class="map-center-pin">📍</div>
+    <div class="map-float-controls">
+      <button type="button" class="map-float-btn" id="btnToggleMapSatCust" onclick="toggleMapLayerCust()" title="Ganti Tampilan Satelit / Jalan">🛰️</button>
+      <button type="button" class="map-float-btn" onclick="pusatkanMapCustKeGps(true)" title="Posisi GPS Saya">🎯</button>
+    </div>
+  </div>
+
+  <div class="loc-sheet-body">
+    <button type="button" class="loc-action-row" onclick="kirimLokasiGpsSekarangCust()">
+      <span class="loc-action-ico" style="background:#1daa61;">🎯</span>
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:14.5px; font-weight:700; color:#111b21;" id="lblBtnGpsSekarangCust">Kirim lokasi Anda saat ini</div>
+        <div style="font-size:12px; color:#667781; margin-top:2px;" id="custGpsAccuracyLbl">Mendeteksi posisi GPS Anda...</div>
+      </div>
+    </button>
+
+    <button type="button" class="loc-action-row" onclick="simpanTitikMapCust()">
+      <span class="loc-action-ico" style="background:#0284c7;">📍</span>
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:14.5px; font-weight:700; color:#111b21;" id="lblBtnPinPetaCust">Kirim titik yang dipilih di peta</div>
+        <div style="font-size:12px; color:#667781; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="custMapCoordsLbl">Geser peta untuk mengarahkan pin</div>
+      </div>
+    </button>
+
+    <div class="loc-section-label" id="custLocResultsTitle">Tips: Geser peta atau ketuk 🔍 untuk cari nama tempat</div>
+    <div id="custLocResultsList"></div>
+  </div>
 </div>
 
 <div class="call-overlay-cust" id="modalVoiceCallCust">
@@ -1440,26 +1754,6 @@
     </div>
   </div>
   <audio id="remoteCallAudioCust" autoplay playsinline></audio>
-</div>
-
-<div class="custom-modal" id="modalCustMapPicker">
-  <div class="modal-box" style="border:2.5px solid #059669; padding:14px;">
-    <div class="modal-head">
-      <div class="modal-title">🗺️ Tandai Titik Lokasi Rumah / Jemput</div>
-      <button type="button" class="modal-close" onclick="tutupMapPickerCust()">✕</button>
-    </div>
-    <p style="font-size:11px; color:#475569; margin-bottom:8px; line-height:1.35;">
-      Ketuk pada peta atau geser penanda biru tepat di lokasi rumah/jemput Kakak, lalu tekan <b>Simpan Lokasi</b>.
-    </p>
-    <div id="custMapPickerCanvas"></div>
-    <div id="custMapCoordsLbl" style="margin:8px 0; padding:6px 8px; background:#f0fdf4; border:1px solid #86efac; border-radius:8px; font-size:11px; font-weight:800; color:#065f46; text-align:center; font-family:monospace;">
-      Koordinat: -
-    </div>
-    <div style="display:flex; gap:8px;">
-      <button type="button" onclick="pusatkanMapCustKeGps()" style="background:#0284c7; color:#fff; border:none; border-radius:10px; padding:10px 12px; font-size:11.5px; font-weight:800; cursor:pointer;">🎯 GPS Saya</button>
-      <button type="button" class="btn-primary-green" style="flex:1; padding:10px; font-size:12px;" onclick="simpanTitikMapCust()">✅ SIMPAN LOKASI INI</button>
-    </div>
-  </div>
 </div>
 
 <div class="custom-modal" id="modalInstallGuide">
@@ -1605,6 +1899,17 @@ const RTC_CONFIG = {
   ]
 };
 
+const MIC_ICON_SVG = '<svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>';
+const SEND_ICON_SVG = '<svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
+
+const EMOJI_CATALOG = {
+  ekspresi: ['😀','😁','😂','🤣','😃','😄','😅','😆','😉','😊','😋','😎','😍','😘','🥰','😗','😙','😚','🙂','🤗','🤩','🤔','🫡','🤨','😐','😑','😶','🙄','😏','😣','😥','😮','🤐','😯','😪','😫','🥱','😴','😌','😛','😜','😝','🤤','😒','😓','😔','😕','🙃','🫠','🤑','😲','☹️','🙁','😖','😞','😟','😤','😢','😭','😦','😧','😨','😩','🤯','😬','😰','😱','🥵','🥶','😳','🤪','😵','🥴','😠','😡','🤬','😷','🤒','🤕','🤢','🤮','🤧','😇','🥳','🥺','🥹','🤠','🤡','🤥','🤫','🤭','🧐','🤓'],
+  tangan: ['🙏','👍','👎','👌','🤌','🤏','✌️','🤞','🤟','🤘','🤙','👈','👉','👆','👇','☝️','✋','🤚','🖐️','🖖','👋','🤝','👏','🙌','👐','🤲','🫶','💪','✍️','🤳','💅','👀','👂','🧠','🫂','🙋','🙋‍♂️','🙋‍♀️','🙇','🙇‍♂️','🙇‍♀️','🤦','🤷','💁'],
+  makanan: ['🍔','🍟','🍕','🌭','🥪','🌮','🌯','🥙','🧆','🥚','🍳','🥘','🍲','🫕','🥣','🥗','🍿','🧂','🥫','🍱','🍘','🍙','🍚','🍛','🍜','🍝','🍠','🍢','🍣','🍤','🍥','🥮','🍡','🥟','🥠','🥡','🍦','🍧','🍨','🍩','🍪','🎂','🍰','🧁','🥧','🍫','🍬','🍭','🍮','🍯','🍼','🥛','☕','🫖','🍵','🧃','🥤','🧋','🍶','🍺','🍻','🥂','🍷','🥃','🍸','🍹','🧉','🧊','🍗','🍖','🥩','🥓','🍞','🥐','🥖','🥨','🥯','🥞','🧇','🧀','🍎','🍌','🍉','🍇','🍓','🥭','🍍','🥥','🥑','🍅','🌶️','🌽','🥕','🥦','🥬','🧅','🧄'],
+  antar: ['🛵','🏍️','🚗','🚕','🚙','🚐','🚚','🚲','⛽','🚦','🚧','🗺️','🧭','📍','📌','🏠','🏡','🏢','🏪','🏬','🏥','🏦','🏫','🕌','🛒','🛍️','📦','🎁','🧾','💵','💴','💶','💷','💸','💳','🪙','💰','⏰','⏱️','⌛','⏳','📱','📞','☎️','🔔','📣','🔊','⚡','🔥','💨','🚀','🌧️','⛈️','☀️','🌤️','🌙'],
+  simbol: ['❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💔','❣️','💕','💞','💓','💗','💖','💘','💝','✅','☑️','✔️','❌','❎','⚠️','🚫','⛔','💯','💢','💥','💫','💦','✨','🌟','⭐','🎉','🎊','🎈','🏆','🥇','🎯','🔔','🔕','📢','💬','💭','🗯️','❓','❗','‼️','⁉️','➕','➖','➡️','⬅️','⬆️','⬇️','🔄']
+};
+
 let systemConfig = {
   ntfyGroupTopic: "nextlevel-app-2026",
   driverAppUrl: "https://nextlevel-driver-rzsb.vercel.app/"
@@ -1623,11 +1928,19 @@ let preOrderPhotoData = "";
 let preOrderLocation = null;
 let pendingProfilePhotoData = "";
 
-/* PETA PICKER CUSTOMER */
+/* PETA PICKER MODERN CUSTOMER (PREORDER & CHAT) */
 let custMapInst = null;
-let custMarkerInst = null;
+let custMapRoadLayer = null;
+let custMapSatLayer = null;
+let custMapIsSatellite = false;
+let custGpsDot = null;
+let custGpsCircle = null;
+let custMapMode = 'preorder';
 let custPendingLat = -6.9125;
 let custPendingLng = 107.4882;
+let custLastGpsPos = null;
+let custReverseGeoTimer = null;
+let custPendingAddressLabel = '';
 
 /* PANDUAN TAMBAH KE LAYAR DEPAN (PWA) */
 let deferredInstallPrompt = null;
@@ -1678,7 +1991,6 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-/* FORMAT TEKS CHAT & BILL: AUTO-LINK BIRU + *TEBAL* ALA WHATSAPP */
 function formatRichTextWithLinks(rawText) {
   let html = escapeHtml(rawText || '');
   html = html.replace(/\*([^*\n]+)\*/g, '<b>$1</b>');
@@ -1733,6 +2045,46 @@ function jadwalkanRenderInboxCust() {
   }, 70);
 }
 
+/* ==================== MENU TITIK TIGA BERANDA ==================== */
+function toggleHomeMenuCust() {
+  const m = document.getElementById('waHomeDropdown');
+  const b = document.getElementById('waMenuBackdrop');
+  if (!m || !b) return;
+  const open = !m.classList.contains('open');
+  m.classList.toggle('open', open);
+  b.classList.toggle('open', open);
+}
+
+function tutupHomeMenuCust() {
+  const m = document.getElementById('waHomeDropdown');
+  const b = document.getElementById('waMenuBackdrop');
+  if (m) m.classList.remove('open');
+  if (b) b.classList.remove('open');
+}
+
+/* ==================== GPS CADANGAN OTOMATIS (ANTI MUDAH GAGAL) ==================== */
+function ambilGpsDenganCadanganCust(onSuccess, onError) {
+  if (!navigator.geolocation) {
+    if (onError) onError({ code: 0, message: 'Geolocation tidak didukung' });
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    (pos) => { if (onSuccess) onSuccess(pos); },
+    (errHigh) => {
+      if (errHigh && errHigh.code === 1) {
+        if (onError) onError(errHigh);
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (posLow) => { if (onSuccess) onSuccess(posLow); },
+        (errLow) => { if (onError) onError(errLow); },
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+      );
+    },
+    { enableHighAccuracy: true, timeout: 6500, maximumAge: 15000 }
+  );
+}
+
 /* ==================== DETEKSI & POP-UP TAMBAH KE LAYAR DEPAN ==================== */
 function isStandaloneApp() {
   return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
@@ -1754,10 +2106,10 @@ window.addEventListener('appinstalled', () => {
 });
 
 function perbaruiBarInstallCust() {
-  const bar = document.getElementById('installMiniBar');
-  if (!bar) return;
-  const hideBar = isStandaloneApp() || localStorage.getItem('nl_cust_installed_done') === 'true';
-  bar.classList.toggle('hidden', hideBar);
+  const btnDrop = document.getElementById('btnDropInstallPwa');
+  if (!btnDrop) return;
+  const hideBtn = isStandaloneApp() || localStorage.getItem('nl_cust_installed_done') === 'true';
+  btnDrop.classList.toggle('hidden', hideBtn);
 }
 
 function susunKontenTutorialInstall() {
@@ -1839,7 +2191,7 @@ function tundaPanduanInstall() {
   document.getElementById('modalInstallGuide').classList.remove('open');
 }
 
-/* ==================== PRE-ORDER LOKASI CUSTOMER (GPS / PETA) ==================== */
+/* ==================== PETA MODERN & LAYAR PENUH KIRIM LOKASI ALA WHATSAPP ==================== */
 function renderStatusPreOrderLocation() {
   const pill = document.getElementById('custPreLocPill');
   const txt = document.getElementById('custPreLocText');
@@ -1847,11 +2199,12 @@ function renderStatusPreOrderLocation() {
   if (!pill || !txt || !btnDel) return;
   if (preOrderLocation && preOrderLocation.lat && preOrderLocation.lng) {
     pill.classList.add('locked');
-    txt.innerText = `✅ [${preOrderLocation.src}] ${Number(preOrderLocation.lat).toFixed(5)}, ${Number(preOrderLocation.lng).toFixed(5)}`;
+    const lblShort = preOrderLocation.label ? ` • ${preOrderLocation.label}` : '';
+    txt.innerText = `✅ [${preOrderLocation.src}] ${Number(preOrderLocation.lat).toFixed(5)}, ${Number(preOrderLocation.lng).toFixed(5)}${lblShort}`;
     btnDel.classList.remove('hidden');
   } else {
     pill.classList.remove('locked');
-    txt.innerText = 'Belum ditandai (bisa juga kirim Shareloc di chat)';
+    txt.innerText = 'Belum ditandai (bisa juga kirim Lokasi di chat)';
     btnDel.classList.add('hidden');
   }
 }
@@ -1862,12 +2215,8 @@ function hapusPreOrderLocation() {
 }
 
 function ambilGpsPreOrderCust() {
-  if (!navigator.geolocation) {
-    alert("⚠️ Browser tidak mendukung GPS. Gunakan tombol 'Pilih di Peta'.");
-    return;
-  }
   showToast("📍 Mengambil titik lokasi GPS Anda...");
-  navigator.geolocation.getCurrentPosition(
+  ambilGpsDenganCadanganCust(
     (pos) => {
       preOrderLocation = {
         lat: Number(pos.coords.latitude.toFixed(6)),
@@ -1878,64 +2227,201 @@ function ambilGpsPreOrderCust() {
       showToast("✅ Titik lokasi berhasil dikunci!");
     },
     () => {
-      alert("❌ Gagal membaca GPS. Pastikan izin lokasi HP aktif & dibuka dari link Vercel (HTTPS), atau gunakan tombol 'Pilih di Peta'.");
-    },
-    { enableHighAccuracy: true, timeout: 10000 }
+      showToast("⚠️ GPS lambat — membukakan peta agar bisa pilih titik");
+      bukaMapPickerCust('preorder');
+    }
   );
 }
 
-function updateCustMapMarker(lat, lng) {
+function perbaruiLabelPinPetaCust(lat, lng, fetchAlamat = true) {
   custPendingLat = Number(lat);
   custPendingLng = Number(lng);
   const lbl = document.getElementById('custMapCoordsLbl');
-  if (lbl) lbl.innerText = `Koordinat: ${custPendingLat.toFixed(6)}, ${custPendingLng.toFixed(6)}`;
-  if (custMarkerInst) custMarkerInst.setLatLng([custPendingLat, custPendingLng]);
+  if (lbl) lbl.innerText = `${custPendingLat.toFixed(5)}, ${custPendingLng.toFixed(5)}`;
+  if (!fetchAlamat) return;
+  if (custReverseGeoTimer) clearTimeout(custReverseGeoTimer);
+  custReverseGeoTimer = setTimeout(async () => {
+    try {
+      const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${custPendingLat}&lon=${custPendingLng}&accept-language=id`);
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data && data.display_name) {
+        const parts = data.display_name.split(',').slice(0, 3).map(s => s.trim()).join(', ');
+        custPendingAddressLabel = parts;
+        if (lbl) lbl.innerText = parts;
+      }
+    } catch (e) {}
+  }, 550);
 }
 
-function bukaMapPickerCust() {
+function gambarTitikGpsDiPetaCust(lat, lng, acc) {
+  if (!custMapInst || typeof L === 'undefined') return;
+  if (custGpsCircle) custMapInst.removeLayer(custGpsCircle);
+  if (custGpsDot) custMapInst.removeLayer(custGpsDot);
+  custGpsCircle = L.circle([lat, lng], {
+    radius: Math.min(Math.max(acc || 25, 12), 180),
+    color: '#2563eb',
+    fillColor: '#3b82f6',
+    fillOpacity: 0.16,
+    weight: 1.5
+  }).addTo(custMapInst);
+  custGpsDot = L.circleMarker([lat, lng], {
+    radius: 7,
+    color: '#ffffff',
+    weight: 2.5,
+    fillColor: '#2563eb',
+    fillOpacity: 1
+  }).addTo(custMapInst);
+}
+
+function toggleMapLayerCust() {
+  if (!custMapInst || !custMapRoadLayer || !custMapSatLayer) return;
+  custMapIsSatellite = !custMapIsSatellite;
+  const btn = document.getElementById('btnToggleMapSatCust');
+  if (custMapIsSatellite) {
+    custMapInst.removeLayer(custMapRoadLayer);
+    custMapSatLayer.addTo(custMapInst);
+    if (btn) btn.innerText = '🗺️';
+  } else {
+    custMapInst.removeLayer(custMapSatLayer);
+    custMapRoadLayer.addTo(custMapInst);
+    if (btn) btn.innerText = '🛰️';
+  }
+}
+
+function toggleLocSearchCust() {
+  const row = document.getElementById('custLocSearchRow');
+  if (!row) return;
+  const open = !row.classList.contains('open');
+  row.classList.toggle('open', open);
+  if (open) {
+    const inp = document.getElementById('custLocSearchInput');
+    if (inp) inp.focus();
+  }
+}
+
+async function cariTempatDiPetaCust() {
+  const inp = document.getElementById('custLocSearchInput');
+  const q = inp ? inp.value.trim() : '';
+  const listEl = document.getElementById('custLocResultsList');
+  const titleEl = document.getElementById('custLocResultsTitle');
+  if (!q || !listEl) return;
+  if (titleEl) titleEl.innerText = `⏳ Mencari "${q}"...`;
+  listEl.innerHTML = '';
+  try {
+    const resp = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=id&accept-language=id&q=${encodeURIComponent(q)}`);
+    const items = resp.ok ? await resp.json() : [];
+    if (!items || items.length === 0) {
+      if (titleEl) titleEl.innerText = `Tidak ditemukan hasil untuk "${q}"`;
+      return;
+    }
+    if (titleEl) titleEl.innerText = `Hasil pencarian (${items.length})`;
+    listEl.innerHTML = items.map(it => {
+      const nameParts = String(it.display_name || '').split(',');
+      const mainTitle = escapeHtml(nameParts[0] || q);
+      const subAddr = escapeHtml(nameParts.slice(1, 4).join(', ').trim());
+      return `
+        <button type="button" class="loc-action-row" onclick="pilihHasilCariPetaCust(${parseFloat(it.lat)}, ${parseFloat(it.lon)}, '${escapeHtml(nameParts.slice(0, 2).join(', ')).replace(/'/g, '')}')">
+          <span class="loc-action-ico" style="background:#f0f2f5; color:#3b4a54;">📍</span>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:13.5px; font-weight:700; color:#111b21; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${mainTitle}</div>
+            <div style="font-size:11.5px; color:#667781; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${subAddr}</div>
+          </div>
+        </button>
+      `;
+    }).join('');
+  } catch (e) {
+    if (titleEl) titleEl.innerText = '⚠️ Gagal mencari tempat. Cek sinyal internet Anda.';
+  }
+}
+
+function pilihHasilCariPetaCust(lat, lng, label) {
+  custPendingAddressLabel = label || '';
+  if (custMapInst) {
+    custMapInst.setView([lat, lng], 17);
+  }
+  perbaruiLabelPinPetaCust(lat, lng, false);
+  const lbl = document.getElementById('custMapCoordsLbl');
+  if (lbl && label) lbl.innerText = label;
+  showToast("📍 Peta diarahkan! Ketuk 'Kirim/Simpan titik' untuk konfirmasi");
+}
+
+function bukaMapPickerCust(mode = 'preorder') {
+  tutupPanelChatBawahCust();
+  custMapMode = mode;
   if (typeof L === 'undefined') {
-    alert("⚠️ Peta gagal dimuat (cek sinyal internet). Anda bisa kirim Shareloc nanti di ruang chat.");
+    alert("⚠️ Peta gagal dimuat karena koneksi internet lambat. Coba periksa sinyal Anda.");
     return;
   }
-  custPendingLat = (preOrderLocation && preOrderLocation.lat) ? Number(preOrderLocation.lat) : -6.9125;
-  custPendingLng = (preOrderLocation && preOrderLocation.lng) ? Number(preOrderLocation.lng) : 107.4882;
+
+  const isChat = mode === 'chat';
+  document.getElementById('custLocPickerTitle').innerText = isChat ? 'Kirim lokasi' : 'Pilih titik lokasi';
+  document.getElementById('lblBtnGpsSekarangCust').innerText = isChat ? 'Kirim lokasi Anda saat ini' : 'Pakai lokasi GPS saya saat ini';
+  document.getElementById('lblBtnPinPetaCust').innerText = isChat ? 'Kirim titik yang dipilih di peta' : 'Simpan titik yang dipilih di peta';
+  document.getElementById('custLocSearchRow').classList.remove('open');
+  document.getElementById('custLocSearchInput').value = '';
+  document.getElementById('custLocResultsList').innerHTML = '';
+  document.getElementById('custLocResultsTitle').innerText = 'Tips: Geser peta untuk membidik pin atau ketuk 🔍 untuk cari alamat';
+
+  custPendingLat = (preOrderLocation && preOrderLocation.lat) ? Number(preOrderLocation.lat) : (custLastGpsPos ? custLastGpsPos.lat : -6.9125);
+  custPendingLng = (preOrderLocation && preOrderLocation.lng) ? Number(preOrderLocation.lng) : (custLastGpsPos ? custLastGpsPos.lng : 107.4882);
+  custPendingAddressLabel = '';
+
   document.getElementById('modalCustMapPicker').classList.add('open');
 
   setTimeout(() => {
     if (!custMapInst) {
-      custMapInst = L.map('custMapPickerCanvas').setView([custPendingLat, custPendingLng], 15);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '© OpenStreetMap'
-      }).addTo(custMapInst);
-      custMarkerInst = L.marker([custPendingLat, custPendingLng], { draggable: true }).addTo(custMapInst);
-      custMarkerInst.on('dragend', () => {
-        const p = custMarkerInst.getLatLng();
-        updateCustMapMarker(p.lat, p.lng);
+      custMapInst = L.map('custMapPickerCanvas', { zoomControl: false }).setView([custPendingLat, custPendingLng], 16);
+      custMapRoadLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=m&hl=id&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        attribution: '© Google Maps'
       });
-      custMapInst.on('click', (e) => {
-        updateCustMapMarker(e.latlng.lat, e.latlng.lng);
+      custMapSatLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=y&hl=id&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        attribution: '© Google Satellite'
+      });
+      custMapRoadLayer.addTo(custMapInst);
+
+      custMapInst.on('move', () => {
+        const c = custMapInst.getCenter();
+        custPendingLat = c.lat;
+        custPendingLng = c.lng;
+      });
+      custMapInst.on('moveend', () => {
+        const c = custMapInst.getCenter();
+        perbaruiLabelPinPetaCust(c.lat, c.lng, true);
       });
     } else {
-      custMapInst.setView([custPendingLat, custPendingLng], 15);
-      custMarkerInst.setLatLng([custPendingLat, custPendingLng]);
+      custMapInst.setView([custPendingLat, custPendingLng], 16);
     }
-    updateCustMapMarker(custPendingLat, custPendingLng);
     custMapInst.invalidateSize();
-  }, 150);
+    perbaruiLabelPinPetaCust(custPendingLat, custPendingLng, true);
+    pusatkanMapCustKeGps(false);
+  }, 140);
 }
 
-function pusatkanMapCustKeGps() {
-  if (!navigator.geolocation) { showToast("⚠️ GPS tidak didukung"); return; }
-  showToast("🎯 Mencari posisi Anda...");
-  navigator.geolocation.getCurrentPosition(
+function pusatkanMapCustKeGps(showFeedback = true) {
+  const accEl = document.getElementById('custGpsAccuracyLbl');
+  if (accEl) accEl.innerText = 'Mendeteksi posisi GPS Anda...';
+  if (showFeedback) showToast("🎯 Mencari lokasi GPS Anda...");
+  ambilGpsDenganCadanganCust(
     (pos) => {
-      updateCustMapMarker(pos.coords.latitude, pos.coords.longitude);
-      if (custMapInst) custMapInst.setView([pos.coords.latitude, pos.coords.longitude], 16);
-      showToast("✅ Peta dipusatkan ke posisi Anda");
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const acc = Math.round(pos.coords.accuracy || 20);
+      custLastGpsPos = { lat, lng, acc };
+      if (accEl) accEl.innerText = `Akurat sampai ${acc} meter`;
+      if (custMapInst) {
+        custMapInst.setView([lat, lng], 17);
+        gambarTitikGpsDiPetaCust(lat, lng, acc);
+      }
+      perbaruiLabelPinPetaCust(lat, lng, true);
+      if (showFeedback) showToast(`✅ Lokasi ditemukan (akurat ~${acc} m)`);
     },
-    () => { showToast("❌ Gagal membaca GPS"); },
-    { enableHighAccuracy: true, timeout: 9000 }
+    () => {
+      if (accEl) accEl.innerText = 'GPS lemah / izin belum aktif — geser peta di atas secara manual';
+      if (showFeedback) showToast("⚠️ GPS belum terbaca, geser peta untuk pilih titik");
+    }
   );
 }
 
@@ -1943,15 +2429,128 @@ function tutupMapPickerCust() {
   document.getElementById('modalCustMapPicker').classList.remove('open');
 }
 
+function kirimLokasiGpsSekarangCust() {
+  if (custLastGpsPos && custLastGpsPos.lat && custLastGpsPos.lng) {
+    terapkanHasilLokasiCust(custLastGpsPos.lat, custLastGpsPos.lng, 'GPS', custPendingAddressLabel);
+    return;
+  }
+  showToast("📍 Mengambil posisi GPS terbaru...");
+  ambilGpsDenganCadanganCust(
+    (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      custLastGpsPos = { lat, lng, acc: Math.round(pos.coords.accuracy || 20) };
+      terapkanHasilLokasiCust(lat, lng, 'GPS', custPendingAddressLabel);
+    },
+    () => {
+      alert("❌ GPS belum terbaca. Pastikan izin lokasi aktif & dibuka dari link Vercel (HTTPS), atau ketuk 'Kirim titik yang dipilih di peta' di bawahnya.");
+    }
+  );
+}
+
 function simpanTitikMapCust() {
-  preOrderLocation = {
-    lat: Number(custPendingLat.toFixed(6)),
-    lng: Number(custPendingLng.toFixed(6)),
-    src: 'PIN PETA'
-  };
-  renderStatusPreOrderLocation();
-  tutupMapPickerCust();
-  showToast("✅ Titik lokasi disimpan!");
+  const lat = Number(custPendingLat.toFixed(6));
+  const lng = Number(custPendingLng.toFixed(6));
+  terapkanHasilLokasiCust(lat, lng, 'PIN PETA', custPendingAddressLabel);
+}
+
+function terapkanHasilLokasiCust(lat, lng, src, label) {
+  if (custMapMode === 'chat') {
+    const caption = label
+      ? `📍 Lokasi saya (${label})`
+      : (src === 'GPS' ? '📍 Lokasi saya saat ini' : '📍 Titik lokasi pilihan saya');
+    pushPesanCustomer({
+      text: caption,
+      mediaType: 'location',
+      lat: Number(lat).toFixed(6),
+      lng: Number(lng).toFixed(6),
+      preview: '📍 Lokasi'
+    });
+    tutupMapPickerCust();
+    showToast("✅ Lokasi terkirim ke driver!");
+  } else {
+    preOrderLocation = {
+      lat: Number(Number(lat).toFixed(6)),
+      lng: Number(Number(lng).toFixed(6)),
+      src: src || 'PIN PETA',
+      label: label || ''
+    };
+    renderStatusPreOrderLocation();
+    tutupMapPickerCust();
+    showToast("✅ Titik lokasi disimpan!");
+  }
+}
+
+/* ==================== EMOTICON & COMPOSER ALA WHATSAPP ==================== */
+function renderEmojiKategoriCust(catKey, tabBtn) {
+  if (tabBtn) {
+    document.querySelectorAll('#custEmojiTabs .emoji-tab-btn').forEach(b => b.classList.remove('active'));
+    tabBtn.classList.add('active');
+  }
+  const grid = document.getElementById('custEmojiGrid');
+  if (!grid) return;
+  const list = EMOJI_CATALOG[catKey] || EMOJI_CATALOG.ekspresi;
+  grid.innerHTML = list.map(em => `<button type="button" class="emoji-cell" onclick="sisipkanEmojiKeChatCust('${em}')">${em}</button>`).join('');
+}
+
+function toggleEmojiDrawerCust() {
+  const drawer = document.getElementById('custEmojiDrawer');
+  const attach = document.getElementById('custAttachMenu');
+  if (attach) attach.classList.remove('open');
+  if (!drawer) return;
+  const willOpen = !drawer.classList.contains('open');
+  drawer.classList.toggle('open', willOpen);
+  if (willOpen) {
+    const grid = document.getElementById('custEmojiGrid');
+    if (grid && !grid.innerHTML) renderEmojiKategoriCust('ekspresi');
+  }
+}
+
+function toggleAttachMenuCust() {
+  const menu = document.getElementById('custAttachMenu');
+  const emoji = document.getElementById('custEmojiDrawer');
+  if (emoji) emoji.classList.remove('open');
+  if (menu) menu.classList.toggle('open');
+}
+
+function tutupPanelChatBawahCust() {
+  const menu = document.getElementById('custAttachMenu');
+  const emoji = document.getElementById('custEmojiDrawer');
+  if (menu) menu.classList.remove('open');
+  if (emoji) emoji.classList.remove('open');
+}
+
+function sisipkanEmojiKeChatCust(emoji) {
+  const inp = document.getElementById('chatInputText');
+  if (!inp) return;
+  const start = inp.selectionStart ?? inp.value.length;
+  const end = inp.selectionEnd ?? inp.value.length;
+  inp.value = inp.value.slice(0, start) + emoji + inp.value.slice(end);
+  const newPos = start + emoji.length;
+  try { inp.setSelectionRange(newPos, newPos); } catch (e) {}
+  onCustTyping(inp);
+}
+
+function updateTombolPintarCust() {
+  const inp = document.getElementById('chatInputText');
+  const btn = document.getElementById('btnCustSmartAction');
+  const cam = document.getElementById('btnCustCamInline');
+  const hasText = !!(inp && inp.value.trim().length > 0);
+  if (cam) cam.classList.toggle('hidden', hasText);
+  if (btn) {
+    btn.innerHTML = hasText ? SEND_ICON_SVG : MIC_ICON_SVG;
+    btn.title = hasText ? 'Kirim Pesan' : 'Rekam Voice Note';
+  }
+}
+
+function aksiTombolPintarCust() {
+  const inp = document.getElementById('chatInputText');
+  if (inp && inp.value.trim().length > 0) {
+    kirimPesanCustomer();
+  } else {
+    tutupPanelChatBawahCust();
+    mulaiRekamVnCust();
+  }
 }
 
 /* ==================== PREFERENSI HAPUS & LAYOUT ==================== */
@@ -2048,12 +2647,12 @@ function bunyiNotifPesanMasukCust() {
 }
 
 function perbaruiBannerIzinNotifCust() {
-  const bar = document.getElementById('notifEnableBar');
-  if (!bar) return;
+  const btnDrop = document.getElementById('btnDropEnableNotif');
+  if (!btnDrop) return;
   if ('Notification' in window && Notification.permission === 'default') {
-    bar.classList.remove('hidden');
+    btnDrop.classList.remove('hidden');
   } else {
-    bar.classList.add('hidden');
+    btnDrop.classList.add('hidden');
   }
 }
 
@@ -2141,8 +2740,8 @@ function pasangPwaManifestCust() {
         short_name: "NEXT LEVEL",
         start_url: window.location.origin + window.location.pathname,
         display: "standalone",
-        background_color: "#0b0c10",
-        theme_color: "#075e54",
+        background_color: "#ffffff",
+        theme_color: "#ffffff",
         icons: [
           { src: icon192, sizes: "192x192", type: "image/png" },
           { src: icon512, sizes: "512x512", type: "image/png" }
@@ -2204,6 +2803,8 @@ function kirimNotifNtfy(topic, title, bodyText, clickUrl, priority = "high") {
 }
 
 function switchScreen(id) {
+  tutupHomeMenuCust();
+  tutupPanelChatBawahCust();
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const el = document.getElementById(id);
   if (el) el.classList.add('active');
@@ -2266,9 +2867,10 @@ function renderProfileElements() {
   if (document.getElementById('openingNameLbl')) document.getElementById('openingNameLbl').innerText = customerProfile.name || 'Pelanggan NEXT LEVEL';
   if (document.getElementById('openingNrpLbl')) document.getElementById('openingNrpLbl').innerText = customerProfile.nrp || '-';
 
-  if (document.getElementById('inboxHeaderAvatar')) document.getElementById('inboxHeaderAvatar').innerHTML = avatarHtml;
-  if (document.getElementById('inboxHeaderName')) document.getElementById('inboxHeaderName').innerText = customerProfile.name || 'NEXT LEVEL';
-  if (document.getElementById('inboxHeaderNrp')) document.getElementById('inboxHeaderNrp').innerText = customerProfile.nrp || '-';
+  const dropMeta = document.getElementById('dropProfileMeta');
+  if (dropMeta) {
+    dropMeta.innerText = `${customerProfile.name || 'Pelanggan'} • ID: ${customerProfile.nrp || '-'}`;
+  }
 
   const nameInp = document.getElementById('cust-name-input');
   if (nameInp && customerProfile.name && !nameInp.value) nameInp.value = customerProfile.name;
@@ -2483,16 +3085,24 @@ function renderCustomerInboxList() {
     btnRestore.classList.toggle('hidden', hiddenCount === 0);
   }
 
+  const searchInp = document.getElementById('custInboxSearchInput');
+  const query = searchInp ? searchInp.value.trim().toLowerCase() : '';
+
   const list = Object.values(myOrdersMap)
     .filter(o => !custHiddenOrders[o.id])
+    .filter(o => {
+      if (!query) return true;
+      const hay = `${o.service || ''} ${o.driverName || ''} ${o.lastMessage || ''} ${o.pickupArea || ''}`.toLowerCase();
+      return hay.includes(query);
+    })
     .sort((a, b) => (b.lastTimestamp || b.createdAt || 0) - (a.lastTimestamp || a.createdAt || 0));
 
   if (list.length === 0) {
     container.innerHTML = `
-      <div style="text-align:center; padding:48px 20px; color:#64748b;">
+      <div style="text-align:center; padding:54px 24px; color:#667781;">
         <div style="font-size:40px; margin-bottom:10px;">🛵💬</div>
-        <div style="font-size:14px; font-weight:800; color:#1e293b; margin-bottom:6px;">Belum Ada Riwayat Pesanan</div>
-        <div style="font-size:12px; line-height:1.45; margin-bottom:16px;">Tekan tombol <b>+ Pesan Baru</b> di kanan bawah untuk langsung memesan dan terhubung dengan driver aktif NEXT LEVEL.</div>
+        <div style="font-size:15px; font-weight:800; color:#111b21; margin-bottom:6px;">${query ? 'Pesanan Tidak Ditemukan' : 'Belum Ada Riwayat Pesanan'}</div>
+        <div style="font-size:12.5px; line-height:1.45;">${query ? 'Coba kata kunci lain di kolom pencarian.' : 'Ketuk tombol <b>+ Pesan Baru</b> di kanan bawah untuk langsung memesan dan terhubung dengan driver aktif NEXT LEVEL.'}</div>
       </div>
     `;
     return;
@@ -2510,11 +3120,11 @@ function renderCustomerInboxList() {
     let statusPill = '';
     const titleLabel = escapeHtml(ord.service || 'Pesanan NEXT LEVEL');
     if (isWait) {
-      statusPill = `<span class="pill-wait">⏳ Menunggu Driver Aktif...</span>`;
+      statusPill = `<span class="pill-wait">⏳ Menunggu Driver...</span>`;
     } else if (isActive) {
-      statusPill = `<span class="pill-handled">🛵 Sedang di-handle: ${drvName}</span>`;
+      statusPill = `<span class="pill-handled">🛵 ${drvName}</span>`;
     } else if (isDone) {
-      statusPill = `<span class="pill-done">✅ Selesai • Di-handle: ${drvName}</span>`;
+      statusPill = `<span class="pill-done">✅ Selesai • ${drvName}</span>`;
     } else if (isCancel) {
       statusPill = `<span class="pill-cancel">❌ Dibatalkan</span>`;
     }
@@ -2528,14 +3138,14 @@ function renderCustomerInboxList() {
       : '';
 
     return `
-      <div class="inbox-row ${unread > 0 ? 'has-unread' : (isActive || isWait ? 'is-active-order' : '')}" onclick="bukaRuangChatCust('${ord.id}')">
-        <div class="wa-driver-avatar" style="width:46px; height:46px;">
+      <div class="inbox-row" onclick="bukaRuangChatCust('${ord.id}')">
+        <div class="wa-driver-avatar" style="width:48px; height:48px;">
           <img src="${DEFAULT_DRIVER_AVATAR}" alt="NL">
         </div>
         <div class="inbox-row-main">
           <div class="inbox-row-top">
             <div class="inbox-row-title">${titleLabel}</div>
-            <div class="inbox-row-time" style="color:${unread > 0 ? '#00a884' : '#667781'}; font-weight:${unread > 0 ? '900' : '600'};">${escapeHtml(ord.time || '')}</div>
+            <div class="inbox-row-time" style="color:${unread > 0 ? '#1daa61' : '#667781'}; font-weight:${unread > 0 ? '800' : '500'};">${escapeHtml(ord.time || '')}</div>
           </div>
           <div class="inbox-row-msg ${unread > 0 ? 'unread-bold' : ''}">${lastCheckPrefix}${escapeHtml(ord.lastMessage || '')}</div>
           <div class="inbox-row-bottom">
@@ -2608,12 +3218,8 @@ function onInputManualAreaCust() {
 }
 
 function deteksiAreaSayaCust() {
-  if (!navigator.geolocation) {
-    alert("⚠️ Browser HP tidak mendukung deteksi GPS. Silakan pilih atau ketik kecamatan secara manual.");
-    return;
-  }
   showToast("🎯 Mendeteksi kecamatan lokasi Anda...");
-  navigator.geolocation.getCurrentPosition(
+  ambilGpsDenganCadanganCust(
     async (pos) => {
       try {
         const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&accept-language=id`);
@@ -2633,8 +3239,7 @@ function deteksiAreaSayaCust() {
         alert("⚠️ Gagal mendeteksi nama kecamatan otomatis. Silakan pilih atau ketik manual.");
       }
     },
-    () => { alert("❌ Izin lokasi belum diaktifkan. Silakan pilih/ketik kecamatan secara manual."); },
-    { enableHighAccuracy: false, timeout: 9000, maximumAge: 60000 }
+    () => { alert("❌ Izin lokasi belum aktif. Silakan pilih/ketik kecamatan secara manual."); }
   );
 }
 
@@ -2823,7 +3428,9 @@ async function eksekusiKirimOrderKeDriver() {
       await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
         sender: "customer",
         senderName: getCustomerDisplayLabel(),
-        text: "📍 Titik lokasi saya (otomatis terhubung ke kalkulator jarak driver)",
+        text: preOrderLocation.label
+          ? `📍 Titik lokasi saya (${preOrderLocation.label})`
+          : "📍 Titik lokasi saya (otomatis terhubung ke kalkulator jarak driver)",
         mediaType: "location",
         lat: String(preOrderLocation.lat),
         lng: String(preOrderLocation.lng),
@@ -2924,9 +3531,9 @@ function updateChatRoomHeaderCust() {
   } else if (st === 'aktif') {
     nameEl.innerText = drvName ? `${drvName}${drvMotor ? ' (' + drvMotor + ')' : ''}` : "Driver NEXT LEVEL";
     if (isDriverTypingNow) {
-      statusEl.innerHTML = `<span style="color:#fde047; font-weight:800;">sedang mengetik...</span>`;
+      statusEl.innerHTML = `<span style="color:#1daa61; font-weight:700;">sedang mengetik...</span>`;
     } else if (isDriverOnlineNow) {
-      statusEl.innerText = "🟢 Online • Sedang menangani pesanan Anda";
+      statusEl.innerHTML = `<span style="color:#1daa61; font-weight:600;">online</span> • Sedang menangani pesanan`;
     } else {
       statusEl.innerText = "Sedang menangani pesanan Anda" + areaTxt;
     }
@@ -2958,6 +3565,7 @@ function bukaRuangChatCust(orderId) {
 
   switchScreen('screen-chat-room');
   updateChatRoomHeaderCust();
+  updateTombolPintarCust();
   setCustomerPresence(true);
   document.getElementById('chatMessagesBox').innerHTML = `<div class="bubble-sys">⏳ Memuat pesan...</div>`;
 
@@ -3106,7 +3714,8 @@ function renderChatMessagesCust() {
 
 function onCustTyping(el) {
   el.style.height = 'auto';
-  el.style.height = Math.min(el.scrollHeight, 96) + 'px';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+  updateTombolPintarCust();
   if (!activeOrderId) return;
   db.ref(`${ORDERS_NODE}/${activeOrderId}/typing/customer`).set(true);
   if (custTypingTimer) clearTimeout(custTypingTimer);
@@ -3177,18 +3786,13 @@ function kirimPesanCustomer() {
   pushPesanCustomer({ text: txt, preview: txt });
   inp.value = '';
   inp.style.height = 'auto';
-}
-
-function toggleAttachMenuCust() {
-  const menu = document.getElementById('custAttachMenu');
-  if (menu) menu.classList.toggle('open');
+  updateTombolPintarCust();
 }
 
 async function kirimMediaCustomer(e) {
   const file = e.target.files ? e.target.files[0] : null;
   if (!file) return;
-  const menu = document.getElementById('custAttachMenu');
-  if (menu) menu.classList.remove('open');
+  tutupPanelChatBawahCust();
 
   try {
     if (file.type.startsWith('image/')) {
@@ -3224,29 +3828,6 @@ async function kirimMediaCustomer(e) {
     alert("❌ Gagal memproses file media.");
   }
   e.target.value = '';
-}
-
-function kirimLokasiCustomer() {
-  const menu = document.getElementById('custAttachMenu');
-  if (menu) menu.classList.remove('open');
-  if (!navigator.geolocation) {
-    alert("⚠️ Perangkat tidak mendukung fitur GPS Shareloc.");
-    return;
-  }
-  showToast("📍 Mengambil titik lokasi GPS...");
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      pushPesanCustomer({
-        text: "📍 Titik lokasi saya saat ini",
-        mediaType: 'location',
-        lat: pos.coords.latitude.toFixed(6),
-        lng: pos.coords.longitude.toFixed(6),
-        preview: '📍 Shareloc GPS'
-      });
-    },
-    () => { alert("❌ Gagal membaca GPS. Pastikan izin lokasi browser aktif & dibuka dari link Vercel (HTTPS)."); },
-    { enableHighAccuracy: true, timeout: 10000 }
-  );
 }
 
 async function mulaiRekamVnCust() {
@@ -3756,6 +4337,7 @@ window.onload = function() {
   perbaruiBarInstallCust();
   perbaruiBannerIzinNotifCust();
   sesuaikanTinggiLayarCust();
+  updateTombolPintarCust();
   if (customerProfile.nrp) {
     mulaiDengarkanProfilDanOrderCustomer();
     bukaHalamanBerandaInbox();

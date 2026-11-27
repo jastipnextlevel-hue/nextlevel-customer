@@ -1300,11 +1300,17 @@
           </div>
         </div>
 
-        <!-- 3. TAMBAH JASA LAIN (FITUR LAMA DIPERTAHANKAN 100%) -->
-        <div class="order-card-white" id="secTambahJasaWrap">
-          <div class="sec-title-white">
-            <span>💼 Tambah Jasa Lain (1 Pesanan)</span>
-            <button type="button" onclick="bukaModalCustTambahJasa()" style="background:#7c3aed; color:#fff; border:none; border-radius:8px; padding:5px 10px; font-size:10.5px; font-weight:800; cursor:pointer;">+ Tambah Jasa Lain</button>
+        <!-- 3. KARTU TAMBAH JASA (LANGSUNG TAMPIL 4 TOMBOL FULL-FEATURED) -->
+        <div class="order-card-white" id="secTambahJasaWrap" style="border-color:#c4b5fd; background:#fdfcff;">
+          <div class="sec-title-white" style="margin-bottom:8px;">
+            <span style="color:#5b21b6;">💼 TAMBAH JASA (1 PESANAN)</span>
+            <span style="font-size:10px; color:#6d28d9; font-weight:800;">Ketuk jasa tambahan</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-bottom:8px;">
+            <button type="button" onclick="tambahBlokJasaEkstraCust('jastip')" style="padding:10px 8px; border-radius:11px; border:1.5px solid #fdba74; background:#fff7ed; color:#9a3412; font-weight:900; font-size:11.5px; cursor:pointer;">🛍️ Jastip</button>
+            <button type="button" onclick="tambahBlokJasaEkstraCust('ambil')" style="padding:10px 8px; border-radius:11px; border:1.5px solid #93c5fd; background:#eff6ff; color:#1e40af; font-weight:900; font-size:11.5px; cursor:pointer;">📦 Ambil Pesanan</button>
+            <button type="button" onclick="tambahBlokJasaEkstraCust('ojek')" style="padding:10px 8px; border-radius:11px; border:1.5px solid #86efac; background:#f0fdf4; color:#166534; font-weight:900; font-size:11.5px; cursor:pointer;">🏍️ Ojek Panggilan</button>
+            <button type="button" onclick="tambahBlokJasaEkstraCust('custom')" style="padding:10px 8px; border-radius:11px; border:1.5px solid #d8b4fe; background:#faf5ff; color:#6d28d9; font-weight:900; font-size:11.5px; cursor:pointer;">⭐ Pesanan Custom</button>
           </div>
           <div id="custExtraJasaList"></div>
         </div>
@@ -1378,12 +1384,9 @@
 
     <!-- PENCARIAN 3 KATA KUNCI PINTAR BERTINGKAT -->
     <div class="kw3-search-box">
-      <div style="font-size:11px; font-weight:900; color:#0f172a; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-        <span>🔎 Cari Driver di Daerah Mana?</span>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button type="button" class="kw3-detect-btn" onclick="deteksiKecamatanUntukCariDriver()">🎯 Deteksi Kecamatan Saya</button>
-          <button type="button" onclick="resetFilter3KataKunci()" style="background:none; border:none; color:#0284c7; font-size:10.5px; font-weight:800; cursor:pointer;">Reset</button>
-        </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+        <span style="font-size:15.5px; font-weight:900; color:#0f172a; letter-spacing:-0.2px;">🔍 Mau Cari Driver di Daerah Mana?</span>
+        <button type="button" onclick="resetFilter3KataKunci()" style="background:#eff6ff; border:1.5px solid #93c5fd; color:#1d4ed8; border-radius:8px; padding:4px 10px; font-size:11px; font-weight:800; cursor:pointer;">Reset</button>
       </div>
       <div class="kw3-grid">
         <input type="text" id="kwDesaInput" class="kw3-input" placeholder="Desa / Kel." oninput="renderDaftarDanPetaDriverOnline()">
@@ -1579,6 +1582,87 @@
     <div class="form-scroll-body" id="custReviewsListContainer"></div>
   </section>
 </div>
+
+<!-- ================= REVISI #3: MODAL FORM SINGKAT LANGSUNG CHAT DRIVER ================= -->
+<div class="custom-modal" id="modalDirectChatForm" style="z-index:540;">
+  <div class="modal-box" style="border:2.5px solid #0284c7;">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" style="color:#0369a1;" id="directChatModalTitle">💬 Langsung Chat Driver</div>
+        <div style="font-size:10.5px; color:#475569; font-weight:700;" id="directChatDriverSub">Driver: -</div>
+      </div>
+      <button type="button" class="modal-close" onclick="tutupModalLangsungChatDriver()">✕</button>
+    </div>
+
+    <div style="font-size:11.5px; font-weight:900; color:#0f172a; margin-bottom:4px;">1. Lokasi Pengiriman / Lokasi Customer *</div>
+    <div class="saved-loc-chip-row" style="margin-top:4px; margin-bottom:7px;">
+      <button type="button" class="saved-loc-chip" id="dcQuickLoc_rumah1" onclick="pakaiSavedLocKeDirectChat('rumah1')">🏠 Rumah 1</button>
+      <button type="button" class="saved-loc-chip" id="dcQuickLoc_kantor" onclick="pakaiSavedLocKeDirectChat('kantor')">🏢 Kantor</button>
+      <button type="button" class="saved-loc-chip" id="dcQuickLoc_rumah2" onclick="pakaiSavedLocKeDirectChat('rumah2')">🏡 Rumah 2</button>
+    </div>
+
+    <div class="cust-loc-box" style="margin-top:0; margin-bottom:9px;">
+      <div class="loc-btn-row" style="margin-top:0;">
+        <button type="button" class="btn-loc-gps-cust" onclick="ambilGpsUntukDirectChat()">📍 GPS Lokasi Saat Ini</button>
+        <button type="button" class="btn-loc-map-cust" onclick="bukaMapPickerCust('direct_chat_loc')">🗺️ Pilih di Peta</button>
+      </div>
+      <div class="field-white">
+        <label>Tempel Link Google Maps Lokasi Customer *</label>
+        <div class="link-paste-row">
+          <input type="url" id="dcLinkInput" placeholder="Tempel link Google Maps di sini..." oninput="onPasteLinkDirectChat(this.value)">
+          <button type="button" class="btn-paste-clip" onclick="tempelLinkKeInputCust('dcLinkInput', onPasteLinkDirectChat)">📋 Tempel</button>
+        </div>
+      </div>
+      <div class="loc-pill-cust" id="dcLocPill">
+        <span id="dcLocStatusTxt">Belum ada lokasi customer</span>
+        <a id="dcLocCheckLink" href="#" target="_blank" class="hidden" style="background:#0284c7; color:#fff; padding:3px 7px; border-radius:6px; font-size:10px; font-weight:800; text-decoration:none; white-space:nowrap;">📍 Cek Peta</a>
+      </div>
+      <div class="field-white" style="margin-top:6px;">
+        <label>Patokan Manual (Opsional / Sangat Membantu)</label>
+        <input type="text" id="dcPatokanInput" placeholder="Contoh: Pagar hitam dekat masjid / sebelah warung">
+      </div>
+    </div>
+
+    <div style="font-size:11.5px; font-weight:900; color:#0f172a; margin-bottom:5px;">2. Pilih Jenis Jasa *</div>
+    <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-bottom:10px;">
+      <button type="button" class="pay-choice-btn active" id="dcSvc_jastip" onclick="pilihJasaDirectChat('jastip')">🛍️ Jastip</button>
+      <button type="button" class="pay-choice-btn" id="dcSvc_ambil" onclick="pilihJasaDirectChat('ambil')">📦 Ambil Pesanan</button>
+      <button type="button" class="pay-choice-btn" id="dcSvc_ojek" onclick="pilihJasaDirectChat('ojek')">🏍️ Ojek</button>
+      <button type="button" class="pay-choice-btn" id="dcSvc_custom" onclick="pilihJasaDirectChat('custom')">⭐ Orderan Khusus</button>
+    </div>
+
+    <div class="field-white" style="margin-top:0; margin-bottom:12px;">
+      <label>3. Pesan / Kata-kata Awal ke Driver (Opsional)</label>
+      <textarea id="dcInitialMsgInput" rows="2" placeholder="Contoh: Halo Kak, saya mau titip beli makanan / jemput di depan gang ya..."></textarea>
+    </div>
+
+    <button type="button" class="btn-primary-green" onclick="lanjutDariFormDirectChat()">
+      💬 LANJUT KE KONFIRMASI DRIVER ➔
+    </button>
+  </div>
+</div>
+
+<!-- ================= REVISI #4: POP-UP EDUKASI WAJIB LOKASI TERJAUH DULU ================= -->
+<div class="custom-modal" id="modalFurthestFirstNotice" style="z-index:620;">
+  <div class="modal-box" style="border:2.5px solid #ea580c;">
+    <div class="modal-head">
+      <div class="modal-title" style="color:#c2410c;">⚠️ Informasi Penting Sebelum Lanjut</div>
+      <button type="button" class="modal-close" onclick="tutupModalFurthestFirst()">✕</button>
+    </div>
+    <div style="background:#fff7ed; border:1.5px solid #fdba74; border-radius:12px; padding:12px; font-size:12.5px; color:#1e293b; line-height:1.55; margin-bottom:14px;">
+      <p style="margin-bottom:8px;">
+        Customer yang terhormat, mohon pastikan nanti driver meng-handle pesanan Anda mulai dari <b>lokasi yang terjauh dulu</b>, jangan yang terdekat.
+      </p>
+      <p style="color:#9a3412; font-weight:800;">
+        Tujuannya agar rute driver searah pulang ke lokasi Anda (tidak bolak-balik), sehingga ongkos kirim jadi lebih murah, bukan mahal.
+      </p>
+    </div>
+    <button type="button" class="btn-primary-green" style="padding:12px; font-size:13px;" onclick="konfirmasiModalFurthestFirst()">
+      ✅ Oke, Saya Paham
+    </button>
+  </div>
+</div>
+
 <!-- ================= 1. POP-UP PEMBERITAHUAN SEBELUM CARI DRIVER (TAHAP 2) ================= -->
 <div class="custom-modal" id="modalPreSearchNotice">
   <div class="modal-box" style="border:2.5px solid #16a34a;">
@@ -3857,9 +3941,7 @@ function renderDaftarDanPetaDriverOnline() {
           Ketik <b>Kecamatan</b>, <b>Desa/Kelurahan</b>, atau <b>Nama Jalan</b> di kotak pencarian atas (contoh: <b>Batujajar</b> atau <b>Padalarang</b>) supaya sistem hanya menampilkan driver Online di area tersebut.
         </p>
         <div style="display:flex; flex-direction:column; gap:7px; margin-top:12px;">
-          <button type="button" class="btn-primary-green" style="padding:10px; font-size:12px;" onclick="deteksiKecamatanUntukCariDriver()">
-            🎯 Deteksi Kecamatan Saya Otomatis
-          </button>
+
           <button type="button" class="btn-secondary-outline" style="padding:9px; font-size:11.5px;" onclick="tampilkanSemuaDriverTerdekatFallback()">
             🌐 Tampilkan Semua Driver Online Sekarang (${onlineList.length})
           </button>
@@ -3965,6 +4047,7 @@ function renderDaftarDanPetaDriverOnline() {
           ${statusTxt}
           ${locInfo}
           <button type="button" onclick="${actionFn}('${escapeHtml(d.nrp)}')" style="margin-top:6px; width:100%; background:${pinColor}; color:#fff; border:none; border-radius:7px; padding:6px 8px; font-weight:800; font-size:11px; cursor:pointer;">${btnLbl}</button>
+          <button type="button" onclick="bukaModalLangsungChatDriver('${escapeHtml(d.nrp)}')" style="margin-top:5px; width:100%; background:${d.isFree ? '#0284c7' : '#7c3aed'}; color:#fff; border:none; border-radius:7px; padding:6px 8px; font-weight:800; font-size:11px; cursor:pointer;">${d.isFree ? '💬 Langsung Chat Driver' : '💬 Langsung Chat (Antre)'}</button>
         </div>
       `;
       L.marker([d.pinCoord.lat, d.pinCoord.lng], { icon }).bindPopup(popupHtml).addTo(driverMarkerLayerGroup);
@@ -4036,6 +4119,9 @@ function renderDaftarDanPetaDriverOnline() {
 
         <button type="button" class="btn-primary-green" style="margin-top:9px; padding:10px; font-size:12px; background:${d.isFree ? 'linear-gradient(180deg, #22c55e 0%, #16a34a 100%)' : 'linear-gradient(180deg, #f97316 0%, #ea580c 100%)'};" onclick="${actionFn}('${escapeHtml(d.nrp)}')">
           ${btnText}
+        </button>
+        <button type="button" class="btn-primary-green" style="margin-top:6px; padding:9.5px; font-size:11.8px; background:${d.isFree ? 'linear-gradient(180deg, #0284c7 0%, #0369a1 100%)' : 'linear-gradient(180deg, #7c3aed 0%, #6d28d9 100%)'}; box-shadow:0 3px 10px rgba(2,132,199,0.28);" onclick="bukaModalLangsungChatDriver('${escapeHtml(d.nrp)}')">
+          ${d.isFree ? '💬 Langsung Chat Driver' : '💬 Langsung Chat Driver untuk Mengantri'}
         </button>
         ${urgencyHint}
       </div>
@@ -5651,6 +5737,537 @@ function bootCustApp() {
     switchScreen('screen-opening');
   }
 }
+
+
+/* ==================== REVISI V7 CUSTOMER: LANGSUNG CHAT, POP-UP TERJAUH DULU & JASA TAMBAHAN FULL-FEATURED ==================== */
+let directChatTargetDriverNrp = null;
+let directChatSelectedService = 'jastip';
+let directChatLocState = { link: '', lat: null, lng: null, label: 'Lokasi Customer' };
+let pendingAfterFurthestCallback = null;
+let custExtraSeq = 0;
+
+function bukaModalFurthestFirst(onOkCallback) {
+  pendingAfterFurthestCallback = onOkCallback;
+  document.getElementById('modalFurthestFirstNotice')?.classList.add('open');
+  dorongStateHistoryCust('modal-furthest');
+}
+
+function tutupModalFurthestFirst() {
+  document.getElementById('modalFurthestFirstNotice')?.classList.remove('open');
+  pendingAfterFurthestCallback = null;
+}
+
+function konfirmasiModalFurthestFirst() {
+  const cb = pendingAfterFurthestCallback;
+  tutupModalFurthestFirst();
+  if (typeof cb === 'function') cb();
+}
+
+// REVISI #4 pada alur form biasa (Jastip, Ambil Pesanan, Orderan Khusus -> muncul Pop-up Lokasi Terjauh Dulu; Ojek -> tidak)
+window._origSiapkanPesanan = siapkanPesananDanTampilkanPemberitahuan;
+siapkanPesananDanTampilkanPemberitahuan = function() {
+  const prepared = susunOrderPayloadCust();
+  if (!prepared) return;
+  if (['jastip', 'ambil', 'custom'].includes(activeServiceKey)) {
+    bukaModalFurthestFirst(() => window._origSiapkanPesanan());
+  } else {
+    window._origSiapkanPesanan();
+  }
+};
+
+// REVISI #2 & #3: Langsung Chat Driver
+function bukaModalLangsungChatDriver(driverNrp) {
+  const drv = onlineDriversMap && onlineDriversMap[driverNrp];
+  if (!drv || !isDriverAktifBukanHantu(drv)) {
+    alert("⚠️ Driver tersebut baru saja Offline. Silakan pilih driver lain.");
+    renderDaftarDanPetaDriverOnline();
+    return;
+  }
+  directChatTargetDriverNrp = String(driverNrp);
+  directChatSelectedService = 'jastip';
+  directChatLocState = { link: '', lat: null, lng: null, label: 'Lokasi Customer' };
+  const isFree = (drv.availabilityStatus !== 'busy');
+  const nextQ = parseInt(drv.activeQueueCount || 0, 10) + 1;
+
+  document.getElementById('directChatModalTitle').innerText = isFree ? '💬 Langsung Chat Driver' : `💬 Langsung Chat untuk Mengantri (#${nextQ})`;
+  document.getElementById('directChatDriverSub').innerText = `Driver: ${drv.driverName || driverNrp} (NRP ${driverNrp}) • ${isFree ? '🟢 Free' : '🔴 Sedang Handle'}`;
+  document.getElementById('dcLinkInput').value = '';
+  document.getElementById('dcPatokanInput').value = '';
+  document.getElementById('dcInitialMsgInput').value = '';
+  pilihJasaDirectChat('jastip');
+  renderDirectChatLocPill();
+
+  // Highlight saved locations chips
+  const locs = customerProfile.savedLocations || {};
+  ['rumah1', 'kantor', 'rumah2'].forEach(k => {
+    const b = document.getElementById('dcQuickLoc_' + k);
+    if (b) b.classList.toggle('unset', !(locs[k] && (locs[k].mapsLink || locs[k].patokan)));
+  });
+
+  document.getElementById('modalDirectChatForm').classList.add('open');
+  dorongStateHistoryCust('modal-direct-chat');
+}
+
+function tutupModalLangsungChatDriver() {
+  document.getElementById('modalDirectChatForm')?.classList.remove('open');
+}
+
+function pilihJasaDirectChat(svcKey) {
+  directChatSelectedService = svcKey;
+  ['jastip', 'ambil', 'ojek', 'custom'].forEach(k => {
+    document.getElementById('dcSvc_' + k)?.classList.toggle('active', k === svcKey);
+  });
+}
+
+function renderDirectChatLocPill() {
+  const pill = document.getElementById('dcLocPill');
+  const txt = document.getElementById('dcLocStatusTxt');
+  const chk = document.getElementById('dcLocCheckLink');
+  if (!pill || !txt) return;
+  const hasCoord = !!(directChatLocState.lat && directChatLocState.lng);
+  const hasLink = isLinkGoogleMapsValid(directChatLocState.link);
+  if (hasCoord) {
+    pill.classList.add('locked');
+    txt.innerText = `✅ [${directChatLocState.label}] ${Number(directChatLocState.lat).toFixed(5)}, ${Number(directChatLocState.lng).toFixed(5)}`;
+    if (chk) { chk.href = directChatLocState.link || buatLinkGoogleMapsTitik(directChatLocState.lat, directChatLocState.lng); chk.classList.remove('hidden'); }
+  } else if (hasLink) {
+    pill.classList.add('locked');
+    txt.innerText = `✅ [${directChatLocState.label}] Link Google Maps valid tersimpan`;
+    if (chk) { chk.href = directChatLocState.link; chk.classList.remove('hidden'); }
+  } else {
+    pill.classList.remove('locked');
+    txt.innerText = 'Belum ada lokasi customer';
+    if (chk) chk.classList.add('hidden');
+  }
+}
+
+function pakaiSavedLocKeDirectChat(locKey) {
+  const item = customerProfile.savedLocations && customerProfile.savedLocations[locKey];
+  if (!item || (!item.mapsLink && !item.patokan)) {
+    if (confirm('Alamat tersimpan ini belum diisi. Mau atur sekarang?')) bukaModalProfilCustomer(true);
+    return;
+  }
+  const labelMap = { rumah1: 'Rumah 1', kantor: 'Kantor', rumah2: 'Rumah 2' };
+  const coords = (item.lat && item.lng) ? { lat: parseFloat(item.lat), lng: parseFloat(item.lng) } : ekstrakKoordinatDariLink(item.mapsLink);
+  directChatLocState = {
+    link: item.mapsLink || '',
+    lat: coords ? coords.lat : null,
+    lng: coords ? coords.lng : null,
+    label: labelMap[locKey] || 'Alamat Tersimpan'
+  };
+  document.getElementById('dcLinkInput').value = directChatLocState.link;
+  if (item.patokan) document.getElementById('dcPatokanInput').value = item.patokan;
+  renderDirectChatLocPill();
+  if (!coords && directChatLocState.link && isShortGoogleMapsLink(directChatLocState.link)) {
+    uraiShortLinkGoogleMapsCust(directChatLocState.link).then(res => {
+      if (res && directChatLocState.link === item.mapsLink) {
+        directChatLocState.lat = res.lat; directChatLocState.lng = res.lng;
+        renderDirectChatLocPill();
+      }
+    });
+  }
+  showToast(`✅ Lokasi ${directChatLocState.label} dipilih!`);
+}
+
+function ambilGpsUntukDirectChat() {
+  showToast('📍 Mengambil GPS lokasi saat ini...');
+  ambilGpsDenganCadanganCust(
+    (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const lnk = buatLinkGoogleMapsTitik(lat, lng);
+      directChatLocState = { link: lnk, lat, lng, label: 'GPS Lokasi Saat Ini' };
+      document.getElementById('dcLinkInput').value = lnk;
+      renderDirectChatLocPill();
+      showToast('✅ Lokasi GPS terisi!');
+    },
+    () => showToast('⚠️ GPS gagal — silakan pilih di Peta atau tempel link Maps')
+  );
+}
+
+async function onPasteLinkDirectChat(rawVal) {
+  const clean = ekstrakLinkPertamaDariTeks(rawVal);
+  const coords = ekstrakKoordinatDariLink(rawVal);
+  directChatLocState = {
+    link: clean,
+    lat: coords ? coords.lat : null,
+    lng: coords ? coords.lng : null,
+    label: 'Link Google Maps'
+  };
+  renderDirectChatLocPill();
+  if (!coords && isShortGoogleMapsLink(clean)) {
+    document.getElementById('dcLocStatusTxt').innerText = '⏳ Membaca koordinat lokasi Indonesia...';
+    const res = await uraiShortLinkGoogleMapsCust(clean);
+    if (res && directChatLocState.link === clean) {
+      directChatLocState.lat = res.lat; directChatLocState.lng = res.lng;
+      renderDirectChatLocPill();
+      showToast('✅ Koordinat link berhasil dibaca!');
+    } else if (directChatLocState.link === clean) {
+      renderDirectChatLocPill();
+      showToast('⚠️ Koordinat link pendek belum terbaca otomatis — pastikan link benar atau pilih di peta');
+    }
+  }
+}
+
+function lanjutDariFormDirectChat() {
+  const rawLink = (document.getElementById('dcLinkInput')?.value || directChatLocState.link || '').trim();
+  const cleanLink = ekstrakLinkPertamaDariTeks(rawLink);
+  const patokan = (document.getElementById('dcPatokanInput')?.value || '').trim();
+  const initMsg = (document.getElementById('dcInitialMsgInput')?.value || '').trim();
+
+  if (!isLinkGoogleMapsValid(cleanLink)) {
+    alert('⚠️ Lokasi Pengiriman / Lokasi Customer wajib diisi!\n\nPilih Rumah 1/Kantor/Rumah 2, gunakan GPS, Pilih di Peta, atau tempel link Google Maps.');
+    document.getElementById('dcLinkInput')?.focus();
+    return;
+  }
+
+  const svcMeta = {
+    jastip: { title: '🛍️ Jastip / Belanja', icon: '🛍️' },
+    ambil:  { title: '📦 Ambil Pesanan (Lunas)', icon: '📦' },
+    ojek:   { title: '🏍️ Ojek Panggilan', icon: '🏍️' },
+    custom: { title: '⭐ Orderan Custom / Khusus', icon: '⭐' }
+  }[directChatSelectedService] || { title: '🛍️ Jastip / Belanja', icon: '🛍️' };
+
+  const coords = (directChatLocState.lat && directChatLocState.lng)
+    ? { lat: directChatLocState.lat, lng: directChatLocState.lng }
+    : ekstrakKoordinatDariLink(cleanLink);
+
+  const preparedDirect = {
+    serviceTitle: svcMeta.title,
+    serviceIcon: svcMeta.icon,
+    preview: initMsg || `💬 Langsung Chat (${svcMeta.title})`,
+    photoData: '',
+    isDirectChat: true,
+    initialText: initMsg,
+    orderPayload: {
+      serviceKey: directChatSelectedService,
+      directChatMode: true,
+      pickupSource: 'direct_chat',
+      pickupLabel: directChatLocState.label || 'Lokasi Customer',
+      pickupMapsLink: cleanLink,
+      pickupLat: coords ? coords.lat : null,
+      pickupLng: coords ? coords.lng : null,
+      pickupPatokan: patokan || 'Sesuai titik Google Maps',
+      destLocations: [],
+      customDesc: initMsg,
+      extraServices: [],
+      driverNote: initMsg,
+      paymentMethod: 'TUNAI (COD)'
+    }
+  };
+
+  const targetDrvNrp = directChatTargetDriverNrp;
+  tutupModalLangsungChatDriver();
+
+  const proceedSend = () => {
+    pendingPreparedOrder = preparedDirect;
+    switchingDriverForOrderId = null;
+    browseDriverFirstMode = false;
+    kirimDirectChatKeDriver(targetDrvNrp, preparedDirect);
+  };
+
+  // REVISI #4: Pop-up Wajib "Lokasi Terjauh Dulu" hanya untuk Jastip, Ambil Pesanan, dan Orderan Khusus (TIDAK untuk Ojek)
+  if (['jastip', 'ambil', 'custom'].includes(directChatSelectedService)) {
+    bukaModalFurthestFirst(proceedSend);
+  } else {
+    proceedSend();
+  }
+}
+
+async function kirimDirectChatKeDriver(driverNrp, prep) {
+  await pilihAtauAntreDriver(driverNrp);
+  // Jika ada pesan awal manual & link lokasi customer, otomatis kirimkan ke ruang chat agar langsung terbaca driver
+  if (radarOrderId && prep && prep.orderPayload) {
+    const jam = getJam(), nowTs = Date.now();
+    const lines = [];
+    if (prep.initialText) lines.push(prep.initialText);
+    lines.push(`📍 Lokasi Saya (${prep.orderPayload.pickupLabel}):\n${prep.orderPayload.pickupMapsLink}`);
+    if (prep.orderPayload.pickupPatokan && prep.orderPayload.pickupPatokan !== 'Sesuai titik Google Maps') {
+      lines.push(`Patokan: ${prep.orderPayload.pickupPatokan}`);
+    }
+    db.ref(`${MESSAGES_NODE}/${radarOrderId}`).push({
+      sender: 'customer',
+      senderName: getCustomerDisplayLabel(),
+      text: lines.join('\n'),
+      time: jam,
+      timestamp: nowTs + 15,
+      delivered: true,
+      read: false
+    }).catch(() => {});
+  }
+}
+
+// ==============================================================================
+// REVISI TAMBAHAN: JASA TAMBAHAN FULL-FEATURED DI APLIKASI CUSTOMER (MAPS, LINK, AUTO-FEE A-D/NEW1/NEW2)
+// ==============================================================================
+function tambahProdukExtraJastipCust(eid) {
+  const box = document.getElementById('custExProds_' + eid);
+  if (!box) return;
+  const row = document.createElement('div');
+  row.className = 'prod-row-white exCustProdRow';
+  row.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:10px; font-weight:800; color:#475569;">NAMA PRODUK TAMBAHAN</span>
+      <button type="button" onclick="this.closest('.exCustProdRow').remove(); hitungUlangEstimasiRuteCust();" style="background:none; border:none; color:#94a3b8; font-size:11px; font-weight:800; cursor:pointer;">✕</button>
+    </div>
+    <input type="text" class="exCjProdNama" placeholder="Contoh: Es Teh Manis / Roti" style="width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:7px 9px; font-size:12.5px; margin-top:4px; outline:none;">
+    <div style="display:flex; gap:6px; margin-top:6px; align-items:flex-end;">
+      <div style="flex:0.55;">
+        <div style="font-size:9.5px; font-weight:800; color:#64748b;">JUMLAH</div>
+        <input type="text" inputmode="numeric" class="exCjProdJml" value="1" oninput="hitungUlangEstimasiRuteCust()" style="width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:6px 8px; font-size:12.5px; outline:none;">
+      </div>
+      <div style="flex:1.1;">
+        <div style="font-size:9.5px; font-weight:800; color:#64748b;">HARGA SATUAN (RP)</div>
+        <input type="text" inputmode="numeric" class="exCjProdHarga" placeholder="Misal: 10000" oninput="hitungUlangEstimasiRuteCust()" style="width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:6px 8px; font-size:12.5px; outline:none;">
+      </div>
+      <div style="flex:0.8; background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:5px 4px; text-align:center;">
+        <div style="font-size:8.5px; font-weight:800; color:#15803d;">EST. FEE</div>
+        <div class="exCjProdFeeLbl" style="font-size:10.5px; font-weight:900; color:#065f46;">-</div>
+      </div>
+    </div>
+  `;
+  box.appendChild(row);
+}
+
+async function onPasteLinkExtraCust(eid, rawVal) {
+  const card = document.getElementById('custExtra_' + eid);
+  if (!card) return;
+  const clean = ekstrakLinkPertamaDariTeks(rawVal);
+  const coords = ekstrakKoordinatDariLink(rawVal);
+  card.dataset.link = clean;
+  if (coords) { card.dataset.lat = String(coords.lat); card.dataset.lng = String(coords.lng); card.dataset.src = 'LINK MAPS'; }
+  else { delete card.dataset.lat; delete card.dataset.lng; card.dataset.src = isLinkGoogleMapsValid(clean) ? 'LINK MAPS' : ''; }
+  renderPillExtraCust(eid);
+  hitungUlangEstimasiRuteCust();
+
+  if (!coords && isShortGoogleMapsLink(clean)) {
+    const txt = document.getElementById('txtExLoc_' + eid);
+    if (txt) txt.innerText = '⏳ Membaca koordinat link pendek...';
+    const res = await uraiShortLinkGoogleMapsCust(clean);
+    if (res && card.dataset.link === clean) {
+      card.dataset.lat = String(res.lat); card.dataset.lng = String(res.lng); card.dataset.src = 'LINK MAPS';
+      renderPillExtraCust(eid);
+      hitungUlangEstimasiRuteCust();
+    } else if (card.dataset.link === clean) {
+      renderPillExtraCust(eid);
+    }
+  }
+}
+
+function renderPillExtraCust(eid) {
+  const card = document.getElementById('custExtra_' + eid);
+  const pill = document.getElementById('pillExLoc_' + eid);
+  const txt = document.getElementById('txtExLoc_' + eid);
+  const del = document.getElementById('delExLoc_' + eid);
+  if (!card || !pill || !txt || !del) return;
+  if (card.dataset.lat && card.dataset.lng) {
+    pill.classList.add('locked');
+    txt.innerText = `✅ [${card.dataset.src || 'PIN PETA'}] ${Number(card.dataset.lat).toFixed(5)}, ${Number(card.dataset.lng).toFixed(5)}`;
+    del.classList.remove('hidden');
+  } else if (isLinkGoogleMapsValid(card.dataset.link)) {
+    pill.classList.add('locked');
+    txt.innerText = '✅ Link Google Maps valid tersimpan';
+    del.classList.remove('hidden');
+  } else {
+    pill.classList.remove('locked');
+    txt.innerText = 'Belum ditandai di peta / link';
+    del.classList.add('hidden');
+  }
+}
+
+function hapusLocExtraCust(eid) {
+  const card = document.getElementById('custExtra_' + eid);
+  if (card) { delete card.dataset.lat; delete card.dataset.lng; delete card.dataset.src; delete card.dataset.link; }
+  const inp = document.getElementById('inpExLink_' + eid);
+  if (inp) inp.value = '';
+  renderPillExtraCust(eid);
+  hitungUlangEstimasiRuteCust();
+}
+
+tambahBlokJasaEkstraCust = function(jenis) {
+  tutupModalCustTambahJasa();
+  custExtraSeq++;
+  const eid = String(custExtraSeq);
+  const meta = {
+    jastip: { title: '🛍️ Jastip Tambahan', color: '#c2410c', bg: '#fff7ed', border: '#fdba74', phNama: 'Nama Warung / Toko (Contoh: Indomaret)', phPat: 'Patokan manual toko...' },
+    ambil:  { title: '📦 Ambil Pesanan Tambahan (Fee Rp 2.000)', color: '#1d4ed8', bg: '#eff6ff', border: '#93c5fd', phNama: 'Nama Tempat & Barang (Contoh: Laundry B)', phPat: 'Patokan manual lokasi ambil...' },
+    ojek:   { title: '🏍️ Ojek Panggilan Tambahan', color: '#15803d', bg: '#f0fdf4', border: '#86efac', phNama: 'Tujuan Ojek Tambahan (Contoh: Stasiun)', phPat: 'Patokan manual tujuan...' },
+    custom: { title: '⭐ Pesanan Custom Tambahan', color: '#6d28d9', bg: '#faf5ff', border: '#d8b4fe', phNama: 'Deskripsi Tugas Khusus (Contoh: Antre obat)', phPat: 'Patokan manual lokasi tugas...' }
+  }[jenis] || { title: '🛍️ Jastip Tambahan', color: '#c2410c', bg: '#fff7ed', border: '#fdba74', phNama: 'Nama Lokasi', phPat: 'Patokan...' };
+
+  const box = document.getElementById('custExtraJasaList');
+  const div = document.createElement('div');
+  div.className = 'extra-jasa-card';
+  div.id = 'custExtra_' + eid;
+  div.dataset.jenisKey = jenis;
+  div.dataset.jenis = meta.title;
+  div.style.background = meta.bg;
+  div.style.borderColor = meta.border;
+
+  div.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <b style="font-size:11.5px; color:${meta.color};">${meta.title}</b>
+      <button type="button" onclick="this.closest('.extra-jasa-card').remove(); hitungUlangEstimasiRuteCust();" style="background:none; border:none; color:#dc2626; font-size:11px; font-weight:800; cursor:pointer;">✕ Hapus</button>
+    </div>
+    <div class="field-white" style="margin-top:0;">
+      <label>${jenis === 'custom' ? 'Deskripsi Tugas / Request *' : 'Nama Lokasi / Keterangan *'}</label>
+      <input type="text" class="cjExtraDesc" placeholder="${meta.phNama}">
+    </div>
+    <div class="loc-btn-row">
+      <button type="button" class="btn-loc-map-cust" style="padding:8px 6px; font-size:10.5px;" onclick="bukaMapPickerCust('extra_${eid}')">🗺️ Pilih Lokasi di Peta (Geser Pin)</button>
+    </div>
+    <div class="field-white">
+      <label>Tempel Link Google Maps</label>
+      <div class="link-paste-row">
+        <input type="url" id="inpExLink_${eid}" class="cjExtraLink" placeholder="Otomatis dari peta, atau tempel link Maps..." oninput="onPasteLinkExtraCust('${eid}', this.value)">
+        <button type="button" class="btn-paste-clip" onclick="tempelLinkKeInputCust('inpExLink_${eid}', (v)=>onPasteLinkExtraCust('${eid}', v))">📋 Tempel</button>
+      </div>
+    </div>
+    <div class="loc-pill-cust" id="pillExLoc_${eid}">
+      <span id="txtExLoc_${eid}">Belum ditandai di peta / link</span>
+      <button type="button" id="delExLoc_${eid}" class="hidden" onclick="hapusLocExtraCust('${eid}')" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:2px 7px; font-size:10px; font-weight:800; cursor:pointer;">Hapus</button>
+    </div>
+    <div class="field-white">
+      <label>Patokan Manual</label>
+      <input type="text" class="cjExtraPatokan" placeholder="${meta.phPat}">
+    </div>
+    ${jenis === 'jastip' ? `<div id="custExProds_${eid}"></div><button type="button" onclick="tambahProdukExtraJastipCust('${eid}')" style="margin-top:7px; background:#ffffff; color:#c2410c; border:1px solid #fdba74; border-radius:8px; padding:6px 10px; font-size:11px; font-weight:800; cursor:pointer; width:100%;">+ Tambah Produk di Jasa Tambahan Ini</button>` : ''}
+  `;
+  box.appendChild(div);
+  if (jenis === 'jastip') tambahProdukExtraJastipCust(eid);
+  hitungUlangEstimasiRuteCust();
+  showToast(`✅ ${meta.title} ditambahkan!`);
+};
+
+// Extend map picker handler for direct_chat_loc & extra_{eid}
+window._origTerapkanHasilLokasiCust = terapkanHasilLokasiCust;
+terapkanHasilLokasiCust = function(lat, lng, src, label) {
+  const target = custMapTargetSlot || 'tujuan';
+  if (target === 'direct_chat_loc') {
+    const autoLink = buatLinkGoogleMapsTitik(lat, lng);
+    directChatLocState = { link: autoLink, lat: Number(Number(lat).toFixed(6)), lng: Number(Number(lng).toFixed(6)), label: label || 'Pin Peta' };
+    const inp = document.getElementById('dcLinkInput');
+    if (inp) inp.value = autoLink;
+    renderDirectChatLocPill();
+    tutupMapPickerCust();
+    showToast('✅ Titik peta lokasi customer disimpan!');
+    return;
+  }
+  if (target.startsWith('extra_')) {
+    const eid = target.replace('extra_', '');
+    const card = document.getElementById('custExtra_' + eid);
+    const autoLink = buatLinkGoogleMapsTitik(lat, lng);
+    if (card) {
+      card.dataset.lat = String(Number(lat).toFixed(6));
+      card.dataset.lng = String(Number(lng).toFixed(6));
+      card.dataset.src = 'PIN PETA';
+      card.dataset.link = autoLink;
+    }
+    const inp = document.getElementById('inpExLink_' + eid);
+    if (inp) inp.value = autoLink;
+    renderPillExtraCust(eid);
+    tutupMapPickerCust();
+    hitungUlangEstimasiRuteCust();
+    showToast('✅ Titik peta jasa tambahan disimpan!');
+    return;
+  }
+  window._origTerapkanHasilLokasiCust(lat, lng, src, label);
+};
+
+// Calculate auto fees & totals for Extra Services too
+function hitungTotalExtraJasaCust() {
+  let extraBarang = 0, extraFee = 0, extraStops = [];
+  document.querySelectorAll('#custExtraJasaList .extra-jasa-card').forEach(card => {
+    const jKey = card.dataset.jenisKey || '';
+    const lat = parseFloat(card.dataset.lat), lng = parseFloat(card.dataset.lng);
+    if (!isNaN(lat) && !isNaN(lng)) extraStops.push({ lat, lng });
+
+    if (jKey === 'ambil') {
+      extraFee += 2000;
+    } else if (jKey === 'jastip') {
+      const prods = [];
+      card.querySelectorAll('.exCustProdRow').forEach(row => {
+        const q = parseInt(String(row.querySelector('.exCjProdJml')?.value || '0').replace(/\D/g, ''), 10) || 0;
+        const h = parseInt(String(row.querySelector('.exCjProdHarga')?.value || '0').replace(/\D/g, ''), 10) || 0;
+        const feeLbl = row.querySelector('.exCjProdFeeLbl');
+        if (q > 0 && h > 0) { extraBarang += (q * h); prods.push({ q, h, feeLbl }); }
+        else if (feeLbl) feeLbl.innerText = '-';
+      });
+      const grups = {};
+      prods.forEach(p => {
+        const g = getGrupHargaCust(p.h);
+        if (!grups[g]) grups[g] = { totalHarga: 0, totalQty: 0, list: [] };
+        grups[g].totalHarga += p.h * p.q; grups[g].totalQty += p.q; grups[g].list.push(p);
+      });
+      Object.keys(grups).forEach(g => {
+        const gd = grups[g];
+        if (g === 'NEW2') {
+          gd.list.forEach(it => {
+            const f = getFeeTierNew2Cust(it.h, it.q);
+            extraFee += f;
+            if (it.feeLbl) it.feeLbl.innerText = 'Rp ' + f.toLocaleString('id-ID');
+          });
+        } else {
+          const fg = hitungFeeGrupCust(g, gd.totalHarga, gd.totalQty);
+          extraFee += fg;
+          let rem = fg;
+          gd.list.forEach((it, idx) => {
+            const part = (idx === gd.list.length - 1) ? Math.max(0, rem) : Math.round((fg * it.q) / gd.totalQty);
+            rem -= part;
+            if (it.feeLbl) it.feeLbl.innerText = 'Rp ' + part.toLocaleString('id-ID');
+          });
+        }
+      });
+    }
+  });
+  return { extraBarang, extraFee, extraStops };
+}
+
+// Wrap hitungUlangEstimasiRuteCust to include Extra Services fees & goods
+window._origHitungUlangEstCust = hitungUlangEstimasiRuteCust;
+hitungUlangEstimasiRuteCust = async function() {
+  const ex = hitungTotalExtraJasaCust();
+  await window._origHitungUlangEstCust();
+  const estDet = document.getElementById('custRouteEstDetail');
+  if (estDet && (ex.extraBarang > 0 || ex.extraFee > 0)) {
+    const extraInfo = document.createElement('div');
+    extraInfo.style.cssText = 'margin-top:5px; padding:6px 8px; background:#f5f3ff; border:1px solid #c4b5fd; border-radius:8px; font-size:10.5px; color:#5b21b6; font-weight:800;';
+    extraInfo.innerHTML = `💼 Jasa Tambahan: Barang Rp ${ex.extraBarang.toLocaleString('id-ID')} • Fee Otomatis Rp ${ex.extraFee.toLocaleString('id-ID')}`;
+    estDet.appendChild(extraInfo);
+  }
+};
+
+// Wrap susunOrderPayloadCust to include full Extra Services details (link, patokan, products)
+window._origSusunOrderPayloadCust = susunOrderPayloadCust;
+susunOrderPayloadCust = function() {
+  const res = window._origSusunOrderPayloadCust();
+  if (!res || !res.orderPayload) return res;
+  const fullExtras = [];
+  document.querySelectorAll('#custExtraJasaList .extra-jasa-card').forEach(card => {
+    const desc = (card.querySelector('.cjExtraDesc')?.value || '').trim();
+    const link = ekstrakLinkPertamaDariTeks(card.querySelector('.cjExtraLink')?.value || card.dataset.link || '');
+    const pat = (card.querySelector('.cjExtraPatokan')?.value || '').trim();
+    const prods = [];
+    card.querySelectorAll('.exCustProdRow').forEach(r => {
+      const pn = (r.querySelector('.exCjProdNama')?.value || '').trim();
+      const pq = parseInt(String(r.querySelector('.exCjProdJml')?.value || '1').replace(/\D/g, ''), 10) || 1;
+      const ph = parseInt(String(r.querySelector('.exCjProdHarga')?.value || '0').replace(/\D/g, ''), 10) || 0;
+      if (pn) prods.push({ name: pn, qty: pq, price: ph });
+    });
+    if (desc || link || prods.length > 0) {
+      const prodTxt = prods.length > 0 ? ' [' + prods.map(p => `${p.name} ${p.qty}x @Rp${p.price}`).join(', ') + ']' : '';
+      fullExtras.push({
+        jenis: card.dataset.jenis || 'Tambahan',
+        desc: `${desc || 'Lokasi tambahan'}${pat ? ' (Patokan: ' + pat + ')' : ''}${link ? ' ' + link : ''}${prodTxt}`,
+        mapsLink: link,
+        patokan: pat,
+        products: prods
+      });
+    }
+  });
+  res.orderPayload.extraServices = fullExtras;
+  return res;
+};
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
 else bootCustApp();

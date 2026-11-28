@@ -12,7 +12,7 @@
 
   <link id="cust-favicon" rel="icon" type="image/jpeg" href="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg">
   <link id="cust-apple-icon" rel="apple-touch-icon" href="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg">
-  <link id="cust-manifest" rel="manifest" href="">
+  <link id="cust-manifest" rel="manifest" href="/manifest.json">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -827,7 +827,277 @@
     }
     .btn-lihat-ulasan-drv:active { background: #fef08a; }
 
-  </style>
+  
+/* ==================== REVISI V8 CUSTOMER STYLES ==================== */
+.nl-signal-bar-cust {
+  width: 100%;
+  padding: calc(4px + env(safe-area-inset-top, 0px)) 10px 4px 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-shrink: 0;
+  z-index: 130;
+}
+.nl-signal-bar-cust.sig-good { background: #ecfdf5; color: #065f46; border-bottom: 1px solid #a7f3d0; }
+.nl-signal-bar-cust.sig-mid  { background: #fef3c7; color: #92400e; border-bottom: 1.5px solid #f59e0b; }
+.nl-signal-bar-cust.sig-bad  { background: #fee2e2; color: #991b1b; border-bottom: 1.5px solid #ef4444; }
+
+.btn-refresh-blue-cust {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+}
+.btn-refresh-blue-cust:active { background: #1d4ed8; transform: scale(0.96); }
+
+.btn-register-addr-blue {
+  width: 100%;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  cursor: pointer;
+  margin-top: 8px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  text-align: center;
+}
+.btn-register-addr-blue:active { transform: scale(0.98); }
+
+.lamp-big-ico {
+  font-size: 30px;
+  line-height: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 5px rgba(245, 158, 11, 0.45));
+}
+
+/* 4 Custom Animated Service Icons */
+.hub-ico-jastip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  align-items: center;
+  justify-items: center;
+  font-size: 18px;
+  line-height: 1;
+}
+.hub-ico-jastip-grid span { animation: nl-bob 2.2s infinite ease-in-out; }
+.hub-ico-jastip-grid span:nth-child(2) { animation-delay: 0.35s; }
+.hub-ico-jastip-grid span:nth-child(3) { animation-delay: 0.7s; }
+.hub-ico-jastip-grid span:nth-child(4) { animation-delay: 1.05s; }
+@keyframes nl-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+
+@keyframes nl-dash-move { to { stroke-dashoffset: -24; } }
+.route-dash-anim { stroke-dasharray: 5 4; animation: nl-dash-move 1.4s linear infinite; }
+
+@keyframes nl-star-glow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.custom-star-anim { animation: nl-star-glow 1.9s infinite ease-in-out; display:inline-block; }
+
+/* Lampu Indikator Besar (Hijau, Merah, Hitam) */
+.ind-legend-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.ind-row-big {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #1e293b;
+}
+.lamp-dot-lg {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 1px;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+}
+.lamp-dot-lg.green { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.22); }
+.lamp-dot-lg.red   { background: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,0.22); }
+.lamp-dot-lg.black { background: #111827; box-shadow: 0 0 0 3px rgba(17,24,39,0.22); }
+
+/* Halaman Baru Hasil Pencarian Driver */
+.results-top-search-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 8px;
+  align-items: center;
+  background: #ffffff;
+  padding: 10px 12px;
+  border-bottom: 1.5px solid #e2e8f0;
+  flex-shrink: 0;
+}
+@media (max-width: 390px) {
+  .results-top-search-grid { grid-template-columns: 1fr; }
+}
+.fav-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #f8fafc;
+  border: 1.5px solid #2563eb;
+  border-radius: 10px;
+  padding: 4px 5px 4px 9px;
+}
+.fav-search-pill input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.fav-search-btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.results-map-wide {
+  width: 100%;
+  height: 295px;
+  position: relative;
+  border-bottom: 2px solid #cbd5e1;
+  flex-shrink: 0;
+}
+#driverResultsMapCanvas {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.results-scroll-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Kartu Driver Ringkas & Expandable */
+.drv-compact-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 11px 12px;
+  margin-bottom: 9px;
+  box-shadow: 0 2px 6px rgba(15,23,42,0.05);
+}
+.drv-compact-card.st-green { border-left: 5px solid #16a34a; }
+.drv-compact-card.st-red   { border-left: 5px solid #dc2626; }
+.drv-compact-card.st-black { border-left: 5px solid #111827; background: #f8fafc; }
+
+.drv-compact-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.drv-compact-photo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #cbd5e1;
+  flex-shrink: 0;
+  background: #f1f5f9;
+}
+.btn-expand-drv-info {
+  width: 100%;
+  margin-top: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1.5px solid #93c5fd;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+.btn-expand-drv-info:active { background: #dbeafe; }
+
+.drv-expanded-panel {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1.5px dashed #cbd5e1;
+}
+.btn-wa-direct-chat {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #25d366 0%, #16a34a 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 11px;
+  padding: 10.5px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+}
+.btn-wa-direct-chat:active { transform: scale(0.98); }
+
+.dc-saved-btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+.dc-saved-btn-row {
+  width: 100%;
+  text-align: left;
+  background: #eff6ff;
+  border: 1.5px solid #93c5fd;
+  color: #1e3a8a;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.dc-saved-btn-row.filled { background: #ecfdf5; border-color: #34d399; color: #065f46; }
+.dc-saved-btn-row:active { transform: scale(0.99); }
+
+</style>
 </head>
 <body>
 
@@ -841,7 +1111,11 @@
 <div id="toastCust" class="toast-cust">Berhasil!</div>
 
 <div class="app-wrapper" id="appWrapperCust">
-  <div id="connBarCust" class="conn-bar">⚠️ Koneksi terputus — Menyambung ulang...</div>
+  <div id="nlSignalBarCust" class="nl-signal-bar-cust sig-good">
+    <span id="nlSignalTextCust">🟢 Sinyal Bagus</span>
+    <span id="nlSignalHintCust" style="font-size:10px; font-weight:700;">Terhubung ke server</span>
+  </div>
+  <div id="connBarCust" class="conn-bar hidden" style="display:none !important;"></div>
   <div id="localProtoWarnCust" class="local-proto-warn hidden">
     <span>⚠️ Dibuka dari file lokal HP (<code>content://</code>). Buka lewat link <b>HTTPS Vercel</b> agar GPS &amp; estimasi short link Maps berjalan otomatis.</span>
     <button type="button" onclick="this.parentElement.classList.add('hidden')" style="background:none; border:none; color:#92400e; font-weight:900; cursor:pointer; font-size:14px;">✕</button>
@@ -849,6 +1123,9 @@
 
   <!-- ================= 1. HALAMAN PEMBUKA ================= -->
   <section id="screen-opening" class="screen active">
+    <div style="display:flex; justify-content:flex-end; padding:6px 12px 0 12px;">
+      <button type="button" class="btn-refresh-blue-cust" onclick="refreshAplikasiCust()">Refresh</button>
+    </div>
     <div class="opening-hero-spacer"></div>
 
     <div class="info-card">
@@ -893,21 +1170,21 @@
         <input type="text" id="cust-name-input" class="opening-input-box" placeholder="Nama Panggilan Kakak (Opsional, contoh: Siska / Bu Siti)">
       </div>
 
-      <button type="button" class="btn-primary-green" style="padding:12px; font-size:12.5px;" onclick="bukaCekKetersediaanDriverDulu()">
-        <span>🔍 1. CEK KETERSEDIAAN DRIVER ONLINE DULU ➔</span>
+      <button type="button" class="btn-primary-green" style="padding:12px 13px; font-size:12px; line-height:1.4; text-align:center;" onclick="bukaCekKetersediaanDriverDulu()">
+        <span>🔍 Lihat dulu ada berapa orang dan siapa saja driver yang siap saat ini untuk meng-handle pesanan Anda ➔</span>
       </button>
 
-      <button type="button" class="btn-primary-yellow-wa" onclick="mulaiPesanDariOpening()">
-        <span class="wa-btn-logo-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.59 20.15 12.05 20.15C10.56 20.15 9.11 19.74 7.85 18.98L7.55 18.8L4.43 19.62L5.26 16.55L5.06 16.24C4.24 14.93 3.81 13.44 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.11 7.39 7.9 7.62C7.69 7.86 7.1 8.42 7.1 9.55C7.1 10.68 7.93 11.77 8.05 11.92C8.17 12.08 9.66 14.38 11.9 15.34C13.79 16.15 14.17 15.99 14.58 15.95C14.99 15.91 15.89 15.42 16.07 14.89C16.26 14.36 16.26 13.91 16.2 13.82C16.15 13.73 16 13.67 15.76 13.55C15.53 13.43 14.41 12.88 14.2 12.8C13.99 12.72 13.84 12.68 13.68 12.92C13.53 13.16 13.09 13.68 12.96 13.84C12.83 14 12.7 14.02 12.46 13.9C12.23 13.78 11.48 13.53 10.59 12.73C9.89 12.11 9.42 11.35 9.28 11.11C9.15 10.87 9.27 10.74 9.39 10.62C9.5 10.5 9.64 10.31 9.77 10.15C9.9 9.99 9.94 9.87 10.03 9.71C10.12 9.55 10.08 9.41 10.01 9.29C9.95 9.17 9.45 7.94 9.23 7.44C9.03 6.96 8.82 7.03 8.67 7.03C8.54 7.03 8.39 7.33 8.53 7.33Z"/></svg>
-        </span>
-        <span>🧾 2. SIAPKAN PESANAN &amp; CEK ESTIMASI TOTALAN ➔</span>
+      <button type="button" class="btn-primary-yellow-wa" style="padding:12px 13px; font-size:12px; line-height:1.4; text-align:center;" onclick="mulaiPesanDariOpening()">
+        <span>🧾 Siapkan dulu pesanan, cek dulu ongkos, cek dulu fee, totalan yang harus dibayar, dan lain-lain sebelum dikirim ke driver ➔</span>
       </button>
 
       <div class="nudge-saved-card">
-        <div><b>💡 Tips Biar Pesan Cuma 1 Klik:</b> Simpan alamat <b>Rumah 1, Kantor, &amp; Rumah 2</b> sekali saja sekarang agar besok-besok tidak perlu mengetik alamat atau mencari link lagi!</div>
-        <button type="button" class="btn-secondary-outline" style="margin-top:6px; background:#ffffff; color:#1d4ed8; border-color:#60a5fa; padding:7px 10px; font-size:11px;" onclick="bukaModalProfilCustomer(true)">
-          🏠 Daftarkan / Edit Rumah 1, Kantor &amp; Rumah 2
+        <div style="display:flex; align-items:flex-start; gap:8px;">
+          <span class="lamp-big-ico">💡</span>
+          <div style="flex:1;"><b>Tips Biar Pesan Cuma 1 Klik:</b> Daftarkan alamat rumahmu saat ini atau alamat lain yang sering digunakan sekali saja sekarang agar besok-besok tidak perlu mengetik alamat lagi!</div>
+        </div>
+        <button type="button" class="btn-register-addr-blue" onclick="bukaModalProfilCustomer(true)">
+          🏠 Klik di sini untuk mendaftarkan rumahmu saat ini atau alamat lainnya yang sering digunakan untuk pengiriman atau penjemputan
         </button>
       </div>
 
@@ -934,7 +1211,7 @@
       </div>
       <div class="wa-header-actions">
         <button type="button" class="wa-header-icon-btn" onclick="bukaHalamanUlasanCustomer()" title="Penilaian & Masukan Saya">⭐</button>
-        <button type="button" class="wa-header-icon-btn" onclick="refreshAplikasiCust()" title="Refresh Aplikasi" aria-label="Refresh">🔄</button>
+        <button type="button" class="btn-refresh-blue-cust" onclick="refreshAplikasiCust()">Refresh</button>
         <button type="button" class="wa-header-icon-btn" onclick="toggleHomeMenuCust()" aria-label="Menu">⋮</button>
       </div>
     </header>
@@ -1008,7 +1285,7 @@
         <div style="font-size:15px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="formTopTitle">Mau Pesan Apa Hari Ini?</div>
         <div style="font-size:10.5px; color:#64748b; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="formTopSub">NEXT LEVEL • Pilih layanan cepat &amp; aman</div>
       </div>
-      <button type="button" class="wa-header-icon-btn" onclick="bukaModalProfilCustomer(true)" title="Edit Alamat Tersimpan">🏠</button>
+      <button type="button" class="btn-refresh-blue-cust" style="margin-right:4px;" onclick="refreshAplikasiCust()">Refresh</button><button type="button" class="wa-header-icon-btn" onclick="bukaModalProfilCustomer(true)" title="Edit Alamat Tersimpan">🏠</button>
     </header>
 
     <div class="form-scroll-body">
@@ -1029,10 +1306,7 @@
         <button type="button" class="gate-choice-card gate-green" onclick="bukaCekKetersediaanDriverDulu()">
           <div class="gate-choice-ico" style="background:#dcfce7;">🔍</div>
           <div style="flex:1; min-width:0;">
-            <div style="font-size:14.5px; font-weight:900; color:#065f46;">1. Cek Ketersediaan Driver Online Dulu</div>
-            <div style="font-size:11.5px; color:#334155; margin-top:3px; line-height:1.42;">
-              Cek dulu siapa saja driver yang sedang <b>Online &amp; Free</b> di daerah Kakak lewat peta &amp; ulasan. Kalau cocok, langsung siapkan pesanan untuk driver tersebut!
-            </div>
+            <div style="font-size:13.5px; font-weight:900; color:#065f46; line-height:1.35;">Lihat dulu ada berapa orang dan siapa saja driver yang siap saat ini untuk meng-handle pesanan Anda</div>
             <div style="margin-top:6px; font-size:11px; font-weight:900; color:#15803d;">Lihat Driver di Daerah Saya ➔</div>
           </div>
         </button>
@@ -1040,18 +1314,18 @@
         <button type="button" class="gate-choice-card gate-amber" onclick="masukKePilihLayananDariGerbang()">
           <div class="gate-choice-ico" style="background:#fef3c7;">🧾</div>
           <div style="flex:1; min-width:0;">
-            <div style="font-size:14.5px; font-weight:900; color:#92400e;">2. Siapkan Pesanan &amp; Cek Estimasi Totalan</div>
-            <div style="font-size:11.5px; color:#334155; margin-top:3px; line-height:1.42;">
-              Isi rincian pesanan dulu untuk lihat <b>perkiraan ongkir, fee, &amp; total bayar</b>. Kalau sudah cocok, tinggal lanjut pilih daerah &amp; driver Online.
-            </div>
+            <div style="font-size:13.5px; font-weight:900; color:#92400e; line-height:1.35;">Siapkan dulu pesanan, cek dulu ongkos, cek dulu fee, totalan yang harus dibayar, dan lain-lain sebelum dikirim ke driver</div>
             <div style="margin-top:6px; font-size:11px; font-weight:900; color:#b45309;">Pilih Jasa &amp; Cek Totalan ➔</div>
           </div>
         </button>
 
         <div class="nudge-saved-card">
-          <b>💡 Tips Biar Pesan Cuma 1 Klik:</b> Daftarkan alamat <b>Rumah 1, Kantor, atau Rumah 2</b> sekali saja di awal supaya besok-besok tidak perlu mengetik alamat lagi!
-          <button type="button" class="btn-secondary-outline" style="margin-top:7px; background:#ffffff; color:#1d4ed8; border-color:#60a5fa; padding:8px 10px; font-size:11px;" onclick="bukaModalProfilCustomer(true)">
-            🏠 Daftarkan / Edit Alamat Tersimpan
+          <div style="display:flex; align-items:flex-start; gap:8px;">
+            <span class="lamp-big-ico">💡</span>
+            <div style="flex:1;"><b>Tips Biar Pesan Cuma 1 Klik:</b> Daftarkan alamat rumahmu saat ini atau alamat lainnya sekali saja di awal supaya besok-besok tinggal klik!</div>
+          </div>
+          <button type="button" class="btn-register-addr-blue" onclick="bukaModalProfilCustomer(true)">
+            🏠 Klik di sini untuk mendaftarkan rumahmu saat ini atau alamat lainnya yang sering digunakan untuk pengiriman atau penjemputan
           </button>
         </div>
       </div>
@@ -1077,36 +1351,56 @@
           <button type="button" onclick="hapusDriverPilihanAwal()" style="background:rgba(255,255,255,0.2); color:#fff; border:1px solid #fff; border-radius:8px; padding:5px 9px; font-size:10.5px; font-weight:800; cursor:pointer;">Ganti</button>
         </div>
 
-        <button type="button" id="btnHubCekDriverDulu" class="btn-primary-green" style="padding:11px 12px; font-size:12px;" onclick="bukaCekKetersediaanDriverDulu()">
-          🔍 Cek Ketersediaan Driver Online Dulu (Lihat Peta &amp; Status Free) ➔
-        </button>
-
         <div class="nudge-saved-card" id="hubNudgeSavedCard">
-          <b>💡 Biar Tidak Repot Tulis Alamat Lagi:</b> Daftarkan <b>Rumah 1, Kantor, atau Rumah 2</b> sekali saja agar tiap mau pesan tinggal 1 klik!
-          <button type="button" class="btn-secondary-outline" style="margin-top:6px; background:#ffffff; color:#1d4ed8; border-color:#60a5fa; padding:7px 10px; font-size:11px;" onclick="bukaModalProfilCustomer(true)">
-            🏠 Atur Alamat Tersimpan (Rumah 1 / Kantor / Rumah 2)
+          <div style="display:flex; align-items:flex-start; gap:8px;">
+            <span class="lamp-big-ico">💡</span>
+            <div style="flex:1;"><b>Biar Tidak Repot Tulis Alamat Lagi:</b> Daftarkan alamat rumahmu saat ini atau alamat lainnya sekali saja agar tiap mau pesan tinggal 1 klik!</div>
+          </div>
+          <button type="button" class="btn-register-addr-blue" onclick="bukaModalProfilCustomer(true)">
+            🏠 Klik di sini untuk mendaftarkan rumahmu saat ini atau alamat lainnya yang sering digunakan untuk pengiriman atau penjemputan
           </button>
         </div>
 
         <button type="button" class="hub-service-card" onclick="masukKeFormLayanan('jastip')">
-          <div class="hub-ico-box" style="background:linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);">🍔</div>
+          <div class="hub-ico-box" style="background:linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%); padding:0;">
+            <div class="hub-ico-jastip-grid" aria-label="Bakso, Minuman, Supermarket, Pakaian">
+              <span title="Bakso dalam mangkok">🍜</span>
+              <span title="Minuman">🧋</span>
+              <span title="Supermarket">🏪</span>
+              <span title="Pakaian">👕</span>
+            </div>
+          </div>
           <div style="flex:1; min-width:0;">
             <div style="font-size:14.5px; font-weight:900; color:#0f172a;">Jastip / Belanja Apapun</div>
-            <div style="font-size:11.5px; color:#475569; margin-top:2px;">Makanan, boba, obat, pasar, Indomaret, pakaian, dll.</div>
+            <div style="font-size:11.5px; color:#475569; margin-top:2px;">Bakso, makanan, minuman, supermarket, pakaian, obat, pasar, dll.</div>
             <div class="hub-tags">
-              <span class="hub-tag">🍜 Kuliner</span>
+              <span class="hub-tag">🍜 Bakso &amp; Kuliner</span>
               <span class="hub-tag">🧋 Minuman</span>
-              <span class="hub-tag">🛒 Minimarket</span>
+              <span class="hub-tag">🏪 Supermarket</span>
+              <span class="hub-tag">👕 Pakaian</span>
             </div>
           </div>
           <span style="font-size:18px; color:#94a3b8; font-weight:900;">›</span>
         </button>
 
         <button type="button" class="hub-service-card" onclick="masukKeFormLayanan('ojek')">
-          <div class="hub-ico-box" style="background:linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);">🏍️</div>
+          <div class="hub-ico-box" style="background:linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); padding:4px;">
+            <svg viewBox="0 0 64 64" style="width:52px; height:52px;" aria-label="Ojek Motor Berboncengan">
+              <circle cx="17" cy="48" r="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/><circle cx="17" cy="48" r="3" fill="#e2e8f0"/>
+              <circle cx="48" cy="48" r="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/><circle cx="48" cy="48" r="3" fill="#e2e8f0"/>
+              <path d="M16 44 L29 36 L44 36 L49 45" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M40 24 L45 36" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+              <!-- Driver (depan - jaket merah helm putih) -->
+              <circle cx="38" cy="17" r="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+              <path d="M34 22 L42 22 L41 34 L33 34 Z" fill="#dc2626" rx="3"/>
+              <!-- Penumpang (boncengan belakang) -->
+              <circle cx="24" cy="18" r="5" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
+              <path d="M20 23 L29 23 L30 35 L21 35 Z" fill="#2563eb"/>
+            </svg>
+          </div>
           <div style="flex:1; min-width:0;">
             <div style="font-size:14.5px; font-weight:900; color:#0f172a;">Ojek Panggilan</div>
-            <div style="font-size:11.5px; color:#475569; margin-top:2px;">Antar jemput aman &amp; nyaman ke kantor, sekolah, stasiun.</div>
+            <div style="font-size:11.5px; color:#475569; margin-top:2px;">Boncengan aman &amp; nyaman ke kantor, sekolah, stasiun, dll.</div>
             <div class="hub-tags">
               <span class="hub-tag">⚡ Jemput Cepat</span>
               <span class="hub-tag">🗺️ Rute Otomatis</span>
@@ -1116,27 +1410,37 @@
         </button>
 
         <button type="button" class="hub-service-card" onclick="masukKeFormLayanan('ambil')">
-          <div class="hub-ico-box" style="background:linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);">📦</div>
+          <div class="hub-ico-box" style="background:linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); padding:3px; flex-direction:column; gap:2px;">
+            <svg viewBox="0 0 64 56" style="width:54px; height:48px;" aria-label="Rute Toko ke Rumah">
+              <text x="4" y="21" font-size="18">🏪</text>
+              <path d="M23 18 C34 18, 30 38, 41 38" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" class="route-dash-anim"/>
+              <circle cx="23" cy="18" r="3" fill="#ea580c"/>
+              <circle cx="41" cy="38" r="3" fill="#16a34a"/>
+              <text x="41" y="47" font-size="18">🏠</text>
+            </svg>
+          </div>
           <div style="flex:1; min-width:0;">
             <div style="font-size:14.5px; font-weight:900; color:#0f172a;">Ambil / Antar Pesanan (Lunas)</div>
-            <div style="font-size:11.5px; color:#475569; margin-top:2px;">Ambil paket, laundry, jualanmu ke pembeli, atau barang tertinggal.</div>
+            <div style="font-size:11.5px; color:#475569; margin-top:2px;">Ambil paket/pesanan dari toko/supermarket antar langsung ke rumah.</div>
             <div class="hub-tags">
-              <span class="hub-tag">👕 Laundry</span>
-              <span class="hub-tag">🎁 Paket / Jualan</span>
+              <span class="hub-tag">🏪 Toko ➔ 🏠 Rumah</span>
+              <span class="hub-tag">🎁 Paket / Laundry</span>
             </div>
           </div>
           <span style="font-size:18px; color:#94a3b8; font-weight:900;">›</span>
         </button>
 
         <button type="button" class="hub-service-card" onclick="masukKeFormLayanan('custom')">
-          <div class="hub-ico-box" style="background:linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);">⭐</div>
+          <div class="hub-ico-box" style="background:linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); flex-direction:column; gap:1px;">
+            <span class="custom-star-anim" style="font-size:24px; line-height:1;">⭐</span>
+            <span style="font-size:17px; line-height:1;" title="Privasi Aman">🔒</span>
+          </div>
           <div style="flex:1; min-width:0;">
             <div style="font-size:14.5px; font-weight:900; color:#0f172a;">Jasa Khusus / Orderan Custom</div>
-            <div style="font-size:11.5px; color:#475569; margin-top:2px;">Antre obat/RS, gedor kost, antar hewan, atau request bebas!</div>
+            <div style="font-size:11.5px; color:#475569; margin-top:2px;">Privasi aman terjaga! Antre RS, gedor kost, antar hewan, atau request bebas.</div>
             <div class="hub-tags">
-              <span class="hub-tag">🏥 Temenin RS</span>
-              <span class="hub-tag">🐾 Antar Hewan</span>
-              <span class="hub-tag">✨ Custom</span>
+              <span class="hub-tag">🔒 Privasi Terjaga</span>
+              <span class="hub-tag">⭐ Request Khusus</span>
             </div>
           </div>
           <span style="font-size:18px; color:#94a3b8; font-weight:900;">›</span>
@@ -1367,39 +1671,116 @@
       <button type="button" class="wa-back-btn" onclick="kembaliDariPilihDriver()">←</button>
       <img class="nl-brand-avatar-sm" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="NEXT LEVEL" style="width:32px; height:32px;">
       <div style="flex:1; min-width:0;">
-        <div style="font-size:15px; font-weight:900; color:#0f172a;" id="chooseDriverTopTitle">Pilih &amp; Fix Driver Online</div>
-        <div style="font-size:10.5px; color:#15803d; font-weight:700;" id="chooseDriverTopSub">Ketik daerah tujuan untuk cek driver Online</div>
+        <div style="font-size:15px; font-weight:900; color:#0f172a;" id="chooseDriverTopTitle">Pilih Daerah Driver</div>
+        <div style="font-size:10.5px; color:#15803d; font-weight:700;" id="chooseDriverTopSub">Isi daerah yang Kakak inginkan</div>
       </div>
-      <button type="button" class="wa-header-icon-btn" onclick="muatUlangPetaDriverOnline()" title="Segarkan Peta">🔄</button>
+      <button type="button" class="btn-refresh-blue-cust" onclick="muatUlangPetaDriverOnline()">Refresh</button>
     </header>
 
-    <!-- PETA INTERAKTIF LEAFLET DI BAGIAN ATAS -->
-    <div class="driver-map-stage">
-      <div id="driverRadarMapCanvas"></div>
-      <div class="map-legend-float">
-        <span>🟢 Free</span>
-        <span>🔴 Sedang Handle (Bisa Antre)</span>
+    <div class="results-scroll-body" style="padding:12px; gap:11px;">
+      <!-- KOTAK INPUT DAERAH WAJIB -->
+      <div class="kw3-search-box" style="border-radius:15px; border:1.5px solid #cbd5e1; padding:13px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+          <div style="font-size:12.5px; font-weight:900; color:#0f172a; line-height:1.45;">
+            🔍 Silakan Kakak isi kolom di bawah ini sesuai dengan keinginan Kakak mendapatkan driver daerah mana. Wajib diisi ya agar tidak mendapatkan driver di luar wilayah yang Kakak inginkan.
+          </div>
+          <button type="button" onclick="resetFilter3KataKunci()" style="background:#eff6ff; border:1.5px solid #93c5fd; color:#1d4ed8; border-radius:8px; padding:5px 10px; font-size:11px; font-weight:800; cursor:pointer; flex-shrink:0;">Reset</button>
+        </div>
+
+        <div class="kw3-grid">
+          <input type="text" id="kwDesaInput" class="kw3-input" placeholder="Desa / Kel." onkeydown="if(event.key==='Enter'){event.preventDefault(); bukaHalamanHasilDriver();}">
+          <input type="text" id="kwKecInput" class="kw3-input" placeholder="Kecamatan" onkeydown="if(event.key==='Enter'){event.preventDefault(); bukaHalamanHasilDriver();}">
+          <input type="text" id="kwJalanInput" class="kw3-input" placeholder="Nama Jalan" onkeydown="if(event.key==='Enter'){event.preventDefault(); bukaHalamanHasilDriver();}">
+        </div>
+
+        <button type="button" class="btn-primary-green" style="margin-top:10px; padding:12px; font-size:12.5px;" onclick="bukaHalamanHasilDriver()">
+          🔍 LIHAT DRIVER DI DAERAH INI ➔
+        </button>
+
+        <div style="font-size:10.5px; color:#64748b; margin-top:6px;" id="kw3MatchInfo">
+          Contoh isi Kecamatan: <b>Batujajar</b> atau <b>Padalarang</b>, lalu tekan tombol hijau di atas.
+        </div>
+      </div>
+
+      <!-- KETERANGAN LAMPU INDIKATOR BESAR DI BAWAH KOLOM (BUKAN DI DALAM PETA) -->
+      <div class="ind-legend-card">
+        <div style="font-size:12.5px; font-weight:900; color:#0f172a; margin-bottom:2px;">🚦 Arti Warna Lampu Indikator Driver:</div>
+        <div class="ind-row-big">
+          <span class="lamp-dot-lg green"></span>
+          <div><b>Lampu Hijau (Free):</b> Tandanya driver sedang <b>free</b> dan Kakak bisa langsung memilih driver tersebut.</div>
+        </div>
+        <div class="ind-row-big">
+          <span class="lamp-dot-lg red"></span>
+          <div><b>Lampu Merah (Sedang Handle):</b> Tandanya driver sedang <b>meng-handle pesanan</b>. Namun Kakak tetap bisa mengantre ke driver tersebut apabila Kakak cocok atau sudah berlangganan dengan driver tersebut.</div>
+        </div>
+        <div class="ind-row-big">
+          <span class="lamp-dot-lg black"></span>
+          <div><b>Lampu Hitam (Offline):</b> Tandanya driver sedang <b>offline</b> / istirahat.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HALAMAN BARU: HASIL PENCARIAN DRIVER (PETA LUAS + DAFTAR RINGKAS) ================= -->
+  <section id="screen-driver-results" class="screen">
+    <header class="form-top-bar">
+      <button type="button" class="wa-back-btn" onclick="kembaliKeInputDaerahDriver()">←</button>
+      <img class="nl-brand-avatar-sm" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="NEXT LEVEL" style="width:32px; height:32px;">
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:14.5px; font-weight:900; color:#0f172a;" id="driverResultsTopTitle">Daftar Driver di Wilayah Ini</div>
+        <div style="font-size:10.5px; color:#15803d; font-weight:700;" id="driverResultsTopSub">-</div>
+      </div>
+      <button type="button" class="btn-refresh-blue-cust" onclick="muatUlangPetaDriverOnline()">Refresh</button>
+    </header>
+
+    <!-- KETERANGAN + KOTAK CARI DRIVER LANGGANAN (NAMA / NRP) DI ATAS GOOGLE MAPS -->
+    <div class="results-top-search-grid">
+      <div style="font-size:10.8px; color:#334155; line-height:1.4; font-weight:600;">
+        Berikut ini adalah driver di daerah yang Kakak inginkan. Jika belum ada yang cocok, cek kolom di sebelah kanan untuk mencari <b>driver langganan / nyaman</b>:
+      </div>
+      <div>
+        <div style="font-size:9.5px; font-weight:900; color:#1d4ed8; margin-bottom:3px;">Cari Driver Langganan (Nama / NRP):</div>
+        <div class="fav-search-pill">
+          <input type="text" id="favDriverSearchInput" placeholder="Nama / NRP" onkeydown="if(event.key==='Enter'){event.preventDefault(); cariDriverLangganan();}">
+          <button type="button" class="fav-search-btn" onclick="cariDriverLangganan()" title="Cari Driver">🔍</button>
+        </div>
       </div>
     </div>
 
-    <!-- PENCARIAN 3 KATA KUNCI PINTAR BERTINGKAT -->
-    <div class="kw3-search-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
-        <span style="font-size:15.5px; font-weight:900; color:#0f172a; letter-spacing:-0.2px;">🔍 Mau Cari Driver di Daerah Mana?</span>
-        <button type="button" onclick="resetFilter3KataKunci()" style="background:#eff6ff; border:1.5px solid #93c5fd; color:#1d4ed8; border-radius:8px; padding:4px 10px; font-size:11px; font-weight:800; cursor:pointer;">Reset</button>
-      </div>
-      <div class="kw3-grid">
-        <input type="text" id="kwDesaInput" class="kw3-input" placeholder="Desa / Kel." oninput="renderDaftarDanPetaDriverOnline()">
-        <input type="text" id="kwKecInput" class="kw3-input" placeholder="Kecamatan" oninput="renderDaftarDanPetaDriverOnline()">
-        <input type="text" id="kwJalanInput" class="kw3-input" placeholder="Nama Jalan" oninput="renderDaftarDanPetaDriverOnline()">
-      </div>
-      <div style="font-size:10px; color:#64748b; margin-top:4px;" id="kw3MatchInfo">
-        Driver yang cocok 3 kata kunci tampil paling atas, diikuti kecocokan Kecamatan/Desa.
-      </div>
-    </div>
+    <!-- BODY BISA DI-SCROLL: PETA LEBAR + KETERANGAN BESAR + DERETAN DRIVER RINGKAS -->
+    <div class="results-scroll-body" id="driverResultsScrollBody">
+      <!-- HASIL KHUSUS JIKA MENCARI DRIVER LANGGANAN -->
+      <div id="favDriverNoticeBox" class="hidden" style="padding:10px 12px 0 12px;"></div>
 
-    <!-- DERETAN KARTU DRIVER DI BAGIAN BAWAH PETA -->
-    <div class="driver-cards-scroll" id="driverCardsContainer"></div>
+      <!-- PETA GOOGLE MAPS DIPERLEBAR (TANPA LEGEND MENGAMBANG DI DALAM PETA) -->
+      <div class="results-map-wide" id="resultsMapWrap">
+        <div id="driverResultsMapCanvas"></div>
+      </div>
+
+      <!-- KETERANGAN BESAR DI BAWAH PETA -->
+      <div style="padding:10px 12px 6px 12px;">
+        <div class="ind-legend-card" style="border-color:#93c5fd; background:#ffffff;">
+          <div style="font-size:12.5px; font-weight:900; color:#0f172a; line-height:1.45;">
+            📍 Di atas adalah titik-titik koordinat posisi driver sedang berada / terakhir berada. Dan di bawah ini adalah daftar driver yang sedang aktif (free), sedang meng-handle pesanan, dan juga sedang offline di wilayah tersebut:
+          </div>
+          <div class="ind-row-big">
+            <span class="lamp-dot-lg green"></span>
+            <div><b>Indikator Hijau:</b> Kakak bisa langsung memesan atau memilih driver tersebut.</div>
+          </div>
+          <div class="ind-row-big">
+            <span class="lamp-dot-lg red"></span>
+            <div><b>Indikator Merah:</b> Tandanya driver sedang meng-handle pesanan, namun Kakak tetap bisa memilihnya untuk mengantre setelah pesanan saat ini selesai.</div>
+          </div>
+          <div class="ind-row-big">
+            <span class="lamp-dot-lg black"></span>
+            <div><b>Indikator Hitam:</b> Tandanya driver sedang offline / istirahat.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DERETAN DRIVER RINGKAS (FOTO, NAMA, NRP, LAMPU, TOMBOL INFO LEBIH LUAS) -->
+      <div style="padding:6px 12px 28px 12px;" id="driverResultsCardsContainer"></div>
+    </div>
   </section>
 
   <!-- ================= 5. LAYAR KONFIRMASI DRIVER / ANTREAN (TAHAP 3) ================= -->
@@ -1411,7 +1792,7 @@
         <div style="font-size:15px; font-weight:900; color:#0f172a;" id="radarTopTitle">Menunggu Konfirmasi Driver</div>
         <div style="font-size:10.5px; color:#059669; font-weight:700;" id="radarTopAreaSub">Driver pilihan Anda</div>
       </div>
-      <button type="button" class="wa-header-icon-btn" onclick="refreshAplikasiCust()" title="Refresh">🔄</button>
+      <button type="button" class="btn-refresh-blue-cust" onclick="refreshAplikasiCust()">Refresh</button>
     </header>
 
     <div class="radar-body">
@@ -1485,7 +1866,7 @@
       </div>
       <div style="display:flex; align-items:center; gap:2px; flex-shrink:0;">
         <button type="button" id="btnCallDriverHeader" class="btn-call-cust hidden" onclick="mulaiPanggilanSuaraCust()" title="Telepon Suara Driver">📞</button>
-        <button type="button" id="btnClearRoomCust" class="btn-call-cust" onclick="bersihkanPesanRoomCust()" title="Bersihkan chat di layar saya saja">🗑️</button>
+        <button type="button" class="btn-refresh-blue-cust" style="padding:5px 8px; font-size:10px; margin-right:3px;" onclick="refreshAplikasiCust()">Refresh</button><button type="button" id="btnClearRoomCust" class="btn-call-cust" onclick="bersihkanPesanRoomCust()" title="Bersihkan chat di layar saya saja">🗑️</button>
       </div>
     </header>
 
@@ -1578,6 +1959,7 @@
         <div style="font-size:15px; font-weight:900; color:#0f172a;">⭐ Penilaian &amp; Masukan Saya</div>
         <div style="font-size:10.5px; color:#64748b; font-weight:600;">Riwayat ulasan &amp; saling balas (Customer ↔ Driver ↔ Admin)</div>
       </div>
+      <button type="button" class="btn-refresh-blue-cust" onclick="refreshAplikasiCust()">Refresh</button>
     </header>
     <div class="form-scroll-body" id="custReviewsListContainer"></div>
   </section>
@@ -1585,29 +1967,47 @@
 
 <!-- ================= REVISI #3: MODAL FORM SINGKAT LANGSUNG CHAT DRIVER ================= -->
 <div class="custom-modal" id="modalDirectChatForm" style="z-index:540;">
-  <div class="modal-box" style="border:2.5px solid #0284c7;">
+  <div class="modal-box" style="border:2.5px solid #16a34a;">
     <div class="modal-head">
       <div>
-        <div class="modal-title" style="color:#0369a1;" id="directChatModalTitle">💬 Langsung Chat Driver</div>
+        <div class="modal-title" style="color:#15803d; display:flex; align-items:center; gap:6px;" id="directChatModalTitle">Langsung Chat Driver</div>
         <div style="font-size:10.5px; color:#475569; font-weight:700;" id="directChatDriverSub">Driver: -</div>
       </div>
       <button type="button" class="modal-close" onclick="tutupModalLangsungChatDriver()">✕</button>
     </div>
 
-    <div style="font-size:11.5px; font-weight:900; color:#0f172a; margin-bottom:4px;">1. Lokasi Pengiriman / Lokasi Customer *</div>
-    <div class="saved-loc-chip-row" style="margin-top:4px; margin-bottom:7px;">
-      <button type="button" class="saved-loc-chip" id="dcQuickLoc_rumah1" onclick="pakaiSavedLocKeDirectChat('rumah1')">🏠 Rumah 1</button>
-      <button type="button" class="saved-loc-chip" id="dcQuickLoc_kantor" onclick="pakaiSavedLocKeDirectChat('kantor')">🏢 Kantor</button>
-      <button type="button" class="saved-loc-chip" id="dcQuickLoc_rumah2" onclick="pakaiSavedLocKeDirectChat('rumah2')">🏡 Rumah 2</button>
+    <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:10px; padding:9px 10px; font-size:11.5px; color:#14532d; font-weight:700; line-height:1.45; margin-bottom:10px;">
+      💬 Sebelum masuk ke room chat atau konfirmasi dengan driver, silakan isi dulu biar driver bisa mengetahui informasi singkatnya.
     </div>
 
-    <div class="cust-loc-box" style="margin-top:0; margin-bottom:9px;">
+    <div style="font-size:12px; font-weight:900; color:#0f172a; margin-bottom:3px;">1. Lokasi Jemput / Lokasi Pengiriman *</div>
+    <div style="font-size:11px; color:#334155; font-weight:700; margin-bottom:4px;">Kirim ke lokasi yang sudah Anda daftarkan:</div>
+    <div class="dc-saved-btn-stack">
+      <button type="button" class="dc-saved-btn-row" id="dcQuickLoc_rumah1" onclick="pakaiSavedLocKeDirectChat('rumah1')">
+        <span>🏠 Untuk mengirimkan ke Rumah 1, klik di sini</span>
+        <span style="font-size:10px; font-weight:900;" id="dcQuickBadge_rumah1">Pilih ➔</span>
+      </button>
+      <button type="button" class="dc-saved-btn-row" id="dcQuickLoc_rumah2" onclick="pakaiSavedLocKeDirectChat('rumah2')">
+        <span>🏡 Untuk mengirimkan ke Rumah 2, klik di sini</span>
+        <span style="font-size:10px; font-weight:900;" id="dcQuickBadge_rumah2">Pilih ➔</span>
+      </button>
+      <button type="button" class="dc-saved-btn-row" id="dcQuickLoc_kantor" onclick="pakaiSavedLocKeDirectChat('kantor')">
+        <span>🏢 Untuk mengirimkan ke Kantor, klik di sini</span>
+        <span style="font-size:10px; font-weight:900;" id="dcQuickBadge_kantor">Pilih ➔</span>
+      </button>
+    </div>
+
+    <div style="font-size:11px; color:#334155; font-weight:700; line-height:1.4; margin-bottom:6px;">
+      Atau Kakak mau mengirim ke lokasi yang berbeda? Silakan tempelkan link-nya di bawah, pilih lokasi saat ini, atau cari di Google Maps (geser pin):
+    </div>
+
+    <div class="cust-loc-box" style="margin-top:0; margin-bottom:10px;">
       <div class="loc-btn-row" style="margin-top:0;">
-        <button type="button" class="btn-loc-gps-cust" onclick="ambilGpsUntukDirectChat()">📍 GPS Lokasi Saat Ini</button>
-        <button type="button" class="btn-loc-map-cust" onclick="bukaMapPickerCust('direct_chat_loc')">🗺️ Pilih di Peta</button>
+        <button type="button" class="btn-loc-gps-cust" onclick="ambilGpsUntukDirectChat()">📍 Pilih Lokasi Saat Ini</button>
+        <button type="button" class="btn-loc-map-cust" onclick="bukaMapPickerCust('direct_chat_loc')">🗺️ Cari di Google Maps</button>
       </div>
       <div class="field-white">
-        <label>Tempel Link Google Maps Lokasi Customer *</label>
+        <label>Tempel Link Google Maps Lokasi Pengiriman / Jemput *</label>
         <div class="link-paste-row">
           <input type="url" id="dcLinkInput" placeholder="Tempel link Google Maps di sini..." oninput="onPasteLinkDirectChat(this.value)">
           <button type="button" class="btn-paste-clip" onclick="tempelLinkKeInputCust('dcLinkInput', onPasteLinkDirectChat)">📋 Tempel</button>
@@ -1623,7 +2023,8 @@
       </div>
     </div>
 
-    <div style="font-size:11.5px; font-weight:900; color:#0f172a; margin-bottom:5px;">2. Pilih Jenis Jasa *</div>
+    <div style="font-size:12px; font-weight:900; color:#0f172a; margin-bottom:3px;">2. Pilih Jenis Jasa *</div>
+    <div style="font-size:11px; color:#475569; margin-bottom:6px; line-height:1.35;">Silakan pilih jenis jasa yang Kakak inginkan agar driver bisa tahu kebutuhan Kakak untuk memilih jasa apa:</div>
     <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-bottom:10px;">
       <button type="button" class="pay-choice-btn active" id="dcSvc_jastip" onclick="pilihJasaDirectChat('jastip')">🛍️ Jastip</button>
       <button type="button" class="pay-choice-btn" id="dcSvc_ambil" onclick="pilihJasaDirectChat('ambil')">📦 Ambil Pesanan</button>
@@ -1632,12 +2033,13 @@
     </div>
 
     <div class="field-white" style="margin-top:0; margin-bottom:12px;">
-      <label>3. Pesan / Kata-kata Awal ke Driver (Opsional)</label>
-      <textarea id="dcInitialMsgInput" rows="2" placeholder="Contoh: Halo Kak, saya mau titip beli makanan / jemput di depan gang ya..."></textarea>
+      <label>3. Kata-kata Awal untuk Driver (Opsional)</label>
+      <textarea id="dcInitialMsgInput" rows="2" placeholder="Contoh: Assalamualaikum Kak, saya mau jastip... / Halo Kak..."></textarea>
     </div>
 
-    <button type="button" class="btn-primary-green" onclick="lanjutDariFormDirectChat()">
-      💬 LANJUT KE KONFIRMASI DRIVER ➔
+    <button type="button" class="btn-wa-direct-chat" onclick="lanjutDariFormDirectChat()">
+      <svg viewBox="0 0 24 24" style="width:18px; height:18px; fill:#ffffff; flex-shrink:0; display:inline-block; vertical-align:middle;"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.59 20.15 12.05 20.15C10.56 20.15 9.11 19.74 7.85 18.98L7.55 18.8L4.43 19.62L5.26 16.55L5.06 16.24C4.24 14.93 3.81 13.44 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.11 7.39 7.9 7.62C7.69 7.86 7.1 8.42 7.1 9.55C7.1 10.68 7.93 11.77 8.05 11.92C8.17 12.08 9.66 14.38 11.9 15.34C13.79 16.15 14.17 15.99 14.58 15.95C14.99 15.91 15.89 15.42 16.07 14.89C16.26 14.36 16.26 13.91 16.2 13.82C16.15 13.73 16 13.67 15.76 13.55C15.53 13.43 14.41 12.88 14.2 12.8C13.99 12.72 13.84 12.68 13.68 12.92C13.53 13.16 13.09 13.68 12.96 13.84C12.83 14 12.7 14.02 12.46 13.9C12.23 13.78 11.48 13.53 10.59 12.73C9.89 12.11 9.42 11.35 9.28 11.11C9.15 10.87 9.27 10.74 9.39 10.62C9.5 10.5 9.64 10.31 9.77 10.15C9.9 9.99 9.94 9.87 10.03 9.71C10.12 9.55 10.08 9.41 10.01 9.29C9.95 9.17 9.45 7.94 9.23 7.44C9.03 6.96 8.82 7.03 8.67 7.03C8.54 7.03 8.39 7.33 8.53 7.33Z"/></svg>
+      <span>LANJUT KE KONFIRMASI DRIVER ➔</span>
     </button>
   </div>
 </div>
@@ -2029,6 +2431,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyBom74t2rJgZAyBzTeNfAzCn-sjUOo5RiA",
@@ -4956,15 +5359,11 @@ function tundaPanduanInstall() { localStorage.setItem('nl_cust_install_snooze', 
 
 function pasangPwaManifestCust() {
   try {
-    const f = document.getElementById('cust-favicon'), a = document.getElementById('cust-apple-icon'), m = document.getElementById('cust-manifest');
+    const f = document.getElementById('cust-favicon'), a = document.getElementById('cust-apple-icon');
     if (f) { f.type = 'image/jpeg'; f.href = LOGO_NEXT_LEVEL; }
     if (a) a.href = LOGO_NEXT_LEVEL;
-    if (m) {
-      m.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify({
-        name: "NEXT LEVEL - Pesan Cepat", short_name: "NEXT LEVEL", start_url: window.location.origin + window.location.pathname,
-        display: "standalone", background_color: "#ffffff", theme_color: "#b71c1c",
-        icons: [{ src: LOGO_NEXT_LEVEL, sizes: "192x192", type: "image/jpeg", purpose: "any" }, { src: LOGO_NEXT_LEVEL, sizes: "512x512", type: "image/jpeg", purpose: "any maskable" }]
-      }));
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('/firebase-messaging-sw.js').catch(() => {});
     }
   } catch (e) {}
 }
@@ -5207,7 +5606,7 @@ function renderCustomerInboxList() {
       : ((isDone || isCancel) ? `<button type="button" class="btn-del-inbox-cust" onclick="hapusOrderDariInboxCust('${ord.id}', event)" title="Hapus">🗑️</button>` : '');
 
     return `<div class="inbox-row" onclick="bukaPesananDariInboxCust('${ord.id}')">
-      <div class="wa-driver-avatar" style="width:48px; height:48px;"><img src="${LOGO_NEXT_LEVEL}" alt="NL"></div>
+      <div class="wa-driver-avatar" style="width:48px; height:48px;"><img src="${getDriverAvatarUrlCust(ord.driverNrp || ord.targetDriverNrp)}" alt="Driver" onerror="this.src=LOGO_NEXT_LEVEL"></div>
       <div class="inbox-row-main">
         <div class="inbox-row-top"><div class="inbox-row-title">${escapeHtml(ord.service || 'Pesanan NEXT LEVEL')}</div><div class="inbox-row-time" style="color:${unread > 0 ? '#1daa61' : '#667781'};">${escapeHtml(ord.time || '')}</div></div>
         <div class="inbox-row-msg ${unread > 0 ? 'unread-bold' : ''}">${lastCheckPrefix}${escapeHtml(ord.lastMessage || '')}</div>
@@ -6267,6 +6666,684 @@ susunOrderPayloadCust = function() {
   });
   res.orderPayload.extraServices = fullExtras;
   return res;
+};
+
+
+/* ==================== REVISI V8 CUSTOMER: SINYAL PERMANEN, FCM REAL-TIME, 2-HALAMAN PETA LUAS 3 WARNA, KARTU RINGKAS EXPANDABLE, FOTO DRIVER & RETURN SEAMLESS ==================== */
+const FCM_VAPID_KEY_CUST = "BCVUwfYASNG6ZbGuIvaPfvFia8pH0zfp6D3fExtsZwDEQ3gcGwfq12Hd7vXck-U-cclTgvVEHjTYcY1seX8fCz0";
+const WA_SVG_BTN_CUST = '<svg viewBox="0 0 24 24" style="width:18px; height:18px; fill:#ffffff; flex-shrink:0;"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.59 20.15 12.05 20.15C10.56 20.15 9.11 19.74 7.85 18.98L7.55 18.8L4.43 19.62L5.26 16.55L5.06 16.24C4.24 14.93 3.81 13.44 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.11 7.39 7.9 7.62C7.69 7.86 7.1 8.42 7.1 9.55C7.1 10.68 7.93 11.77 8.05 11.92C8.17 12.08 9.66 14.38 11.9 15.34C13.79 16.15 14.17 15.99 14.58 15.95C14.99 15.91 15.89 15.42 16.07 14.89C16.26 14.36 16.26 13.91 16.2 13.82C16.15 13.73 16 13.67 15.76 13.55C15.53 13.43 14.41 12.88 14.2 12.8C13.99 12.72 13.84 12.68 13.68 12.92C13.53 13.16 13.09 13.68 12.96 13.84C12.83 14 12.7 14.02 12.46 13.9C12.23 13.78 11.48 13.53 10.59 12.73C9.89 12.11 9.42 11.35 9.28 11.11C9.15 10.87 9.27 10.74 9.39 10.62C9.5 10.5 9.64 10.31 9.77 10.15C9.9 9.99 9.94 9.87 10.03 9.71C10.12 9.55 10.08 9.41 10.01 9.29C9.95 9.17 9.45 7.94 9.23 7.44C9.03 6.96 8.82 7.03 8.67 7.03C8.54 7.03 8.39 7.33 8.53 7.33Z"/></svg>';
+
+let driverResultsMapInst = null;
+let driverResultsMarkerGroup = null;
+let expandedDriverCardsMap = {};
+let activeFavDriverQuery = '';
+let driverPhotoCacheCust = {};
+let fetchedDriverPhotoKeys = new Set();
+let returnToDirectChatAfterProfile = null;
+let custFcmTokenNow = '';
+let custFcmMessaging = null;
+
+// 1. PERMANENT SIGNAL BAR (CUSTOMER)
+function updateCustSignalBar() {
+  const bar = document.getElementById('nlSignalBarCust');
+  const txt = document.getElementById('nlSignalTextCust');
+  const hint = document.getElementById('nlSignalHintCust');
+  if (!bar || !txt || !hint) return;
+  const online = navigator.onLine !== false;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const eff = conn ? String(conn.effectiveType || '').toLowerCase() : '';
+  const rtt = conn ? (parseInt(conn.rtt || 0, 10) || 0) : 0;
+
+  bar.classList.remove('sig-good', 'sig-mid', 'sig-bad');
+  if (!online || !isFirebaseConnectedCust || eff === 'slow-2g' || eff === '2g' || rtt >= 1200) {
+    bar.classList.add('sig-bad');
+    txt.innerText = '🔴 Sinyal Jelek / Terputus';
+    hint.innerText = 'Segera klik tombol Refresh!';
+  } else if (eff === '3g' || rtt >= 450) {
+    bar.classList.add('sig-mid');
+    txt.innerText = '🟡 Sinyal Sedang';
+    hint.innerText = 'Jika lambat, klik tombol Refresh';
+  } else {
+    bar.classList.add('sig-good');
+    txt.innerText = '🟢 Sinyal Bagus';
+    hint.innerText = 'Terhubung ke server';
+  }
+}
+
+db.ref('.info/connected').on('value', () => { updateCustSignalBar(); });
+window.addEventListener('online', updateCustSignalBar);
+window.addEventListener('offline', updateCustSignalBar);
+if (navigator.connection && navigator.connection.addEventListener) {
+  navigator.connection.addEventListener('change', updateCustSignalBar);
+}
+setInterval(updateCustSignalBar, 8000);
+
+// 2. DRIVER PROFILE PHOTO CACHE FOR INBOX & CHAT HEADER & DRIVER CARDS
+function getDriverAvatarUrlCust(nrp) {
+  const key = String(nrp || '').trim();
+  if (!key) return LOGO_NEXT_LEVEL;
+  if (onlineDriversMap && onlineDriversMap[key] && onlineDriversMap[key].photo) return onlineDriversMap[key].photo;
+  if (driverPhotoCacheCust[key]) return driverPhotoCacheCust[key];
+  if (!fetchedDriverPhotoKeys.has(key)) {
+    fetchedDriverPhotoKeys.add(key);
+    db.ref(`drivers/${key}/photo`).once('value').then(s => {
+      const ph = s.val();
+      if (ph) {
+        driverPhotoCacheCust[key] = ph;
+        if (currentActiveScreenId === 'screen-home-inbox') renderCustomerInboxList();
+        if (currentActiveScreenId === 'screen-driver-results') renderHalamanHasilDriver();
+        if (activeOrderData && String(activeOrderData.driverNrp || activeOrderData.targetDriverNrp || '') === key) {
+          const av = document.getElementById('chatHeaderAvatar');
+          if (av) av.src = ph;
+        }
+      }
+    }).catch(() => {});
+  }
+  return LOGO_NEXT_LEVEL;
+}
+
+// Update chat room header avatar to driver's photo
+if (typeof perbaruiHeaderRuangChatCust === 'function') {
+  window._origPerbaruiHeaderChatV8 = perbaruiHeaderRuangChatCust;
+  perbaruiHeaderRuangChatCust = function() {
+    window._origPerbaruiHeaderChatV8();
+    const av = document.getElementById('chatHeaderAvatar');
+    if (av && activeOrderData) {
+      av.src = getDriverAvatarUrlCust(activeOrderData.driverNrp || activeOrderData.targetDriverNrp);
+    }
+  };
+}
+
+// 3. HELPER PIN & STATUS 3 WARNA (HIJAU = FREE, MERAH = HANDLE, HITAM = OFFLINE)
+function getDriverColorStateV8(d) {
+  const activeOnline = isDriverAktifBukanHantu(d);
+  if (!activeOnline) return { code: 'black', label: 'Offline', isOnline: false, isFree: false, colorHex: '#111827' };
+  const isFree = (d.availabilityStatus !== 'busy');
+  return isFree
+    ? { code: 'green', label: 'Free', isOnline: true, isFree: true, colorHex: '#16a34a' }
+    : { code: 'red', label: 'Sedang Handle', isOnline: true, isFree: false, colorHex: '#dc2626' };
+}
+
+function resolveCoordPosisiDriverV8(d, bestLoc) {
+  if (d && d.lastGps && !isNaN(parseFloat(d.lastGps.lat)) && !isNaN(parseFloat(d.lastGps.lng))) {
+    return {
+      lat: parseFloat(d.lastGps.lat),
+      lng: parseFloat(d.lastGps.lng),
+      addressLabel: d.lastGps.addressLabel || '',
+      source: 'gps'
+    };
+  }
+  if (d && d.primaryCoord && !isNaN(parseFloat(d.primaryCoord.lat)) && !isNaN(parseFloat(d.primaryCoord.lng))) {
+    return {
+      lat: parseFloat(d.primaryCoord.lat),
+      lng: parseFloat(d.primaryCoord.lng),
+      addressLabel: '',
+      source: 'primary'
+    };
+  }
+  const fb = resolvePinUntukDriverOnline(d, bestLoc);
+  if (fb && !isNaN(fb.lat) && !isNaN(fb.lng)) {
+    return { lat: fb.lat, lng: fb.lng, addressLabel: fb.locLabel || '', source: 'standby' };
+  }
+  return null;
+}
+
+function formatAlamatLokasiDriverV8(d, bestLoc, pinCoord) {
+  const parts = [];
+  if (pinCoord && pinCoord.addressLabel) parts.push(pinCoord.addressLabel);
+  const loc = bestLoc || (d.locs && d.locs[0]) || null;
+  if (loc) {
+    const standbyStr = [loc.jalan, loc.desa ? 'Desa/Kel. ' + loc.desa : '', loc.kecamatan ? 'Kec. ' + loc.kecamatan : '', loc.kota].filter(Boolean).join(', ');
+    if (standbyStr && !parts.includes(standbyStr)) parts.push(standbyStr);
+  }
+  return parts.length > 0 ? parts.join(' • ') : 'Area layanan NEXT LEVEL';
+}
+
+// 4. ALUR 2 HALAMAN PENCARIAN DRIVER (INPUT DAERAH -> HALAMAN BARU HASIL DRIVER)
+bukaHalamanPilihDriver = function(isBrowseMode = false) {
+  browseDriverFirstMode = !!isBrowseMode;
+  allowShowAllFallbackDrivers = false;
+  activeFavDriverQuery = '';
+  expandedDriverCardsMap = {};
+  mulaiDengarkanDriverOnline();
+  const titleEl = document.getElementById('chooseDriverTopTitle');
+  if (titleEl) titleEl.innerText = browseDriverFirstMode ? 'Cek Ketersediaan Driver' : 'Pilih Daerah Driver';
+  switchScreen('screen-choose-driver');
+};
+
+function bukaHalamanHasilDriver() {
+  const rawDesa = (document.getElementById('kwDesaInput')?.value || '').trim();
+  const rawKec = (document.getElementById('kwKecInput')?.value || '').trim();
+  const rawJalan = (document.getElementById('kwJalanInput')?.value || '').trim();
+  if (!rawDesa && !rawKec && !rawJalan) {
+    alert('⚠️ Wajib isi minimal 1 kolom daerah (Desa / Kecamatan / Nama Jalan) agar sistem menampilkan driver di wilayah yang Kakak inginkan.');
+    document.getElementById('kwKecInput')?.focus();
+    return;
+  }
+  activeFavDriverQuery = '';
+  const favInp = document.getElementById('favDriverSearchInput');
+  if (favInp) favInp.value = '';
+  expandedDriverCardsMap = {};
+  mulaiDengarkanDriverOnline();
+  switchScreen('screen-driver-results');
+  setTimeout(() => {
+    if (!driverResultsMapInst && typeof L !== 'undefined') {
+      driverResultsMapInst = L.map('driverResultsMapCanvas', { zoomControl: true }).setView([-6.885, 107.515], 12);
+      L.tileLayer('https://mt1.google.com/vt/lyrs=m&hl=id&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '© Google Maps' }).addTo(driverResultsMapInst);
+      driverResultsMarkerGroup = L.layerGroup().addTo(driverResultsMapInst);
+    }
+    if (driverResultsMapInst) driverResultsMapInst.invalidateSize();
+    renderHalamanHasilDriver();
+  }, 140);
+}
+
+function kembaliKeInputDaerahDriver() {
+  activeFavDriverQuery = '';
+  switchScreen('screen-choose-driver');
+}
+
+function cariDriverLangganan() {
+  const val = (document.getElementById('favDriverSearchInput')?.value || '').trim();
+  if (!val) {
+    kembaliKeDaftarWilayahAwal();
+    return;
+  }
+  activeFavDriverQuery = val;
+  renderHalamanHasilDriver();
+}
+
+function kembaliKeDaftarWilayahAwal() {
+  activeFavDriverQuery = '';
+  const inp = document.getElementById('favDriverSearchInput');
+  if (inp) inp.value = '';
+  renderHalamanHasilDriver();
+}
+
+function toggleDetailKartuDriverV8(nrp) {
+  expandedDriverCardsMap[nrp] = !expandedDriverCardsMap[nrp];
+  renderHalamanHasilDriver();
+}
+
+function buildKartuDriverRingkasV8(d, areaSearchTxt = '') {
+  const st = d.colorState;
+  const nrpSafe = escapeHtml(d.nrp);
+  const photoUrl = getDriverAvatarUrlCust(d.nrp);
+  const isExpanded = !!expandedDriverCardsMap[d.nrp];
+  const ratingVal = Number(d.ratingAvg || 5.0).toFixed(1);
+  const ratingCnt = parseInt(d.ratingCount || 0, 10);
+  const starsStr = '★'.repeat(Math.max(1, Math.min(5, Math.round(Number(d.ratingAvg || 5)))));
+  const nextQNum = parseInt(d.activeQueueCount || 0, 10) + 1;
+  const alamatLengkap = formatAlamatLokasiDriverV8(d, d.bestLoc, d.pinCoord);
+  const coordTxt = (d.pinCoord && !isNaN(d.pinCoord.lat)) ? `${Number(d.pinCoord.lat).toFixed(5)}, ${Number(d.pinCoord.lng).toFixed(5)}` : '-';
+
+  const lampLabel = st.code === 'green' ? 'Hijau (Free)' : (st.code === 'red' ? 'Merah (Sedang Handle)' : 'Hitam (Offline)');
+  const statusDetailHtml = st.code === 'green'
+    ? `<span class="drv-status-free-pill">🟢 Free — Siap Terima Pesanan</span>`
+    : (st.code === 'red'
+        ? `<span class="drv-status-busy-pill">🔴 Sedang handle pesanan sejak jam ${escapeHtml(d.busySinceTime || '-')} (Antrean aktif: ${d.activeQueueCount || 0})</span>`
+        : `<span style="display:inline-block; background:#e2e8f0; color:#1e293b; font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:999px;">⚫ Sedang Offline / Istirahat</span>`);
+
+  const actionFn = browseDriverFirstMode ? 'pilihDriverDariModeCekDulu' : 'pilihAtauAntreDriver';
+  const prepBtnTxt = browseDriverFirstMode
+    ? (st.isFree ? '🧾 Siapkan Pesanan Dulu untuk Driver Ini ➔' : `🧾 Siapkan Pesanan & Antre (#${nextQNum}) ➔`)
+    : (st.isFree ? '✅ Pilih Driver Ini (Kirim Pesanan) ➔' : `🟠 Pilih & Masuk Antrean #${nextQNum} ➔`);
+
+  const actionsHtml = st.isOnline
+    ? `<div style="display:flex; flex-direction:column; gap:7px; margin-top:10px;">
+         <button type="button" class="btn-wa-direct-chat" onclick="bukaModalLangsungChatDriver('${nrpSafe}')">
+           ${WA_SVG_BTN_CUST}
+           <span>${st.isFree ? 'Langsung Chat / Pesan ke Driver' : 'Langsung Chat Driver (Mengantre)'}</span>
+         </button>
+         <button type="button" class="btn-primary-green" style="padding:10px; font-size:11.8px; background:${st.isFree ? '#0f766e' : '#ea580c'};" onclick="${actionFn}('${nrpSafe}')">
+           ${prepBtnTxt}
+         </button>
+       </div>`
+    : `<div style="margin-top:9px; padding:8px 10px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:9px; font-size:11px; color:#475569; text-align:center; font-weight:700;">
+         ⚫ Driver sedang offline saat ini. Silakan pilih driver lain yang lampunya Hijau atau Merah.
+       </div>`;
+
+  const expandedHtml = isExpanded ? `
+    <div class="drv-expanded-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
+        <div style="font-size:11.5px; color:#475569;">🛵 <b>${escapeHtml(d.motor || 'Motor')}</b> • <span style="color:#d97706; font-weight:900;">${starsStr} ${ratingVal}</span></div>
+        <button type="button" class="btn-lihat-ulasan-drv" onclick="bukaModalUlasanDriver('${nrpSafe}')">⭐ Lihat Ulasan (${ratingCnt})</button>
+      </div>
+      <div style="margin-bottom:7px;">${statusDetailHtml}</div>
+      <div class="drv-loc-stay-item" style="margin-top:0;">
+        <b>📍 Posisi / Wilayah Driver Saat Ini:</b><br>
+        ${escapeHtml(alamatLengkap)}
+        <div style="font-size:10px; color:#64748b; margin-top:2px;">Koordinat: ${escapeHtml(coordTxt)}</div>
+      </div>
+      ${actionsHtml}
+    </div>
+  ` : '';
+
+  return `
+    <div class="drv-compact-card st-${st.code}">
+      <div class="drv-compact-head">
+        <img class="drv-compact-photo" src="${photoUrl}" alt="Foto Driver" onerror="this.src=LOGO_NEXT_LEVEL">
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:14.5px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(d.driverName || 'Mitra Driver')}</div>
+          <div style="font-size:11.5px; color:#475569; font-weight:700; margin-top:1px;">NRP: ${nrpSafe}</div>
+          <div style="font-size:10.5px; color:${st.colorHex}; font-weight:800; margin-top:2px;">● ${lampLabel}</div>
+        </div>
+        <span class="lamp-dot-lg ${st.code}" title="${lampLabel}"></span>
+      </div>
+      <button type="button" class="btn-expand-drv-info" onclick="toggleDetailKartuDriverV8('${nrpSafe}')">
+        ${isExpanded ? '▲ Tutup Info Driver' : '▼ Klik di sini untuk info lebih luas tentang driver ini saat ini'}
+      </button>
+      ${expandedHtml}
+    </div>
+  `;
+}
+
+function renderHalamanHasilDriver() {
+  const container = document.getElementById('driverResultsCardsContainer');
+  const noticeBox = document.getElementById('favDriverNoticeBox');
+  const titleEl = document.getElementById('driverResultsTopTitle');
+  const subEl = document.getElementById('driverResultsTopSub');
+  if (!container) return;
+
+  const rawDesa = (document.getElementById('kwDesaInput')?.value || '').trim();
+  const rawKec = (document.getElementById('kwKecInput')?.value || '').trim();
+  const rawJalan = (document.getElementById('kwJalanInput')?.value || '').trim();
+  const qDesa = normalizeKeyword(rawDesa);
+  const qKec = normalizeKeyword(rawKec);
+  const qJalan = normalizeKeyword(rawJalan);
+  const hasD = !!qDesa, hasK = !!qKec, hasJ = !!qJalan;
+  const areaSearchTxt = [rawDesa, rawKec, rawJalan].filter(Boolean).join(', ');
+
+  // Ambil SEMUA driver (baik Online Free, Online Handle, maupun Offline!)
+  const allDrv = Object.keys(onlineDriversMap || {}).map(k => {
+    const raw = onlineDriversMap[k] || {};
+    const nrp = String(raw.nrp || k);
+    const locs = raw.locations ? Object.values(raw.locations) : [];
+    let bestTier = 0, bestLoc = locs[0] || null;
+    locs.forEach(loc => {
+      const nD = loc.normDesa || normalizeKeyword(loc.desa);
+      const nK = loc.normKecamatan || normalizeKeyword(loc.kecamatan);
+      const nJ = loc.normJalan || normalizeKeyword(loc.jalan);
+      const nKota = loc.normKota || normalizeKeyword(loc.kota);
+      const allText = `${nD} ${nK} ${nJ} ${nKota}`;
+      const hitD = hasD && ((nD && (nD.includes(qDesa) || qDesa.includes(nD))) || allText.includes(qDesa));
+      const hitK = hasK && ((nK && (nK.includes(qKec) || qKec.includes(nK))) || allText.includes(qKec));
+      const hitJ = hasJ && ((nJ && (nJ.includes(qJalan) || qJalan.includes(nJ))) || allText.includes(qJalan));
+      const allMatch = (!hasD || hitD) && (!hasK || hitK) && (!hasJ || hitJ);
+      let tier = 0;
+      if (allMatch && hasD && hasK && hasJ) tier = 4;
+      else if (allMatch && (hasD || hasK || hasJ)) tier = 3;
+      else if (hasK && hitK && hasD && hitD) tier = 2;
+      else if (hasK && hitK) tier = 2;
+      else if (hasD && hitD) tier = 2;
+      else if (hasJ && hitJ) tier = 2;
+      if (tier > bestTier) { bestTier = tier; bestLoc = loc; }
+    });
+    // Also check lastGps.addressLabel for area match
+    const gpsAddrNorm = normalizeKeyword(raw.lastGps && raw.lastGps.addressLabel);
+    if (bestTier === 0 && gpsAddrNorm) {
+      if ((hasK && gpsAddrNorm.includes(qKec)) || (hasD && gpsAddrNorm.includes(qDesa)) || (hasJ && gpsAddrNorm.includes(qJalan))) {
+        bestTier = 2;
+      }
+    }
+    const colorState = getDriverColorStateV8(raw);
+    const pinCoord = resolveCoordPosisiDriverV8({ ...raw, locs }, bestLoc);
+    return { ...raw, nrp, locs, bestLoc, bestTier, colorState, pinCoord };
+  });
+
+  // Mode 1: Pencarian Driver Langganan (Nama / NRP)
+  let displayList = [];
+  if (activeFavDriverQuery) {
+    const qFav = activeFavDriverQuery.toLowerCase();
+    const favMatches = allDrv.filter(d =>
+      `${d.driverName || ''} ${d.nrp || ''}`.toLowerCase().includes(qFav)
+    );
+    displayList = favMatches;
+
+    if (noticeBox) {
+      noticeBox.classList.remove('hidden');
+      if (favMatches.length === 0) {
+        noticeBox.innerHTML = `
+          <div style="background:#fef2f2; border:1.5px solid #fca5a5; border-radius:12px; padding:11px; font-size:12px; color:#991b1b;">
+            <b>❌ Driver "${escapeHtml(activeFavDriverQuery)}" tidak ditemukan.</b>
+            <button type="button" class="btn-primary-green" style="margin-top:8px; padding:9px; font-size:11.5px;" onclick="kembaliKeDaftarWilayahAwal()">
+              ← Pilih Driver Lain yang Tersedia di Wilayah yang Kakak Inginkan
+            </button>
+          </div>`;
+      } else {
+        const notices = favMatches.map(d => {
+          const inArea = d.bestTier > 0;
+          const areaNow = formatAlamatLokasiDriverV8(d, d.bestLoc, d.pinCoord);
+          if (!d.colorState.isOnline) {
+            return `<div>⚫ <b>${escapeHtml(d.driverName || d.nrp)}</b> (NRP ${escapeHtml(d.nrp)}) yang Kakak cari ternyata sedang <b>OFFLINE</b> (posisi terakhir: ${escapeHtml(areaNow)}).</div>`;
+          }
+          if (!inArea) {
+            return `<div>📍 <b>${escapeHtml(d.driverName || d.nrp)}</b> (NRP ${escapeHtml(d.nrp)}) sedang Online, namun ternyata berada di <b>wilayah lain</b> (${escapeHtml(areaNow)}).</div>`;
+          }
+          return `<div>✅ <b>${escapeHtml(d.driverName || d.nrp)}</b> ditemukan aktif di wilayah yang Kakak inginkan!</div>`;
+        }).join('<div style="height:5px;"></div>');
+
+        noticeBox.innerHTML = `
+          <div style="background:#fffbeb; border:1.5px solid #f59e0b; border-radius:12px; padding:11px; font-size:11.8px; color:#78350f; line-height:1.45;">
+            ${notices}
+            <button type="button" class="btn-primary-green" style="margin-top:9px; padding:9.5px; font-size:11.5px;" onclick="kembaliKeDaftarWilayahAwal()">
+              ← Pilih Driver Lain yang Tersedia di Wilayah yang Kakak Inginkan
+            </button>
+          </div>`;
+      }
+    }
+  } else {
+    if (noticeBox) { noticeBox.classList.add('hidden'); noticeBox.innerHTML = ''; }
+    displayList = allDrv.filter(d => d.bestTier > 0);
+  }
+
+  // Urutkan: Hijau (Free) paling atas -> Merah (Handle) -> Hitam (Offline)
+  const rankMap = { green: 1, red: 2, black: 3 };
+  displayList.sort((a, b) => {
+    const ra = rankMap[a.colorState.code] || 9;
+    const rb = rankMap[b.colorState.code] || 9;
+    if (ra !== rb) return ra - rb;
+    if (b.bestTier !== a.bestTier) return b.bestTier - a.bestTier;
+    return (b.ratingAvg || 5) - (a.ratingAvg || 5);
+  });
+
+  const cntGreen = displayList.filter(d => d.colorState.code === 'green').length;
+  const cntRed = displayList.filter(d => d.colorState.code === 'red').length;
+  const cntBlack = displayList.filter(d => d.colorState.code === 'black').length;
+
+  if (titleEl) titleEl.innerText = activeFavDriverQuery ? `Hasil Cari: "${activeFavDriverQuery}"` : `Driver Area "${areaSearchTxt}"`;
+  if (subEl) subEl.innerText = `🟢 ${cntGreen} Free • 🔴 ${cntRed} Handle • ⚫ ${cntBlack} Offline`;
+
+  // Gambar Pin 3 Warna di Peta Google Maps Diperlebar (zoom lebih luas maxZoom: 13)
+  if (driverResultsMapInst && driverResultsMarkerGroup && typeof L !== 'undefined') {
+    driverResultsMarkerGroup.clearLayers();
+    const bounds = [];
+    displayList.forEach(d => {
+      if (!d.pinCoord || isNaN(d.pinCoord.lat) || isNaN(d.pinCoord.lng)) return;
+      const st = d.colorState;
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="custom-pin-dot" style="background:${st.colorHex}; width:32px; height:32px; border:2.5px solid #ffffff; box-shadow:0 3px 8px rgba(0,0,0,0.4);"><span>🛵</span></div>`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 32],
+        popupAnchor: [0, -32]
+      });
+      const stTxt = st.code === 'green'
+        ? '<span style="color:#15803d; font-weight:800;">🟢 Free — Siap Terima</span>'
+        : (st.code === 'red'
+            ? `<span style="color:#b91c1c; font-weight:800;">🔴 Sedang handle sejak jam ${escapeHtml(d.busySinceTime || '-')}</span>`
+            : '<span style="color:#334155; font-weight:800;">⚫ Offline (Posisi terakhir)</span>');
+      const addrShort = formatAlamatLokasiDriverV8(d, d.bestLoc, d.pinCoord);
+      const btnPopup = st.isOnline
+        ? `<button type="button" onclick="bukaModalLangsungChatDriver('${escapeHtml(d.nrp)}')" style="margin-top:6px; width:100%; background:#16a34a; color:#fff; border:none; border-radius:7px; padding:6px 8px; font-weight:800; font-size:11px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px;">${WA_SVG_BTN_CUST}<span>Langsung Chat Driver</span></button>`
+        : `<div style="margin-top:5px; font-size:10.5px; color:#64748b; font-weight:700;">Driver sedang istirahat / offline</div>`;
+      const popupHtml = `
+        <div style="min-width:190px; font-size:12px; line-height:1.4;">
+          <b>${escapeHtml(d.driverName || 'Driver')}</b> <span style="color:#64748b;">(${escapeHtml(d.nrp)})</span><br>
+          ${stTxt}<br>
+          <div style="font-size:10.5px; color:#475569; margin-top:2px;">📍 ${escapeHtml(addrShort)}</div>
+          ${btnPopup}
+        </div>`;
+      L.marker([d.pinCoord.lat, d.pinCoord.lng], { icon }).bindPopup(popupHtml).addTo(driverResultsMarkerGroup);
+      bounds.push([d.pinCoord.lat, d.pinCoord.lng]);
+    });
+    if (bounds.length > 0) {
+      try {
+        driverResultsMapInst.fitBounds(bounds, { padding: [55, 55], maxZoom: 13 });
+      } catch (e) {}
+    } else {
+      driverResultsMapInst.setView([-6.885, 107.515], 11);
+    }
+  }
+
+  // Render Deretan Driver Ringkas
+  if (displayList.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center; padding:22px 16px; background:#ffffff; border-radius:14px; border:1.5px solid #e2e8f0; color:#475569;">
+        <div style="font-size:30px; margin-bottom:6px;">📍</div>
+        <b style="font-size:13.5px; color:#0f172a;">Belum Ada Driver Terdata di "${escapeHtml(activeFavDriverQuery || areaSearchTxt)}"</b>
+        <p style="font-size:11.5px; margin-top:5px; line-height:1.45;">Kakak bisa ubah nama daerah pencarian, cari driver langganan di kotak atas, atau hubungi Admin NEXT LEVEL.</p>
+        <div style="display:flex; flex-direction:column; gap:7px; margin-top:11px;">
+          <button type="button" class="btn-secondary-outline" onclick="kembaliKeInputDaerahDriver()">← Ubah Daerah Pencarian</button>
+          <a href="https://wa.me/${ADMIN_COMPLAINT_WA}?text=Halo%20Admin%20NEXT%20LEVEL,%20belum%20ada%20driver%20di%20area%20${encodeURIComponent(areaSearchTxt || '')}" target="_blank" class="btn-admin-wa" style="margin-top:0;">💬 Hubungi Admin Resmi NEXT LEVEL</a>
+        </div>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = displayList.map(d => buildKartuDriverRingkasV8(d, areaSearchTxt)).join('');
+}
+
+// Keep live updates synced when on screen-driver-results too!
+window._origRenderDaftarDanPetaV8 = renderDaftarDanPetaDriverOnline;
+renderDaftarDanPetaDriverOnline = function() {
+  if (currentActiveScreenId === 'screen-driver-results') {
+    renderHalamanHasilDriver();
+  }
+};
+
+// Update onlineDriversRef listener to refresh screen-driver-results & inbox avatars
+if (typeof mulaiDengarkanDriverOnline === 'function') {
+  window._origMulaiDengarkanDrvV8 = mulaiDengarkanDriverOnline;
+  mulaiDengarkanDriverOnline = function() {
+    if (onlineDriversRef) return;
+    onlineDriversRef = db.ref(STANDBY_NODE);
+    onlineDriversRef.on('value', (snap) => {
+      onlineDriversMap = snap.val() || {};
+      if (preselectedDriverNrp) perbaruiBannerDriverPilihanAwal();
+      if (currentActiveScreenId === 'screen-driver-results') renderHalamanHasilDriver();
+      if (currentActiveScreenId === 'screen-home-inbox') renderCustomerInboxList();
+      if (currentActiveScreenId === 'screen-chat-room' && activeOrderData) {
+        const av = document.getElementById('chatHeaderAvatar');
+        if (av) av.src = getDriverAvatarUrlCust(activeOrderData.driverNrp || activeOrderData.targetDriverNrp);
+      }
+    });
+  };
+}
+
+// 5. SEAMLESS RETURN: MODAL DIRECT CHAT -> DAFTARKAN ALAMAT -> BALIK LANGSUNG KE MODAL DIRECT CHAT!
+function refreshBadgeTombolAlamatDirectChat() {
+  ['rumah1', 'rumah2', 'kantor'].forEach(k => {
+    const item = customerProfile.savedLocations && customerProfile.savedLocations[k];
+    const hasVal = !!(item && (item.mapsLink || item.patokan));
+    const btn = document.getElementById('dcQuickLoc_' + k);
+    const badge = document.getElementById('dcQuickBadge_' + k);
+    if (btn) btn.classList.toggle('filled', hasVal);
+    if (badge) badge.innerText = hasVal ? '✅ Tersimpan' : '➕ Daftar';
+  });
+}
+
+window._origBukaModalDirectChatV8 = bukaModalLangsungChatDriver;
+bukaModalLangsungChatDriver = function(driverNrp) {
+  window._origBukaModalDirectChatV8(driverNrp);
+  refreshBadgeTombolAlamatDirectChat();
+};
+
+pakaiSavedLocKeDirectChat = function(locKey) {
+  const item = customerProfile.savedLocations && customerProfile.savedLocations[locKey];
+  if (!item || (!item.mapsLink && !item.patokan)) {
+    returnToDirectChatAfterProfile = {
+      driverNrp: directChatTargetDriverNrp,
+      locKey: locKey,
+      service: directChatSelectedService,
+      initialMsg: document.getElementById('dcInitialMsgInput')?.value || ''
+    };
+    document.getElementById('modalDirectChatForm').classList.remove('open');
+    bukaModalProfilCustomer(true);
+    showToast('🏠 Daftarkan alamat dulu — setelah disimpan otomatis balik ke konfirmasi driver!');
+    return;
+  }
+  const labelMap = { rumah1: 'Rumah 1', kantor: 'Kantor', rumah2: 'Rumah 2' };
+  const coords = (item.lat && item.lng) ? { lat: parseFloat(item.lat), lng: parseFloat(item.lng) } : ekstrakKoordinatDariLink(item.mapsLink);
+  directChatLocState = {
+    link: item.mapsLink || '',
+    lat: coords ? coords.lat : null,
+    lng: coords ? coords.lng : null,
+    label: labelMap[locKey] || 'Alamat Tersimpan'
+  };
+  document.getElementById('dcLinkInput').value = directChatLocState.link;
+  if (item.patokan) document.getElementById('dcPatokanInput').value = item.patokan;
+  renderDirectChatLocPill();
+  showToast(`✅ Lokasi ${labelMap[locKey]} dipilih!`);
+  if (!coords && directChatLocState.link && isShortGoogleMapsLink(directChatLocState.link)) {
+    uraiShortLinkGoogleMapsCust(directChatLocState.link).then(res => {
+      if (res && directChatLocState.link === item.mapsLink) {
+        directChatLocState.lat = res.lat; directChatLocState.lng = res.lng;
+        renderDirectChatLocPill();
+      }
+    });
+  }
+};
+
+window._origSimpanProfilCustV8 = simpanProfilCustomer;
+simpanProfilCustomer = async function() {
+  await window._origSimpanProfilCustV8();
+  if (returnToDirectChatAfterProfile && returnToDirectChatAfterProfile.driverNrp) {
+    const ret = { ...returnToDirectChatAfterProfile };
+    returnToDirectChatAfterProfile = null;
+    bukaModalLangsungChatDriver(ret.driverNrp);
+    if (ret.service) pilihJasaDirectChat(ret.service);
+    if (ret.initialMsg && document.getElementById('dcInitialMsgInput')) {
+      document.getElementById('dcInitialMsgInput').value = ret.initialMsg;
+    }
+    const saved = customerProfile.savedLocations && customerProfile.savedLocations[ret.locKey];
+    if (saved && (saved.mapsLink || saved.patokan)) {
+      pakaiSavedLocKeDirectChat(ret.locKey);
+    }
+    showToast('✅ Alamat tersimpan & otomatis kembali ke konfirmasi driver!');
+  }
+};
+
+// 6. FCM WEB PUSH (CUSTOMER) + HOOK PUSH KE DRIVER & ADMIN
+function hashTokenKeyCust(tok) {
+  let h = 0;
+  for (let i = 0; i < tok.length; i++) { h = ((h << 5) - h) + tok.charCodeAt(i); h |= 0; }
+  return 'cst_' + Math.abs(h).toString(36);
+}
+
+async function aktifkanFcmCustomer(userTriggered = false) {
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  if (isIOS && !isStandaloneApp()) {
+    if (userTriggered) {
+      alert('📱 Khusus iPhone (iOS): Ketuk tombol Bagikan (⬆️) di Safari lalu pilih "Tambahkan ke Layar Utama". Setelah dibuka dari ikon layar depan, notifikasi real-time akan langsung aktif!');
+    }
+    return;
+  }
+  if (!('Notification' in window) || !('serviceWorker' in navigator) || !firebase.messaging) return;
+  try {
+    let perm = Notification.permission;
+    if (perm === 'default' && userTriggered) perm = await Notification.requestPermission();
+    if (perm !== 'granted') return;
+
+    const reg = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+    if (!custFcmMessaging) {
+      custFcmMessaging = firebase.messaging();
+      custFcmMessaging.onMessage((payload) => {
+        const n = (payload && payload.notification) || (payload && payload.data) || {};
+        bunyiNotifPesanMasukCust();
+        showToast(`🔔 ${n.title || 'NEXT LEVEL'}: ${n.body || 'Ada balasan baru'}`);
+      });
+    }
+    const token = await custFcmMessaging.getToken({ vapidKey: FCM_VAPID_KEY_CUST, serviceWorkerRegistration: reg });
+    if (token) {
+      custFcmTokenNow = token;
+      if (customerProfile && customerProfile.nrp) {
+        const cKey = toFbKey(customerProfile.nrp);
+        const dKey = hashTokenKeyCust(token);
+        await db.ref(`fcm_tokens/customer/${cKey}/${dKey}`).set({
+          token,
+          customerNrp: customerProfile.nrp,
+          updatedAt: Date.now(),
+          ua: (navigator.userAgent || '').slice(0, 100)
+        });
+      }
+      if (userTriggered) showToast('✅ Notifikasi Real-Time NEXT LEVEL AKTIF!');
+      if (typeof perbaruiBannerIzinNotifCust === 'function') perbaruiBannerIzinNotifCust();
+    }
+  } catch (e) {}
+}
+
+async function kirimFcmPushDariCustomer(targetType, targetId, title, body, url = '/', orderId = '') {
+  if (!targetType || !targetId) return;
+  if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
+  try {
+    await fetch('/api/send-push', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ targetType, targetId, title, body, url, orderId })
+    });
+  } catch (e) {}
+}
+
+// Hook requestNotifPermissionCust (if exists) to also register FCM token
+if (typeof mintaIzinNotifikasiCust === 'function') {
+  const _origMintaNotifCust = mintaIzinNotifikasiCust;
+  mintaIzinNotifikasiCust = async function() {
+    await _origMintaNotifCust();
+    await aktifkanFcmCustomer(true);
+  };
+}
+
+// Hook kirimNotifNtfy -> ALSO send FCM Web Push to Driver!
+const _origKirimNtfyCustV8 = kirimNotifNtfy;
+kirimNotifNtfy = function(topic, title, bodyText, clickUrl, priority = "high") {
+  _origKirimNtfyCustV8(topic, title, bodyText, clickUrl, priority);
+  const m = String(topic || '').match(/^nextlevel-drv-([a-zA-Z0-9_.-]+)$/);
+  if (m && m[1]) {
+    kirimFcmPushDariCustomer('driver', m[1], title || 'ORDER BARU NEXT LEVEL', bodyText || 'Ada pesanan / pesan baru', clickUrl || 'https://nextlevel-driver-rzsb.vercel.app/?page=pesanan-menu');
+  }
+};
+
+// Hook pushPesanCustomer -> send FCM Push directly to handling/target Driver!
+const _origPushPesanCustV8 = pushPesanCustomer;
+pushPesanCustomer = function(payload) {
+  _origPushPesanCustV8(payload);
+  if (activeOrderData) {
+    const drvNrp = activeOrderData.driverNrp || activeOrderData.targetDriverNrp || '';
+    if (drvNrp) {
+      const custLbl = getCustomerDisplayLabel();
+      const preview = (payload && (payload.preview || payload.text)) || 'Pesan baru dari customer';
+      kirimFcmPushDariCustomer(
+        'driver',
+        drvNrp,
+        `💬 Chat Customer: ${custLbl}`,
+        preview,
+        'https://nextlevel-driver-rzsb.vercel.app/?page=chat-inbox',
+        activeOrderId || ''
+      );
+    }
+  }
+};
+
+// Hook kirimUlasanLayananSelesai -> send FCM Push to ADMIN + DRIVER!
+const _origKirimUlasanV8 = kirimUlasanLayananSelesai;
+kirimUlasanLayananSelesai = async function() {
+  const ordSnap = myOrdersMap[pendingReviewOrderId] || activeOrderData || {};
+  const starsSnap = selectedReviewStars || 5;
+  const cDrv = (document.getElementById('revCommentDriver')?.value || '').trim();
+  const cNL = (document.getElementById('revCommentNextLevel')?.value || '').trim();
+  await _origKirimUlasanV8();
+  const custNm = (customerProfile && (customerProfile.name || customerProfile.nrp)) || 'Customer';
+  const drvNm = ordSnap.driverName || 'Driver';
+  const bodyTxt = `${custNm} memberi ★${starsSnap} untuk ${drvNm}${cDrv ? ': "' + cDrv.slice(0, 70) + '"' : ''}${cNL ? ' | Masukan NL: "' + cNL.slice(0, 60) + '"' : ''}`;
+  kirimFcmPushDariCustomer('admin', 'main', `⭐ Ulasan Baru (★${starsSnap})`, bodyTxt, 'https://nextlevel-admin-gamma.vercel.app/');
+  if (ordSnap.driverNrp) {
+    kirimFcmPushDariCustomer('driver', ordSnap.driverNrp, `⭐ Anda Mendapat Bintang ${starsSnap}!`, `${custNm}: ${cDrv || 'Terima kasih atas pelayanannya!'}`, 'https://nextlevel-driver-rzsb.vercel.app/?page=rating-history');
+  }
+};
+
+// Hook popstate back handler for screen-driver-results
+window.addEventListener('popstate', () => {
+  if (currentActiveScreenId === 'screen-driver-results') {
+    kembaliKeInputDaerahDriver();
+  }
+});
+
+// Hook bootCustApp to initialize permanent signal bar & FCM auto-init
+const _origBootCustV8 = bootCustApp;
+bootCustApp = function() {
+  _origBootCustV8();
+  updateCustSignalBar();
+  setTimeout(() => aktifkanFcmCustomer(false), 1500);
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);

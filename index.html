@@ -1097,6 +1097,101 @@
 .dc-saved-btn-row.filled { background: #ecfdf5; border-color: #34d399; color: #065f46; }
 .dc-saved-btn-row:active { transform: scale(0.99); }
 
+
+/* ==================== REVISI V10 CUSTOMER: TANPA PETA DI HASIL DRIVER + KARTU RINGKAS ==================== */
+.results-top-search-compact {
+  background: #ffffff;
+  padding: 7px 12px 8px 12px;
+  border-bottom: 1.5px solid #e2e8f0;
+  flex-shrink: 0;
+}
+.ind-legend-compact {
+  background: #ffffff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ind-row-compact {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 11px;
+  line-height: 1.32;
+  color: #1e293b;
+}
+.lamp-dot-sm {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 1px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.28);
+}
+.lamp-dot-sm.green { background: #16a34a; box-shadow: 0 0 0 2px rgba(22,163,74,0.22); }
+.lamp-dot-sm.red   { background: #dc2626; box-shadow: 0 0 0 2px rgba(220,38,38,0.22); }
+.lamp-dot-sm.black { background: #111827; box-shadow: 0 0 0 2px rgba(17,24,39,0.22); }
+
+.drv-list-scroll-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 2px 6px 2px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #334155;
+}
+.drv-compact-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin-bottom: 7px;
+  box-shadow: 0 1.5px 5px rgba(15,23,42,0.05);
+}
+.drv-compact-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.drv-compact-photo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #cbd5e1;
+  flex-shrink: 0;
+  background: #f1f5f9;
+}
+.lamp-dot-card {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.26);
+}
+.lamp-dot-card.green { background: #16a34a; box-shadow: 0 0 0 2.5px rgba(22,163,74,0.22); }
+.lamp-dot-card.red   { background: #dc2626; box-shadow: 0 0 0 2.5px rgba(220,38,38,0.22); }
+.lamp-dot-card.black { background: #111827; box-shadow: 0 0 0 2.5px rgba(17,24,39,0.22); }
+.btn-expand-drv-info {
+  width: 100%;
+  margin-top: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1.5px solid #93c5fd;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+
 </style>
 </head>
 <body>
@@ -1270,6 +1365,19 @@
       </div>
     </div>
 
+    <div id="custFcmBanner" style="margin:0 14px 8px 14px; background:linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border:1.5px solid #34d399; border-radius:12px; padding:9px 11px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0;">
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:11px; font-weight:900; color:#065f46; display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+          <span>🔔 Notifikasi Real-Time</span>
+          <span id="custFcmBadge" style="font-size:9px; background:#f59e0b; color:#111827; padding:2px 6px; border-radius:999px; font-weight:900;">BELUM AKTIF</span>
+        </div>
+        <div id="custFcmDesc" style="font-size:10px; color:#047857; margin-top:2px; line-height:1.3;">Aktifkan agar balasan driver langsung bunyi di bar atas HP.</div>
+      </div>
+      <div style="display:flex; gap:5px; flex-shrink:0;">
+        <button type="button" id="btnEnableFcmCust" onclick="aktifkanFcmCustomer(true)" style="background:#16a34a; color:#fff; border:none; border-radius:8px; padding:6px 9px; font-size:10.5px; font-weight:800; cursor:pointer;">Aktifkan</button>
+        <button type="button" onclick="tesKirimFcmCustomer()" style="background:#2563eb; color:#fff; border:none; border-radius:8px; padding:6px 8px; font-size:10.5px; font-weight:800; cursor:pointer;">Tes</button>
+      </div>
+    </div>
     <div class="inbox-scroll" id="custOrderListContainer"></div>
 
     <button type="button" class="fab-new-order" onclick="bukaFormPesananBaru()">
@@ -1733,53 +1841,40 @@
       <button type="button" class="btn-refresh-blue-cust" onclick="muatUlangPetaDriverOnline()">Refresh</button>
     </header>
 
-    <!-- KETERANGAN + KOTAK CARI DRIVER LANGGANAN (NAMA / NRP) DI ATAS GOOGLE MAPS -->
-    <div class="results-top-search-grid">
-      <div style="font-size:10.8px; color:#334155; line-height:1.4; font-weight:600;">
-        Berikut ini adalah driver di daerah yang Kakak inginkan. Jika belum ada yang cocok, cek kolom di sebelah kanan untuk mencari <b>driver langganan / nyaman</b>:
-      </div>
-      <div>
-        <div style="font-size:9.5px; font-weight:900; color:#1d4ed8; margin-bottom:3px;">Cari Driver Langganan (Nama / NRP):</div>
-        <div class="fav-search-pill">
-          <input type="text" id="favDriverSearchInput" placeholder="Nama / NRP" onkeydown="if(event.key==='Enter'){event.preventDefault(); cariDriverLangganan();}">
-          <button type="button" class="fav-search-btn" onclick="cariDriverLangganan()" title="Cari Driver">🔍</button>
-        </div>
+    <!-- KOTAK CARI DRIVER LANGGANAN (RINGKAS TANPA TEKS PANJANG) -->
+    <div class="results-top-search-compact">
+      <div style="font-size:10px; font-weight:900; color:#1d4ed8; margin-bottom:3px;">Cari Driver Langganan (Nama / NRP):</div>
+      <div class="fav-search-pill">
+        <input type="text" id="favDriverSearchInput" placeholder="Ketik Nama atau NRP driver..." onkeydown="if(event.key==='Enter'){event.preventDefault(); cariDriverLangganan();}">
+        <button type="button" class="fav-search-btn" onclick="cariDriverLangganan()" title="Cari Driver">🔍</button>
       </div>
     </div>
 
-    <!-- BODY BISA DI-SCROLL: PETA LEBAR + KETERANGAN BESAR + DERETAN DRIVER RINGKAS -->
+    <!-- BODY BISA DI-SCROLL: KETERANGAN 3 INDIKATOR + LANGSUNG DERETAN DRIVER RINGKAS -->
     <div class="results-scroll-body" id="driverResultsScrollBody">
       <!-- HASIL KHUSUS JIKA MENCARI DRIVER LANGGANAN -->
-      <div id="favDriverNoticeBox" class="hidden" style="padding:10px 12px 0 12px;"></div>
+      <div id="favDriverNoticeBox" class="hidden" style="padding:8px 12px 0 12px;"></div>
 
-      <!-- PETA GOOGLE MAPS DIPERLEBAR (TANPA LEGEND MENGAMBANG DI DALAM PETA) -->
-      <div class="results-map-wide" id="resultsMapWrap">
-        <div id="driverResultsMapCanvas"></div>
-      </div>
-
-      <!-- KETERANGAN BESAR DI BAWAH PETA -->
-      <div style="padding:10px 12px 6px 12px;">
-        <div class="ind-legend-card" style="border-color:#93c5fd; background:#ffffff;">
-          <div style="font-size:12.5px; font-weight:900; color:#0f172a; line-height:1.45;">
-            📍 Di atas adalah titik-titik koordinat posisi driver sedang berada / terakhir berada. Dan di bawah ini adalah daftar driver yang sedang aktif (free), sedang meng-handle pesanan, dan juga sedang offline di wilayah tersebut:
-          </div>
-          <div class="ind-row-big">
-            <span class="lamp-dot-lg green"></span>
+      <!-- KETERANGAN 3 INDIKATOR (TETAP ADA, RINGKAS & JELAS) -->
+      <div style="padding:8px 12px 4px 12px;">
+        <div class="ind-legend-compact">
+          <div class="ind-row-compact">
+            <span class="lamp-dot-sm green"></span>
             <div><b>Indikator Hijau:</b> Kakak bisa langsung memesan atau memilih driver tersebut.</div>
           </div>
-          <div class="ind-row-big">
-            <span class="lamp-dot-lg red"></span>
-            <div><b>Indikator Merah:</b> Tandanya driver sedang meng-handle pesanan, namun Kakak tetap bisa memilihnya untuk mengantre setelah pesanan saat ini selesai.</div>
+          <div class="ind-row-compact">
+            <span class="lamp-dot-sm red"></span>
+            <div><b>Indikator Merah:</b> Driver sedang meng-handle pesanan, namun Kakak tetap bisa memilihnya untuk mengantre setelah pesanan saat ini selesai.</div>
           </div>
-          <div class="ind-row-big">
-            <span class="lamp-dot-lg black"></span>
-            <div><b>Indikator Hitam:</b> Tandanya driver sedang offline / istirahat.</div>
+          <div class="ind-row-compact">
+            <span class="lamp-dot-sm black"></span>
+            <div><b>Indikator Hitam:</b> Driver sedang offline / istirahat.</div>
           </div>
         </div>
       </div>
 
-      <!-- DERETAN DRIVER RINGKAS (FOTO, NAMA, NRP, LAMPU, TOMBOL INFO LEBIH LUAS) -->
-      <div style="padding:6px 12px 28px 12px;" id="driverResultsCardsContainer"></div>
+      <!-- DERETAN DRIVER RINGKAS (LANGSUNG TERLIHAT BANYAK DI LAYAR PERTAMA) -->
+      <div style="padding:4px 12px 28px 12px;" id="driverResultsCardsContainer"></div>
     </div>
   </section>
 
@@ -6827,14 +6922,10 @@ function bukaHalamanHasilDriver() {
   mulaiDengarkanDriverOnline();
   switchScreen('screen-driver-results');
   setTimeout(() => {
-    if (!driverResultsMapInst && typeof L !== 'undefined') {
-      driverResultsMapInst = L.map('driverResultsMapCanvas', { zoomControl: true }).setView([-6.885, 107.515], 12);
-      L.tileLayer('https://mt1.google.com/vt/lyrs=m&hl=id&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '© Google Maps' }).addTo(driverResultsMapInst);
-      driverResultsMarkerGroup = L.layerGroup().addTo(driverResultsMapInst);
-    }
-    if (driverResultsMapInst) driverResultsMapInst.invalidateSize();
+    const scrollEl = document.getElementById('driverResultsScrollBody');
+    if (scrollEl) scrollEl.scrollTop = 0;
     renderHalamanHasilDriver();
-  }, 140);
+  }, 60);
 }
 
 function kembaliKeInputDaerahDriver() {
@@ -6923,11 +7014,10 @@ function buildKartuDriverRingkasV8(d, areaSearchTxt = '') {
       <div class="drv-compact-head">
         <img class="drv-compact-photo" src="${photoUrl}" alt="Foto Driver" onerror="this.src=LOGO_NEXT_LEVEL">
         <div style="flex:1; min-width:0;">
-          <div style="font-size:14.5px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(d.driverName || 'Mitra Driver')}</div>
-          <div style="font-size:11.5px; color:#475569; font-weight:700; margin-top:1px;">NRP: ${nrpSafe}</div>
-          <div style="font-size:10.5px; color:${st.colorHex}; font-weight:800; margin-top:2px;">● ${lampLabel}</div>
+          <div style="font-size:13px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2;">${escapeHtml(d.driverName || 'Mitra Driver')}</div>
+          <div style="font-size:10.5px; color:#475569; font-weight:700; margin-top:1px; line-height:1.2;">NRP: ${nrpSafe} <span style="color:${st.colorHex}; font-weight:800; margin-left:4px;">● ${lampLabel}</span></div>
         </div>
-        <span class="lamp-dot-lg ${st.code}" title="${lampLabel}"></span>
+        <span class="lamp-dot-card ${st.code}" title="${lampLabel}"></span>
       </div>
       <button type="button" class="btn-expand-drv-info" onclick="toggleDetailKartuDriverV8('${nrpSafe}')">
         ${isExpanded ? '▲ Tutup Info Driver' : '▼ Klik di sini untuk info lebih luas tentang driver ini saat ini'}
@@ -7110,7 +7200,12 @@ function renderHalamanHasilDriver() {
     return;
   }
 
-  container.innerHTML = displayList.map(d => buildKartuDriverRingkasV8(d, areaSearchTxt)).join('');
+  const scrollCueHtml = `
+    <div class="drv-list-scroll-hint">
+      <span>📋 Daftar Driver (${displayList.length} Driver)</span>
+      ${displayList.length > 2 ? '<span style="color:#1d4ed8; font-size:10px;">Geser ke bawah untuk lainnya 👇</span>' : ''}
+    </div>`;
+  container.innerHTML = scrollCueHtml + displayList.map(d => buildKartuDriverRingkasV8(d, areaSearchTxt)).join('');
 }
 
 // Keep live updates synced when on screen-driver-results too!
@@ -7213,56 +7308,98 @@ simpanProfilCustomer = async function() {
   }
 };
 
-// 6. FCM WEB PUSH (CUSTOMER) + HOOK PUSH KE DRIVER & ADMIN
+// 6. FCM WEB PUSH (CUSTOMER) + HOOK PUSH KE DRIVER & ADMIN (MURNI FCM TANPA NTFY)
 function hashTokenKeyCust(tok) {
   let h = 0;
   for (let i = 0; i < tok.length; i++) { h = ((h << 5) - h) + tok.charCodeAt(i); h |= 0; }
   return 'cst_' + Math.abs(h).toString(36);
 }
 
+function perbaruiUIFcmCustomer(active, descTxt = '') {
+  const badge = document.getElementById('custFcmBadge');
+  const desc = document.getElementById('custFcmDesc');
+  const btn = document.getElementById('btnEnableFcmCust');
+  if (badge) {
+    badge.innerText = active ? '🟢 AKTIF' : '⚠️ BELUM AKTIF';
+    badge.style.background = active ? '#16a34a' : '#f59e0b';
+    badge.style.color = active ? '#ffffff' : '#111827';
+  }
+  if (desc && descTxt) desc.innerText = descTxt;
+  if (btn) btn.innerText = active ? 'Perbarui' : 'Aktifkan';
+}
+
+async function simpanTokenFcmCustomerKeDb(token) {
+  if (!token || !customerProfile || !customerProfile.nrp) return;
+  const cKey = toFbKey(customerProfile.nrp);
+  const dKey = hashTokenKeyCust(token);
+  await db.ref(`fcm_tokens/customer/${cKey}/${dKey}`).set({
+    token,
+    customerNrp: customerProfile.nrp,
+    updatedAt: Date.now(),
+    ua: (navigator.userAgent || '').slice(0, 100)
+  });
+}
+
 async function aktifkanFcmCustomer(userTriggered = false) {
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
   if (isIOS && !isStandaloneApp()) {
+    perbaruiUIFcmCustomer(false, 'Khusus iPhone: Tambahkan ke Layar Utama dulu agar notifikasi aktif.');
     if (userTriggered) {
       alert('📱 Khusus iPhone (iOS): Ketuk tombol Bagikan (⬆️) di Safari lalu pilih "Tambahkan ke Layar Utama". Setelah dibuka dari ikon layar depan, notifikasi real-time akan langsung aktif!');
     }
     return;
   }
-  if (!('Notification' in window) || !('serviceWorker' in navigator) || !firebase.messaging) return;
+  if (!('Notification' in window) || !('serviceWorker' in navigator) || !firebase.messaging) {
+    if (userTriggered) alert('⚠️ Browser ini belum mendukung notifikasi Web Push. Buka lewat Google Chrome (HTTPS).');
+    return;
+  }
   try {
     let perm = Notification.permission;
     if (perm === 'default' && userTriggered) perm = await Notification.requestPermission();
-    if (perm !== 'granted') return;
+    if (perm !== 'granted') {
+      perbaruiUIFcmCustomer(false, 'Ketuk tombol hijau "Aktifkan" lalu pilih Izinkan agar balasan driver langsung bunyi.');
+      return;
+    }
 
     const reg = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
     if (!custFcmMessaging) {
       custFcmMessaging = firebase.messaging();
       custFcmMessaging.onMessage((payload) => {
-        const n = (payload && payload.notification) || (payload && payload.data) || {};
+        const d = (payload && payload.data) || {};
+        const n = (payload && payload.notification) || {};
+        const title = d.title || n.title || 'NEXT LEVEL';
+        const body = d.body || n.body || 'Ada balasan baru dari driver';
         bunyiNotifPesanMasukCust();
-        showToast(`🔔 ${n.title || 'NEXT LEVEL'}: ${n.body || 'Ada balasan baru'}`);
+        showToast(`🔔 ${title}: ${body}`);
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(r => {
+            r.showNotification(title, {
+              body,
+              icon: LOGO_NEXT_LEVEL,
+              badge: LOGO_NEXT_LEVEL,
+              vibrate: [250, 120, 250],
+              tag: d.tag || ('nl-cust-' + Date.now()),
+              data: { url: d.url || '/' }
+            }).catch(() => {});
+          }).catch(() => {});
+        }
       });
     }
     const token = await custFcmMessaging.getToken({ vapidKey: FCM_VAPID_KEY_CUST, serviceWorkerRegistration: reg });
     if (token) {
       custFcmTokenNow = token;
-      if (customerProfile && customerProfile.nrp) {
-        const cKey = toFbKey(customerProfile.nrp);
-        const dKey = hashTokenKeyCust(token);
-        await db.ref(`fcm_tokens/customer/${cKey}/${dKey}`).set({
-          token,
-          customerNrp: customerProfile.nrp,
-          updatedAt: Date.now(),
-          ua: (navigator.userAgent || '').slice(0, 100)
-        });
-      }
+      await simpanTokenFcmCustomerKeDb(token);
+      perbaruiUIFcmCustomer(true, '✅ Aktif! Balasan & konfirmasi driver akan langsung masuk ke bar atas HP.');
       if (userTriggered) showToast('✅ Notifikasi Real-Time NEXT LEVEL AKTIF!');
       if (typeof perbaruiBannerIzinNotifCust === 'function') perbaruiBannerIzinNotifCust();
     }
-  } catch (e) {}
+  } catch (e) {
+    perbaruiUIFcmCustomer(false, 'Gagal mengaktifkan FCM. Pastikan izin notifikasi di Chrome sudah aktif.');
+    if (userTriggered) showToast('⚠️ Gagal mendaftarkan FCM: ' + (e.message || 'cek izin browser'));
+  }
 }
 
-async function kirimFcmPushDariCustomer(targetType, targetId, title, body, url = '/', orderId = '') {
+async function kirimFcmPushDariCustomer(targetType, targetId, title, body, url = 'https://nextlevel-driver.vercel.app/', orderId = '') {
   if (!targetType || !targetId) return;
   if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
   try {
@@ -7274,26 +7411,66 @@ async function kirimFcmPushDariCustomer(targetType, targetId, title, body, url =
   } catch (e) {}
 }
 
-// Hook requestNotifPermissionCust (if exists) to also register FCM token
-if (typeof mintaIzinNotifikasiCust === 'function') {
-  const _origMintaNotifCust = mintaIzinNotifikasiCust;
-  mintaIzinNotifikasiCust = async function() {
-    await _origMintaNotifCust();
+async function tesKirimFcmCustomer() {
+  if (!custFcmTokenNow) {
     await aktifkanFcmCustomer(true);
+    if (!custFcmTokenNow) return;
+  }
+  showToast('🔔 Mengirim tes notifikasi real-time...');
+  try {
+    const resp = await fetch('/api/send-push', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        directToken: custFcmTokenNow,
+        title: 'TES NOTIFIKASI NEXT LEVEL',
+        body: 'Mantap! Notifikasi real-time Customer sudah aktif persis seperti WhatsApp.',
+        url: window.location.origin + '/'
+      })
+    });
+    const d = await resp.json();
+    if (d && d.ok) showToast('✅ Tes notifikasi FCM terkirim!');
+    else alert('⚠️ ' + (d.error || 'Pastikan FIREBASE_SERVICE_ACCOUNT sudah dipasang di Vercel proyek nextlevel-customer lalu Redeploy.'));
+  } catch (e) {
+    alert('❌ Gagal menghubungi server /api/send-push.');
+  }
+}
+
+// Hook real function aktifkanNotifikasiBrowserCust -> juga daftarkan token FCM!
+if (typeof aktifkanNotifikasiBrowserCust === 'function') {
+  const _origAktifkanNotifCust = aktifkanNotifikasiBrowserCust;
+  aktifkanNotifikasiBrowserCust = function() {
+    _origAktifkanNotifCust();
+    setTimeout(() => aktifkanFcmCustomer(true), 400);
   };
 }
 
-// Hook kirimNotifNtfy -> ALSO send FCM Web Push to Driver!
-const _origKirimNtfyCustV8 = kirimNotifNtfy;
+// Hook pastikanCustomerNrpTersedia -> langsung simpan token FCM begitu NRP Customer baru tercetak!
+if (typeof pastikanCustomerNrpTersedia === 'function') {
+  const _origPastikanNrpV9 = pastikanCustomerNrpTersedia;
+  pastikanCustomerNrpTersedia = async function() {
+    const nrp = await _origPastikanNrpV9();
+    if (custFcmTokenNow) simpanTokenFcmCustomerKeDb(custFcmTokenNow).catch(() => {});
+    else aktifkanFcmCustomer(false).catch(() => {});
+    return nrp;
+  };
+}
+
+// MATIKAN ntfy.sh di Customer -> arahkan 100% murni ke FCM Web Push!
 kirimNotifNtfy = function(topic, title, bodyText, clickUrl, priority = "high") {
-  _origKirimNtfyCustV8(topic, title, bodyText, clickUrl, priority);
   const m = String(topic || '').match(/^nextlevel-drv-([a-zA-Z0-9_.-]+)$/);
   if (m && m[1]) {
-    kirimFcmPushDariCustomer('driver', m[1], title || 'ORDER BARU NEXT LEVEL', bodyText || 'Ada pesanan / pesan baru', clickUrl || 'https://nextlevel-driver-rzsb.vercel.app/?page=pesanan-menu');
+    kirimFcmPushDariCustomer(
+      'driver',
+      m[1],
+      title || 'ORDER BARU NEXT LEVEL',
+      bodyText || 'Ada pesanan / pesan baru',
+      'https://nextlevel-driver.vercel.app/?page=pesanan-menu'
+    );
   }
 };
 
-// Hook pushPesanCustomer -> send FCM Push directly to handling/target Driver!
+// Hook pushPesanCustomer -> kirim FCM Push langsung ke Driver!
 const _origPushPesanCustV8 = pushPesanCustomer;
 pushPesanCustomer = function(payload) {
   _origPushPesanCustV8(payload);
@@ -7307,14 +7484,14 @@ pushPesanCustomer = function(payload) {
         drvNrp,
         `💬 Chat Customer: ${custLbl}`,
         preview,
-        'https://nextlevel-driver-rzsb.vercel.app/?page=chat-inbox',
+        'https://nextlevel-driver.vercel.app/?page=chat-inbox',
         activeOrderId || ''
       );
     }
   }
 };
 
-// Hook kirimUlasanLayananSelesai -> send FCM Push to ADMIN + DRIVER!
+// Hook kirimUlasanLayananSelesai -> kirim FCM Push ke ADMIN + DRIVER!
 const _origKirimUlasanV8 = kirimUlasanLayananSelesai;
 kirimUlasanLayananSelesai = async function() {
   const ordSnap = myOrdersMap[pendingReviewOrderId] || activeOrderData || {};
@@ -7327,7 +7504,7 @@ kirimUlasanLayananSelesai = async function() {
   const bodyTxt = `${custNm} memberi ★${starsSnap} untuk ${drvNm}${cDrv ? ': "' + cDrv.slice(0, 70) + '"' : ''}${cNL ? ' | Masukan NL: "' + cNL.slice(0, 60) + '"' : ''}`;
   kirimFcmPushDariCustomer('admin', 'main', `⭐ Ulasan Baru (★${starsSnap})`, bodyTxt, 'https://nextlevel-admin-gamma.vercel.app/');
   if (ordSnap.driverNrp) {
-    kirimFcmPushDariCustomer('driver', ordSnap.driverNrp, `⭐ Anda Mendapat Bintang ${starsSnap}!`, `${custNm}: ${cDrv || 'Terima kasih atas pelayanannya!'}`, 'https://nextlevel-driver-rzsb.vercel.app/?page=rating-history');
+    kirimFcmPushDariCustomer('driver', ordSnap.driverNrp, `⭐ Anda Mendapat Bintang ${starsSnap}!`, `${custNm}: ${cDrv || 'Terima kasih atas pelayanannya!'}`, 'https://nextlevel-driver.vercel.app/?page=rating-history');
   }
 };
 
@@ -7343,7 +7520,7 @@ const _origBootCustV8 = bootCustApp;
 bootCustApp = function() {
   _origBootCustV8();
   updateCustSignalBar();
-  setTimeout(() => aktifkanFcmCustomer(false), 1500);
+  setTimeout(() => aktifkanFcmCustomer(false), 1200);
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);

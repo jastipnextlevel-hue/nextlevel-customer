@@ -1253,7 +1253,7 @@
       </div>
 
       <div id="openingProfileBadge" class="opening-profile-strip hidden" onclick="bukaModalProfilCustomer()">
-        <div class="avatar-circle" id="openingAvatar">NL</div>
+        <div class="avatar-circle" id="openingAvatar" style="cursor:pointer;" onclick="bukaZoomFotoProfilCustSelf(event)" title="Ketuk untuk perbesar foto profil">NL</div>
         <div style="flex:1; min-width:0;">
           <div style="font-size:12px; font-weight:800; color:#065f46;" id="openingNameLbl">Pelanggan</div>
           <div style="font-size:10px; color:#047857; font-weight:700;">ID: <b id="openingNrpLbl">-</b> • Ketuk Edit Profil &amp; Alamat</div>
@@ -1282,6 +1282,10 @@
           🏠 Klik di sini untuk mendaftarkan rumahmu saat ini atau alamat lainnya yang sering digunakan untuk pengiriman atau penjemputan
         </button>
       </div>
+
+      <button type="button" class="btn-secondary-outline" style="background:#eff6ff; color:#1d4ed8; border-color:#60a5fa;" onclick="bukaModalNelaCust()">
+        💬 Bingung / Mau Tanya Ongkir &amp; Fee? Tanya Nela (Asisten 24 Jam)
+      </button>
 
       <button type="button" id="btnOpeningGoInbox" class="btn-secondary-outline hidden" onclick="bukaHalamanBerandaInbox()">
         💬 LIHAT BERANDA &amp; RIWAYAT CHAT SAYA
@@ -1325,6 +1329,13 @@
         <div>
           Penilaian &amp; Masukan Saya
           <span class="wa-drop-sub">Riwayat ulasan &amp; balas 3 arah</span>
+        </div>
+      </button>
+      <button type="button" class="wa-drop-item" onclick="tutupHomeMenuCust(); bukaModalNelaCust();">
+        <span>💬</span>
+        <div>
+          Bantuan / Tanya Nela (AI)
+          <span class="wa-drop-sub">Tanya cara pesan, ongkir &amp; kirim screenshot</span>
         </div>
       </button>
       <button type="button" class="wa-drop-item" onclick="tutupHomeMenuCust(); bukaHalamanOpening();">
@@ -1380,6 +1391,9 @@
     </div>
     <div class="inbox-scroll" id="custOrderListContainer"></div>
 
+    <button type="button" onclick="bukaModalNelaCust()" style="position:absolute; left:14px; bottom:22px; background:#0f172a; color:#fde047; border:1.5px solid #facc15; border-radius:16px; padding:12px 14px; font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:6px; box-shadow:0 6px 18px rgba(15,23,42,0.38); cursor:pointer; z-index:30;">
+      <span>💬</span> Tanya Nela
+    </button>
     <button type="button" class="fab-new-order" onclick="bukaFormPesananBaru()">
       <span>➕</span> Pesan Baru
     </button>
@@ -1393,7 +1407,7 @@
         <div style="font-size:15px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="formTopTitle">Mau Pesan Apa Hari Ini?</div>
         <div style="font-size:10.5px; color:#64748b; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="formTopSub">NEXT LEVEL • Pilih layanan cepat &amp; aman</div>
       </div>
-      <button type="button" class="btn-refresh-blue-cust" style="margin-right:4px;" onclick="refreshAplikasiCust()">Refresh</button><button type="button" class="wa-header-icon-btn" onclick="bukaModalProfilCustomer(true)" title="Edit Alamat Tersimpan">🏠</button>
+      <button type="button" onclick="bukaModalNelaCust()" style="background:#0f172a; color:#fde047; border:none; border-radius:8px; padding:6px 8px; font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap; margin-right:3px;">💬 Nela</button><button type="button" class="btn-refresh-blue-cust" style="margin-right:4px;" onclick="refreshAplikasiCust()">Refresh</button><button type="button" class="wa-header-icon-btn" onclick="bukaModalProfilCustomer(true)" title="Edit Alamat Tersimpan">🏠</button>
     </header>
 
     <div class="form-scroll-body">
@@ -1782,7 +1796,7 @@
         <div style="font-size:15px; font-weight:900; color:#0f172a;" id="chooseDriverTopTitle">Pilih Daerah Driver</div>
         <div style="font-size:10.5px; color:#15803d; font-weight:700;" id="chooseDriverTopSub">Isi daerah yang Kakak inginkan</div>
       </div>
-      <button type="button" class="btn-refresh-blue-cust" onclick="muatUlangPetaDriverOnline()">Refresh</button>
+      <button type="button" onclick="bukaModalNelaCust()" style="background:#0f172a; color:#fde047; border:none; border-radius:8px; padding:6px 8px; font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap; margin-right:3px;">💬 Nela</button><button type="button" class="btn-refresh-blue-cust" onclick="muatUlangPetaDriverOnline()">Refresh</button>
     </header>
 
     <div class="results-scroll-body" style="padding:12px; gap:11px;">
@@ -1838,7 +1852,7 @@
         <div style="font-size:14.5px; font-weight:900; color:#0f172a;" id="driverResultsTopTitle">Daftar Driver di Wilayah Ini</div>
         <div style="font-size:10.5px; color:#15803d; font-weight:700;" id="driverResultsTopSub">-</div>
       </div>
-      <button type="button" class="btn-refresh-blue-cust" onclick="muatUlangPetaDriverOnline()">Refresh</button>
+      <button type="button" onclick="bukaModalNelaCust()" style="background:#0f172a; color:#fde047; border:none; border-radius:8px; padding:6px 8px; font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap; margin-right:3px;">💬 Nela</button><button type="button" class="btn-refresh-blue-cust" onclick="muatUlangPetaDriverOnline()">Refresh</button>
     </header>
 
     <!-- KOTAK CARI DRIVER LANGGANAN (RINGKAS TANPA TEKS PANJANG) -->
@@ -1952,8 +1966,8 @@
   <section id="screen-chat-room" class="screen">
     <header class="wa-chat-header">
       <button type="button" class="wa-back-btn" onclick="keluarDariRuangChatCust()">←</button>
-      <div class="wa-driver-avatar" style="width:38px; height:38px;">
-        <img id="chatHeaderAvatar" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="NEXT LEVEL">
+      <div class="wa-driver-avatar" style="width:38px; height:38px; cursor:pointer;" onclick="bukaZoomFotoProfilCust(document.getElementById('chatHeaderAvatar').src, (document.getElementById('chatHeaderName')?.innerText || 'Foto Profil Driver'), event)" title="Ketuk untuk perbesar foto profil">
+        <img id="chatHeaderAvatar" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="NEXT LEVEL" onerror="this.src=LOGO_NEXT_LEVEL">
       </div>
       <div class="wa-header-meta">
         <div class="wa-header-name" id="chatHeaderName">Driver NEXT LEVEL</div>
@@ -2198,7 +2212,7 @@
     </div>
 
     <div style="display:flex; align-items:center; gap:11px; margin-bottom:12px; background:#f8fafc; padding:10px; border-radius:12px; border:1px solid #e2e8f0;">
-      <div class="avatar-circle" id="profAvatarPreview" style="width:58px; height:58px; font-size:20px;">NL</div>
+      <div class="avatar-circle" id="profAvatarPreview" style="width:58px; height:58px; font-size:20px; cursor:pointer;" onclick="bukaZoomFotoProfilCustSelf(event)" title="Ketuk untuk perbesar foto profil">NL</div>
       <div style="flex:1; min-width:0;">
         <div style="font-size:10px; color:#047857; font-weight:800;">NRP / ID PELANGGAN:</div>
         <div style="display:flex; align-items:center; gap:6px; margin-top:2px;">
@@ -2513,6 +2527,34 @@
       <button type="button" class="btn-primary-green" onclick="gantiKeDriverOnlineLainDariBusy()">
         🔄 Pilih Driver Online Lain yang Free ➔
       </button>
+    </div>
+  </div>
+</div>
+
+<div class="custom-modal" id="modalBantuanNelaCust" style="z-index:995; padding:0; background:rgba(0,0,0,0.82);" onclick="if(event.target.id==='modalBantuanNelaCust') tutupModalNelaCust()">
+  <div style="width:100%; max-width:480px; height:94vh; height:94dvh; background:#ffffff; border-radius:18px 18px 0 0; margin-top:auto; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 -8px 32px rgba(0,0,0,0.5);">
+    <div style="background:#0f172a; color:#ffffff; padding:11px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0;">
+      <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+        <span style="font-size:18px;">💬</span>
+        <div style="min-width:0;">
+          <div style="font-size:13px; font-weight:900; color:#fde047; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Bantuan Nela — Asisten NEXT LEVEL</div>
+          <div style="font-size:10px; color:#cbd5e1;">Bisa kirim screenshot halaman yang bikin bingung</div>
+        </div>
+      </div>
+      <button type="button" onclick="tutupModalNelaCust()" style="background:#dc2626; color:#ffffff; border:none; border-radius:8px; padding:6px 11px; font-size:11.5px; font-weight:900; cursor:pointer; flex-shrink:0;">Tutup ✕</button>
+    </div>
+    <iframe id="iframeNelaCust" src="about:blank" allow="camera; microphone; clipboard-read; clipboard-write" style="flex:1; width:100%; border:none; background:#efeae2;"></iframe>
+  </div>
+</div>
+
+<div class="custom-modal" id="modalProfilePhotoZoomCust" style="z-index:990; background:rgba(0,0,0,0.92); padding:0;" onclick="if(event.target.id==='modalProfilePhotoZoomCust') tutupZoomFotoProfilCust()">
+  <div style="width:100%; max-width:480px; height:100%; display:flex; flex-direction:column;">
+    <div style="padding:calc(12px + env(safe-area-inset-top, 0px)) 14px 12px 14px; background:rgba(0,0,0,0.65); display:flex; align-items:center; justify-content:space-between; gap:10px; color:#ffffff;">
+      <div id="zoomProfCustTitle" style="font-size:15px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Foto Profil</div>
+      <button type="button" onclick="tutupZoomFotoProfilCust()" style="background:rgba(255,255,255,0.16); color:#ffffff; border:none; border-radius:50%; width:34px; height:34px; font-size:18px; font-weight:900; cursor:pointer; flex-shrink:0;">✕</button>
+    </div>
+    <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:18px;" onclick="tutupZoomFotoProfilCust()">
+      <img id="zoomProfCustImg" src="" alt="Foto Profil" onclick="event.stopPropagation()" style="max-width:100%; max-height:78vh; border-radius:12px; object-fit:contain; box-shadow:0 12px 36px rgba(0,0,0,0.65); background:#111827;">
     </div>
   </div>
 </div>
@@ -2911,6 +2953,8 @@ function initHistoryBackHandlerCust() {
   window.addEventListener('popstate', () => {
     /* 1. Tutup modal yang sedang terbuka */
     const modalHandlers = [
+      { id: 'modalBantuanNelaCust', fn: () => tutupModalNelaCust() },
+      { id: 'modalProfilePhotoZoomCust', fn: () => tutupZoomFotoProfilCust() },
       { id: 'modalFullImg', fn: () => tutupFullImgCust() },
       { id: 'modalDriverReviews', fn: () => tutupModalDriverReviews() },
       { id: 'modalPreselectedBusy', fn: () => tutupModalPreselectedBusy() },
@@ -5701,7 +5745,7 @@ function renderCustomerInboxList() {
       : ((isDone || isCancel) ? `<button type="button" class="btn-del-inbox-cust" onclick="hapusOrderDariInboxCust('${ord.id}', event)" title="Hapus">🗑️</button>` : '');
 
     return `<div class="inbox-row" onclick="bukaPesananDariInboxCust('${ord.id}')">
-      <div class="wa-driver-avatar" style="width:48px; height:48px;"><img src="${getDriverAvatarUrlCust(ord.driverNrp || ord.targetDriverNrp)}" alt="Driver" onerror="this.src=LOGO_NEXT_LEVEL"></div>
+      <div class="wa-driver-avatar" style="width:48px; height:48px; cursor:pointer;" onclick="bukaZoomFotoProfilCust(this.querySelector('img').src, '${escapeHtml(ord.driverName || ord.targetDriverName || 'Driver NEXT LEVEL').replace(/'/g, "\\'")}', event)" title="Ketuk untuk perbesar foto profil"><img src="${getDriverAvatarUrlCust(ord.driverNrp || ord.targetDriverNrp)}" alt="Driver" onerror="this.src=LOGO_NEXT_LEVEL"></div>
       <div class="inbox-row-main">
         <div class="inbox-row-top"><div class="inbox-row-title">${escapeHtml(ord.service || 'Pesanan NEXT LEVEL')}</div><div class="inbox-row-time" style="color:${unread > 0 ? '#1daa61' : '#667781'};">${escapeHtml(ord.time || '')}</div></div>
         <div class="inbox-row-msg ${unread > 0 ? 'unread-bold' : ''}">${lastCheckPrefix}${escapeHtml(ord.lastMessage || '')}</div>
@@ -5731,6 +5775,11 @@ function keluarDariRuangChatCust() { bersihkanListenerRuangChatCust(); activeOrd
 function updateChatRoomHeaderCust() {
   if (!activeOrderData) return;
   const st = activeOrderData.status || 'antrean', drvName = activeOrderData.driverName || activeOrderData.targetDriverName || '';
+  const avEl = document.getElementById('chatHeaderAvatar');
+  if (avEl) {
+    const drvKeyNow = activeOrderData.driverNrp || activeOrderData.targetDriverNrp || '';
+    avEl.src = (typeof getDriverAvatarUrlCust === 'function' && drvKeyNow) ? getDriverAvatarUrlCust(drvKeyNow) : LOGO_NEXT_LEVEL;
+  }
   const drvMotor = activeOrderData.driverMotor || '';
   document.getElementById('btnCallDriverHeader')?.classList.toggle('hidden', st !== 'aktif');
   document.getElementById('cancelOrderBanner')?.classList.toggle('hidden', st !== 'antrean');
@@ -6837,16 +6886,48 @@ function getDriverAvatarUrlCust(nrp) {
   return LOGO_NEXT_LEVEL;
 }
 
-// Update chat room header avatar to driver's photo
-if (typeof perbaruiHeaderRuangChatCust === 'function') {
-  window._origPerbaruiHeaderChatV8 = perbaruiHeaderRuangChatCust;
-  perbaruiHeaderRuangChatCust = function() {
-    window._origPerbaruiHeaderChatV8();
-    const av = document.getElementById('chatHeaderAvatar');
-    if (av && activeOrderData) {
-      av.src = getDriverAvatarUrlCust(activeOrderData.driverNrp || activeOrderData.targetDriverNrp);
-    }
-  };
+// Zoom Foto Profil ala WhatsApp (Customer)
+
+function bukaModalNelaCust() {
+  const modal = document.getElementById('modalBantuanNelaCust');
+  const ifr = document.getElementById('iframeNelaCust');
+  if (!modal || !ifr) return;
+  const targetUrl = 'https://nextlevel-asisten.vercel.app/?from=customer&embed=1';
+  if (!ifr.src || ifr.src === 'about:blank' || !ifr.src.includes('nextlevel-asisten.vercel.app')) {
+    ifr.src = targetUrl;
+  }
+  modal.classList.add('open');
+  dorongStateHistoryCust('modal-nela-help');
+}
+function tutupModalNelaCust() {
+  document.getElementById('modalBantuanNelaCust')?.classList.remove('open');
+}
+
+function bukaZoomFotoProfilCust(srcUrl, titleText = 'Foto Profil', ev = null) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const img = document.getElementById('zoomProfCustImg');
+  const ttl = document.getElementById('zoomProfCustTitle');
+  const modal = document.getElementById('modalProfilePhotoZoomCust');
+  if (!img || !modal) return;
+  img.src = srcUrl || LOGO_NEXT_LEVEL;
+  if (ttl) ttl.innerText = titleText || 'Foto Profil';
+  modal.classList.add('open');
+  dorongStateHistoryCust('modal-prof-zoom');
+}
+
+function tutupZoomFotoProfilCust() {
+  document.getElementById('modalProfilePhotoZoomCust')?.classList.remove('open');
+}
+
+function bukaZoomFotoProfilCustSelf(ev = null) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const src = pendingProfilePhotoData || (customerProfile && customerProfile.photo) || '';
+  const nameLbl = (customerProfile && customerProfile.name) ? `${customerProfile.name}${customerProfile.nrp ? ' (' + customerProfile.nrp + ')' : ''}` : (customerProfile && customerProfile.nrp ? customerProfile.nrp : 'Profil Anda');
+  if (!src) {
+    showToast('ℹ️ Anda belum memasang foto profil');
+    return;
+  }
+  bukaZoomFotoProfilCust(src, nameLbl, null);
 }
 
 // 3. HELPER PIN & STATUS 3 WARNA (HIJAU = FREE, MERAH = HANDLE, HITAM = OFFLINE)
@@ -7012,7 +7093,7 @@ function buildKartuDriverRingkasV8(d, areaSearchTxt = '') {
   return `
     <div class="drv-compact-card st-${st.code}">
       <div class="drv-compact-head">
-        <img class="drv-compact-photo" src="${photoUrl}" alt="Foto Driver" onerror="this.src=LOGO_NEXT_LEVEL">
+        <img class="drv-compact-photo" style="cursor:pointer;" src="${photoUrl}" alt="Foto Driver" onerror="this.src=LOGO_NEXT_LEVEL" onclick="bukaZoomFotoProfilCust(this.src, '${escapeHtml(d.driverName || 'Mitra Driver').replace(/'/g, "\\'")} (NRP: ${nrpSafe})', event)" title="Ketuk untuk perbesar foto profil">
         <div style="flex:1; min-width:0;">
           <div style="font-size:13px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2;">${escapeHtml(d.driverName || 'Mitra Driver')}</div>
           <div style="font-size:10.5px; color:#475569; font-weight:700; margin-top:1px; line-height:1.2;">NRP: ${nrpSafe} <span style="color:${st.colorHex}; font-weight:800; margin-left:4px;">● ${lampLabel}</span></div>

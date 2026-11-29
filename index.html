@@ -1295,6 +1295,223 @@
   text-overflow: ellipsis;
 }
 
+
+/* ==================== REVISI V14 CUSTOMER: WA VOICE NOTE, LIVE PROGRESS & POP-UP BESAR FCM ==================== */
+.wa-vn-recorder-panel {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px;
+  padding: 10px 12px !important;
+  background: #ffffff !important;
+  border-top: 2px solid #22c55e !important;
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
+}
+.wa-vn-top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wa-vn-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #dc2626;
+  animation: pulse-call 1s infinite ease-in-out;
+  display: inline-block;
+}
+.wa-vn-dot.paused {
+  background: #f59e0b;
+  animation: none;
+}
+.wa-vn-canvas {
+  flex: 1;
+  width: 100%;
+  height: 32px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  display: block;
+}
+.wa-vn-ctrl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.wa-vn-btn-del {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #fca5a5;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wa-vn-btn-pause {
+  flex: 1;
+  height: 38px;
+  border-radius: 999px;
+  border: 1.5px solid #f59e0b;
+  background: #fffbeb;
+  color: #b45309;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.wa-vn-btn-send {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: none;
+  background: #1daa61;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(29, 170, 97, 0.35);
+}
+.wa-audio-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 215px;
+  max-width: 100%;
+  padding: 4px 2px;
+}
+.wa-audio-play-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #1daa61;
+  color: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wa-audio-bars {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 24px;
+  flex: 1;
+  cursor: pointer;
+}
+.wa-audio-bar {
+  flex: 1;
+  min-width: 2.5px;
+  border-radius: 99px;
+  background: #94a3b8;
+  transition: background 0.12s;
+}
+.wa-audio-bar.played {
+  background: #1daa61;
+}
+.wa-audio-dur {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #475569;
+  font-family: monospace;
+  min-width: 34px;
+  text-align: right;
+}
+.pill-prog-otw { background: #dbeafe; color: #1d4ed8; font-size: 9.8px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+.pill-prog-antre { background: #ffedd5; color: #c2410c; font-size: 9.8px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+.pill-prog-antar { background: #dcfce7; color: #15803d; font-size: 9.8px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+.pill-prog-bill { background: #f3e8ff; color: #6d28d9; font-size: 9.8px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+.fcm-big-guide-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9980;
+  background: rgba(15, 23, 42, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.fcm-big-guide-modal.open { display: flex; }
+.fcm-big-guide-card {
+  width: 100%;
+  max-width: 460px;
+  max-height: 94vh;
+  background: #ffffff;
+  border: 3px solid #f59e0b;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+
+/* ==================== REVISI V15 CUSTOMER: ANTI-FIKTIF, PREVENTIF FULLSCREEN & BLACKLIST ==================== */
+.preventif-fullscreen-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9992;
+  background: rgba(15, 23, 42, 0.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.preventif-fullscreen-modal.open { display: flex; }
+.preventif-card-full {
+  width: 100%;
+  max-width: 460px;
+  max-height: 95vh;
+  background: #ffffff;
+  border: 3px solid #f59e0b;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+}
+.prev-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 11px;
+}
+.prev-mode-btn {
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 900;
+  cursor: pointer;
+  text-align: center;
+}
+.prev-mode-btn.active {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #065f46;
+}
+.blacklist-lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: linear-gradient(160deg, #450a0a 0%, #0f172a 100%);
+  color: #ffffff;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  text-align: center;
+}
+.blacklist-lock-overlay.open { display: flex; }
+
 </style>
 </head>
 <body>
@@ -2132,11 +2349,18 @@
       <input type="file" id="custFileVideo" accept="video/*" capture="environment" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="kirimMediaCustomer(event)">
       <input type="file" id="custFileDoc" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,image/*,video/*" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="kirimMediaCustomer(event)">
 
-      <div id="custVnBar" class="vn-bar">
-        <span>🔴 Merekam Voice Note... <b id="custVnTimer">00:00</b></span>
-        <div style="display:flex; gap:6px;">
-          <button type="button" onclick="batalRekamVnCust()" style="background:#64748b; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:11.5px; font-weight:800; cursor:pointer;">Batal</button>
-          <button type="button" onclick="kirimRekamanVnCust()" style="background:#1daa61; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:11.5px; font-weight:800; cursor:pointer;">➤ Kirim</button>
+      <div id="custVnBar" class="vn-bar wa-vn-recorder-panel">
+        <div class="wa-vn-top-row">
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span id="custVnRecDot" class="wa-vn-dot"></span>
+            <b id="custVnTimer" style="font-family:monospace; font-size:14px; color:#0f172a;">00:00</b>
+          </div>
+          <canvas id="custVnWaveCanvas" width="220" height="32" class="wa-vn-canvas"></canvas>
+        </div>
+        <div class="wa-vn-ctrl-row">
+          <button type="button" class="wa-vn-btn-del" onclick="batalRekamVnCust()" title="Hapus rekaman">🗑️</button>
+          <button type="button" id="btnCustVnPause" class="wa-vn-btn-pause" onclick="togglePauseVnCust()" title="Jeda / Lanjut">⏸️ Jeda</button>
+          <button type="button" class="wa-vn-btn-send" onclick="kirimRekamanVnCust()" title="Kirim Voice Note">➤ Kirim</button>
         </div>
       </div>
 
@@ -2355,9 +2579,13 @@
       </div>
     </div>
 
-    <div class="field-white" style="margin-top:0; margin-bottom:12px;">
+    <div class="field-white" style="margin-top:0; margin-bottom:9px;">
       <label>Nama Panggilan Anda</label>
       <input type="text" id="profNameInput" placeholder="Contoh: Siska / Bu Siti">
+    </div>
+    <div class="field-white" style="margin-top:0; margin-bottom:12px;">
+      <label>📱 No. WhatsApp Aktif (Wajib — Khusus Admin, Tidak Tampil di Driver) *</label>
+      <input type="tel" inputmode="numeric" id="profWaInput" placeholder="Contoh: 081234567890">
     </div>
 
     <div style="border-top:1.5px dashed #cbd5e1; padding-top:10px; margin-bottom:10px;">
@@ -2660,8 +2888,8 @@
   </div>
 </div>
 
-<div class="custom-modal" id="modalBantuanNelaCust" style="z-index:995; padding:0; background:rgba(0,0,0,0.82);" onclick="if(event.target.id==='modalBantuanNelaCust') tutupModalNelaCust()">
-  <div style="width:100%; max-width:480px; height:94vh; height:94dvh; background:#ffffff; border-radius:18px 18px 0 0; margin-top:auto; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 -8px 32px rgba(0,0,0,0.5);">
+<div class="custom-modal" id="modalBantuanNelaCust" style="z-index:995; padding:0; background:#0f172a;" onclick="if(event.target.id==='modalBantuanNelaCust') tutupModalNelaCust()">
+  <div style="width:100%; max-width:480px; height:100%; height:100dvh; background:#ffffff; border-radius:0; display:flex; flex-direction:column; overflow:hidden;">
     <div style="background:#0f172a; color:#ffffff; padding:11px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0;">
       <div style="display:flex; align-items:center; gap:8px; min-width:0;">
         <span style="font-size:18px;">💬</span>
@@ -2684,6 +2912,196 @@
     </div>
     <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:18px;" onclick="tutupZoomFotoProfilCust()">
       <img id="zoomProfCustImg" src="" alt="Foto Profil" onclick="event.stopPropagation()" style="max-width:100%; max-height:78vh; border-radius:12px; object-fit:contain; box-shadow:0 12px 36px rgba(0,0,0,0.65); background:#111827;">
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== REVISI V14: POP-UP BESAR PANDUAN NOTIFIKASI FCM ==================== -->
+
+<!-- ==================== REVISI V16: MODAL VERIFIKASI KEAMANAN 1 KALI SAJA + 3 CADANGAN GPS ==================== -->
+<div id="modalCustSecurityGate" class="preventif-fullscreen-modal" style="z-index:630;">
+  <div class="preventif-card-full" style="border-color:#16a34a;">
+    <div style="background:linear-gradient(135deg, #065f46 0%, #15803d 100%); color:#ffffff; padding:13px 15px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+      <div>
+        <div style="font-size:14.5px; font-weight:900;">🛡️ Verifikasi Pelanggan Baru (1 Kali Saja)</div>
+        <div style="font-size:10.5px; opacity:0.95; margin-top:2px;">Demi keamanan &amp; kenyamanan kita bersama (Driver &amp; Customer)</div>
+      </div>
+      <button type="button" onclick="tutupModalVerifikasiKeamananAwal()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:50%; width:32px; height:32px; font-size:17px; font-weight:900; cursor:pointer; flex-shrink:0;">✕</button>
+    </div>
+
+    <div style="padding:13px 14px; overflow-y:auto; flex:1;">
+      <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:11px; padding:10px 11px; font-size:11.5px; color:#14532d; line-height:1.48; margin-bottom:11px;">
+        ✨ <b>Hanya Berlaku 1 Kali Saja!</b><br>
+        Mohon maaf Kak 🙏 verifikasi singkat ini <b>hanya diminta sekali ini saja</b> karena Kakak adalah pelanggan baru kami, demi keamanan &amp; kenyamanan kita bersama baik Driver maupun Customer.<br>
+        <span style="display:inline-block; margin-top:4px;">✅ <b>Untuk pesanan berikutnya, tidak akan ada lagi</b> pertanyaan nomor WA maupun lokasi terkini. Nomor WA Kakak juga <b>khusus tercatat aman di Admin Pusat</b> (TIDAK dibagikan ke Driver).</span>
+      </div>
+
+      <div class="field-white" style="margin-top:0; margin-bottom:8px;">
+        <label>1. Nama Panggilan Kakak *</label>
+        <input type="text" id="secGateNameInput" placeholder="Contoh: Siska / Bu Siti / Andi">
+      </div>
+      <div class="field-white" style="margin-top:0; margin-bottom:10px;">
+        <label>2. Nomor WhatsApp Aktif * (Khusus Admin, Aman)</label>
+        <input type="tel" inputmode="numeric" id="secGateWaInput" placeholder="Contoh: 081234567890">
+      </div>
+
+      <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:11px; margin-bottom:10px;">
+        <div style="font-size:11.5px; font-weight:900; color:#1e3a8a; margin-bottom:4px;">3. Konfirmasi Lokasi Terkini Kakak *</div>
+        <div style="font-size:10.5px; color:#334155; margin-bottom:8px; line-height:1.4;">Ketuk tombol biru di bawah dan pilih <b>Izinkan Lokasi</b> agar posisi aman Kakak langsung terverifikasi otomatis.</div>
+        <button type="button" id="btnSecGateGps" class="btn-loc-map-cust" style="width:100%; padding:11px; font-size:12px;" onclick="ambilGpsVerifikasiKeamananCust()">📍 Kirim &amp; Verifikasi Lokasi Saya Sekarang</button>
+        <div id="secGateGpsStatus" style="margin-top:7px; font-size:11px; font-weight:800; color:#b45309;">⏳ Belum terverifikasi lokasi</div>
+        <div style="margin-top:6px; text-align:right;">
+          <button type="button" onclick="tampilkanOpsiCadanganGpsCust(true)" style="background:none; border:none; color:#1d4ed8; font-size:10.8px; font-weight:800; text-decoration:underline; cursor:pointer;">GPS error / tidak bisa? Klik 3 cara mudah lainnya ▾</button>
+        </div>
+
+        <!-- 3 OPSI CADANGAN OTOMATIS SAAT GPS ERROR (TIDAK PERNAH MENTOK!) -->
+        <div id="secGateFallbackBox" class="hidden" style="margin-top:10px; padding-top:10px; border-top:1.5px dashed #93c5fd; display:flex; flex-direction:column; gap:9px;">
+          <div style="background:#fffbeb; border:1px solid #f59e0b; border-radius:9px; padding:7px 9px; font-size:10.8px; color:#92400e; font-weight:700; line-height:1.4;">
+            😊 Tenang Kak, kalau GPS HP sedang error/tidak merespons, Kakak tetap bisa lanjut pesan dengan pilih <b>salah satu dari 3 cara mudah</b> di bawah ini:
+          </div>
+
+          <!-- OPSI 1: TANDAI DI PETA (PALING MUDAH) -->
+          <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:10px; padding:9px;">
+            <div style="font-size:11px; font-weight:900; color:#065f46; margin-bottom:4px;">Opsi 1 (Paling Mudah — Tanpa Keluar Aplikasi):</div>
+            <button type="button" class="btn-primary-green" style="padding:9px; font-size:11.5px; background:linear-gradient(180deg, #059669 0%, #047857 100%);" onclick="bukaMapPickerUntukSecurityGateCust()">
+              🗺️ Tandai Posisi Saya di Peta (Geser Pin)
+            </button>
+          </div>
+
+          <!-- OPSI 2: TEMPEL LINK GOOGLE MAPS -->
+          <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:10px; padding:9px;">
+            <div style="font-size:11px; font-weight:900; color:#1e3a8a; margin-bottom:4px;">Opsi 2 — Tempel Link dari Google Maps:</div>
+            <div style="font-size:10.2px; color:#475569; line-height:1.45; margin-bottom:6px;">
+              1. Buka aplikasi <b>Google Maps</b> di HP Kakak.<br>
+              2. Ketuk <b>titik biru</b> lokasi Kakak saat ini.<br>
+              3. Ketuk <b>Bagikan</b> (ikon rantai 🔗 / panah) → <b>Salin link</b> → lalu tempel di bawah:
+            </div>
+            <div class="link-paste-row">
+              <input type="url" id="secGateManualLinkInput" placeholder="Tempel link Google Maps di sini..." style="width:100%; padding:8px 9px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:12px;" oninput="onPasteLinkSecurityGateCust(this.value)">
+              <button type="button" class="btn-paste-clip" onclick="tempelLinkKeInputCust('secGateManualLinkInput', onPasteLinkSecurityGateCust)">📋 Tempel</button>
+            </div>
+          </div>
+
+          <!-- OPSI 3: KIRIM SHARELOC KE WA ADMIN -->
+          <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:10px; padding:9px;">
+            <div style="font-size:11px; font-weight:900; color:#b45309; margin-bottom:4px;">Opsi 3 (Darurat) — Kirim Shareloc ke WA Admin:</div>
+            <div style="font-size:10.2px; color:#475569; line-height:1.4; margin-bottom:6px;">
+              Bingung pakai peta? Kirim Shareloc langsung ke WA Pelayanan Resmi NEXT LEVEL (<b>0881-0236-96881</b>), lalu kembali ke sini untuk lanjut pesan.
+            </div>
+            <button type="button" class="btn-admin-wa" style="width:100%; border:none; cursor:pointer; margin-top:0;" onclick="kirimSharelocKeWaAdminDariGateCust()">
+              💬 Kirim Shareloc ke WA Admin (0881-0236-96881)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary-green" style="padding:12px; font-size:13px;" onclick="simpanVerifikasiKeamananAwalCust()">
+        ✅ SIMPAN &amp; LANJUT KIRIM PESANAN ➔
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== REVISI V15: POP-UP FULLSCREEN PREVENTIF (VIDEO KEDIP 2X / TRANSFER DP) ==================== -->
+<div id="modalPreventifCustOverlay" class="preventif-fullscreen-modal">
+  <div class="preventif-card-full">
+    <div style="background:linear-gradient(135deg, #b45309 0%, #dc2626 100%); color:#ffffff; padding:14px 16px;">
+      <div style="font-size:15px; font-weight:900;">🛡️ Konfirmasi Keamanan Pesanan</div>
+      <div style="font-size:11px; opacity:0.95; margin-top:2px;" id="prevCustSubTitle">Permintaan verifikasi singkat dari Driver NEXT LEVEL</div>
+    </div>
+
+    <div style="padding:14px; overflow-y:auto; flex:1;">
+      <div id="prevCustPoliteBox" style="background:#fffbeb; border:2px solid #f59e0b; border-radius:12px; padding:11px 12px; font-size:12.5px; color:#1e293b; line-height:1.5; margin-bottom:12px; font-weight:600;"></div>
+
+      <div id="prevCustModeTabs" class="prev-mode-tabs">
+        <button type="button" id="btnPrevTabFace" class="prev-mode-btn active" onclick="pilihTabPreventifCust('face')">🎥 Video Wajah Kedip 2x<br><span style="font-size:9.5px; font-weight:700;">(Gratis • 4 Detik)</span></button>
+        <button type="button" id="btnPrevTabDp" class="prev-mode-btn" onclick="pilihTabPreventifCust('dp')">💸 Transfer DP<br><span style="font-size:9.5px; font-weight:700;">(Kirim Bukti Transfer)</span></button>
+      </div>
+
+      <!-- PANEL A: VIDEO WAJAH KEDIP 2X (4 DETIK) -->
+      <div id="prevCustPanelFace" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:13px; padding:11px;">
+        <div style="font-size:12px; font-weight:900; color:#1e3a8a; margin-bottom:5px;">🎥 Rekam Video Wajah Berkedip 2x (Otomatis 4 Detik)</div>
+        <div style="font-size:11px; color:#475569; margin-bottom:9px; line-height:1.4;">Hadapkan wajah ke kamera depan di tempat terang, lalu <b>kedipkan mata 2 kali</b> tanpa masker/helm agar driver dan Admin tenang memproses pesanan Kakak.</div>
+
+        <div id="prevLiveCamWrap" class="hidden" style="background:#0f172a; border-radius:11px; padding:8px; margin-bottom:9px; text-align:center;">
+          <video id="prevLiveCamVideo" autoplay muted playsinline style="width:100%; max-height:210px; border-radius:8px; object-fit:cover; transform:scaleX(-1);"></video>
+          <div id="prevRecCountdownLbl" style="color:#fde047; font-size:13px; font-weight:900; margin-top:6px;">🔴 Merekam... Kedipkan mata 2x (4 dtk)</div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <button type="button" id="btnStartPrevFaceRec" class="btn-primary-green" style="background:linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); padding:11px;" onclick="mulaiRekamVideoPreventifCust()">
+            🎥 REKAM WAJAH KEDIP 2X SEKARANG (4 DETIK)
+          </button>
+          <label style="display:block; text-align:center; background:#e2e8f0; color:#334155; border-radius:10px; padding:9px; font-size:11px; font-weight:800; cursor:pointer;">
+            📁 Atau Ambil Video dari Kamera HP (Maks 3 MB)
+            <input type="file" accept="video/*" capture="user" class="hidden" onchange="handleFallbackVideoPreventifCust(this)">
+          </label>
+        </div>
+
+        <div id="prevFacePreviewBox" class="hidden" style="margin-top:10px; background:#ecfdf5; border:1.5px solid #16a34a; border-radius:11px; padding:9px;">
+          <div style="font-size:11.5px; font-weight:900; color:#065f46; margin-bottom:6px;">✅ Video Wajah Kedip 2x Siap Dikirim!</div>
+          <video id="prevFacePreviewPlayer" controls playsinline style="width:100%; max-height:185px; border-radius:8px; background:#000;"></video>
+          <button type="button" id="btnSubmitPrevFace" class="btn-primary-green" style="margin-top:9px; padding:12px;" onclick="kirimVerifikasiPreventifCust('face_video')">
+            📤 KIRIM VERIFIKASI WAJAH KE DRIVER &amp; ADMIN
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL B: TRANSFER DP -->
+      <div id="prevCustPanelDp" class="hidden" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:13px; padding:11px;">
+        <div style="font-size:12px; font-weight:900; color:#065f46; margin-bottom:6px;">💸 Transfer DP ke Rekening Driver</div>
+        <div id="prevDriverBankBox" style="background:#ffffff; border:1.5px dashed #16a34a; border-radius:10px; padding:9px 10px; font-size:12px; color:#0f172a; line-height:1.5; margin-bottom:9px;"></div>
+
+        <div class="field-white" style="margin-top:0; margin-bottom:8px;">
+          <label>Nominal DP yang Ditransfer (Rp) *</label>
+          <input type="text" inputmode="numeric" id="prevDpAmountInput" placeholder="Contoh: 25000 atau 50000">
+        </div>
+        <label style="display:block; text-align:center; background:#eff6ff; color:#1d4ed8; border:1.5px dashed #2563eb; border-radius:10px; padding:10px; font-size:11.5px; font-weight:800; cursor:pointer;">
+          📷 Unggah Screenshot Bukti Transfer DP *
+          <input type="file" accept="image/*" class="hidden" onchange="handleUploadBuktiDpCust(event)">
+        </label>
+
+        <div id="prevDpPreviewBox" class="hidden" style="margin-top:9px; background:#ecfdf5; border:1.5px solid #16a34a; border-radius:11px; padding:9px;">
+          <img id="prevDpPreviewImg" src="" alt="Bukti DP" style="width:100%; max-height:180px; object-fit:contain; border-radius:8px; display:block; margin-bottom:8px;">
+          <button type="button" id="btnSubmitPrevDp" class="btn-primary-green" style="padding:12px;" onclick="kirimVerifikasiPreventifCust('dp_transfer')">
+            📤 KIRIM BUKTI TRANSFER DP KE DRIVER &amp; ADMIN
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-top:10px; font-size:10.5px; color:#64748b; text-align:center; line-height:1.4;">
+        🛡️ Video/bukti ini hanya dikirim ke Driver yang menangani &amp; Admin Pusat NEXT LEVEL sebagai jaminan keamanan bersama.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== REVISI V15: LAYAR BLOKIR BLACKLIST PERMANEN ==================== -->
+<div id="custBlacklistOverlay" class="blacklist-lock-overlay">
+  <div style="font-size:52px; margin-bottom:10px;">🚫🛡️</div>
+  <h2 style="font-size:19px; font-weight:900; color:#fca5a5; margin-bottom:8px;">AKUN / PERANGKAT DIBLOKIR</h2>
+  <p id="custBlacklistReasonTxt" style="font-size:13px; color:#e2e8f0; max-width:340px; line-height:1.55; margin-bottom:18px;">
+    Akses pemesanan di perangkat ini dibatasi oleh Admin Pusat NEXT LEVEL karena indikasi pelanggaran / order fiktif.
+  </p>
+  <a href="https://wa.me/62881023696881?text=Halo%20Admin%20NEXT%20LEVEL,%20saya%20ingin%20klarifikasi%20terkait%20blokir%20akun%20customer" target="_blank" style="background:#25d366; color:#ffffff; text-decoration:none; padding:12px 20px; border-radius:12px; font-size:13px; font-weight:900;">
+    💬 Hubungi Admin Klarifikasi (0881-0236-96881)
+  </a>
+</div>
+
+<div id="modalFcmBigGuideCust" class="fcm-big-guide-modal">
+  <div class="fcm-big-guide-card">
+    <div style="background:linear-gradient(135deg, #b45309 0%, #dc2626 100%); color:#ffffff; padding:15px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <div>
+        <div style="font-size:15.5px; font-weight:900;" id="fcmBigGuideCustTitle">🔔 Panduan Mengaktifkan Notifikasi</div>
+        <div style="font-size:11px; opacity:0.95; margin-top:2px;" id="fcmBigGuideCustSub">Ikuti langkah di bawah agar balasan driver langsung bunyi</div>
+      </div>
+      <button type="button" onclick="tutupModalFcmBigGuideCust()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:50%; width:34px; height:34px; font-size:18px; font-weight:900; cursor:pointer; flex-shrink:0;">✕</button>
+    </div>
+    <div style="padding:15px; overflow-y:auto; flex:1;" id="fcmBigGuideCustBody"></div>
+    <div style="padding:12px 15px; background:#f8fafc; border-top:1.5px solid #e2e8f0; display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="btn-primary-green" style="padding:12px; font-size:13px;" onclick="tutupModalFcmBigGuideCust(); aktifkanFcmCustomer(true);">🔄 Saya Sudah Ikuti — Coba Aktifkan Lagi</button>
+      <button type="button" class="btn-secondary-outline" style="padding:10px;" onclick="tutupModalFcmBigGuideCust()">Tutup Panduan</button>
     </div>
   </div>
 </div>
@@ -2748,7 +3166,7 @@ const EMOJI_CATALOG = {
 
 let systemConfig = {
   ntfyGroupTopic: "nextlevel-app-2026",
-  driverAppUrl: "https://nextlevel-driver-rzsb.vercel.app/"
+  driverAppUrl: "https://nextlevel-driver.vercel.app/"
 };
 
 let customerProfile = {
@@ -4827,7 +5245,7 @@ async function pilihAtauAntreDriver(driverNrp) {
     const jam = getJam();
     const firstLoc = (drv.locations && Object.values(drv.locations)[0]) || {};
     const areaDisp = firstLoc.kecamatan || 'Batujajar';
-    const baseUrl = (systemConfig.driverAppUrl || "https://nextlevel-driver-rzsb.vercel.app/").replace(/\/$/, '');
+    const baseUrl = (systemConfig.driverAppUrl || "https://nextlevel-driver.vercel.app/").replace(/\/$/, '');
 
     /* KASUS A: PINDAH DRIVER UNTUK ORDER YANG SUDAH ADA (TANPA ISI FORM ULANG) */
     if (switchingDriverForOrderId) {
@@ -6056,7 +6474,7 @@ function renderChatMessagesCust() {
     let mediaHtml = '';
     if (m.media) {
       if (m.mediaType === 'video') mediaHtml = `<div class="bubble-media-wrap"><video src="${m.media}" controls playsinline></video></div>`;
-      else if (m.mediaType === 'audio') mediaHtml = `<div><audio class="bubble-audio" src="${m.media}" controls></audio></div>`;
+      else if (m.mediaType === 'audio') mediaHtml = buildWaAudioBubbleCust(m._key, m.media, m.text);
       else if (m.mediaType === 'file') mediaHtml = `<a class="bubble-file-link" href="${m.media}" download="${escapeHtml(m.fileName || 'dokumen')}">📄 <span>${escapeHtml(m.fileName || 'Unduh File')}</span></a>`;
       else mediaHtml = `<div class="bubble-media-wrap"><img src="${m.media}" alt="Foto" style="cursor:pointer;" onclick="bukaFullImgCust(this.src)"></div>`;
     }
@@ -6091,7 +6509,7 @@ function pushPesanCustomer(payload) {
   db.ref(`${ORDERS_NODE}/${targetOrderId}/typing/customer`).set(false);
   const drvTarget = activeOrderData.driverNrp || activeOrderData.targetDriverNrp;
   if (drvTarget) {
-    const baseUrl = (systemConfig.driverAppUrl || "https://nextlevel-driver-rzsb.vercel.app/").replace(/\/$/, '');
+    const baseUrl = (systemConfig.driverAppUrl || "https://nextlevel-driver.vercel.app/").replace(/\/$/, '');
     kirimNotifNtfy(`nextlevel-drv-${drvTarget}`, `Chat dari ${getCustomerDisplayLabel()}`, payload.preview || payload.text || 'Pesan baru', `${baseUrl}/?page=chat-room&orderId=${encodeURIComponent(targetOrderId)}`, "high");
   }
 }
@@ -6216,7 +6634,7 @@ async function mulaiPanggilanSuaraCust() {
   if (!activeOrderId || !activeOrderData || activeOrderData.status !== 'aktif') return;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof RTCPeerConnection === 'undefined') { alert("⚠️ Fitur telepon suara memerlukan link HTTPS Vercel."); return; }
   try {
-    bersihkanSesiCallCust(false); custLocalStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    bersihkanSesiCallCust(false); custLocalStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
     custCallOrderId = activeOrderId; custCallRole = 'caller'; custCallAnswerApplied = false; custPendingIceCandidates = [];
     tampilkanOverlayCallCust(activeOrderData.driverName || 'Driver NEXT LEVEL', 'Memanggil driver...', false); mulaiNadaDeringCust();
     custRtcPc = new RTCPeerConnection(RTC_CONFIG); custLocalStream.getTracks().forEach(t => custRtcPc.addTrack(t, custLocalStream));
@@ -6226,7 +6644,7 @@ async function mulaiPanggilanSuaraCust() {
     const offer = await custRtcPc.createOffer(); await custRtcPc.setLocalDescription(offer);
     await db.ref(`${ORDERS_NODE}/${custCallOrderId}/call`).set({ from: 'customer', callerName: getCustomerDisplayLabel(), status: 'ringing', offer: { type: offer.type, sdp: offer.sdp }, createdAt: Date.now() });
     if (activeOrderData.driverNrp) {
-      const baseUrl = (systemConfig.driverAppUrl || "https://nextlevel-driver-rzsb.vercel.app/").replace(/\/$/, '');
+      const baseUrl = (systemConfig.driverAppUrl || "https://nextlevel-driver.vercel.app/").replace(/\/$/, '');
       kirimNotifNtfy(`nextlevel-drv-${activeOrderData.driverNrp}`, `PANGGILAN SUARA: ${getCustomerDisplayLabel()}`, 'Customer sedang menelepon Anda!', `${baseUrl}/?page=chat-room&orderId=${encodeURIComponent(custCallOrderId)}`, "urgent");
     }
     pasangWatcherStatusCallCust(custCallOrderId);
@@ -6240,7 +6658,7 @@ async function terimaPanggilanMasukCust() {
     hentikanNadaDeringCust();
     const callData = (await db.ref(`${ORDERS_NODE}/${custCallOrderId}/call`).once('value')).val();
     if (!callData || !callData.offer || callData.status === 'ended') { bersihkanSesiCallCust(true); return; }
-    custLocalStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    custLocalStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
     custCallRole = 'callee'; custPendingIceCandidates = [];
     document.getElementById('callCustIncomingControls').classList.add('hidden'); document.getElementById('callCustActiveControls').classList.remove('hidden');
     document.getElementById('callCustStatusLabel').innerText = 'Menyambungkan suara...';
@@ -7226,6 +7644,7 @@ function buildKartuDriverRingkasV8(d, areaSearchTxt = '') {
         <div style="flex:1; min-width:0;">
           <div style="font-size:13px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2;">${escapeHtml(d.driverName || 'Mitra Driver')}</div>
           <div style="font-size:10.5px; color:#475569; font-weight:700; margin-top:1px; line-height:1.2;">NRP: ${nrpSafe} <span style="color:${st.colorHex}; font-weight:800; margin-left:4px;">● ${lampLabel}</span></div>
+          ${st.code === 'red' ? `<div style="font-size:10.2px; color:#dc2626; font-weight:800; margin-top:2px; line-height:1.25;">Anda tetap bisa memilih driver ini untuk mengantre</div>` : ''}
         </div>
         <span class="lamp-dot-card ${st.code}" title="${lampLabel}"></span>
       </div>
@@ -8227,6 +8646,1143 @@ perbaruiUIFcmCustomer = function(active, descTxt = '') {
   if (banner) banner.classList.toggle('cust-fcm-compact', !!active);
   if (desc) desc.classList.toggle('hidden', !!active);
   if (btns) btns.classList.toggle('hidden', !!active);
+};
+
+
+/* ==================== REVISI V14 CUSTOMER: LIVE PROGRESS, PREVIEW CHAT WA, VOICE NOTE WAVEFORM & POP-UP BESAR FCM ==================== */
+
+// 1. STATUS PROGRES DRIVER REAL-TIME + PRATINJAU PESAN TERAKHIR ALA WA
+function getLiveProgressInfoCust(ord) {
+  if (!ord) return { pillHtml: '<span class="pill-handled">✅ Diterima Driver</span>', headerTxt: 'Sedang menangani pesanan Anda' };
+  const prog = String(ord.driverProgress || '').toLowerCase();
+  if (prog === 'otw_toko') {
+    return { pillHtml: '<span class="pill-prog-otw">🛵 OTW ke Toko/Jemput</span>', headerTxt: '🛵 Driver sedang OTW ke lokasi beli/jemput' };
+  }
+  if (prog === 'antre') {
+    return { pillHtml: '<span class="pill-prog-antre">🛍️ Sedang Antre Pesanan</span>', headerTxt: '🛍️ Driver sudah di lokasi & sedang antre' };
+  }
+  if (prog === 'otw_antar') {
+    return { pillHtml: '<span class="pill-prog-antar">🚀 OTW ke Lokasi Anda</span>', headerTxt: '🚀 Pesanan beres — Driver OTW ke alamat Kakak!' };
+  }
+  if (prog === 'bill_sent') {
+    return { pillHtml: '<span class="pill-prog-bill">🧾 Bill Resmi Terkirim</span>', headerTxt: '🧾 Nota / Bill resmi sudah dikirim driver' };
+  }
+  return { pillHtml: '<span class="pill-handled">✅ Diterima Driver</span>', headerTxt: '✅ Pesanan diterima — Driver siap melayani' };
+}
+
+// Update header ruang chat customer agar menampilkan progres real-time driver
+const _v14OrigUpdateChatHdrCust = updateChatRoomHeaderCust;
+updateChatRoomHeaderCust = function() {
+  _v14OrigUpdateChatHdrCust();
+  if (!activeOrderData) return;
+  if (activeOrderData.status === 'aktif' && !isDriverTypingNow) {
+    const info = getLiveProgressInfoCust(activeOrderData);
+    const stEl = document.getElementById('chatHeaderStatus');
+    if (stEl) {
+      stEl.innerHTML = isDriverOnlineNow
+        ? `<span style="color:#1daa61; font-weight:700;">online</span> • ${info.headerTxt}`
+        : info.headerTxt;
+    }
+  }
+};
+
+// Update Beranda Chat Customer: Status progres dinamis + preview pesan terakhir persis WhatsApp
+renderCustomerInboxList = function() {
+  const container = document.getElementById('custOrderListContainer'); if (!container) return;
+  const hiddenCount = Object.keys(custHiddenOrders || {}).length;
+  const btnRestore = document.getElementById('btnRestoreHiddenCust'), cntHidden = document.getElementById('countHiddenCust');
+  if (btnRestore && cntHidden) { cntHidden.innerText = hiddenCount; btnRestore.classList.toggle('hidden', hiddenCount === 0); }
+  const query = (document.getElementById('custInboxSearchInput')?.value || '').trim().toLowerCase();
+  const list = Object.values(myOrdersMap)
+    .filter(o => !custHiddenOrders[o.id])
+    .filter(o => !query || `${o.service || ''} ${o.driverName || ''} ${o.targetDriverName || ''} ${o.lastMessage || ''}`.toLowerCase().includes(query))
+    .sort((a, b) => (b.lastTimestamp || b.createdAt || 0) - (a.lastTimestamp || a.createdAt || 0));
+
+  if (list.length === 0) {
+    container.innerHTML = `<div style="text-align:center; padding:54px 24px; color:#667781;"><img src="${LOGO_NEXT_LEVEL}" alt="NEXT LEVEL" style="width:68px; height:68px; border-radius:50%; object-fit:cover; border:2.5px solid #facc15; margin-bottom:10px;"><div style="font-size:15px; font-weight:800; color:#111b21; margin-bottom:6px;">Belum Ada Riwayat Pesanan</div><div style="font-size:12.5px;">Ketuk tombol <b>+ Pesan Baru</b> di kanan bawah untuk memilih layanan &amp; driver Online terdekat.</div></div>`;
+    return;
+  }
+
+  container.innerHTML = list.map((ord) => {
+    const isWait = ord.status === 'antrean', isActive = ord.status === 'aktif', isDone = ord.status === 'selesai', isCancel = ord.status === 'dibatalkan';
+    const unread = parseInt(ord.unreadCustomer || 0, 10);
+    const rawDrvName = ord.driverName || ord.targetDriverName || 'Menunggu Driver';
+    const drvName = escapeHtml(rawDrvName);
+    const svcName = escapeHtml(ord.service || 'Pesanan NEXT LEVEL');
+    const svcColor = getServiceColorForInboxCust(ord.service);
+
+    let statusPill = isWait
+      ? (ord.requestStatus === 'rejected' ? `<span class="pill-cancel">❌ Ditolak — Pilih Driver Lain</span>` : `<span class="pill-wait">⏳ Menunggu Konfirmasi</span>`)
+      : (isActive ? getLiveProgressInfoCust(ord).pillHtml : (isDone ? `<span class="pill-done">✅ Selesai</span>` : `<span class="pill-cancel">❌ Dibatalkan</span>`));
+
+    const lastCheckPrefix = (ord.lastSender === 'customer') ? renderCheckCust(ord.lastDelivered !== false, !!ord.lastRead) + ' ' : '';
+    const lastPreviewTxt = String(ord.lastMessage || '').replace(/\s+/g, ' ').trim() || 'Ketuk untuk membuka chat';
+    const actionBtn = isWait ? `<button type="button" class="btn-cancel-inbox-cust" onclick="batalkanOrderDariInboxCust('${ord.id}', event)">❌ Batal</button>`
+      : ((isDone || isCancel) ? `<button type="button" class="btn-del-inbox-cust" onclick="hapusOrderDariInboxCust('${ord.id}', event)" title="Hapus">🗑️</button>` : '');
+
+    return `<div class="inbox-row" onclick="bukaPesananDariInboxCust('${ord.id}')">
+      <div class="wa-driver-avatar" style="width:48px; height:48px; cursor:pointer;" onclick="bukaZoomFotoProfilCust(this.querySelector('img').src, '${drvName.replace(/'/g, "\\'")}', event)" title="Ketuk untuk perbesar foto profil"><img src="${getDriverAvatarUrlCust(ord.driverNrp || ord.targetDriverNrp)}" alt="Driver" onerror="this.src=LOGO_NEXT_LEVEL"></div>
+      <div class="inbox-row-main">
+        <div class="inbox-row-top">
+          <div class="inbox-row-title" style="color:#111b21;">${drvName}</div>
+          <div class="inbox-row-time" style="color:${unread > 0 ? '#1daa61' : '#667781'};">${escapeHtml(ord.time || '')}</div>
+        </div>
+        <div class="inbox-svc-tag" style="color:${svcColor};">${svcName}</div>
+        <div class="inbox-row-msg ${unread > 0 ? 'unread-bold' : ''}">${lastCheckPrefix}${escapeHtml(lastPreviewTxt)}</div>
+        <div class="inbox-row-bottom"><div>${statusPill}</div><div style="display:flex; align-items:center; gap:5px;">${unread > 0 ? `<span class="unread-badge">${unread}</span>` : ''}${actionBtn}</div></div>
+      </div>
+    </div>`;
+  }).join('');
+};
+
+// 2. VOICE NOTE ALA WHATSAPP (LIVE WAVEFORM + PAUSE/RESUME + DELETE + CUSTOM AUDIO BUBBLE)
+let custVnAudioCtx = null, custVnAnalyser = null, custVnWaveRaf = null;
+let custVnWaveBars = [], custVnPaused = false;
+
+function formatSecsMMSS(s) {
+  const n = Math.max(0, Math.floor(Number(s) || 0));
+  return `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+}
+
+function stopCustVnVisualizer() {
+  if (custVnWaveRaf) { cancelAnimationFrame(custVnWaveRaf); custVnWaveRaf = null; }
+  if (custVnAudioCtx) { try { custVnAudioCtx.close(); } catch (e) {} custVnAudioCtx = null; }
+  custVnAnalyser = null;
+  custVnWaveBars = [];
+}
+
+function drawCustVnWaveform() {
+  const canvas = document.getElementById('custVnWaveCanvas');
+  if (!canvas || !custVnAnalyser) return;
+  const ctx = canvas.getContext('2d');
+  const data = new Uint8Array(custVnAnalyser.frequencyBinCount);
+  let lastPushTs = 0;
+
+  const loop = (ts) => {
+    custVnWaveRaf = requestAnimationFrame(loop);
+    if (!custVnPaused && ts - lastPushTs > 75) {
+      lastPushTs = ts;
+      custVnAnalyser.getByteTimeDomainData(data);
+      let sumSq = 0;
+      for (let i = 0; i < data.length; i++) {
+        const v = (data[i] - 128) / 128;
+        sumSq += v * v;
+      }
+      const rms = Math.sqrt(sumSq / data.length);
+      const level = Math.min(1, Math.max(0.12, rms * 5.2));
+      custVnWaveBars.push(level);
+      if (custVnWaveBars.length > 38) custVnWaveBars.shift();
+    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const barW = 3.5, gap = 2.2, maxBars = Math.floor(canvas.width / (barW + gap));
+    const slice = custVnWaveBars.slice(-maxBars);
+    const cy = canvas.height / 2;
+    slice.forEach((lv, i) => {
+      const h = Math.max(4, lv * (canvas.height - 6));
+      const x = 4 + i * (barW + gap);
+      ctx.fillStyle = custVnPaused ? '#f59e0b' : '#16a34a';
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(x, cy - h / 2, barW, h, 2) : ctx.fillRect(x, cy - h / 2, barW, h);
+      ctx.fill();
+    });
+  };
+  custVnWaveRaf = requestAnimationFrame(loop);
+}
+
+mulaiRekamVnCust = async function() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    alert("⚠️ Browser belum mendukung Voice Note langsung. Buka lewat Google Chrome (HTTPS).");
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    custVnChunks = []; custVnCancelled = false; custVnSeconds = 0; custVnPaused = false;
+    custVnRecorder = new MediaRecorder(stream);
+    custVnRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) custVnChunks.push(ev.data); };
+    custVnRecorder.onstop = () => {
+      stopCustVnVisualizer();
+      stream.getTracks().forEach(t => t.stop());
+      clearInterval(custVnInterval);
+      document.getElementById('custVnBar')?.classList.remove('active');
+      if (custVnCancelled || custVnChunks.length === 0) return;
+      const blob = new Blob(custVnChunks, { type: custVnRecorder.mimeType || 'audio/webm' });
+      if (blob.size > MAX_MEDIA_BYTES) { alert("⚠️ Voice Note maks 3 MB."); return; }
+      const durLbl = formatSecsMMSS(custVnSeconds);
+      const r = new FileReader();
+      r.onload = (ev) => pushPesanCustomer({ text: `🎙️ Pesan suara (${durLbl})`, media: ev.target.result, mediaType: 'audio', preview: `🎙️ Pesan suara (${durLbl})` });
+      r.readAsDataURL(blob);
+    };
+
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        custVnAudioCtx = new AC();
+        const src = custVnAudioCtx.createMediaStreamSource(stream);
+        custVnAnalyser = custVnAudioCtx.createAnalyser();
+        custVnAnalyser.fftSize = 256;
+        src.connect(custVnAnalyser);
+        custVnWaveBars = [];
+        drawCustVnWaveform();
+      }
+    } catch (e) {}
+
+    custVnRecorder.start(250);
+    document.getElementById('custVnBar')?.classList.add('active');
+    document.getElementById('custVnTimer').innerText = '00:00';
+    document.getElementById('custVnRecDot')?.classList.remove('paused');
+    const pBtn = document.getElementById('btnCustVnPause');
+    if (pBtn) pBtn.innerText = '⏸️ Jeda';
+
+    custVnInterval = setInterval(() => {
+      if (custVnPaused) return;
+      custVnSeconds++;
+      document.getElementById('custVnTimer').innerText = formatSecsMMSS(custVnSeconds);
+      if (custVnSeconds >= MAX_VN_SECONDS) kirimRekamanVnCust();
+    }, 1000);
+  } catch (e) {
+    alert("❌ Izin mikrofon ditolak. Aktifkan izin Mikrofon di browser Chrome Anda.");
+  }
+};
+
+function togglePauseVnCust() {
+  if (!custVnRecorder || custVnRecorder.state === 'inactive') return;
+  const pBtn = document.getElementById('btnCustVnPause');
+  const dot = document.getElementById('custVnRecDot');
+  try {
+    if (!custVnPaused && custVnRecorder.state === 'recording') {
+      if (typeof custVnRecorder.pause === 'function') custVnRecorder.pause();
+      custVnPaused = true;
+      if (pBtn) pBtn.innerText = '▶️ Lanjut';
+      if (dot) dot.classList.add('paused');
+    } else if (custVnPaused) {
+      if (typeof custVnRecorder.resume === 'function') custVnRecorder.resume();
+      custVnPaused = false;
+      if (pBtn) pBtn.innerText = '⏸️ Jeda';
+      if (dot) dot.classList.remove('paused');
+    }
+  } catch (e) {}
+}
+
+let activeCustAudioEl = null, activeCustAudioKey = null;
+function buildWaAudioBubbleCust(msgKey, mediaUrl, labelText) {
+  const safeKey = String(msgKey || ('a' + Math.random())).replace(/[^a-zA-Z0-9_-]/g, '');
+  const mDur = String(labelText || '').match(/(\d+:\d+|\d+\s*dtk)/i);
+  const durHint = mDur ? mDur[1] : '0:00';
+  const heights = [38, 68, 52, 90, 44, 76, 95, 58, 40, 82, 65, 92, 50, 74, 42, 85, 62, 48, 70, 36];
+  const barsHtml = heights.map((h, i) => `<span class="wa-audio-bar" data-bar-idx="${i}" style="height:${h}%;"></span>`).join('');
+  return `
+    <div class="wa-audio-player" id="waAudWrap_${safeKey}">
+      <button type="button" class="wa-audio-play-btn" id="waAudBtn_${safeKey}" onclick="togglePlayWaAudioCust('${safeKey}')">▶</button>
+      <div class="wa-audio-bars" id="waAudBars_${safeKey}" onclick="seekWaAudioCust('${safeKey}', event)">${barsHtml}</div>
+      <span class="wa-audio-dur" id="waAudDur_${safeKey}">${escapeHtml(durHint)}</span>
+      <audio id="waAudEl_${safeKey}" src="${mediaUrl}" preload="metadata" class="hidden"></audio>
+    </div>
+  `;
+}
+
+function togglePlayWaAudioCust(safeKey) {
+  const el = document.getElementById('waAudEl_' + safeKey);
+  const btn = document.getElementById('waAudBtn_' + safeKey);
+  const durEl = document.getElementById('waAudDur_' + safeKey);
+  const barsWrap = document.getElementById('waAudBars_' + safeKey);
+  if (!el || !btn) return;
+
+  if (activeCustAudioEl && activeCustAudioEl !== el) {
+    activeCustAudioEl.pause();
+    const prevBtn = document.getElementById('waAudBtn_' + activeCustAudioKey);
+    if (prevBtn) prevBtn.innerText = '▶';
+  }
+
+  if (el.paused) {
+    activeCustAudioEl = el;
+    activeCustAudioKey = safeKey;
+    el.ontimeupdate = () => {
+      if (durEl) durEl.innerText = formatSecsMMSS(el.currentTime);
+      if (barsWrap && el.duration && isFinite(el.duration)) {
+        const pct = el.currentTime / el.duration;
+        const bars = barsWrap.querySelectorAll('.wa-audio-bar');
+        const litCount = Math.round(pct * bars.length);
+        bars.forEach((b, idx) => b.classList.toggle('played', idx < litCount));
+      }
+    };
+    el.onended = () => {
+      btn.innerText = '▶';
+      if (durEl && el.duration && isFinite(el.duration)) durEl.innerText = formatSecsMMSS(el.duration);
+      if (barsWrap) barsWrap.querySelectorAll('.wa-audio-bar').forEach(b => b.classList.remove('played'));
+    };
+    el.play().then(() => { btn.innerText = '⏸'; }).catch(() => showToast('⚠️ Gagal memutar audio'));
+  } else {
+    el.pause();
+    btn.innerText = '▶';
+  }
+}
+
+function seekWaAudioCust(safeKey, ev) {
+  const el = document.getElementById('waAudEl_' + safeKey);
+  const wrap = document.getElementById('waAudBars_' + safeKey);
+  if (!el || !wrap || !el.duration || !isFinite(el.duration)) return;
+  const rect = wrap.getBoundingClientRect();
+  const ratio = Math.min(1, Math.max(0, (ev.clientX - rect.left) / rect.width));
+  el.currentTime = ratio * el.duration;
+}
+
+// 3. POP-UP BESAR PANDUAN NOTIFIKASI FCM + AUTO-FIX STALE SUBSCRIPTION
+function tutupModalFcmBigGuideCust() {
+  document.getElementById('modalFcmBigGuideCust')?.classList.remove('open');
+}
+
+function bukaModalFcmBigGuideCust(reasonType, detailErr = '') {
+  const titleEl = document.getElementById('fcmBigGuideCustTitle');
+  const subEl = document.getElementById('fcmBigGuideCustSub');
+  const bodyEl = document.getElementById('fcmBigGuideCustBody');
+  if (!bodyEl) return;
+
+  let title = '🔔 Cara Mengaktifkan Notifikasi';
+  let sub = 'Ikuti langkah demi langkah berikut agar balasan driver langsung bunyi';
+  let steps = [];
+
+  if (reasonType === 'denied') {
+    title = '🔕 Izin Notifikasi Sedang Diblokir di HP Anda';
+    sub = 'Tombol tidak bisa memunculkan pop-up izin sebelum blokir dibuka';
+    steps = [
+      'Ketuk ikon <b>setelan / gembok</b> di sebelah kiri alamat website pada bilah paling atas Chrome (atau tekan lama ikon NEXT LEVEL di layar depan HP → pilih <b>Info Aplikasi</b>).',
+      'Pilih menu <b>Izin (Permissions)</b> lalu ketuk <b>Notifikasi</b>.',
+      'Ubah dari <i>Diblokir</i> menjadi <b>Izinkan (Allow)</b>. Pastikan juga di <b>Pengaturan HP → Aplikasi → Chrome → Notifikasi</b> saklarnya menyala.',
+      'Kembali ke halaman ini, ketuk tombol biru <b>Refresh</b>, lalu ketuk tombol hijau <b>Aktifkan</b>.'
+    ];
+  } else if (reasonType === 'push_error') {
+    title = '⚠️ Gagal Mendaftar Jalur Push Google';
+    sub = detailErr ? `Info sistem: ${detailErr}` : 'Ada data langganan lama nyangkut atau koneksi diblokir';
+    steps = [
+      'Pastikan aplikasi dibuka lewat <b>Google Chrome resmi</b> (bukan browser bawaan HP, WA, Facebook, Opera, atau mode Penyamaran).',
+      'Matikan sementara <b>VPN</b> atau <b>DNS Pribadi</b> di <i>Pengaturan HP → Jaringan → DNS Pribadi</i> (ubah ke Otomatis/Mati).',
+      'Ketuk ikon <b>setelan / gembok</b> di kiri alamat website Chrome → pilih <b>Cookie dan data situs</b> → ketuk ikon <b>Hapus</b> agar data push lama bersih (NRP & riwayat aman di server).',
+      'Pastikan jam HP disetel <b>Otomatis</b> di Pengaturan Tanggal & Waktu, lalu tekan tombol hijau <b>Coba Aktifkan Lagi</b> di bawah.'
+    ];
+  } else if (reasonType === 'ios') {
+    title = '🍎 Khusus Pengguna iPhone (Safari)';
+    sub = 'iPhone mewajibkan aplikasi dipasang ke Layar Utama dulu';
+    steps = [
+      'Pastikan halaman ini dibuka di aplikasi <b>Safari</b>.',
+      'Ketuk tombol <b>Bagikan (⬆️)</b> di bagian bawah layar Safari.',
+      'Pilih <b>Tambahkan ke Layar Utama</b> lalu ketuk <b>Tambah</b>.',
+      'Buka aplikasi <b>NEXT LEVEL</b> dari ikon baru di layar depan iPhone, lalu ketuk <b>Aktifkan Notifikasi</b>.'
+    ];
+  } else {
+    title = '🌐 Buka di Google Chrome Utama';
+    sub = 'Browser dalam WhatsApp/FB/TikTok tidak mendukung notifikasi';
+    steps = [
+      'Salin link aplikasi ini (<code>https://nextlevel-customer.vercel.app</code>).',
+      'Buka aplikasi <b>Google Chrome</b> di HP Anda lalu tempel link tersebut.',
+      'Setelah terbuka di Chrome, ketuk tombol hijau <b>Aktifkan</b> lalu pilih <b>Izinkan</b>.'
+    ];
+  }
+
+  if (titleEl) titleEl.innerText = title;
+  if (subEl) subEl.innerText = sub;
+  bodyEl.innerHTML = steps.map((txt, idx) => `
+    <div style="display:flex; align-items:flex-start; gap:10px; background:#f8fafc; border:1.5px solid #cbd5e1; border-left:5px solid #16a34a; border-radius:12px; padding:11px 12px; margin-bottom:10px; font-size:13px; line-height:1.48; color:#0f172a;">
+      <span style="width:26px; height:26px; border-radius:50%; background:#16a34a; color:#fff; font-weight:900; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">${idx + 1}</span>
+      <div style="flex:1;">${txt}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('modalFcmBigGuideCust')?.classList.add('open');
+  dorongStateHistoryCust('modal-fcm-guide');
+}
+
+aktifkanFcmCustomer = async function(userTriggered = false) {
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const isInApp = /FBAN|FBAV|Instagram|TikTok|Line|WhatsApp/i.test(ua);
+
+  if (isIOS && !isStandaloneApp()) {
+    perbaruiUIFcmCustomer(false, 'Khusus iPhone: Tambahkan ke Layar Utama dulu agar notifikasi aktif.');
+    if (userTriggered) bukaModalFcmBigGuideCust('ios');
+    return;
+  }
+  if (isInApp || !('Notification' in window) || !('serviceWorker' in navigator) || !firebase.messaging) {
+    perbaruiUIFcmCustomer(false, 'Buka lewat Google Chrome utama agar notifikasi real-time berjalan.');
+    if (userTriggered) bukaModalFcmBigGuideCust('browser');
+    return;
+  }
+
+  try {
+    let perm = Notification.permission;
+    if (perm === 'denied') {
+      perbaruiUIFcmCustomer(false, 'Izin notifikasi terblokir di Chrome. Ketuk Aktifkan untuk lihat panduan membukanya.');
+      if (userTriggered) bukaModalFcmBigGuideCust('denied');
+      return;
+    }
+    if (perm === 'default' && userTriggered) {
+      perm = await Notification.requestPermission();
+    }
+    if (perm !== 'granted') {
+      perbaruiUIFcmCustomer(false, 'Ketuk tombol hijau "Aktifkan" lalu pilih Izinkan agar balasan driver langsung bunyi.');
+      if (userTriggered && Notification.permission === 'denied') bukaModalFcmBigGuideCust('denied');
+      return;
+    }
+
+    await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+    const reg = await navigator.serviceWorker.ready;
+    if (!custFcmMessaging) {
+      custFcmMessaging = firebase.messaging();
+      custFcmMessaging.onMessage((payload) => {
+        const d = (payload && payload.data) || {};
+        const n = (payload && payload.notification) || {};
+        const title = d.title || n.title || 'NEXT LEVEL';
+        const body = d.body || n.body || 'Ada balasan baru dari driver';
+        bunyiNotifPesanMasukCust();
+        showToast(`🔔 ${title}: ${body}`);
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(r => {
+            r.showNotification(title, {
+              body, icon: LOGO_NEXT_LEVEL, badge: LOGO_NEXT_LEVEL,
+              vibrate: [250, 120, 250], tag: d.tag || ('nl-cust-' + Date.now()),
+              data: { url: d.url || '/' }
+            }).catch(() => {});
+          }).catch(() => {});
+        }
+      });
+    }
+
+    let token = '';
+    try {
+      token = await custFcmMessaging.getToken({ vapidKey: FCM_VAPID_KEY_CUST, serviceWorkerRegistration: reg });
+    } catch (firstErr) {
+      // Auto-fix: bersihkan langganan push lama yang rusak lalu coba 1x lagi
+      try {
+        const oldSub = await reg.pushManager.getSubscription();
+        if (oldSub) await oldSub.unsubscribe();
+      } catch (e) {}
+      token = await custFcmMessaging.getToken({ vapidKey: FCM_VAPID_KEY_CUST, serviceWorkerRegistration: reg });
+    }
+
+    if (token) {
+      custFcmTokenNow = token;
+      await simpanTokenFcmCustomerKeDb(token);
+      perbaruiUIFcmCustomer(true, '✅ Aktif! Balasan driver akan langsung bunyi di bar atas HP.');
+      if (userTriggered) showToast('✅ Notifikasi Real-Time Customer AKTIF!');
+    }
+  } catch (err) {
+    perbaruiUIFcmCustomer(false, 'Gagal mengaktifkan notifikasi. Ketuk Aktifkan untuk melihat panduan perbaikannya.');
+    if (userTriggered) bukaModalFcmBigGuideCust('push_error', err && err.message ? err.message : '');
+  }
+};
+
+
+/* ==================== REVISI V15 CUSTOMER: DEVICE ID, WA KHUSUS ADMIN, REAL GPS, BLACKLIST & FULLSCREEN PREVENTIF (KEDIP 2X / DP) ==================== */
+const PREVENTIF_MEDIA_NODE = 'order_preventif_media';
+
+function getOrCreateCustDeviceId() {
+  let id = localStorage.getItem('nl_cust_device_id');
+  if (!id) {
+    id = 'DEV-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+    localStorage.setItem('nl_cust_device_id', id);
+  }
+  return id;
+}
+
+function getCustDeviceInfoSummary() {
+  const ua = navigator.userAgent || '';
+  let os = 'Perangkat';
+  if (/Android/i.test(ua)) {
+    const m = ua.match(/Android\s[\d.]+(?:;\s*([^;)]+))?/i);
+    os = m ? m[0] : 'Android';
+  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+    os = 'iPhone / iOS';
+  } else if (/Windows/i.test(ua)) {
+    os = 'Windows';
+  }
+  const scr = (window.screen && window.screen.width) ? `${window.screen.width}x${window.screen.height}` : '-';
+  return `${os} (${scr})`;
+}
+
+const CUST_DEVICE_ID = getOrCreateCustDeviceId();
+const CUST_DEVICE_INFO = getCustDeviceInfoSummary();
+let custRealGpsObj = null;
+try {
+  const gCached = localStorage.getItem('nl_cust_real_gps');
+  if (gCached) custRealGpsObj = JSON.parse(gCached);
+} catch (e) {}
+customerProfile.waPhone = localStorage.getItem('nl_cust_wa_phone') || '';
+
+let isCustBlacklisted = false;
+let blacklistReasonNow = '';
+let pendingAfterSecurityGateAction = null;
+
+// 1. LIVE BLACKLIST WATCHER (NRP & DEVICE ID)
+let custBlNrpRef = null, custBlDevRef = null;
+function applyBlacklistStateCust(blocked, reason) {
+  isCustBlacklisted = !!blocked;
+  if (reason) blacklistReasonNow = reason;
+  const ov = document.getElementById('custBlacklistOverlay');
+  const txt = document.getElementById('custBlacklistReasonTxt');
+  if (ov) ov.classList.toggle('open', isCustBlacklisted);
+  if (txt && blacklistReasonNow) {
+    txt.innerText = `Akses pemesanan dibatasi oleh Admin Pusat NEXT LEVEL.\nAlasan: ${blacklistReasonNow}\n(ID Perangkat: ${CUST_DEVICE_ID})`;
+  }
+}
+
+function startBlacklistWatchersCust() {
+  if (!custBlDevRef) {
+    custBlDevRef = db.ref('blacklisted_devices/' + toFbKey(CUST_DEVICE_ID));
+    custBlDevRef.on('value', (snap) => {
+      const v = snap.val();
+      if (v && v.blocked !== false) applyBlacklistStateCust(true, v.reason || 'Perangkat diblokir Admin');
+      else if (!customerProfile.nrp) applyBlacklistStateCust(false, '');
+    });
+  }
+  if (customerProfile.nrp) {
+    if (custBlNrpRef) custBlNrpRef.off();
+    custBlNrpRef = db.ref('blacklisted_customers/' + toFbKey(customerProfile.nrp));
+    custBlNrpRef.on('value', (snap) => {
+      const v = snap.val();
+      if (v && v.blocked !== false) applyBlacklistStateCust(true, v.reason || 'Akun diblokir Admin');
+      else {
+        db.ref('blacklisted_devices/' + toFbKey(CUST_DEVICE_ID)).once('value').then(ds => {
+          const dv = ds.val();
+          if (dv && dv.blocked !== false) applyBlacklistStateCust(true, dv.reason || 'Perangkat diblokir Admin');
+          else applyBlacklistStateCust(false, '');
+        }).catch(() => applyBlacklistStateCust(false, ''));
+      }
+    });
+  }
+}
+
+// 2. VERIFIKASI 1 KALI SAJA SAAT MAU KIRIM PESANAN (NO. WA KHUSUS ADMIN + GPS / 3 CADANGAN MUDAH)
+let custSecVerifiedOnce = localStorage.getItem('nl_cust_sec_verified_once') === 'true';
+
+function getLabelMetodeLokasiCust(obj) {
+  if (!obj) return 'Belum terverifikasi';
+  if (obj.method === 'gps') return '🟢 GPS Asli Terverifikasi';
+  if (obj.method === 'manual_pin') return '🟡 Pin Peta Manual';
+  if (obj.method === 'manual_link') return '🟡 Link Google Maps Manual';
+  if (obj.method === 'wa_admin_shareloc') return '💬 Shareloc via WA Admin';
+  return (obj.lat && obj.lng) ? '🟢 GPS Asli Terverifikasi' : '🟡 Lokasi Manual';
+}
+
+function sinkronKeamananCustomerKeFirebase() {
+  if (!customerProfile.nrp) return;
+  const key = toFbKey(customerProfile.nrp);
+  const upd = {
+    deviceId: CUST_DEVICE_ID,
+    deviceInfo: CUST_DEVICE_INFO,
+    updatedAt: Date.now()
+  };
+  if (customerProfile.waPhone) upd.waPhone = customerProfile.waPhone;
+  if (custSecVerifiedOnce) upd.securityVerifiedOnce = true;
+  if (custRealGpsObj && (custRealGpsObj.lat || custRealGpsObj.mapsLink || custRealGpsObj.method)) {
+    upd.realGps = custRealGpsObj;
+    upd.locVerifyMethod = custRealGpsObj.method || 'gps';
+  }
+  db.ref('customers/' + key).update(upd).catch(() => {});
+}
+
+function isSecurityGateCompleteCust() {
+  if (custSecVerifiedOnce) return true;
+  const waClean = String(customerProfile.waPhone || '').replace(/\D/g, '');
+  const hasWa = waClean.length >= 9;
+  const hasLoc = !!(custRealGpsObj && (custRealGpsObj.lat || isLinkGoogleMapsValid(custRealGpsObj.mapsLink) || custRealGpsObj.method === 'wa_admin_shareloc'));
+  if (hasWa && hasLoc) {
+    custSecVerifiedOnce = true;
+    localStorage.setItem('nl_cust_sec_verified_once', 'true');
+    return true;
+  }
+  return false;
+}
+
+function tutupModalVerifikasiKeamananAwal() {
+  document.getElementById('modalCustSecurityGate')?.classList.remove('open');
+  pendingAfterSecurityGateAction = null;
+}
+
+function tampilkanOpsiCadanganGpsCust(forceShow = true) {
+  const fb = document.getElementById('secGateFallbackBox');
+  if (!fb) return;
+  if (forceShow) fb.classList.remove('hidden');
+  else fb.classList.toggle('hidden');
+}
+
+function perbaruiStatusLokasiDiGateCust() {
+  const stEl = document.getElementById('secGateGpsStatus');
+  if (!stEl) return;
+  if (custRealGpsObj && custRealGpsObj.method === 'gps' && custRealGpsObj.lat) {
+    stEl.style.color = '#15803d';
+    stEl.innerText = `🟢 Lokasi GPS Asli Terverifikasi! (${Number(custRealGpsObj.lat).toFixed(5)}, ${Number(custRealGpsObj.lng).toFixed(5)})`;
+  } else if (custRealGpsObj && custRealGpsObj.method === 'manual_pin' && custRealGpsObj.lat) {
+    stEl.style.color = '#b45309';
+    stEl.innerText = `🟡 Lokasi Peta Manual Disimpan (${Number(custRealGpsObj.lat).toFixed(5)}, ${Number(custRealGpsObj.lng).toFixed(5)}) — Siap lanjut!`;
+  } else if (custRealGpsObj && custRealGpsObj.method === 'manual_link' && isLinkGoogleMapsValid(custRealGpsObj.mapsLink)) {
+    stEl.style.color = '#b45309';
+    stEl.innerText = `🟡 Link Google Maps Disimpan — Siap lanjut!`;
+  } else if (custRealGpsObj && custRealGpsObj.method === 'wa_admin_shareloc') {
+    stEl.style.color = '#15803d';
+    stEl.innerText = `💬 Shareloc ke WA Admin (0881-0236-96881) dipilih — Silakan tekan Simpan & Lanjut!`;
+  } else if (custRealGpsObj && custRealGpsObj.lat) {
+    stEl.style.color = '#15803d';
+    stEl.innerText = `🟢 Lokasi Terverifikasi (${Number(custRealGpsObj.lat).toFixed(5)}, ${Number(custRealGpsObj.lng).toFixed(5)})`;
+  } else {
+    stEl.style.color = '#b45309';
+    stEl.innerText = '⏳ Ketuk tombol biru di atas untuk verifikasi lokasi saat ini';
+  }
+}
+
+function bukaModalVerifikasiKeamananAwal(afterCb = null) {
+  if (isCustBlacklisted) return;
+  pendingAfterSecurityGateAction = afterCb;
+  const nmInp = document.getElementById('secGateNameInput');
+  const waInp = document.getElementById('secGateWaInput');
+  const linkInp = document.getElementById('secGateManualLinkInput');
+  if (nmInp) nmInp.value = customerProfile.name || (document.getElementById('cust-name-input')?.value || '').trim();
+  if (waInp) waInp.value = customerProfile.waPhone || '';
+  if (linkInp) linkInp.value = (custRealGpsObj && custRealGpsObj.method === 'manual_link') ? (custRealGpsObj.mapsLink || '') : '';
+  document.getElementById('secGateFallbackBox')?.classList.add('hidden');
+  perbaruiStatusLokasiDiGateCust();
+  document.getElementById('modalCustSecurityGate')?.classList.add('open');
+}
+
+function ambilGpsVerifikasiKeamananCust() {
+  const stEl = document.getElementById('secGateGpsStatus');
+  const btn = document.getElementById('btnSecGateGps');
+  if (stEl) { stEl.style.color = '#1d4ed8'; stEl.innerText = '⏳ Mengambil koordinat GPS HP Anda...'; }
+  if (btn) btn.disabled = true;
+  ambilGpsDenganCadanganCust(
+    (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const acc = Math.round(pos.coords.accuracy || 25);
+      custRealGpsObj = {
+        lat, lng, acc,
+        method: 'gps',
+        mapsLink: buatLinkGoogleMapsTitik(lat, lng),
+        capturedAt: Date.now()
+      };
+      localStorage.setItem('nl_cust_real_gps', JSON.stringify(custRealGpsObj));
+      custLastGpsPos = { lat, lng, acc };
+      document.getElementById('secGateFallbackBox')?.classList.add('hidden');
+      perbaruiStatusLokasiDiGateCust();
+      if (btn) btn.disabled = false;
+      sinkronKeamananCustomerKeFirebase();
+      showToast('🟢 Lokasi GPS Asli berhasil diverifikasi!');
+    },
+    () => {
+      if (stEl) {
+        stEl.style.color = '#dc2626';
+        stEl.innerText = '⚠️ GPS tidak merespons / ditolak browser. Silakan pilih salah satu dari 3 cara mudah di bawah ini 👇';
+      }
+      if (btn) btn.disabled = false;
+      tampilkanOpsiCadanganGpsCust(true);
+      showToast('💡 GPS gagal — 3 opsi cadangan mudah sudah dibuka di bawah!');
+    }
+  );
+}
+
+// OPSI CADANGAN 1: TANDAI DI PETA (GESER PIN)
+function bukaMapPickerUntukSecurityGateCust() {
+  bukaMapPickerCust('sec_gate_map');
+}
+
+// OPSI CADANGAN 2: TEMPEL LINK GOOGLE MAPS
+async function onPasteLinkSecurityGateCust(rawVal) {
+  const clean = ekstrakLinkPertamaDariTeks(rawVal);
+  if (!isLinkGoogleMapsValid(clean)) {
+    if (custRealGpsObj && custRealGpsObj.method === 'manual_link') custRealGpsObj = null;
+    perbaruiStatusLokasiDiGateCust();
+    return;
+  }
+  let coords = ekstrakKoordinatDariLink(rawVal);
+  custRealGpsObj = {
+    lat: coords ? coords.lat : null,
+    lng: coords ? coords.lng : null,
+    method: 'manual_link',
+    mapsLink: clean,
+    capturedAt: Date.now()
+  };
+  localStorage.setItem('nl_cust_real_gps', JSON.stringify(custRealGpsObj));
+  perbaruiStatusLokasiDiGateCust();
+  showToast('✅ Link Google Maps terbaca! Silakan tekan Simpan & Lanjut');
+  if (!coords && isShortGoogleMapsLink(clean)) {
+    const resolved = await uraiShortLinkGoogleMapsCust(clean);
+    if (resolved && custRealGpsObj && custRealGpsObj.mapsLink === clean) {
+      custRealGpsObj.lat = resolved.lat;
+      custRealGpsObj.lng = resolved.lng;
+      localStorage.setItem('nl_cust_real_gps', JSON.stringify(custRealGpsObj));
+      perbaruiStatusLokasiDiGateCust();
+    }
+  }
+}
+
+// OPSI CADANGAN 3: KIRIM SHARELOC KE WA ADMIN (0881-0236-96881)
+function kirimSharelocKeWaAdminDariGateCust() {
+  const nm = (document.getElementById('secGateNameInput')?.value || customerProfile.name || 'Customer Baru').trim();
+  const wa = (document.getElementById('secGateWaInput')?.value || customerProfile.waPhone || '').trim();
+  custRealGpsObj = {
+    lat: null, lng: null,
+    method: 'wa_admin_shareloc',
+    mapsLink: '',
+    note: 'Customer mengirim Shareloc ke WA Admin 0881-0236-96881',
+    capturedAt: Date.now()
+  };
+  localStorage.setItem('nl_cust_real_gps', JSON.stringify(custRealGpsObj));
+  perbaruiStatusLokasiDiGateCust();
+  const teksWa = `Halo Admin NEXT LEVEL 🙏 Saya pelanggan baru ingin kirim Shareloc verifikasi lokasi:\n• Nama: ${nm}\n• No. WA: ${wa || '-'}\n• ID Perangkat: ${CUST_DEVICE_ID}\n\n(Mohon kirim Shareloc lokasi Kakak setelah pesan ini ya)`;
+  window.open(`https://wa.me/${ADMIN_COMPLAINT_WA}?text=${encodeURIComponent(teksWa)}`, '_blank');
+  showToast('💬 WA Admin dibuka! Setelah kirim Shareloc, klik Simpan & Lanjut');
+}
+
+// Extend map picker handler for 'sec_gate_map'
+const _v16OrigTerapkanLocCust = terapkanHasilLokasiCust;
+terapkanHasilLokasiCust = function(lat, lng, src, label) {
+  if (custMapTargetSlot === 'sec_gate_map') {
+    const lnk = buatLinkGoogleMapsTitik(lat, lng);
+    custRealGpsObj = {
+      lat: Number(Number(lat).toFixed(6)),
+      lng: Number(Number(lng).toFixed(6)),
+      method: 'manual_pin',
+      label: label || 'Pin Peta Manual',
+      mapsLink: lnk,
+      capturedAt: Date.now()
+    };
+    localStorage.setItem('nl_cust_real_gps', JSON.stringify(custRealGpsObj));
+    tutupMapPickerCust();
+    perbaruiStatusLokasiDiGateCust();
+    showToast('✅ Titik peta tersimpan! Tekan Simpan & Lanjut Kirim Pesanan');
+    return;
+  }
+  _v16OrigTerapkanLocCust(lat, lng, src, label);
+};
+
+function simpanVerifikasiKeamananAwalCust() {
+  const nm = (document.getElementById('secGateNameInput')?.value || '').trim();
+  const waRaw = (document.getElementById('secGateWaInput')?.value || '').trim();
+  const waDigits = waRaw.replace(/\D/g, '');
+  if (!nm) { alert('⚠️ Mohon isi Nama Panggilan Kakak terlebih dahulu.'); return; }
+  if (waDigits.length < 9) { alert('⚠️ Mohon isi Nomor WhatsApp aktif yang valid (minimal 9 angka, contoh: 081234567890). Tenang, nomor ini khusus Admin & tidak tampil di Driver.'); return; }
+  const hasLoc = !!(custRealGpsObj && (custRealGpsObj.lat || isLinkGoogleMapsValid(custRealGpsObj.mapsLink) || custRealGpsObj.method === 'wa_admin_shareloc'));
+  if (!hasLoc) {
+    tampilkanOpsiCadanganGpsCust(true);
+    alert('⚠️ Mohon verifikasi lokasi terlebih dahulu: ketuk tombol GPS biru, atau pilih salah satu dari 3 cara mudah di bawahnya (Tandai Peta / Tempel Link Maps / Shareloc WA Admin).');
+    return;
+  }
+
+  customerProfile.name = nm;
+  customerProfile.waPhone = waDigits;
+  custSecVerifiedOnce = true;
+  localStorage.setItem('nl_wa_nama', nm);
+  localStorage.setItem('nl_cust_wa_phone', waDigits);
+  localStorage.setItem('nl_cust_sec_verified_once', 'true');
+  if (document.getElementById('cust-name-input')) document.getElementById('cust-name-input').value = nm;
+  sinkronKeamananCustomerKeFirebase();
+  renderProfileElements();
+
+  document.getElementById('modalCustSecurityGate')?.classList.remove('open');
+  showToast('✅ Verifikasi 1 kali selesai! Untuk pesanan selanjutnya tidak ditanya lagi 😊');
+  const cb = pendingAfterSecurityGateAction;
+  pendingAfterSecurityGateAction = null;
+  if (typeof cb === 'function') cb();
+}
+
+// GERBANG KEAMANAN TIDAK LAGI MENGHADANG DI AWAL (CEK DRIVER & SIAPKAN PESANAN BEBAS DIBUKA!)
+// Hanya mengecek blacklist di awal agar oknum terblokir tetap tidak bisa masuk.
+const _v15OrigMulaiOpening = mulaiPesanDariOpening;
+mulaiPesanDariOpening = function() {
+  if (isCustBlacklisted) return;
+  _v15OrigMulaiOpening();
+};
+
+const _v15OrigCekDriverDulu = bukaCekKetersediaanDriverDulu;
+bukaCekKetersediaanDriverDulu = function() {
+  if (isCustBlacklisted) return;
+  _v15OrigCekDriverDulu();
+};
+
+// Also capture fresh GPS whenever customer uses GPS button on form
+const _v15OrigAmbilGpsForm = ambilGpsLokasiCustomerForm;
+ambilGpsLokasiCustomerForm = function() {
+  _v15OrigAmbilGpsForm();
+  ambilGpsDenganCadanganCust((pos) => {
+    const lat = Number(pos.coords.latitude.toFixed(6));
+    const lng = Number(pos.coords.longitude.toFixed(6));
+    custRealGpsObj = { lat, lng, acc: Math.round(pos.coords.accuracy || 25), method: 'gps', mapsLink: buatLinkGoogleMapsTitik(lat, lng), capturedAt: Date.now() };
+    localStorage.setItem('nl_cust_real_gps', JSON.stringify(custRealGpsObj));
+    sinkronKeamananCustomerKeFirebase();
+  }, () => {});
+};
+
+// Hook profile modal open & save to sync waPhone
+const _v15OrigBukaProf = bukaModalProfilCustomer;
+bukaModalProfilCustomer = function(scrollToLocs = false) {
+  _v15OrigBukaProf(scrollToLocs);
+  const waEl = document.getElementById('profWaInput');
+  if (waEl) waEl.value = customerProfile.waPhone || '';
+};
+
+const _v15OrigSimpanProf = simpanProfilCustomer;
+simpanProfilCustomer = async function() {
+  const waRaw = (document.getElementById('profWaInput')?.value || '').trim().replace(/\D/g, '');
+  if (waRaw.length >= 9) {
+    customerProfile.waPhone = waRaw;
+    localStorage.setItem('nl_cust_wa_phone', waRaw);
+  }
+  await _v15OrigSimpanProf();
+  sinkronKeamananCustomerKeFirebase();
+};
+
+// Sync existing customer profile from Firebase so returning customers (or restored NRP) never get asked again
+const _v16OrigMulaiDengarProf = mulaiDengarkanProfilDanOrderCustomer;
+mulaiDengarkanProfilDanOrderCustomer = function() {
+  _v16OrigMulaiDengarProf();
+  if (!customerProfile.nrp) return;
+  db.ref('customers/' + toFbKey(customerProfile.nrp)).once('value').then(s => {
+    const val = s.val();
+    if (!val) return;
+    if (val.waPhone) {
+      customerProfile.waPhone = String(val.waPhone);
+      localStorage.setItem('nl_cust_wa_phone', customerProfile.waPhone);
+    }
+    if (val.realGps) {
+      custRealGpsObj = val.realGps;
+      localStorage.setItem('nl_cust_real_gps', JSON.stringify(custRealGpsObj));
+    }
+    if (val.securityVerifiedOnce || (parseInt(val.completedOrders || 0, 10) >= 1) || (val.waPhone && val.realGps)) {
+      custSecVerifiedOnce = true;
+      localStorage.setItem('nl_cust_sec_verified_once', 'true');
+    }
+  }).catch(() => {});
+};
+
+// Hook pastikanCustomerNrpTersedia & pilihAtauAntreDriver so gate triggers RIGHT WHEN SENDING ORDER (1x only!)
+const _v15OrigPastikanNrp = pastikanCustomerNrpTersedia;
+pastikanCustomerNrpTersedia = async function() {
+  const nrp = await _v15OrigPastikanNrp();
+  sinkronKeamananCustomerKeFirebase();
+  startBlacklistWatchersCust();
+  return nrp;
+};
+
+const _v15OrigPilihDriver = pilihAtauAntreDriver;
+pilihAtauAntreDriver = async function(driverNrp) {
+  if (isCustBlacklisted) { alert('🚫 Akun/perangkat Anda sedang diblokir Admin.'); return; }
+  if (!isSecurityGateCompleteCust()) {
+    bukaModalVerifikasiKeamananAwal(() => pilihAtauAntreDriver(driverNrp));
+    return;
+  }
+  await _v15OrigPilihDriver(driverNrp);
+  const targetOid = radarOrderId || activeOrderId;
+  if (targetOid) {
+    db.ref(`${ORDERS_NODE}/${targetOid}`).update({
+      customerWaPhone: customerProfile.waPhone || '',
+      customerRealGps: custRealGpsObj || null,
+      customerLocVerifyMethod: (custRealGpsObj && custRealGpsObj.method) || 'gps',
+      customerDeviceId: CUST_DEVICE_ID,
+      customerDeviceInfo: CUST_DEVICE_INFO
+    }).catch(() => {});
+  }
+};
+
+// 3. FULLSCREEN PREVENTIF POP-UP (MENIMPA SEMUA HALAMAN SAAT DRIVER MINTA DP / VIDEO KEDIP 2X)
+let activePreventifOrderId = null;
+let activePreventifReqObj = null;
+let prevCustVideoData = '';
+let prevCustVideoMime = '';
+let prevCustDpImgData = '';
+let prevCamStream = null;
+let prevCamRecorder = null;
+
+function cekDanTampilkanPopupPreventifCust() {
+  if (isCustBlacklisted) return;
+  const allOrds = Object.values(myOrdersMap || {});
+  const found = allOrds.find(o => o && o.status === 'aktif' && o.preventifReq && o.preventifReq.status === 'requested');
+  const modal = document.getElementById('modalPreventifCustOverlay');
+  if (!modal) return;
+
+  if (!found) {
+    if (modal.classList.contains('open')) {
+      hentikanKameraPreventifCust();
+      modal.classList.remove('open');
+      activePreventifOrderId = null;
+      activePreventifReqObj = null;
+    }
+    return;
+  }
+
+  const req = found.preventifReq;
+  if (activePreventifOrderId === found.id && activePreventifReqObj && activePreventifReqObj.id === req.id && modal.classList.contains('open')) {
+    return; // already showing this exact request
+  }
+
+  activePreventifOrderId = found.id;
+  activePreventifReqObj = req;
+  prevCustVideoData = '';
+  prevCustVideoMime = '';
+  prevCustDpImgData = '';
+
+  document.getElementById('prevFacePreviewBox')?.classList.add('hidden');
+  document.getElementById('prevDpPreviewBox')?.classList.add('hidden');
+  if (document.getElementById('prevDpAmountInput')) document.getElementById('prevDpAmountInput').value = '';
+
+  const drvName = found.driverName || 'Driver NEXT LEVEL';
+  document.getElementById('prevCustSubTitle').innerText = `Dari Driver ${drvName} • ${found.service || 'Pesanan NEXT LEVEL'}`;
+  document.getElementById('prevCustPoliteBox').innerHTML = formatRichTextWithLinks(req.politeMessage || 'Demi keamanan dan kenyamanan transaksi bersama, mohon lakukan verifikasi singkat sebelum pesanan diproses.');
+
+  const allowFace = req.allowFace !== false;
+  const allowDp = req.allowDp !== false;
+  const btnTabFace = document.getElementById('btnPrevTabFace');
+  const btnTabDp = document.getElementById('btnPrevTabDp');
+  const tabsWrap = document.getElementById('prevCustModeTabs');
+  if (btnTabFace) btnTabFace.classList.toggle('hidden', !allowFace);
+  if (btnTabDp) btnTabDp.classList.toggle('hidden', !allowDp);
+  if (tabsWrap) tabsWrap.style.gridTemplateColumns = (allowFace && allowDp) ? 'repeat(2, minmax(0, 1fr))' : '1fr';
+
+  const bk = req.driverBankInfo || {};
+  const bankBox = document.getElementById('prevDriverBankBox');
+  if (bankBox) {
+    bankBox.innerHTML = (bk.bank && bk.rek)
+      ? `<b>🏦 Bank:</b> ${escapeHtml(bk.bank)}<br><b>💳 No. Rek:</b> <span style="font-family:monospace; font-size:14px; font-weight:900; color:#15803d;">${escapeHtml(bk.rek)}</span> <button type="button" onclick="salinTeksCust('${escapeHtml(bk.rek)}', '✅ No. rekening disalin!')" style="background:#0f172a; color:#fde047; border:none; border-radius:6px; padding:2px 7px; font-size:10px; font-weight:800; cursor:pointer;">Salin</button><br><b>👤 Atas Nama:</b> ${escapeHtml(bk.an || drvName)}`
+      : `<b>Driver:</b> ${escapeHtml(drvName)}<br><span style="font-size:11px; color:#64748b;">Silakan konfirmasi nomor rekening driver di chat jika diperlukan.</span>`;
+  }
+
+  pilihTabPreventifCust(allowFace ? 'face' : 'dp');
+  bunyiNotifPesanMasukCust();
+  modal.classList.add('open');
+}
+
+function pilihTabPreventifCust(tab) {
+  const isFace = (tab === 'face');
+  document.getElementById('btnPrevTabFace')?.classList.toggle('active', isFace);
+  document.getElementById('btnPrevTabDp')?.classList.toggle('active', !isFace);
+  document.getElementById('prevCustPanelFace')?.classList.toggle('hidden', !isFace);
+  document.getElementById('prevCustPanelDp')?.classList.toggle('hidden', isFace);
+}
+
+function hentikanKameraPreventifCust() {
+  try { if (prevCamRecorder && prevCamRecorder.state !== 'inactive') prevCamRecorder.stop(); } catch (e) {}
+  try { if (prevCamStream) prevCamStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+  prevCamRecorder = null;
+  prevCamStream = null;
+}
+
+async function mulaiRekamVideoPreventifCust() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    alert('⚠️ Browser Anda tidak mendukung perekam langsung. Silakan pakai tombol abu-abu "Ambil Video dari Kamera HP" di bawahnya.');
+    return;
+  }
+  hentikanKameraPreventifCust();
+  const wrap = document.getElementById('prevLiveCamWrap');
+  const vid = document.getElementById('prevLiveCamVideo');
+  const lbl = document.getElementById('prevRecCountdownLbl');
+  const btn = document.getElementById('btnStartPrevFaceRec');
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 }, frameRate: { ideal: 15 } },
+      audio: false
+    });
+    prevCamStream = stream;
+    if (wrap) wrap.classList.remove('hidden');
+    if (vid) { vid.srcObject = stream; vid.play().catch(() => {}); }
+    if (btn) btn.disabled = true;
+
+    let opts = { videoBitsPerSecond: 300000 };
+    if (MediaRecorder.isTypeSupported('video/webm;codecs=vp8')) opts = { mimeType: 'video/webm;codecs=vp8', videoBitsPerSecond: 300000 };
+    else if (MediaRecorder.isTypeSupported('video/webm')) opts = { mimeType: 'video/webm', videoBitsPerSecond: 300000 };
+    else if (MediaRecorder.isTypeSupported('video/mp4')) opts = { mimeType: 'video/mp4', videoBitsPerSecond: 300000 };
+
+    const chunks = [];
+    const rec = new MediaRecorder(stream, opts);
+    prevCamRecorder = rec;
+    rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      prevCamStream = null;
+      prevCamRecorder = null;
+      if (wrap) wrap.classList.add('hidden');
+      if (btn) btn.disabled = false;
+      if (chunks.length === 0) return;
+
+      const mime = rec.mimeType || 'video/webm';
+      const blob = new Blob(chunks, { type: mime });
+      if (blob.size > 3.2 * 1024 * 1024) { alert('⚠️ Ukuran video terlalu besar. Coba rekam ulang.'); return; }
+      const r = new FileReader();
+      r.onload = (ev) => {
+        prevCustVideoData = ev.target.result;
+        prevCustVideoMime = mime;
+        const player = document.getElementById('prevFacePreviewPlayer');
+        if (player) player.src = prevCustVideoData;
+        document.getElementById('prevFacePreviewBox')?.classList.remove('hidden');
+        showToast('✅ Video kedip 2x siap! Tekan tombol hijau untuk mengirim');
+      };
+      r.readAsDataURL(blob);
+    };
+
+    rec.start();
+    let sisa = 4;
+    if (lbl) lbl.innerText = `🔴 Merekam... Kedipkan mata 2x (${sisa} dtk)`;
+    const cd = setInterval(() => {
+      sisa--;
+      if (sisa > 0) { if (lbl) lbl.innerText = `🔴 Merekam... Kedipkan mata 2x (${sisa} dtk)`; }
+      else {
+        clearInterval(cd);
+        if (lbl) lbl.innerText = '⏳ Menyimpan video...';
+        if (rec.state !== 'inactive') rec.stop();
+      }
+    }, 1000);
+  } catch (e) {
+    hentikanKameraPreventifCust();
+    if (wrap) wrap.classList.add('hidden');
+    if (btn) btn.disabled = false;
+    alert('❌ Izin kamera depan ditolak. Izinkan kamera di browser Chrome atau gunakan tombol "Ambil Video dari Kamera HP" di bawahnya.');
+  }
+}
+
+function handleFallbackVideoPreventifCust(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file) return;
+  if (file.size > 3.2 * 1024 * 1024) { alert('⚠️ Ukuran video maksimal 3 MB (rekam singkat 3–4 detik).'); return; }
+  const r = new FileReader();
+  r.onload = (ev) => {
+    prevCustVideoData = ev.target.result;
+    prevCustVideoMime = file.type || 'video/mp4';
+    const player = document.getElementById('prevFacePreviewPlayer');
+    if (player) player.src = prevCustVideoData;
+    document.getElementById('prevFacePreviewBox')?.classList.remove('hidden');
+    showToast('✅ Video wajah diterima! Tekan Kirim');
+  };
+  r.readAsDataURL(file);
+}
+
+async function handleUploadBuktiDpCust(e) {
+  const file = e.target.files ? e.target.files[0] : null;
+  e.target.value = '';
+  if (!file) return;
+  try {
+    showToast('⏳ Menyiapkan foto bukti transfer DP...');
+    prevCustDpImgData = await kompresGambar(file, 960, 0.74, false);
+    const img = document.getElementById('prevDpPreviewImg');
+    if (img) img.src = prevCustDpImgData;
+    document.getElementById('prevDpPreviewBox')?.classList.remove('hidden');
+  } catch (err) {
+    alert('❌ Gagal membaca foto bukti DP.');
+  }
+}
+
+async function kirimVerifikasiPreventifCust(submitType) {
+  if (!activePreventifOrderId || !activePreventifReqObj) return;
+  const isFace = (submitType === 'face_video');
+  const dpAmount = isFace ? 0 : (parseInt(String(document.getElementById('prevDpAmountInput')?.value || '0').replace(/\D/g, ''), 10) || 0);
+
+  if (isFace && !prevCustVideoData) { alert('⚠️ Rekam video wajah berkedip 2x terlebih dahulu!'); return; }
+  if (!isFace && !prevCustDpImgData) { alert('⚠️ Unggah foto bukti transfer DP terlebih dahulu!'); return; }
+  if (!isFace && dpAmount <= 0) { alert('⚠️ Masukkan nominal DP yang ditransfer!'); return; }
+
+  const oid = activePreventifOrderId;
+  const req = activePreventifReqObj;
+  const ord = myOrdersMap[oid] || {};
+  const nowTs = Date.now(), jam = getJam();
+
+  setLoader(true, 'Mengirim Verifikasi Keamanan...', 'Menyimpan ke Driver & Admin NEXT LEVEL');
+  try {
+    await db.ref(`${PREVENTIF_MEDIA_NODE}/${oid}/${req.id}`).set({
+      orderId: oid,
+      reqId: req.id,
+      submitType,
+      mediaData: isFace ? prevCustVideoData : prevCustDpImgData,
+      mediaMime: isFace ? (prevCustVideoMime || 'video/webm') : 'image/jpeg',
+      dpAmount,
+      customerNrp: customerProfile.nrp || ord.customerNrp || '',
+      customerName: customerProfile.name || ord.customerName || '',
+      customerWaPhone: customerProfile.waPhone || '',
+      customerRealGps: custRealGpsObj || null,
+      customerDeviceId: CUST_DEVICE_ID,
+      customerDeviceInfo: CUST_DEVICE_INFO,
+      driverNrp: ord.driverNrp || req.requestedByNrp || '',
+      driverName: ord.driverName || req.requestedByName || '',
+      reasonLabel: req.reasonLabel || '',
+      submittedAt: nowTs
+    });
+
+    await db.ref(`${ORDERS_NODE}/${oid}/preventifReq`).update({
+      status: 'submitted',
+      submitType,
+      dpAmount,
+      submittedAt: nowTs,
+      submittedTime: jam,
+      customerRealGps: custRealGpsObj || null,
+      customerDeviceId: CUST_DEVICE_ID,
+      customerDeviceInfo: CUST_DEVICE_INFO
+    });
+
+    const sysTxt = isFace
+      ? '✅ Customer telah mengirimkan *Verifikasi Video Wajah Kedip 2x* ke Driver & Admin. Pesanan aman dilanjutkan! 🛡️'
+      : `✅ Customer telah mengirimkan *Bukti Transfer DP sebesar Rp ${dpAmount.toLocaleString('id-ID')}* ke Driver & Admin. 🛡️`;
+
+    await db.ref(`${MESSAGES_NODE}/${oid}`).push({
+      sender: 'system',
+      senderName: 'Sistem Keamanan NEXT LEVEL',
+      text: sysTxt,
+      time: jam,
+      timestamp: nowTs,
+      delivered: true,
+      read: false
+    });
+
+    await db.ref(`${ORDERS_NODE}/${oid}`).update({
+      lastMessage: isFace ? '✅ Verifikasi Wajah Kedip 2x terkirim' : `✅ Bukti DP Rp ${dpAmount.toLocaleString('id-ID')} terkirim`,
+      lastSender: 'customer',
+      lastTimestamp: nowTs,
+      time: jam
+    });
+
+    // Notify Driver & Admin via FCM Push
+    const drvNrpTarget = ord.driverNrp || req.requestedByNrp;
+    if (drvNrpTarget && typeof kirimFcmPushDariCust === 'function') {
+      kirimFcmPushDariCust('driver', drvNrpTarget, '✅ Verifikasi Keamanan Customer Masuk!', isFace ? `${getCustomerDisplayLabel()} sudah mengirim Video Wajah Kedip 2x. Ketuk untuk lihat langsung!` : `${getCustomerDisplayLabel()} sudah mengirim Bukti Transfer DP Rp ${dpAmount.toLocaleString('id-ID')}.`, `https://nextlevel-driver.vercel.app/?page=chat-room&orderId=${encodeURIComponent(oid)}`);
+    }
+    if (typeof kirimFcmPushDariCust === 'function') {
+      kirimFcmPushDariCust('admin', 'main', '🛡️ Verifikasi Preventif Customer Masuk', `${getCustomerDisplayLabel()} mengirim ${isFace ? 'Video Wajah Kedip 2x' : 'Bukti DP Rp ' + dpAmount.toLocaleString('id-ID')} untuk order bersama ${ord.driverName || 'Driver'}.`, 'https://nextlevel-admin-gamma.vercel.app/');
+    }
+
+    hentikanKameraPreventifCust();
+    document.getElementById('modalPreventifCustOverlay')?.classList.remove('open');
+    activePreventifOrderId = null;
+    activePreventifReqObj = null;
+    showToast('✅ Verifikasi keamanan berhasil dikirim ke Driver & Admin!');
+  } catch (err) {
+    alert('❌ Gagal mengirim verifikasi karena koneksi lambat. Coba tekan Kirim sekali lagi.');
+  } finally {
+    setLoader(false);
+  }
+}
+
+// Hook jadwalkanRenderInboxCust & bukaRuangChatCust so Preventif pop-up appears immediately on ANY screen!
+const _v15OrigJadwalkanInboxCust = jadwalkanRenderInboxCust;
+jadwalkanRenderInboxCust = function() {
+  _v15OrigJadwalkanInboxCust();
+  setTimeout(cekDanTampilkanPopupPreventifCust, 120);
+};
+
+// Hook bootCustApp to start blacklist watchers & sync security profile
+const _v15OrigBootCust = bootCustApp;
+bootCustApp = function() {
+  _v15OrigBootCust();
+  startBlacklistWatchersCust();
+  sinkronKeamananCustomerKeFirebase();
+  // Silently refresh GPS if permission was already granted
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({ name: 'geolocation' }).then(st => {
+      if (st.state === 'granted') {
+        ambilGpsDenganCadanganCust((pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(6));
+          const lng = Number(pos.coords.longitude.toFixed(6));
+          custRealGpsObj = { lat, lng, acc: Math.round(pos.coords.accuracy || 25), method: 'gps', mapsLink: buatLinkGoogleMapsTitik(lat, lng), capturedAt: Date.now() };
+          localStorage.setItem('nl_cust_real_gps', JSON.stringify(custRealGpsObj));
+          sinkronKeamananCustomerKeFirebase();
+        }, () => {});
+      }
+    }).catch(() => {});
+  }
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);

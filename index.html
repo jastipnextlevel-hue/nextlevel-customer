@@ -2888,7 +2888,7 @@
   </div>
 </div>
 
-<div class="custom-modal" id="modalBantuanNelaCust" style="z-index:995; padding:0; background:#0f172a;" onclick="if(event.target.id==='modalBantuanNelaCust') tutupModalNelaCust()">
+<div class="custom-modal" id="modalBantuanNelaCust" style="z-index:10050; padding:0; background:#0f172a;" onclick="if(event.target.id==='modalBantuanNelaCust') tutupModalNelaCust()">
   <div style="width:100%; max-width:480px; height:100%; height:100dvh; background:#ffffff; border-radius:0; display:flex; flex-direction:column; overflow:hidden;">
     <div style="background:#0f172a; color:#ffffff; padding:11px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0;">
       <div style="display:flex; align-items:center; gap:8px; min-width:0;">
@@ -2958,7 +2958,11 @@
         <!-- 3 OPSI CADANGAN OTOMATIS SAAT GPS ERROR (TIDAK PERNAH MENTOK!) -->
         <div id="secGateFallbackBox" class="hidden" style="margin-top:10px; padding-top:10px; border-top:1.5px dashed #93c5fd; display:flex; flex-direction:column; gap:9px;">
           <div style="background:#fffbeb; border:1px solid #f59e0b; border-radius:9px; padding:7px 9px; font-size:10.8px; color:#92400e; font-weight:700; line-height:1.4;">
-            😊 Tenang Kak, kalau GPS HP sedang error/tidak merespons, Kakak tetap bisa lanjut pesan dengan pilih <b>salah satu dari 3 cara mudah</b> di bawah ini:
+            😊 Tenang Kak, kalau GPS HP sedang diblokir Chrome/error, Kakak bisa buka panduan cara mengaktifkannya atau langsung pilih <b>salah satu dari 3 cara mudah</b> di bawah ini:
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <button type="button" onclick="bukaModalGpsBigGuideCust(null, ambilGpsVerifikasiKeamananCust)" style="flex:1; background:#dc2626; color:#fff; border:none; border-radius:8px; padding:6px 7px; font-size:10.5px; font-weight:900; cursor:pointer;">📖 Cara Buka Blokir GPS</button>
+              <button type="button" onclick="bukaModalNelaCust()" style="flex:1; background:#0f172a; color:#fde047; border:1px solid #facc15; border-radius:8px; padding:6px 7px; font-size:10.5px; font-weight:900; cursor:pointer;">💬 Tanya Nela</button>
+            </div>
           </div>
 
           <!-- OPSI 1: TANDAI DI PETA (PALING MUDAH) -->
@@ -3015,8 +3019,28 @@
       <div id="prevCustPoliteBox" style="background:#fffbeb; border:2px solid #f59e0b; border-radius:12px; padding:11px 12px; font-size:12.5px; color:#1e293b; line-height:1.5; margin-bottom:12px; font-weight:600;"></div>
 
       <div id="prevCustModeTabs" class="prev-mode-tabs">
-        <button type="button" id="btnPrevTabFace" class="prev-mode-btn active" onclick="pilihTabPreventifCust('face')">🎥 Video Wajah Kedip 2x<br><span style="font-size:9.5px; font-weight:700;">(Gratis • 4 Detik)</span></button>
-        <button type="button" id="btnPrevTabDp" class="prev-mode-btn" onclick="pilihTabPreventifCust('dp')">💸 Transfer DP<br><span style="font-size:9.5px; font-weight:700;">(Kirim Bukti Transfer)</span></button>
+        <button type="button" id="btnPrevTabStruk" class="prev-mode-btn hidden" onclick="pilihTabPreventifCust('struk')">🧾 Struk Bill WA<br><span style="font-size:9px; font-weight:700;">(Langganan Lama)</span></button>
+        <button type="button" id="btnPrevTabFace" class="prev-mode-btn active" onclick="pilihTabPreventifCust('face')">🎥 Video Kedip 2x<br><span style="font-size:9px; font-weight:700;">(Gratis • 4 Detik)</span></button>
+        <button type="button" id="btnPrevTabDp" class="prev-mode-btn" onclick="pilihTabPreventifCust('dp')">💸 Transfer DP<br><span style="font-size:9px; font-weight:700;">(Bukti Transfer)</span></button>
+      </div>
+
+      <!-- PANEL C: BUKTI STRUK BILL NEXT LEVEL LAMA (KHUSUS LANGGANAN WA) -->
+      <div id="prevCustPanelStruk" class="hidden" style="background:#fffbeb; border:1.5px solid #f59e0b; border-radius:13px; padding:11px; margin-bottom:6px;">
+        <div style="font-size:12px; font-weight:900; color:#92400e; margin-bottom:4px;">🧾 Pernah Pesan NEXT LEVEL di WhatsApp?</div>
+        <div style="font-size:11px; color:#334155; margin-bottom:9px; line-height:1.45;">
+          Cukup unggah <b>1–3 screenshot Struk Bill NEXT LEVEL lama</b> dari WA Kakak (yang terlihat <b>Kode LOT <code>NL...</code></b>, <b>Nama/Rekening Driver</b>, dan <b>No. Pengaduan 0881-0236-96881</b>). Jika cocok, Kakak langsung lolos jadi <b>Pelanggan Amanah</b> tanpa DP &amp; tanpa video!
+        </div>
+        <label style="display:block; text-align:center; background:linear-gradient(180deg, #f59e0b 0%, #d97706 100%); color:#ffffff; border-radius:10px; padding:11px; font-size:11.8px; font-weight:900; cursor:pointer; box-shadow:0 3px 10px rgba(217,119,6,0.3);">
+          📷 PILIH SCREENSHOT STRUK BILL LAMA (1–3 FOTO)
+          <input type="file" id="prevStrukFileInput" accept="image/*" multiple class="hidden" onchange="handleUploadStrukBillCust(event)">
+        </label>
+        <div id="prevStrukPreviewBox" class="hidden" style="margin-top:9px; background:#ecfdf5; border:1.5px solid #16a34a; border-radius:11px; padding:9px;">
+          <div style="font-size:11.5px; font-weight:900; color:#065f46; margin-bottom:6px;" id="prevStrukCountLbl">✅ 1 Foto Struk Bill Siap Dikirim</div>
+          <div id="prevStrukThumbsWrap" style="display:flex; flex-direction:column; gap:7px; margin-bottom:9px;"></div>
+          <button type="button" id="btnSubmitPrevStruk" class="btn-primary-green" style="padding:12px;" onclick="kirimVerifikasiPreventifCust('struk_bill')">
+            📤 KIRIM BUKTI STRUK BILL KE DRIVER &amp; ADMIN
+          </button>
+        </div>
       </div>
 
       <!-- PANEL A: VIDEO WAJAH KEDIP 2X (4 DETIK) -->
@@ -3089,6 +3113,69 @@
   </a>
 </div>
 
+<!-- ==================== REVISI V17: POP-UP BESAR PANDUAN BUKA BLOKIR LOKASI / GPS CHROME ==================== -->
+<div id="modalGpsBigGuideCust" class="fcm-big-guide-modal" style="z-index:9990;">
+  <div class="fcm-big-guide-card" style="border-color:#2563eb;">
+    <div style="background:linear-gradient(135deg, #b91c1c 0%, #ea580c 100%); color:#ffffff; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <div>
+        <div style="font-size:15px; font-weight:900;" id="gpsBigGuideCustTitle">📍 Cara Mengaktifkan Lokasi Saat Ini</div>
+        <div style="font-size:10.8px; opacity:0.95; margin-top:2px;" id="gpsBigGuideCustSub">Situs NEXT LEVEL sempat diblokir Chrome / GPS HP belum aktif</div>
+      </div>
+      <button type="button" onclick="tutupModalGpsBigGuideCust()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:50%; width:34px; height:34px; font-size:18px; font-weight:900; cursor:pointer; flex-shrink:0;">✕</button>
+    </div>
+
+    <div style="padding:13px 14px; overflow-y:auto; flex:1;" id="gpsBigGuideCustBody">
+      <div id="gpsBigGuideCustReason" style="background:#fef2f2; border:1.5px solid #fca5a5; border-radius:11px; padding:9px 11px; font-size:11.5px; color:#991b1b; font-weight:700; line-height:1.45; margin-bottom:10px;">
+        ⚠️ Lokasi belum bisa diambil karena izin lokasi untuk situs ini sedang diblokir Chrome atau ikon Lokasi (GPS) HP belum menyala. Ikuti 6 langkah mudah ini:
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; align-items:flex-start; gap:9px; background:#f8fafc; border:1.5px solid #cbd5e1; border-left:4px solid #16a34a; border-radius:11px; padding:9px 10px; font-size:12px; line-height:1.45; color:#0f172a;">
+          <span style="width:24px; height:24px; border-radius:50%; background:#16a34a; color:#fff; font-weight:900; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</span>
+          <div><b>Nyalakan Ikon 📍 Lokasi di HP:</b> Tarik panel pintasan cepat HP (dari atas atau bawah layar), lalu pastikan ikon <b>Lokasi (GPS)</b> sudah menyala aktif (biru).</div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:9px; background:#fffbeb; border:1.5px solid #fcd34d; border-left:4px solid #f59e0b; border-radius:11px; padding:9px 10px; font-size:12px; line-height:1.45; color:#0f172a;">
+          <span style="width:24px; height:24px; border-radius:50%; background:#f59e0b; color:#fff; font-weight:900; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</span>
+          <div><b>Jika Muncul Peringatan "Tutup Balon atau Overlay":</b> Tutup dulu bola bantuan, sidebar mengambang, gelembung chat, atau filter layar di HP Kakak.</div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:9px; background:#f8fafc; border:1.5px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:11px; padding:9px 10px; font-size:12px; line-height:1.45; color:#0f172a;">
+          <span style="width:24px; height:24px; border-radius:50%; background:#2563eb; color:#fff; font-weight:900; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">3</span>
+          <div><b>Buka Setelan Google Chrome:</b> Ketuk <b>titik tiga (⋮)</b> di pojok kanan atas Chrome → pilih <b>Setelan</b>.</div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:9px; background:#f8fafc; border:1.5px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:11px; padding:9px 10px; font-size:12px; line-height:1.45; color:#0f172a;">
+          <span style="width:24px; height:24px; border-radius:50%; background:#2563eb; color:#fff; font-weight:900; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">4</span>
+          <div><b>Masuk ke Setelan Situs → Lokasi:</b> Gulir ke bawah ke bagian <b>Lanjutan</b> → ketuk <b>Setelan situs</b> → ketuk <b>Lokasi</b> <i>(biasanya tertulis "Diblokir")</i>.</div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:9px; background:#f8fafc; border:1.5px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:11px; padding:9px 10px; font-size:12px; line-height:1.45; color:#0f172a;">
+          <span style="width:24px; height:24px; border-radius:50%; background:#2563eb; color:#fff; font-weight:900; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">5</span>
+          <div><b>Aktifkan Permintaan Lokasi:</b> Pilih <b>Situs dapat meminta lokasi Anda</b>, lalu pada <i>Cara menampilkan permintaan</i> pilih <b>Luaskan semua permintaan</b>.</div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:9px; background:#f0fdf4; border:1.5px solid #86efac; border-left:4px solid #16a34a; border-radius:11px; padding:9px 10px; font-size:12px; line-height:1.45; color:#0f172a;">
+          <span style="width:24px; height:24px; border-radius:50%; background:#16a34a; color:#fff; font-weight:900; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">6</span>
+          <div><b>Izinkan Situs NEXT LEVEL:</b> Ketuk alamat <b>https://nextlevel-customer.vercel.app</b> di daftar situs → pada pop-up <i>Preferensi situs</i> pilih <b>Izinkan</b> sampai pindah ke bagian <b>Diizinkan</b>. Lalu kembali ke sini &amp; tekan <b>Coba Ambil Lokasi Lagi</b>!</div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:9px; background:#f8fafc; border:1.5px solid #cbd5e1; border-left:4px solid #7c3aed; border-radius:11px; padding:9px 10px; font-size:12px; line-height:1.45; color:#0f172a;">
+          <span style="width:24px; height:24px; border-radius:50%; background:#7c3aed; color:#fff; font-weight:900; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">7</span>
+          <div><b>Jika Masih Belum Terbaca (Izin Lokasi HP untuk Chrome):</b> Buka <b>Pengaturan HP → Aplikasi → Google Chrome → Izin → Lokasi</b>, lalu pilih <b>Izinkan saat aplikasi digunakan</b>. Setelah itu kembali &amp; tekan <b>Refresh</b>.</div>
+        </div>
+
+        <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-left:4px solid #0284c7; border-radius:11px; padding:9px 10px; font-size:11.8px; line-height:1.45; color:#0f172a;">
+          <div style="font-weight:900; color:#1e3a8a; margin-bottom:3px;">🗺️ Mentok / Tetap Tidak Bisa? Pakai Cara Bagikan &amp; Tempel Link Maps:</div>
+          <div>1. Buka aplikasi <b>Google Maps</b> di HP Kakak, lalu arahkan/ketuk titik lokasi yang dimaksud.</div>
+          <div>2. Ketuk tombol <b>Bagikan</b> → pilih <b>Salin link</b>.</div>
+          <div>3. Kembali ke aplikasi NEXT LEVEL, lalu <b>tempel (paste) link</b> tersebut ke kolom link lokasi.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:11px 14px; background:#f8fafc; border-top:1.5px solid #e2e8f0; display:flex; flex-direction:column; gap:7px;">
+      <button type="button" class="btn-primary-green" style="padding:11px; font-size:12.5px;" onclick="cobaUlangGpsDariPanduanCust()">🔄 Saya Sudah Ikuti — Coba Ambil Lokasi Lagi</button>
+      <button type="button" onclick="bukaModalNelaCust()" style="width:100%; background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color:#fde047; border:1.5px solid #facc15; border-radius:11px; padding:10px 12px; font-size:12px; font-weight:900; cursor:pointer;">💬 Masih Bingung? Coba Tanya Nela, Klik di Sini</button>
+      <button type="button" class="btn-secondary-outline" style="padding:9px; font-size:11.5px;" onclick="tutupModalGpsBigGuideCust()">Tutup (Atau Gunakan Peta / Link Manual)</button>
+    </div>
+  </div>
+</div>
+
 <div id="modalFcmBigGuideCust" class="fcm-big-guide-modal">
   <div class="fcm-big-guide-card">
     <div style="background:linear-gradient(135deg, #b45309 0%, #dc2626 100%); color:#ffffff; padding:15px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
@@ -3099,9 +3186,10 @@
       <button type="button" onclick="tutupModalFcmBigGuideCust()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:50%; width:34px; height:34px; font-size:18px; font-weight:900; cursor:pointer; flex-shrink:0;">✕</button>
     </div>
     <div style="padding:15px; overflow-y:auto; flex:1;" id="fcmBigGuideCustBody"></div>
-    <div style="padding:12px 15px; background:#f8fafc; border-top:1.5px solid #e2e8f0; display:flex; flex-direction:column; gap:8px;">
-      <button type="button" class="btn-primary-green" style="padding:12px; font-size:13px;" onclick="tutupModalFcmBigGuideCust(); aktifkanFcmCustomer(true);">🔄 Saya Sudah Ikuti — Coba Aktifkan Lagi</button>
-      <button type="button" class="btn-secondary-outline" style="padding:10px;" onclick="tutupModalFcmBigGuideCust()">Tutup Panduan</button>
+    <div style="padding:12px 15px; background:#f8fafc; border-top:1.5px solid #e2e8f0; display:flex; flex-direction:column; gap:7px;">
+      <button type="button" class="btn-primary-green" style="padding:11px; font-size:12.5px;" onclick="tutupModalFcmBigGuideCust(); aktifkanFcmCustomer(true);">🔄 Saya Sudah Ikuti — Coba Aktifkan Lagi</button>
+      <button type="button" onclick="bukaModalNelaCust()" style="width:100%; background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color:#fde047; border:1.5px solid #facc15; border-radius:11px; padding:10px 12px; font-size:12px; font-weight:900; cursor:pointer;">💬 Masih Bingung / Tetap Gagal? Tanya Nela, Klik di Sini</button>
+      <button type="button" class="btn-secondary-outline" style="padding:9px; font-size:11.5px;" onclick="tutupModalFcmBigGuideCust()">Tutup Panduan</button>
     </div>
   </div>
 </div>
@@ -3501,6 +3589,8 @@ function initHistoryBackHandlerCust() {
     /* 1. Tutup modal yang sedang terbuka */
     const modalHandlers = [
       { id: 'modalBantuanNelaCust', fn: () => tutupModalNelaCust() },
+      { id: 'modalGpsBigGuideCust', fn: () => tutupModalGpsBigGuideCust() },
+      { id: 'modalFcmBigGuideCust', fn: () => tutupModalFcmBigGuideCust() },
       { id: 'modalProfilePhotoZoomCust', fn: () => tutupZoomFotoProfilCust() },
       { id: 'modalFullImg', fn: () => tutupFullImgCust() },
       { id: 'modalDriverReviews', fn: () => tutupModalDriverReviews() },
@@ -6036,7 +6126,10 @@ function bukaModalPanduanInstall(forceManual = false) {
   document.getElementById('installOsBadge').innerText = isIOS ? '🍎 Panduan iPhone / Safari' : '📱 Panduan Android (Chrome)';
   document.getElementById('installStepsBox').innerHTML = isIOS
     ? `<div class="install-step-item"><div class="install-step-num">1</div><div>Ketuk <b>Bagikan (⬆️)</b> di bawah Safari.</div></div><div class="install-step-item"><div class="install-step-num">2</div><div>Pilih <b>"Tambahkan ke Layar Utama"</b> lalu <b>Tambah</b>.</div></div>`
-    : `<div class="install-step-item"><div class="install-step-num">1</div><div>Ketuk titik tiga (⋮) di pojok kanan atas Chrome.</div></div><div class="install-step-item"><div class="install-step-num">2</div><div>Pilih <b>"Tambahkan ke layar utama" / "Instal aplikasi"</b>.</div></div>`;
+    : `<div class="install-step-item"><div class="install-step-num">1</div><div>Ketuk <b>titik tiga (⋮)</b> di pojok kanan atas Google Chrome → pilih <b>Tambahkan ke layar utama</b>.</div></div>
+       <div class="install-step-item"><div class="install-step-num">2</div><div><b>Pilih "Buat pintasan" (Shortcut)</b> jika muncul pilihan antara <i>Instal</i> dan <i>Buat pintasan</i>. Cara ini paling cepat, ringan (0 MB), dan langsung jadi ikon di layar depan tanpa perlu download!</div></div>
+       <div class="install-step-item" style="border-left-color:#f59e0b; background:#fffbeb;"><div class="install-step-num" style="background:#f59e0b;">3</div><div><b>Jika sempat nyangkut di "Menginstal NEXT LEVEL...":</b> biasanya karena memori HP hampir penuh atau bawaan HP membatasi instalasi web. Tidak perlu ditunggu — kosongkan sedikit ruang penyimpanan atau langsung pakai cara <b>Buat pintasan</b> di atas.</div></div>
+       <div class="install-step-item" style="border-left-color:#2563eb; background:#eff6ff;"><div class="install-step-num" style="background:#2563eb;">4</div><div><b>Mentok tetap tidak bisa?</b> Cukup simpan sebagai <b>Bookmark (ikon bintang ⭐)</b> di Chrome atau biarkan tab NEXT LEVEL tetap terbuka, lalu cek secara berkala saat sedang memesan ya Kak 😊</div></div>`;
   document.getElementById('modalInstallGuide').classList.add('open');
 }
 async function jalankanInstallPwaLangsung() { if (!deferredInstallPrompt) return; try { deferredInstallPrompt.prompt(); const r = await deferredInstallPrompt.userChoice; if (r && r.outcome === 'accepted') { localStorage.setItem('nl_cust_installed_done', 'true'); document.getElementById('modalInstallGuide').classList.remove('open'); perbaruiBarInstallCust(); } deferredInstallPrompt = null; } catch (e) {} }
@@ -8945,7 +9038,7 @@ function bukaModalFcmBigGuideCust(reasonType, detailErr = '') {
     title = '🔕 Izin Notifikasi Sedang Diblokir di HP Anda';
     sub = 'Tombol tidak bisa memunculkan pop-up izin sebelum blokir dibuka';
     steps = [
-      'Ketuk ikon <b>setelan / gembok</b> di sebelah kiri alamat website pada bilah paling atas Chrome (atau tekan lama ikon NEXT LEVEL di layar depan HP → pilih <b>Info Aplikasi</b>).',
+      'Ketuk <b>titik tiga (⋮)</b> di pojok kanan atas Google Chrome → pilih <b>Setelan</b> → <b>Lanjutan</b> → <b>Setelan situs</b> → <b>Notifikasi</b>.',
       'Pilih menu <b>Izin (Permissions)</b> lalu ketuk <b>Notifikasi</b>.',
       'Ubah dari <i>Diblokir</i> menjadi <b>Izinkan (Allow)</b>. Pastikan juga di <b>Pengaturan HP → Aplikasi → Chrome → Notifikasi</b> saklarnya menyala.',
       'Kembali ke halaman ini, ketuk tombol biru <b>Refresh</b>, lalu ketuk tombol hijau <b>Aktifkan</b>.'
@@ -8956,7 +9049,7 @@ function bukaModalFcmBigGuideCust(reasonType, detailErr = '') {
     steps = [
       'Pastikan aplikasi dibuka lewat <b>Google Chrome resmi</b> (bukan browser bawaan HP, WA, Facebook, Opera, atau mode Penyamaran).',
       'Matikan sementara <b>VPN</b> atau <b>DNS Pribadi</b> di <i>Pengaturan HP → Jaringan → DNS Pribadi</i> (ubah ke Otomatis/Mati).',
-      'Ketuk ikon <b>setelan / gembok</b> di kiri alamat website Chrome → pilih <b>Cookie dan data situs</b> → ketuk ikon <b>Hapus</b> agar data push lama bersih (NRP & riwayat aman di server).',
+      'Ketuk <b>titik tiga (⋮)</b> di pojok kanan atas Chrome → <b>Setelan</b> → <b>Lanjutan</b> → <b>Setelan situs</b> → <b>Semua situs</b> → cari <b>nextlevel-customer.vercel.app</b> → pilih <b>Hapus &amp; reset</b> (NRP &amp; riwayat tetap aman di server).',
       'Pastikan jam HP disetel <b>Otomatis</b> di Pengaturan Tanggal & Waktu, lalu tekan tombol hijau <b>Coba Aktifkan Lagi</b> di bawah.'
     ];
   } else if (reasonType === 'ios') {
@@ -9782,6 +9875,554 @@ bootCustApp = function() {
         }, () => {});
       }
     }).catch(() => {});
+  }
+};
+
+
+/* ==================== REVISI V17 CUSTOMER: POP-UP PANDUAN STEP-BY-STEP LOKASI / GPS CHROME + TANYA NELA ==================== */
+let pendingRetryGpsCustFn = null;
+
+function tutupModalGpsBigGuideCust() {
+  document.getElementById('modalGpsBigGuideCust')?.classList.remove('open');
+}
+
+function bukaModalGpsBigGuideCust(errObj = null, retryFn = null) {
+  pendingRetryGpsCustFn = (typeof retryFn === 'function') ? retryFn : null;
+  const reasonEl = document.getElementById('gpsBigGuideCustReason');
+  if (reasonEl) {
+    if (errObj && errObj.code === 1) {
+      reasonEl.innerHTML = '⚠️ <b>Izin Lokasi Diblokir oleh Chrome / Ada Overlay Aplikasi Lain!</b><br>Situs NEXT LEVEL tidak diizinkan membaca lokasi Anda. Ikuti 6 langkah mudah di bawah ini agar lokasi langsung terbuka otomatis:';
+    } else if (errObj && (errObj.code === 2 || errObj.code === 3)) {
+      reasonEl.innerHTML = '⚠️ <b>GPS HP Belum Menyala / Sinyal Lokasi Tidak Terbaca!</b><br>Pastikan ikon <b>📍 Lokasi</b> di HP Kakak sudah menyala biru, lalu cek izin lokasi di Chrome dengan 6 langkah berikut:';
+    } else {
+      reasonEl.innerHTML = '⚠️ <b>Lokasi Saat Ini Belum Bisa Diambil.</b><br>Ikuti 6 langkah mudah di bawah ini untuk menyalakan GPS &amp; membuka blokir lokasi di Google Chrome:';
+    }
+  }
+  document.getElementById('modalGpsBigGuideCust')?.classList.add('open');
+  dorongStateHistoryCust('modal-gps-guide');
+}
+
+function cobaUlangGpsDariPanduanCust() {
+  const fn = pendingRetryGpsCustFn;
+  tutupModalGpsBigGuideCust();
+  if (typeof fn === 'function') fn();
+  else showToast('📍 Silakan tekan kembali tombol Lokasi Saya Saat Ini');
+}
+
+// 1. Form Pesanan -> Lokasi Saya Saat Ini
+ambilGpsLokasiCustomerForm = function() {
+  const errBox = document.getElementById('gpsErrorUtamaBox');
+  if (errBox) errBox.classList.add('hidden');
+  showToast('📍 Mengambil lokasi Anda saat ini...');
+  ambilGpsDenganCadanganCust(
+    (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const lnk = buatLinkGoogleMapsTitik(lat, lng);
+      custLastGpsPos = { lat, lng, acc: Math.round(pos.coords.accuracy || 20) };
+      custRealGpsObj = { lat, lng, acc: custLastGpsPos.acc, method: 'gps', mapsLink: lnk, capturedAt: Date.now() };
+      localStorage.setItem('nl_cust_real_gps', JSON.stringify(custRealGpsObj));
+      sinkronKeamananCustomerKeFirebase();
+      custPickupSourceKey = 'gps';
+      custPickupSourceLabel = 'Lokasi Saat Ini';
+      custSlotCoords.utama = { lat, lng, src: 'GPS', label: 'Lokasi Saat Ini' };
+      custSlotLinks.utama = lnk;
+      const inp = document.getElementById('inpLinkUtama');
+      if (inp) inp.value = lnk;
+      renderSavedLocQuickButtons();
+      renderPillSlotLokasi('utama');
+      hitungUlangEstimasiRuteCust();
+      showToast('✅ Link Google Maps & koordinat lokasi saat ini terisi!');
+    },
+    (err) => {
+      if (errBox) {
+        errBox.innerHTML = '⚠️ GPS gagal / diblokir Chrome! <button type="button" onclick="bukaModalGpsBigGuideCust(null, ambilGpsLokasiCustomerForm)" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:3px 7px; font-size:10px; font-weight:900; cursor:pointer; margin:3px 4px 0 0;">📖 Cara Buka Blokir</button><button type="button" onclick="bukaModalNelaCust()" style="background:#0f172a; color:#fde047; border:1px solid #facc15; border-radius:6px; padding:3px 7px; font-size:10px; font-weight:900; cursor:pointer; margin-top:3px;">💬 Tanya Nela</button>';
+        errBox.classList.remove('hidden');
+      }
+      bukaModalGpsBigGuideCust(err, ambilGpsLokasiCustomerForm);
+    }
+  );
+};
+
+// 2. Profil Alamat Tersimpan (Rumah 1 / Kantor / Rumah 2)
+ambilGpsUntukSavedLoc = function(locKey) {
+  const errEl = document.getElementById('savedGpsErr_' + locKey);
+  if (errEl) errEl.classList.add('hidden');
+  showToast('📍 Mengambil koordinat GPS Anda...');
+  ambilGpsDenganCadanganCust(
+    (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const lnk = buatLinkGoogleMapsTitik(lat, lng);
+      const inp = document.getElementById('savedLink_' + locKey);
+      if (inp) inp.value = lnk;
+      if (!customerProfile.savedLocations[locKey]) customerProfile.savedLocations[locKey] = { label: locKey };
+      customerProfile.savedLocations[locKey].lat = lat;
+      customerProfile.savedLocations[locKey].lng = lng;
+      customerProfile.savedLocations[locKey].mapsLink = lnk;
+      showToast('✅ Lokasi GPS berhasil mengisi link Google Maps!');
+    },
+    (err) => {
+      if (errEl) {
+        errEl.innerHTML = '⚠️ GPS diblokir Chrome / belum aktif. <button type="button" onclick="bukaModalGpsBigGuideCust(null, () => ambilGpsUntukSavedLoc(\'' + locKey + '\'))" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:3px 7px; font-size:10px; font-weight:900; cursor:pointer; margin-right:4px;">📖 Lihat Cara</button><button type="button" onclick="bukaModalNelaCust()" style="background:#0f172a; color:#fde047; border:1px solid #facc15; border-radius:6px; padding:3px 7px; font-size:10px; font-weight:900; cursor:pointer;">💬 Tanya Nela</button>';
+        errEl.classList.remove('hidden');
+      }
+      bukaModalGpsBigGuideCust(err, () => ambilGpsUntukSavedLoc(locKey));
+    }
+  );
+};
+
+// 3. Modal Form Singkat Langsung Chat Driver
+ambilGpsUntukDirectChat = function() {
+  showToast('📍 Mengambil GPS lokasi saat ini...');
+  ambilGpsDenganCadanganCust(
+    (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const lnk = buatLinkGoogleMapsTitik(lat, lng);
+      directChatLocState = { link: lnk, lat, lng, label: 'GPS Lokasi Saat Ini' };
+      const inp = document.getElementById('dcLinkInput');
+      if (inp) inp.value = lnk;
+      renderDirectChatLocPill();
+      showToast('✅ Lokasi GPS terisi!');
+    },
+    (err) => {
+      bukaModalGpsBigGuideCust(err, ambilGpsUntukDirectChat);
+    }
+  );
+};
+
+// 4. Kirim Lokasi Saat Ini di Map Picker Chat
+kirimLokasiGpsSekarangCust = function() {
+  if (custMapTargetSlot !== 'chat') return;
+  if (custLastGpsPos && custLastGpsPos.lat) { terapkanHasilLokasiCust(custLastGpsPos.lat, custLastGpsPos.lng, 'GPS', ''); return; }
+  showToast('📍 Mengambil GPS lokasi saat ini...');
+  ambilGpsDenganCadanganCust(
+    (pos) => terapkanHasilLokasiCust(Number(pos.coords.latitude.toFixed(6)), Number(pos.coords.longitude.toFixed(6)), 'GPS', ''),
+    (err) => bukaModalGpsBigGuideCust(err, kirimLokasiGpsSekarangCust)
+  );
+};
+
+// 5. Gerbang Verifikasi Keamanan 1 Kali Saja (buka 3 opsi cadangan + pop-up panduan buka blokir Chrome!)
+ambilGpsVerifikasiKeamananCust = function() {
+  const stEl = document.getElementById('secGateGpsStatus');
+  const btn = document.getElementById('btnSecGateGps');
+  if (stEl) { stEl.style.color = '#1d4ed8'; stEl.innerText = '⏳ Mengambil koordinat GPS HP Anda...'; }
+  if (btn) btn.disabled = true;
+  ambilGpsDenganCadanganCust(
+    (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const acc = Math.round(pos.coords.accuracy || 25);
+      custRealGpsObj = {
+        lat, lng, acc,
+        method: 'gps',
+        mapsLink: buatLinkGoogleMapsTitik(lat, lng),
+        capturedAt: Date.now()
+      };
+      localStorage.setItem('nl_cust_real_gps', JSON.stringify(custRealGpsObj));
+      custLastGpsPos = { lat, lng, acc };
+      document.getElementById('secGateFallbackBox')?.classList.add('hidden');
+      perbaruiStatusLokasiDiGateCust();
+      if (btn) btn.disabled = false;
+      sinkronKeamananCustomerKeFirebase();
+      showToast('🟢 Lokasi GPS Asli berhasil diverifikasi!');
+    },
+    (err) => {
+      if (stEl) {
+        stEl.style.color = '#dc2626';
+        stEl.innerText = '⚠️ GPS diblokir Chrome / tidak aktif! Ikuti panduan buka blokir atau pilih 3 cara mudah di bawah 👇';
+      }
+      if (btn) btn.disabled = false;
+      tampilkanOpsiCadanganGpsCust(true);
+      bukaModalGpsBigGuideCust(err, ambilGpsVerifikasiKeamananCust);
+    }
+  );
+};
+
+
+
+/* ==================== REVISI V19 CUSTOMER: PANDUAN NOTIFIKASI BERTAHAP (TERMUDAH -> MENTOK) + LEWAT TITIK TIGA CHROME ==================== */
+bukaModalFcmBigGuideCust = function(reasonType, detailErr = '') {
+  const titleEl = document.getElementById('fcmBigGuideCustTitle');
+  const subEl = document.getElementById('fcmBigGuideCustSub');
+  const bodyEl = document.getElementById('fcmBigGuideCustBody');
+  if (!bodyEl) return;
+
+  let title = '🔔 Cara Mengaktifkan Notifikasi';
+  let sub = 'Urutan solusi dari yang termudah sampai cara cadangan jika mentok';
+  let steps = [];
+
+  if (reasonType === 'denied' || reasonType === 'dismissed') {
+    title = reasonType === 'denied' ? '🔕 Izin Notifikasi Diblokir Chrome' : '⚠️ Izin Notifikasi Belum Terbuka';
+    sub = 'Ikuti urutan dari yang termudah lewat Chrome (tidak perlu download aplikasi)';
+    steps = [
+      '<b>[Termudah 1] Tutup Balon / Overlay Jika Muncul Peringatan:</b> Tutup sementara bola bantuan, sidebar samping, gelembung chat mengambang, atau filter layar dari aplikasi lain.',
+      '<b>[Termudah 2] Buka Setelan Situs lewat Titik Tiga (⋮) Chrome:</b> Ketuk <b>titik tiga (⋮)</b> di pojok kanan atas Google Chrome → pilih <b>Setelan</b> → gulir ke <b>Lanjutan</b> → ketuk <b>Setelan situs</b> → ketuk <b>Notifikasi</b>.',
+      '<b>[Termudah 3] Aktifkan &amp; Izinkan Situs NEXT LEVEL:</b> Pilih <b>Situs dapat meminta izin mengirimkan notifikasi</b> dan <b>Luaskan semua permintaan</b>. Jika <b>https://nextlevel-customer.vercel.app</b> ada di daftar <b>Tidak Diizinkan</b>, ketuk lalu ubah menjadi <b>Izinkan</b>.',
+      '<b>[Menengah] Cek Suara &amp; Notifikasi Chrome di Pengaturan HP:</b> Buka <b>Pengaturan HP → Aplikasi → Google Chrome → Notifikasi</b> → pastikan saklar <b>Hidup</b> &amp; <b>Izinkan titik notifikasi</b> menyala, lalu pada bagian <b>Situs</b> pilih <b>Jadikan bersuara</b> (pastikan HP tidak sedang mode senyap / Jangan Ganggu).',
+      '<b>[Lanjutan] Jika Masih Gagal di Tipe HP Tertentu:</b> Pastikan dibuka lewat <b>Google Chrome resmi</b> (bukan browser dalam WA/FB/TikTok), matikan sementara <b>VPN / DNS Pribadi</b>, ubah <b>Baterai Chrome → Tidak dibatasi</b>, lalu bersihkan data situs di <i>titik tiga (⋮) Chrome → Setelan → Setelan situs → Semua situs → nextlevel-customer.vercel.app → Hapus &amp; reset</i>.',
+      '<b>[Jika Mentok / Bawaan HP Memang Tidak Bisa]:</b> Tenang Kak, <b>layanan tetap bisa dipesan 100% normal!</b> Cukup <b>cek aplikasi NEXT LEVEL secara berkala</b> saat sedang memesan supaya tidak ketinggalan balasan dari driver, kabar barang sudah dibeli/OTW/dikirim, atau struk bill.'
+    ];
+  } else if (reasonType === 'push_error') {
+    title = '⚠️ Jalur Notifikasi Tertahan di HP Ini';
+    sub = detailErr ? `Info HP: ${detailErr}` : 'Ikuti langkah dari termudah sampai cadangan jika mentok';
+    steps = [
+      '<b>[Termudah] Buka di Google Chrome Resmi:</b> Pastikan link <b>https://nextlevel-customer.vercel.app</b> dibuka lewat <b>Google Chrome</b> (bukan browser bawaan WA/FB/TikTok, Opera, atau mode Samaran).',
+      '<b>[Menengah] Cek VPN, DNS &amp; Baterai Chrome:</b> Matikan sementara <b>VPN / DNS Pribadi</b> di Pengaturan HP, dan atur <b>Pengaturan HP → Aplikasi → Chrome → Baterai → Tidak dibatasi</b> agar notifikasi tetap masuk.',
+      '<b>[Lanjutan] Reset Data Situs di Chrome:</b> Ketuk <b>titik tiga (⋮)</b> pojok kanan atas Chrome → <b>Setelan</b> → <b>Lanjutan</b> → <b>Setelan situs</b> → <b>Semua situs</b> → cari <b>nextlevel-customer.vercel.app</b> → ketuk <b>Hapus &amp; reset</b>, lalu tekan <b>Coba Aktifkan Lagi</b> di bawah.',
+      '<b>[Jika Mentok / Bawaan HP Memang Tidak Mendukung]:</b> Tenang Kak, Kakak tetap bisa pesan seperti biasa! Cukup <b>cek aplikasi NEXT LEVEL secara berkala</b> saat sedang memesan agar tidak ketinggalan balasan atau update pengiriman dari driver. Bisa juga ketuk <b>💬 Tanya Nela</b> &amp; kirim screenshot layar HP Kakak.'
+    ];
+  } else if (reasonType === 'ios') {
+    title = '🍎 Khusus Pengguna iPhone (Safari)';
+    sub = 'iPhone mewajibkan aplikasi dipasang ke Layar Utama dulu';
+    steps = [
+      'Pastikan halaman ini dibuka di aplikasi <b>Safari</b>.',
+      'Ketuk tombol <b>Bagikan (⬆️)</b> di bagian bawah layar Safari.',
+      'Pilih <b>Tambahkan ke Layar Utama</b> lalu ketuk <b>Tambah</b>.',
+      'Buka aplikasi <b>NEXT LEVEL</b> dari ikon baru di layar depan iPhone, lalu ketuk <b>Aktifkan Notifikasi</b>. Jika masih terkendala, cek halaman secara berkala saat sedang memesan.'
+    ];
+  } else {
+    title = '🌐 Buka di Google Chrome Utama';
+    sub = 'Browser dalam WhatsApp/FB/TikTok tidak mendukung notifikasi';
+    steps = [
+      'Salin link aplikasi ini: <b>https://nextlevel-customer.vercel.app</b>',
+      'Buka aplikasi <b>Google Chrome</b> di HP Kakak lalu tempel link tersebut.',
+      'Setelah terbuka di Chrome, ketuk tombol hijau <b>Aktifkan</b> lalu pilih <b>Izinkan</b>. Jika bawaan HP tetap tidak mendukung, cukup cek aplikasi secara berkala saat sedang memesan.'
+    ];
+  }
+
+  if (titleEl) titleEl.innerText = title;
+  if (subEl) subEl.innerText = sub;
+  bodyEl.innerHTML = steps.map((txt, idx) => `
+    <div style="display:flex; align-items:flex-start; gap:10px; background:#f8fafc; border:1.5px solid #cbd5e1; border-left:5px solid ${idx === steps.length - 1 ? '#2563eb' : '#16a34a'}; border-radius:12px; padding:10px 11px; margin-bottom:9px; font-size:12.1px; line-height:1.46; color:#0f172a;">
+      <span style="width:25px; height:25px; border-radius:50%; background:${idx === steps.length - 1 ? '#2563eb' : '#16a34a'}; color:#fff; font-weight:900; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">${idx + 1}</span>
+      <div style="flex:1;">${txt}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('modalFcmBigGuideCust')?.classList.add('open');
+  dorongStateHistoryCust('modal-fcm-guide');
+};
+
+const _v19OrigAktifkanFcmCust = aktifkanFcmCustomer;
+aktifkanFcmCustomer = async function(userTriggered = false) {
+  await _v19OrigAktifkanFcmCust(userTriggered);
+  if (userTriggered && 'Notification' in window && Notification.permission !== 'granted') {
+    const modal = document.getElementById('modalFcmBigGuideCust');
+    if (modal && !modal.classList.contains('open')) {
+      bukaModalFcmBigGuideCust(Notification.permission === 'denied' ? 'denied' : 'dismissed');
+    }
+  }
+};
+
+/* ==================== REVISI V20 CUSTOMER: SYNC WHITELIST KONTAK WA AMANAH, BLACKLIST NO. WA & BUKTI STRUK BILL ==================== */
+function normalizeWaPhoneKeyCust(raw) {
+  let d = String(raw || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.startsWith('0062')) d = '62' + d.slice(4);
+  else if (d.startsWith('0')) d = '62' + d.slice(1);
+  else if (d.startsWith('8')) d = '62' + d;
+  if (d.length < 9 || d.length > 15) return '';
+  return d;
+}
+
+customerProfile.isTrustedWa = localStorage.getItem('nl_cust_is_trusted_wa') === 'true';
+customerProfile.trustedSource = localStorage.getItem('nl_cust_trusted_source') || '';
+let custBlPhoneRef = null;
+let prevCustStrukImgs = [];
+
+async function cekStatusWaWhitelistDanBlacklistCust(waPhoneInput) {
+  const pk = normalizeWaPhoneKeyCust(waPhoneInput || customerProfile.waPhone);
+  if (!pk) return { blocked: false, trusted: false, reason: '', source: '' };
+  try {
+    const [blSnap, trSnap] = await Promise.all([
+      db.ref('blacklisted_phones/' + pk).once('value'),
+      db.ref('trusted_wa_phones/' + pk).once('value')
+    ]);
+    const blVal = blSnap.val();
+    if (blVal && blVal.blocked !== false) {
+      applyBlacklistStateCust(true, blVal.reason || 'Nomor WhatsApp diblokir Admin Pusat');
+      return { blocked: true, trusted: false, reason: blVal.reason || 'Nomor WhatsApp diblokir Admin Pusat', source: '' };
+    }
+    const trVal = trSnap.val();
+    if (trVal && trVal.phone) {
+      customerProfile.isTrustedWa = true;
+      customerProfile.trustedSource = trVal.source || 'vcf_import';
+      localStorage.setItem('nl_cust_is_trusted_wa', 'true');
+      localStorage.setItem('nl_cust_trusted_source', customerProfile.trustedSource);
+      if (customerProfile.nrp) {
+        db.ref('customers/' + toFbKey(customerProfile.nrp)).update({
+          isTrustedWa: true,
+          trustedSource: customerProfile.trustedSource,
+          trustedAt: Date.now()
+        }).catch(() => {});
+      }
+      return { blocked: false, trusted: true, reason: '', source: customerProfile.trustedSource };
+    }
+  } catch (e) {}
+  return { blocked: false, trusted: !!customerProfile.isTrustedWa, reason: '', source: customerProfile.trustedSource || '' };
+}
+
+function mulaiPantauBlacklistPhoneCust(waRaw) {
+  const pk = normalizeWaPhoneKeyCust(waRaw || customerProfile.waPhone);
+  if (custBlPhoneRef) { custBlPhoneRef.off(); custBlPhoneRef = null; }
+  if (!pk) return;
+  custBlPhoneRef = db.ref('blacklisted_phones/' + pk);
+  custBlPhoneRef.on('value', (snap) => {
+    const v = snap.val();
+    if (v && v.blocked !== false) {
+      applyBlacklistStateCust(true, v.reason || 'Nomor WhatsApp diblokir Admin Pusat');
+    }
+  });
+}
+
+// Override simpanVerifikasiKeamananAwalCust to check blacklisted_phones & trusted_wa_phones!
+const _v20OrigSimpanSecGateCust = simpanVerifikasiKeamananAwalCust;
+simpanVerifikasiKeamananAwalCust = async function() {
+  const nm = (document.getElementById('secGateNameInput')?.value || '').trim();
+  const waRaw = (document.getElementById('secGateWaInput')?.value || '').trim();
+  const waDigits = waRaw.replace(/\D/g, '');
+  if (!nm) { alert('⚠️ Mohon isi Nama Panggilan Kakak terlebih dahulu.'); return; }
+  if (waDigits.length < 9) { alert('⚠️ Mohon isi Nomor WhatsApp aktif yang valid (minimal 9 angka, contoh: 081234567890).'); return; }
+  const hasLoc = !!(custRealGpsObj && (custRealGpsObj.lat || isLinkGoogleMapsValid(custRealGpsObj.mapsLink) || custRealGpsObj.method === 'wa_admin_shareloc'));
+  if (!hasLoc) {
+    tampilkanOpsiCadanganGpsCust(true);
+    alert('⚠️ Mohon verifikasi lokasi terlebih dahulu: ketuk tombol GPS biru, atau pilih salah satu dari 3 cara mudah di bawahnya.');
+    return;
+  }
+
+  setLoader(true, 'Memeriksa Data Pelanggan...', 'Mengecek status akun di server NEXT LEVEL');
+  const checkRes = await cekStatusWaWhitelistDanBlacklistCust(waDigits);
+  setLoader(false);
+  if (checkRes.blocked) {
+    document.getElementById('modalCustSecurityGate')?.classList.remove('open');
+    return;
+  }
+  mulaiPantauBlacklistPhoneCust(waDigits);
+  _v20OrigSimpanSecGateCust();
+  if (checkRes.trusted) {
+    setTimeout(() => showToast('⭐ Selamat datang kembali! Nomor WA Anda otomatis terdaftar sebagai Pelanggan Amanah NEXT LEVEL!'), 450);
+  }
+};
+
+// Hook mulaiDengarkanProfilDanOrderCustomer to sync isTrustedWa & phone blacklist
+const _v20OrigMulaiDengarProfCust = mulaiDengarkanProfilDanOrderCustomer;
+mulaiDengarkanProfilDanOrderCustomer = function() {
+  _v20OrigMulaiDengarProfCust();
+  if (!customerProfile.nrp) return;
+  db.ref('customers/' + toFbKey(customerProfile.nrp)).on('value', (s) => {
+    const val = s.val();
+    if (!val) return;
+    if (typeof val.isTrustedWa === 'boolean') {
+      customerProfile.isTrustedWa = val.isTrustedWa;
+      customerProfile.trustedSource = val.trustedSource || '';
+      localStorage.setItem('nl_cust_is_trusted_wa', val.isTrustedWa ? 'true' : 'false');
+      localStorage.setItem('nl_cust_trusted_source', customerProfile.trustedSource);
+    }
+    if (val.waPhone) {
+      mulaiPantauBlacklistPhoneCust(val.waPhone);
+      if (!val.isTrustedWa) cekStatusWaWhitelistDanBlacklistCust(val.waPhone);
+    }
+  });
+};
+
+// Hook pilihAtauAntreDriver to include customerIsTrustedWa & check phone blacklist
+const _v20OrigPilihDriverCust = pilihAtauAntreDriver;
+pilihAtauAntreDriver = async function(driverNrp) {
+  if (customerProfile.waPhone) {
+    const res = await cekStatusWaWhitelistDanBlacklistCust(customerProfile.waPhone);
+    if (res.blocked) return;
+  }
+  await _v20OrigPilihDriverCust(driverNrp);
+  const targetOid = radarOrderId || activeOrderId;
+  if (targetOid) {
+    db.ref(`${ORDERS_NODE}/${targetOid}`).update({
+      customerIsTrustedWa: !!customerProfile.isTrustedWa,
+      customerTrustedSource: customerProfile.trustedSource || ''
+    }).catch(() => {});
+  }
+};
+
+// Hook bootCustApp to check phone blacklist & whitelist immediately
+const _v20OrigBootCust = bootCustApp;
+bootCustApp = function() {
+  _v20OrigBootCust();
+  if (customerProfile.waPhone) {
+    mulaiPantauBlacklistPhoneCust(customerProfile.waPhone);
+    cekStatusWaWhitelistDanBlacklistCust(customerProfile.waPhone);
+  }
+};
+
+// Upgrade 3-Tab Preventif Modal (Struk Bill WA Lama + Video Kedip 2x + Transfer DP)
+pilihTabPreventifCust = function(tab) {
+  document.getElementById('btnPrevTabStruk')?.classList.toggle('active', tab === 'struk');
+  document.getElementById('btnPrevTabFace')?.classList.toggle('active', tab === 'face');
+  document.getElementById('btnPrevTabDp')?.classList.toggle('active', tab === 'dp');
+  document.getElementById('prevCustPanelStruk')?.classList.toggle('hidden', tab !== 'struk');
+  document.getElementById('prevCustPanelFace')?.classList.toggle('hidden', tab !== 'face');
+  document.getElementById('prevCustPanelDp')?.classList.toggle('hidden', tab !== 'dp');
+};
+
+function renderPrevStrukThumbsCust() {
+  const box = document.getElementById('prevStrukPreviewBox');
+  const wrap = document.getElementById('prevStrukThumbsWrap');
+  const lbl = document.getElementById('prevStrukCountLbl');
+  if (!box || !wrap) return;
+  if (!prevCustStrukImgs.length) {
+    box.classList.add('hidden');
+    wrap.innerHTML = '';
+    return;
+  }
+  box.classList.remove('hidden');
+  if (lbl) lbl.innerText = `✅ ${prevCustStrukImgs.length} Foto Struk Bill Siap Dikirim (Maks 3)`;
+  wrap.innerHTML = prevCustStrukImgs.map((src, i) => `
+    <div style="position:relative; background:#ffffff; border:1px solid #86efac; border-radius:9px; padding:5px;">
+      <img src="${src}" alt="Struk ${i+1}" style="width:100%; max-height:175px; object-fit:contain; border-radius:7px; display:block;">
+      <button type="button" onclick="hapusSatuFotoStrukCust(${i})" style="position:absolute; top:8px; right:8px; background:#dc2626; color:#fff; border:none; border-radius:50%; width:26px; height:26px; font-weight:900; cursor:pointer;">✕</button>
+    </div>
+  `).join('');
+}
+
+function hapusSatuFotoStrukCust(idx) {
+  prevCustStrukImgs.splice(idx, 1);
+  renderPrevStrukThumbsCust();
+}
+
+async function handleUploadStrukBillCust(e) {
+  const files = Array.from(e.target.files || []);
+  e.target.value = '';
+  if (!files.length) return;
+  showToast('⏳ Menyiapkan foto struk bill...');
+  for (let i = 0; i < files.length; i++) {
+    if (prevCustStrukImgs.length >= 3) break;
+    try {
+      const dataUrl = await kompresGambar(files[i], 1080, 0.76, false);
+      prevCustStrukImgs.push(dataUrl);
+    } catch (err) {}
+  }
+  renderPrevStrukThumbsCust();
+}
+
+const _v20OrigCekPopupPrevCust = cekDanTampilkanPopupPreventifCust;
+cekDanTampilkanPopupPreventifCust = function() {
+  const prevOrderIdBefore = activePreventifOrderId;
+  const prevReqIdBefore = activePreventifReqObj ? activePreventifReqObj.id : null;
+  _v20OrigCekPopupPrevCust();
+  if (!activePreventifOrderId || !activePreventifReqObj) return;
+
+  const req = activePreventifReqObj;
+  const isNewReq = (prevOrderIdBefore !== activePreventifOrderId || prevReqIdBefore !== req.id);
+  if (isNewReq) {
+    prevCustStrukImgs = [];
+    renderPrevStrukThumbsCust();
+  }
+
+  const allowStruk = req.allowStruk === true;
+  const allowFace = req.allowFace !== false;
+  const allowDp = req.allowDp !== false;
+  const visibleCnt = (allowStruk ? 1 : 0) + (allowFace ? 1 : 0) + (allowDp ? 1 : 0);
+
+  document.getElementById('btnPrevTabStruk')?.classList.toggle('hidden', !allowStruk);
+  document.getElementById('btnPrevTabFace')?.classList.toggle('hidden', !allowFace);
+  document.getElementById('btnPrevTabDp')?.classList.toggle('hidden', !allowDp);
+
+  const tabsWrap = document.getElementById('prevCustModeTabs');
+  if (tabsWrap) {
+    tabsWrap.style.gridTemplateColumns = `repeat(${Math.max(1, visibleCnt)}, minmax(0, 1fr))`;
+  }
+  if (isNewReq) {
+    if (allowStruk) pilihTabPreventifCust('struk');
+    else if (allowFace) pilihTabPreventifCust('face');
+    else pilihTabPreventifCust('dp');
+  }
+};
+
+const _v20OrigKirimPrevCust = kirimVerifikasiPreventifCust;
+kirimVerifikasiPreventifCust = async function(submitType) {
+  if (submitType !== 'struk_bill') {
+    return _v20OrigKirimPrevCust(submitType);
+  }
+  if (!activePreventifOrderId || !activePreventifReqObj) return;
+  if (!prevCustStrukImgs.length) {
+    alert('⚠️ Pilih minimal 1 foto screenshot Struk Bill NEXT LEVEL lama terlebih dahulu!');
+    return;
+  }
+
+  const oid = activePreventifOrderId;
+  const req = activePreventifReqObj;
+  const ord = myOrdersMap[oid] || {};
+  const nowTs = Date.now(), jam = getJam();
+
+  setLoader(true, 'Mengirim Bukti Struk Bill...', 'Menyimpan ke Driver & Admin NEXT LEVEL');
+  try {
+    await db.ref(`${PREVENTIF_MEDIA_NODE}/${oid}/${req.id}`).set({
+      orderId: oid,
+      reqId: req.id,
+      submitType: 'struk_bill',
+      mediaData: prevCustStrukImgs[0],
+      mediaList: prevCustStrukImgs.slice(0, 3),
+      mediaMime: 'image/jpeg',
+      dpAmount: 0,
+      customerNrp: customerProfile.nrp || ord.customerNrp || '',
+      customerName: customerProfile.name || ord.customerName || '',
+      customerWaPhone: customerProfile.waPhone || '',
+      customerRealGps: custRealGpsObj || null,
+      customerDeviceId: CUST_DEVICE_ID,
+      customerDeviceInfo: CUST_DEVICE_INFO,
+      driverNrp: ord.driverNrp || req.requestedByNrp || '',
+      driverName: ord.driverName || req.requestedByName || '',
+      reasonLabel: req.reasonLabel || '',
+      submittedAt: nowTs
+    });
+
+    await db.ref(`${ORDERS_NODE}/${oid}/preventifReq`).update({
+      status: 'submitted',
+      submitType: 'struk_bill',
+      strukCount: prevCustStrukImgs.length,
+      dpAmount: 0,
+      submittedAt: nowTs,
+      submittedTime: jam,
+      customerRealGps: custRealGpsObj || null,
+      customerDeviceId: CUST_DEVICE_ID,
+      customerDeviceInfo: CUST_DEVICE_INFO
+    });
+
+    await db.ref(`${MESSAGES_NODE}/${oid}`).push({
+      sender: 'system',
+      senderName: 'Sistem Keamanan NEXT LEVEL',
+      text: `🧾 Customer telah mengirimkan *${prevCustStrukImgs.length} Foto Bukti Struk Bill NEXT LEVEL Lama (WA)* untuk dicek Driver & Admin. 🛡️`,
+      time: jam,
+      timestamp: nowTs,
+      delivered: true,
+      read: false
+    });
+
+    await db.ref(`${ORDERS_NODE}/${oid}`).update({
+      lastMessage: `🧾 Bukti Struk Bill WA (${prevCustStrukImgs.length} foto) terkirim`,
+      lastSender: 'customer',
+      lastTimestamp: nowTs,
+      time: jam
+    });
+
+    const drvNrpTarget = ord.driverNrp || req.requestedByNrp;
+    if (drvNrpTarget && typeof kirimFcmPushDariCust === 'function') {
+      kirimFcmPushDariCust('driver', drvNrpTarget, '🧾 Bukti Struk Bill WA Masuk!', `${getCustomerDisplayLabel()} mengirim ${prevCustStrukImgs.length} foto struk bill lama. Ketuk untuk cek LOT & rekening!`, `https://nextlevel-driver.vercel.app/?page=chat-room&orderId=${encodeURIComponent(oid)}`);
+    }
+    if (typeof kirimFcmPushDariCust === 'function') {
+      kirimFcmPushDariCust('admin', 'main', '🧾 Bukti Struk Bill WA Customer Masuk', `${getCustomerDisplayLabel()} mengirim bukti struk bill lama untuk order bersama ${ord.driverName || 'Driver'}.`, 'https://nextlevel-admin-gamma.vercel.app/');
+    }
+
+    prevCustStrukImgs = [];
+    renderPrevStrukThumbsCust();
+    document.getElementById('modalPreventifCustOverlay')?.classList.remove('open');
+    activePreventifOrderId = null;
+    activePreventifReqObj = null;
+    showToast('✅ Bukti Struk Bill berhasil dikirim ke Driver & Admin!');
+  } catch (err) {
+    alert('❌ Gagal mengirim bukti struk karena koneksi lambat. Coba tekan Kirim lagi.');
+  } finally {
+    setLoader(false);
   }
 };
 

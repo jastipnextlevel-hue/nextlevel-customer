@@ -1512,6 +1512,108 @@
 }
 .blacklist-lock-overlay.open { display: flex; }
 
+
+/* ==================== REVISI V21: NELA KOORDINATOR LAPANGAN (PROAKTIF GHOST-TIP & STICKY) ==================== */
+.nela-coach-dock {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%) translateY(18px);
+  bottom: 76px;
+  width: calc(100% - 22px);
+  max-width: 446px;
+  z-index: 9850;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+.nela-coach-dock.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+.nela-coach-dock.pos-top {
+  bottom: auto;
+  top: calc(58px + env(safe-area-inset-top, 0px));
+}
+.nela-coach-card {
+  background: #ffffff;
+  border: 2.5px solid #16a34a;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.34);
+  overflow: hidden;
+  color: #0f172a;
+}
+.nela-coach-card.sev-warn { border-color: #f59e0b; }
+.nela-coach-card.sev-danger { border-color: #dc2626; }
+.nela-coach-body {
+  padding: 11px 12px 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.nela-coach-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #16a34a;
+  flex-shrink: 0;
+  background: #0f172a;
+}
+.nela-coach-card.sev-danger .nela-coach-avatar { border-color: #dc2626; }
+.nela-coach-card.sev-warn .nela-coach-avatar { border-color: #f59e0b; }
+.nela-coach-tag {
+  font-size: 9.8px;
+  font-weight: 900;
+  color: #15803d;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.nela-coach-card.sev-danger .nela-coach-tag { color: #b91c1c; }
+.nela-coach-card.sev-warn .nela-coach-tag { color: #b45309; }
+.nela-coach-msg {
+  font-size: 12px;
+  line-height: 1.44;
+  color: #1e293b;
+  margin-top: 3px;
+  font-weight: 600;
+}
+.nela-coach-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.nela-coach-btn {
+  border: none;
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.nela-coach-btn.primary { background: #16a34a; color: #ffffff; flex: 1; }
+.nela-coach-btn.danger  { background: #dc2626; color: #ffffff; flex: 1; }
+.nela-coach-btn.purple  { background: #7c3aed; color: #ffffff; flex: 1; }
+.nela-coach-btn.blue    { background: #2563eb; color: #ffffff; flex: 1; }
+.nela-coach-btn.ghost   { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+.nela-coach-prog-track {
+  height: 3.5px;
+  width: 100%;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.nela-coach-prog-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #16a34a, #2563eb);
+  transform-origin: left center;
+}
+
 </style>
 </head>
 <body>
@@ -7532,9 +7634,17 @@ function bukaModalNelaCust() {
   const modal = document.getElementById('modalBantuanNelaCust');
   const ifr = document.getElementById('iframeNelaCust');
   if (!modal || !ifr) return;
-  const targetUrl = 'https://nextlevel-asisten.vercel.app/?from=customer&embed=1';
-  if (!ifr.src || ifr.src === 'about:blank' || !ifr.src.includes('nextlevel-asisten.vercel.app')) {
+  const params = new URLSearchParams({ from: 'customer', embed: '1' });
+  const cName = (customerProfile && customerProfile.name) ? String(customerProfile.name).trim() : '';
+  const cNrp = (customerProfile && customerProfile.nrp) ? String(customerProfile.nrp).trim() : '';
+  const cWa = (customerProfile && customerProfile.waPhone) ? String(customerProfile.waPhone).trim() : '';
+  if (cName) params.set('uName', cName);
+  if (cNrp) params.set('uNrp', cNrp);
+  if (cWa) params.set('uWa', cWa);
+  const targetUrl = 'https://nextlevel-asisten.vercel.app/?' + params.toString();
+  if (ifr.dataset.lastNelaUrl !== targetUrl) {
     ifr.src = targetUrl;
+    ifr.dataset.lastNelaUrl = targetUrl;
   }
   modal.classList.add('open');
   dorongStateHistoryCust('modal-nela-help');
@@ -10426,8 +10536,188 @@ kirimVerifikasiPreventifCust = async function(submitType) {
   }
 };
 
+/* ==================== REVISI V21 CUSTOMER: NELA KOORDINATOR LAPANGAN PROAKTIF ==================== */
+let nelaCoachTimerCust = null;
+let nelaCoachCurrentIdCust = '';
+let nelaCoachActionsMapCust = {};
+let custFormIdleTimer = null;
+
+function isNelaTipDismissedCust(tipId) {
+  try { return sessionStorage.getItem('nl_coach_cust_' + tipId) === '1'; } catch (e) { return false; }
+}
+function markNelaTipDismissedCust(tipId) {
+  try { if (tipId) sessionStorage.setItem('nl_coach_cust_' + tipId, '1'); } catch (e) {}
+}
+
+function tutupNelaCoachTip(remember = true) {
+  if (nelaCoachTimerCust) { clearTimeout(nelaCoachTimerCust); nelaCoachTimerCust = null; }
+  if (remember && nelaCoachCurrentIdCust) markNelaTipDismissedCust(nelaCoachCurrentIdCust);
+  document.getElementById('nelaCoachDock')?.classList.remove('show');
+  nelaCoachCurrentIdCust = '';
+}
+
+function klikAksiNelaCoachCust(idx) {
+  const fn = nelaCoachActionsMapCust[idx];
+  tutupNelaCoachTip(true);
+  if (typeof fn === 'function') fn();
+}
+
+function showNelaCoachCust(opts) {
+  if (!opts || !opts.id) return;
+  if (!opts.force && isNelaTipDismissedCust(opts.id)) return;
+  if (isCustBlacklisted) return;
+  const dock = document.getElementById('nelaCoachDock');
+  const card = document.getElementById('nelaCoachCard');
+  const titleEl = document.getElementById('nelaCoachTitle');
+  const msgEl = document.getElementById('nelaCoachMsg');
+  const actEl = document.getElementById('nelaCoachActions');
+  const closeX = document.getElementById('nelaCoachCloseX');
+  const progWrap = document.getElementById('nelaCoachProgWrap');
+  const progBar = document.getElementById('nelaCoachProgBar');
+  if (!dock || !card || !msgEl) return;
+
+  if (nelaCoachTimerCust) { clearTimeout(nelaCoachTimerCust); nelaCoachTimerCust = null; }
+  nelaCoachCurrentIdCust = opts.id;
+  nelaCoachActionsMapCust = {};
+
+  dock.classList.toggle('pos-top', opts.position === 'top');
+  card.classList.remove('sev-warn', 'sev-danger');
+  if (opts.severity === 'warn') card.classList.add('sev-warn');
+  else if (opts.severity === 'danger') card.classList.add('sev-danger');
+
+  if (titleEl) titleEl.innerText = opts.title || '✨ Nela • Koordinator Lapangan';
+  msgEl.innerHTML = opts.msg || '';
+  if (closeX) closeX.classList.toggle('hidden', !!opts.sticky);
+
+  const actions = Array.isArray(opts.actions) ? opts.actions : [];
+  if (opts.sticky && !actions.some(a => a.isAck)) {
+    actions.push({ label: '✅ Oke, Saya Paham', cls: 'ghost', isAck: true });
+  }
+  if (actEl) {
+    actEl.innerHTML = actions.map((a, idx) => {
+      nelaCoachActionsMapCust[idx] = a.onClick || null;
+      return `<button type="button" class="nela-coach-btn ${a.cls || 'primary'}" onclick="klikAksiNelaCoachCust(${idx})">${a.label}</button>`;
+    }).join('');
+  }
+
+  const autoMs = (!opts.sticky && opts.autoHideMs) ? opts.autoHideMs : 0;
+  if (progWrap && progBar) {
+    if (autoMs > 0) {
+      progWrap.classList.remove('hidden');
+      progBar.style.transition = 'none';
+      progBar.style.transform = 'scaleX(1)';
+      requestAnimationFrame(() => {
+        progBar.style.transition = `transform ${autoMs}ms linear`;
+        progBar.style.transform = 'scaleX(0)';
+      });
+      nelaCoachTimerCust = setTimeout(() => tutupNelaCoachTip(true), autoMs);
+    } else {
+      progWrap.classList.add('hidden');
+    }
+  }
+
+  dock.classList.add('show');
+}
+
+function jadwalkanDeteksiBingungFormCust() {
+  if (custFormIdleTimer) clearTimeout(custFormIdleTimer);
+  const stepForm = document.getElementById('orderStepForm');
+  if (!stepForm || stepForm.classList.contains('hidden') || currentActiveScreenId !== 'screen-order-form') return;
+  custFormIdleTimer = setTimeout(() => {
+    const sf = document.getElementById('orderStepForm');
+    if (!sf || sf.classList.contains('hidden') || currentActiveScreenId !== 'screen-order-form') return;
+    const hasLink = isLinkGoogleMapsValid(document.getElementById('inpLinkUtama')?.value || '');
+    showNelaCoachCust({
+      id: 'cust_form_idle_help',
+      title: '✨ Nela • Bantuan Otomatis',
+      severity: 'warn',
+      autoHideMs: 11000,
+      msg: hasLink
+        ? 'Lagi cek totalan atau bingung lanjut ke pilih driver, Kak? Tinggal gulir ke bawah lalu klik tombol hijau <b>Lanjut Pilih Driver</b>, atau ketuk di sini biar Nela pandu ya 😊'
+        : 'Halo Kak 👋 lagi bingung isi lokasi pengantaran? Cukup tekan tombol hijau <b>📍 Pilih Lokasi Saya Saat Ini</b> (atau pilih 🏠 Rumah 1) biar otomatis terisi!',
+      actions: [
+        { label: '💬 Minta Panduan Nela', cls: 'blue', onClick: () => bukaModalNelaCust() },
+        { label: 'Oke, Lanjut Isi', cls: 'ghost' }
+      ]
+    });
+  }, 18000);
+}
+
+// Reset idle timer whenever customer interacts on order form
+['input', 'click', 'change'].forEach(evName => {
+  document.addEventListener(evName, (ev) => {
+    if (currentActiveScreenId === 'screen-order-form' && ev.target && ev.target.closest && ev.target.closest('#orderStepForm')) {
+      jadwalkanDeteksiBingungFormCust();
+    }
+  }, { passive: true });
+});
+
+// Hook switchScreen to trigger contextual proactive Nela tips
+const _v21OrigSwitchScreenCust = switchScreen;
+switchScreen = function(id) {
+  _v21OrigSwitchScreenCust(id);
+  if (custFormIdleTimer) { clearTimeout(custFormIdleTimer); custFormIdleTimer = null; }
+  if (id === 'screen-home-inbox') {
+    setTimeout(() => {
+      if (currentActiveScreenId !== 'screen-home-inbox') return;
+      if ('Notification' in window && Notification.permission !== 'granted') {
+        showNelaCoachCust({
+          id: 'cust_notif_inactive',
+          title: '🔔 Nela • Pengingat Notifikasi',
+          severity: 'warn',
+          autoHideMs: 10000,
+          msg: 'Notifikasi balasan driver belum aktif di HP Kakak nih. Aktifkan sebentar ya supaya balasan & kabar dari driver langsung bunyi di layar atas HP!',
+          actions: [
+            { label: '🔔 Aktifkan Sekarang', cls: 'primary', onClick: () => aktifkanFcmCustomer(true) },
+            { label: 'Nanti', cls: 'ghost' }
+          ]
+        });
+      }
+    }, 2400);
+  } else if (id === 'screen-driver-results') {
+    setTimeout(() => {
+      if (currentActiveScreenId !== 'screen-driver-results') return;
+      showNelaCoachCust({
+        id: 'cust_driver_results_tip',
+        title: '🛵 Nela • Tips Pilih Driver',
+        autoHideMs: 9500,
+        msg: '<b>🟢 Hijau</b> bisa langsung dipilih, <b>🔴 Merah</b> sedang handle tapi tetap bisa antre. Ketuk <b>"Klik di sini untuk info lebih luas"</b> pada kartu driver untuk lihat ulasan & langsung chat driver ya Kak!',
+        actions: [{ label: '✅ Paham', cls: 'ghost' }]
+      });
+    }, 1000);
+  }
+};
+
+// Hook masukKeFormLayanan to start idle detector
+const _v21OrigMasukFormCust = masukKeFormLayanan;
+masukKeFormLayanan = function(svcKey) {
+  _v21OrigMasukFormCust(svcKey);
+  jadwalkanDeteksiBingungFormCust();
+};
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
 else bootCustApp();
 </script>
+
+<!-- ==================== REVISI V21: WIDGET NELA KOORDINATOR LAPANGAN ==================== -->
+<div id="nelaCoachDock" class="nela-coach-dock" role="status" aria-live="polite">
+  <div id="nelaCoachCard" class="nela-coach-card">
+    <div class="nela-coach-body">
+      <img class="nela-coach-avatar" src="https://nextlevel-asisten.vercel.app/nela.jpg" onerror="this.src='https://i.postimg.cc/Dyr12NNx/1794292182201.jpg'" alt="Nela">
+      <div style="flex:1; min-width:0;">
+        <div class="nela-coach-tag">
+          <span id="nelaCoachTitle">✨ Nela • Koordinator Lapangan</span>
+          <button type="button" id="nelaCoachCloseX" onclick="tutupNelaCoachTip(true)" style="background:none; border:none; color:#64748b; font-size:15px; font-weight:900; cursor:pointer; padding:0 2px;">✕</button>
+        </div>
+        <div id="nelaCoachMsg" class="nela-coach-msg"></div>
+        <div id="nelaCoachActions" class="nela-coach-actions"></div>
+      </div>
+    </div>
+    <div id="nelaCoachProgWrap" class="nela-coach-prog-track hidden">
+      <div id="nelaCoachProgBar" class="nela-coach-prog-bar"></div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

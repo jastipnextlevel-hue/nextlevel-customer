@@ -1808,6 +1808,99 @@
   justify-content: space-between;
 }
 
+
+/* ==================== REVISI V22.1 CUSTOMER: LAYAR KOSONG, EMOJI/VN RADIO WA, GALERI FOLDER ==================== */
+.nc-empty-banner {
+  align-self: center;
+  margin: 18px auto 10px auto;
+  max-width: 90%;
+  background: rgba(255, 251, 235, 0.94);
+  border: 1px solid #fde68a;
+  color: #57534e;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+.nc-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 2px;
+}
+.nc-typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+  animation: ncDotBounce 1.15s infinite ease-in-out;
+}
+.nc-typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+.nc-typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+@keyframes ncDotBounce {
+  0%, 80%, 100% { transform: scale(0.75); opacity: 0.45; }
+  40% { transform: scale(1.15); opacity: 1; }
+}
+.katalog-folder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 4px 0;
+}
+.katalog-folder-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+.katalog-folder-card:active { transform: scale(0.98); }
+.katalog-folder-thumb {
+  position: relative;
+  width: 100%;
+  height: 112px;
+  background: #0f172a;
+}
+.katalog-folder-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.katalog-folder-count {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #fde047;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.katalog-folder-title {
+  padding: 8px 9px;
+  font-size: 11.8px;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.3;
+}
+.nc-vn-bar {
+  background: #ffffff;
+  border-top: 2px solid #22c55e;
+  padding: 10px 12px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
+}
+.nc-vn-bar.active { display: flex; }
+
 </style>
 </head>
 <body>
@@ -1854,11 +1947,18 @@
 
     <div id="ncMenuBackdrop" class="wa-menu-backdrop" onclick="tutupNelaConciergeMenu()"></div>
     <div id="ncHeaderDropdown" class="wa-dropdown-menu" style="width:270px; top:calc(78px + var(--safe-top));">
+      <button type="button" class="wa-drop-item" style="color:#1d4ed8; font-weight:800;" onclick="tutupNelaConciergeMenu(); refreshAplikasiCust();">
+        <span>🔄</span>
+        <div>
+          Refresh
+          <span class="wa-drop-sub">Muat ulang aplikasi &amp; sinkronkan data</span>
+        </div>
+      </button>
       <button type="button" class="wa-drop-item" onclick="tutupNelaConciergeMenu(); bukaModalKatalogMenuCust();">
         <span>🍽️</span>
         <div>
-          Katalog Menu &amp; Jualan Sekitar
-          <span class="wa-drop-sub" id="ncDropKatalogSub">Lihat semua menu warung &amp; promo</span>
+          Menu Referensi / Katalog
+          <span class="wa-drop-sub" id="ncDropKatalogSub">Galeri folder menu warung &amp; promo</span>
         </div>
       </button>
       <button type="button" class="wa-drop-item" onclick="tutupNelaConciergeMenu(); bukaHalamanBerandaInbox();">
@@ -1914,10 +2014,6 @@
         <span>📲</span>
         <span>Pasang ke Layar Depan HP</span>
       </button>
-      <button type="button" class="wa-drop-item" style="color:#1d4ed8;" onclick="tutupNelaConciergeMenu(); refreshAplikasiCust();">
-        <span>🔄</span>
-        <span>Refresh Halaman</span>
-      </button>
       <a class="wa-drop-item" href="https://wa.me/62881023696881?text=Halo%20Admin%20NEXT%20LEVEL,%20saya%20butuh%20bantuan" target="_blank" onclick="tutupNelaConciergeMenu();">
         <span>📞</span>
         <div>
@@ -1947,7 +2043,7 @@
 
     <!-- COMPOSER ALA WHATSAPP (DENGAN LAMPIRAN LOKASI, FOTO, VN, EMOJI) -->
     <footer id="ncComposerWrap" class="composer-wrap">
-      <div id="ncQuickChipsBar" class="nc-quick-chips">
+      <div id="ncQuickChipsBar" class="nc-quick-chips hidden">
         <button type="button" class="nc-qchip" onclick="ncKirimCepat('Mau Jastip Kak')">🛍️ Mau Jastip</button>
         <button type="button" class="nc-qchip" onclick="ncKirimCepat('Mau Ojek Panggilan Kak')">🏍️ Ojek Panggilan</button>
         <button type="button" class="nc-qchip" onclick="ncKirimCepat('Mau Ambil / Antar Pesanan Kak')">📦 Ambil Pesanan</button>
@@ -1978,15 +2074,41 @@
         </label>
       </div>
 
-      <div class="wa-bottom-bar">
+      <div id="ncVnBar" class="nc-vn-bar">
+        <div class="wa-vn-top-row">
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span id="ncVnRecDot" class="wa-vn-dot"></span>
+            <b id="ncVnTimer" style="font-family:monospace; font-size:14px; color:#0f172a;">0:00</b>
+          </div>
+          <canvas id="ncVnWaveCanvas" width="220" height="32" class="wa-vn-canvas"></canvas>
+        </div>
+        <div class="wa-vn-ctrl-row">
+          <button type="button" class="wa-vn-btn-del" onclick="ncBatalRekamVn()" title="Hapus rekaman">🗑️</button>
+          <button type="button" id="btnNcVnPause" class="wa-vn-btn-pause" onclick="ncTogglePauseVn()" title="Jeda / Lanjut">⏸️ Jeda</button>
+          <button type="button" class="wa-vn-btn-send" onclick="ncKirimRekamanVn()" title="Kirim Voice Note">➤ Kirim</button>
+        </div>
+      </div>
+
+      <div id="ncEmojiDrawer" class="emoji-drawer">
+        <div class="emoji-tabs" id="ncEmojiTabs">
+          <button type="button" class="emoji-tab active" onclick="ncRenderEmojiTab('ekspresi', this)">😀</button>
+          <button type="button" class="emoji-tab" onclick="ncRenderEmojiTab('tangan', this)">🙏</button>
+          <button type="button" class="emoji-tab" onclick="ncRenderEmojiTab('makanan', this)">🍔</button>
+          <button type="button" class="emoji-tab" onclick="ncRenderEmojiTab('antar', this)">🛵</button>
+          <button type="button" class="emoji-tab" onclick="ncRenderEmojiTab('simbol', this)">❤️</button>
+        </div>
+        <div class="emoji-grid" id="ncEmojiGrid"></div>
+      </div>
+
+      <div class="wa-bottom-bar" id="ncWaBottomBar">
         <div class="wa-input-pill">
-          <button type="button" class="wa-icon-btn" onclick="bukaModalKatalogMenuCust()" title="Katalog Menu">🍽️</button>
-          <textarea id="ncChatInput" class="wa-textarea" rows="1" placeholder="Ketik pesan ke Nela..." onfocus="tutupPanelBawahNc()" oninput="ncOnInputChange(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); ncKirimPesan();}"></textarea>
+          <button type="button" id="ncBtnEmoji" class="wa-icon-btn" onclick="toggleNcEmojiDrawer()" title="Emotikon">😊</button>
+          <textarea id="ncChatInput" class="wa-textarea" rows="1" placeholder="Ketik pesan..." onfocus="tutupPanelBawahNc()" oninput="ncOnInputChange(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); ncKirimPesan();}"></textarea>
           <button type="button" class="wa-icon-btn" onclick="toggleNcAttachMenu()" title="Lampirkan / Lokasi">📎</button>
           <label for="ncFileKamera" id="ncBtnCamInline" class="wa-icon-btn" title="Kamera">📷</label>
         </div>
-        <button type="button" id="ncBtnSmartSend" class="wa-send-circle" onclick="ncAksiTombolUtama()" title="Kirim Pesan">
-          <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        <button type="button" id="ncBtnSmartSend" class="wa-send-circle" onclick="ncAksiTombolUtama()" title="Rekam Voice Note">
+          <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
         </button>
       </div>
     </footer>
@@ -12288,17 +12410,1146 @@ bootCustApp = function() {
   bukaHalamanNelaConcierge();
 };
 
+
+/* ==================== REVISI V22.1 CUSTOMER: LAYAR KOSONG NATURAL (ALA VPS AI), EMOJI + VN RADIO WA, CEK DRIVER PER AREA, GALERI FOLDER & FULL TRANSCRIPT HANDOVER ==================== */
+let allRegisteredDriversMapCust = {};
+let ncWaitingAreaForDriverCheck = false;
+let ncWaitingAreaForOrder = false;
+let ncPendingConfirmOrder = false;
+let custKatalogActiveFolder = '';
+
+// VN Recorder State (khusus layar Nela Concierge + Handover)
+let ncVnRecorder = null;
+let ncVnChunks = [];
+let ncVnStream = null;
+let ncVnTimerInt = null;
+let ncVnSecs = 0;
+let ncVnPaused = false;
+let ncVnCancelled = false;
+let ncVnAudioCtx = null;
+let ncVnAnalyser = null;
+let ncVnWaveRaf = null;
+
+// 1. DENGARKAN JUGA DAFTAR DRIVER TERDAFTAR (SUPAYA BISA TAMPILKAN ONLINE FREE, HANDLE & OFFLINE PER DAERAH!)
+function mulaiDengarkanSemuaDriverUntukCekNela() {
+  db.ref('drivers').on('value', (snap) => {
+    allRegisteredDriversMapCust = snap.val() || {};
+  });
+}
+
+// 2. SMART MIC <-> SEND ICON + EMOJI DRAWER + LIVE RADIO WAVEFORM VOICE NOTE
+const NC_MIC_SVG = '<svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>';
+const NC_SEND_SVG = '<svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
+
+function perbaruiTombolPintarNc() {
+  const inp = document.getElementById('ncChatInput');
+  const btn = document.getElementById('ncBtnSmartSend');
+  const cam = document.getElementById('ncBtnCamInline');
+  const hasText = !!(inp && inp.value.trim().length > 0);
+  if (btn) {
+    btn.innerHTML = hasText ? NC_SEND_SVG : NC_MIC_SVG;
+    btn.title = hasText ? 'Kirim Pesan' : 'Rekam Voice Note';
+  }
+  if (cam) cam.classList.toggle('hidden', hasText);
+}
+
+ncOnInputChange = function(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+  perbaruiTombolPintarNc();
+};
+
+tutupPanelBawahNc = function() {
+  document.getElementById('ncAttachMenu')?.classList.remove('open');
+  document.getElementById('ncEmojiDrawer')?.classList.remove('open');
+};
+
+toggleNcAttachMenu = function() {
+  document.getElementById('ncEmojiDrawer')?.classList.remove('open');
+  document.getElementById('ncAttachMenu')?.classList.toggle('open');
+};
+
+function toggleNcEmojiDrawer() {
+  document.getElementById('ncAttachMenu')?.classList.remove('open');
+  const drw = document.getElementById('ncEmojiDrawer');
+  if (!drw) return;
+  const open = !drw.classList.contains('open');
+  drw.classList.toggle('open', open);
+  if (open) {
+    const grid = document.getElementById('ncEmojiGrid');
+    if (grid && !grid.innerHTML.trim()) ncRenderEmojiTab('ekspresi');
+  }
+}
+
+function ncRenderEmojiTab(cat, btnEl) {
+  const tabs = document.querySelectorAll('#ncEmojiTabs .emoji-tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  else if (tabs[0]) tabs[0].classList.add('active');
+  const grid = document.getElementById('ncEmojiGrid');
+  if (!grid) return;
+  const list = (typeof EMOJI_CATALOG !== 'undefined' && EMOJI_CATALOG[cat]) ? EMOJI_CATALOG[cat] : ['😀','😊','😂','🙏','👍','❤️'];
+  grid.innerHTML = list.map(em => `<button type="button" class="emoji-cell" onclick="ncSisipkanEmoji('${em}')">${em}</button>`).join('');
+}
+
+function ncSisipkanEmoji(em) {
+  const inp = document.getElementById('ncChatInput');
+  if (!inp) return;
+  const s = inp.selectionStart || inp.value.length;
+  const e = inp.selectionEnd || inp.value.length;
+  inp.value = inp.value.slice(0, s) + em + inp.value.slice(e);
+  inp.selectionStart = inp.selectionEnd = s + em.length;
+  ncOnInputChange(inp);
+  inp.focus();
+}
+
+ncAksiTombolUtama = function() {
+  const inp = document.getElementById('ncChatInput');
+  if (inp && inp.value.trim().length > 0) {
+    ncKirimPesan();
+  } else {
+    ncMulaiRekamVn();
+  }
+};
+
+function ncFormatTimerVn(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+function ncHentikanAnimasiWave() {
+  if (ncVnWaveRaf) { cancelAnimationFrame(ncVnWaveRaf); ncVnWaveRaf = null; }
+  if (ncVnAudioCtx) { try { ncVnAudioCtx.close(); } catch (e) {} ncVnAudioCtx = null; }
+  ncVnAnalyser = null;
+}
+
+function ncMulaiAnimasiWave(stream) {
+  ncHentikanAnimasiWave();
+  const canvas = document.getElementById('ncVnWaveCanvas');
+  if (!canvas) return;
+  const ctx2d = canvas.getContext('2d');
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ncVnAudioCtx = new AC();
+    const src = ncVnAudioCtx.createMediaStreamSource(stream);
+    ncVnAnalyser = ncVnAudioCtx.createAnalyser();
+    ncVnAnalyser.fftSize = 64;
+    src.connect(ncVnAnalyser);
+    const dataArr = new Uint8Array(ncVnAnalyser.frequencyBinCount);
+    const draw = () => {
+      ncVnWaveRaf = requestAnimationFrame(draw);
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      const bars = 28;
+      const bw = 4;
+      const gap = (canvas.width - bars * bw) / (bars + 1);
+      if (ncVnAnalyser && !ncVnPaused) ncVnAnalyser.getByteFrequencyData(dataArr);
+      for (let i = 0; i < bars; i++) {
+        const val = ncVnPaused ? 14 : (dataArr[i % dataArr.length] || 18);
+        const h = Math.max(4, Math.min(canvas.height - 4, Math.round((val / 255) * (canvas.height - 4))));
+        const x = Math.round(gap + i * (bw + gap));
+        const y = Math.round((canvas.height - h) / 2);
+        ctx2d.fillStyle = ncVnPaused ? '#f59e0b' : '#16a34a';
+        ctx2d.fillRect(x, y, bw, h);
+      }
+    };
+    draw();
+  } catch (e) {}
+}
+
+async function ncMulaiRekamVn() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    alert('⚠️ Browser ini belum mendukung rekam Voice Note langsung.');
+    return;
+  }
+  tutupPanelBawahNc();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    ncVnStream = stream;
+    ncVnChunks = [];
+    ncVnCancelled = false;
+    ncVnPaused = false;
+    ncVnSecs = 0;
+    const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+    ncVnRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    ncVnRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) ncVnChunks.push(ev.data); };
+    ncVnRecorder.onstop = () => {
+      try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+      clearInterval(ncVnTimerInt);
+      ncHentikanAnimasiWave();
+      document.getElementById('ncVnBar')?.classList.remove('active');
+      document.getElementById('ncWaBottomBar')?.classList.remove('hidden');
+      if (ncVnCancelled || ncVnChunks.length === 0) return;
+
+      const finalMime = ncVnRecorder.mimeType || 'audio/webm';
+      const blob = new Blob(ncVnChunks, { type: finalMime });
+      if (blob.size > MAX_MEDIA_BYTES) { alert('⚠️ Voice Note terlalu panjang (maks 3 MB).'); return; }
+      const durStr = ncFormatTimerVn(ncVnSecs);
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const dataUrl = ev.target.result;
+        if (ncActiveOrderId) {
+          activeOrderId = ncActiveOrderId;
+          activeOrderData = myOrdersMap[ncActiveOrderId] || activeOrderData;
+          pushPesanCustomer({ text: `🎙️ Voice Note (${durStr})`, media: dataUrl, mediaType: 'audio', preview: `🎙️ Voice Note (${durStr})` });
+          return;
+        }
+        // Mode Nela: tampilkan bubble VN & kirim audio langsung ke Otak Nela agar Nela mendengarkan & menjawab!
+        const base64Only = String(dataUrl).split(',')[1] || '';
+        const msgId = 'ncm_' + Date.now();
+        ncMessages.push({
+          id: msgId, role: 'user', text: `🎙️ Voice Note (${durStr})`,
+          audioDataUrl: dataUrl, audioDur: durStr, time: getJam(), read: false
+        });
+        simpanNcMessages();
+        renderNcChatMessages();
+        await ncJedaBacaDanKetik(msgId, async () => {
+          await ncTanyaAiNelaDenganKatalog('Customer mengirim Voice Note. Dengarkan isi suaranya baik-baik lalu tanggapi dengan ramah dan natural!', '', { data: base64Only, mime: finalMime.split(';')[0] });
+        });
+      };
+      reader.readAsDataURL(blob);
+    };
+
+    ncVnRecorder.start();
+    document.getElementById('ncVnBar')?.classList.add('active');
+    document.getElementById('ncWaBottomBar')?.classList.add('hidden');
+    document.getElementById('ncVnTimer').innerText = '0:00';
+    document.getElementById('ncVnRecDot')?.classList.remove('paused');
+    const pBtn = document.getElementById('btnNcVnPause');
+    if (pBtn) pBtn.innerText = '⏸️ Jeda';
+    ncMulaiAnimasiWave(stream);
+
+    clearInterval(ncVnTimerInt);
+    ncVnTimerInt = setInterval(() => {
+      if (ncVnPaused) return;
+      ncVnSecs++;
+      const tEl = document.getElementById('ncVnTimer');
+      if (tEl) tEl.innerText = ncFormatTimerVn(ncVnSecs);
+      if (ncVnSecs >= MAX_VN_SECONDS) ncKirimRekamanVn();
+    }, 1000);
+  } catch (err) {
+    alert('⚠️ Izin mikrofon belum aktif. Izinkan mikrofon di Chrome untuk mengirim Voice Note.');
+  }
+}
+
+function ncTogglePauseVn() {
+  if (!ncVnRecorder) return;
+  const pBtn = document.getElementById('btnNcVnPause');
+  const dot = document.getElementById('ncVnRecDot');
+  if (!ncVnPaused && typeof ncVnRecorder.pause === 'function') {
+    ncVnRecorder.pause(); ncVnPaused = true;
+    if (pBtn) pBtn.innerText = '▶️ Lanjut';
+    if (dot) dot.classList.add('paused');
+  } else if (ncVnPaused && typeof ncVnRecorder.resume === 'function') {
+    ncVnRecorder.resume(); ncVnPaused = false;
+    if (pBtn) pBtn.innerText = '⏸️ Jeda';
+    if (dot) dot.classList.remove('paused');
+  }
+}
+
+function ncBatalRekamVn() {
+  ncVnCancelled = true;
+  try { if (ncVnRecorder && ncVnRecorder.state !== 'inactive') ncVnRecorder.stop(); } catch (e) {}
+  showToast('🗑️ Rekaman Voice Note dihapus');
+}
+
+function ncKirimRekamanVn() {
+  ncVnCancelled = false;
+  try { if (ncVnRecorder && ncVnRecorder.state !== 'inactive') ncVnRecorder.stop(); } catch (e) {}
+}
+
+// 3. KATALOG MENU REFERENSI MODEL GALERI HP BER-FOLDER + DETAIL FOTO LENGKAP
+function bukaModalDetailMenuCust(menuId) {
+  const m = custBankMenuList.find(x => x.id === menuId);
+  if (!m) return;
+  const dt = m.createdAt ? new Date(m.createdAt).toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }) : '-';
+  const isClosed = custClosedTodayList.some(c => normalizeKeyword(c.shopName) && normalizeKeyword(m.warungName).includes(normalizeKeyword(c.shopName)));
+  document.getElementById('menuDetTitleCust').innerText = m.warungName || 'Menu Warung';
+  document.getElementById('menuDetSubCust').innerText = `📍 ${m.kecamatan || '-'} • ${m.category || 'Kuliner'}`;
+  document.getElementById('menuDetImgCust').src = m.imageData;
+  document.getElementById('menuDetInfoCust').innerHTML = `
+    <div><b>Nama Warung / Menu:</b> ${escapeHtml(m.warungName || '-')}</div>
+    <div><b>Kategori:</b> ${escapeHtml(m.category || 'Makanan')} • <b>Wilayah:</b> ${escapeHtml(m.kecamatan || '-')}</div>
+    <div><b>Tanggal Upload:</b> ${escapeHtml(dt)}</div>
+    <div><b>Keterangan / Patokan:</b> ${escapeHtml(m.note || 'Tidak ada catatan tambahan — harga mengikuti warung di lapangan')}</div>
+    ${m.uploadedByName ? `<div style="font-size:10.5px; color:#64748b; margin-top:3px;">📸 Diunggah oleh: ${escapeHtml(m.uploadedByName)}</div>` : ''}
+    ${isClosed ? `<div style="margin-top:6px; padding:6px 8px; background:#fef2f2; border:1px solid #fca5a5; border-radius:8px; color:#b91c1c; font-weight:800;">⚠️ Info driver hari ini: warung sedang tutup / habis.</div>` : ''}
+  `;
+  const btn = document.getElementById('btnMenuDetOrderCust');
+  if (btn) btn.onclick = () => { tutupModalMenuDetailCust(); pesanDariKatalogMenuCust(m.id); };
+  document.getElementById('modalMenuDetailCust')?.classList.add('open');
+  dorongStateHistoryCust('modal-menu-detail');
+}
+
+function tutupModalMenuDetailCust() {
+  document.getElementById('modalMenuDetailCust')?.classList.remove('open');
+}
+
+function bukaFolderKatalogCust(folderKey) {
+  custKatalogActiveFolder = folderKey;
+  renderKatalogMenuCust();
+}
+
+renderKatalogMenuCust = function() {
+  const promoEl = document.getElementById('katalogPromoBannerCust');
+  if (promoEl) {
+    if (custOwnerPromoText) {
+      promoEl.innerHTML = `🎁 <b>Info / Promo Terbaru NEXT LEVEL:</b><br>${escapeHtml(custOwnerPromoText).replace(/\n/g, '<br>')}`;
+      promoEl.classList.remove('hidden');
+    } else {
+      promoEl.classList.add('hidden');
+    }
+  }
+
+  const chipsEl = document.getElementById('katalogKecChipsCust');
+  const gridEl = document.getElementById('katalogGridContainerCust');
+  if (!gridEl) return;
+
+  const kecSet = new Set(['SEMUA', 'Batujajar', 'Padalarang', 'Cihampelas', 'Cimahi', 'Bandung', 'Margaasih', 'Cililin', 'Lembang']);
+  custBankMenuList.forEach(m => { if (m.kecamatan) kecSet.add(String(m.kecamatan).trim()); });
+
+  if (chipsEl) {
+    chipsEl.innerHTML = Array.from(kecSet).map(k => {
+      const act = custKatalogKecFilter.toLowerCase() === k.toLowerCase();
+      return `<button type="button" onclick="custKatalogActiveFolder=''; pilihFilterKecKatalogCust('${escapeHtml(k).replace(/'/g, "\\'")}')" style="flex-shrink:0; border-radius:999px; padding:5px 10px; font-size:10.5px; font-weight:800; cursor:pointer; border:1.5px solid ${act ? '#16a34a' : '#cbd5e1'}; background:${act ? '#16a34a' : '#f8fafc'}; color:${act ? '#fff' : '#334155'};">${k === 'SEMUA' ? '🌐 Semua Folder' : '📍 ' + escapeHtml(k)}</button>`;
+    }).join('');
+  }
+
+  const q = (document.getElementById('katalogSearchInpCust')?.value || '').trim().toLowerCase();
+  const cat = document.getElementById('katalogCatSelCust')?.value || 'ALL';
+
+  const filtered = custBankMenuList.filter(m => {
+    if (custKatalogKecFilter !== 'SEMUA' && normalizeKeyword(m.kecamatan) !== normalizeKeyword(custKatalogKecFilter)) return false;
+    if (cat !== 'ALL' && String(m.category || '') !== cat) return false;
+    if (q) {
+      const folderLabel = `${m.category || 'Makanan'} ${m.kecamatan || ''}`;
+      const hay = `${folderLabel} ${m.warungName || ''} ${m.kecamatan || ''} ${m.category || ''} ${m.note || ''}`.toLowerCase();
+      const qWords = q.split(/\s+/).filter(Boolean);
+      if (!qWords.every(w => hay.includes(w))) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    gridEl.innerHTML = `<div style="text-align:center; padding:26px 14px; font-size:12px; color:#64748b; background:#f8fafc; border-radius:12px;">Belum ada foto menu di folder/pencarian ini.<br>Kakak tetap bisa pesan warung atau makanan apa saja langsung di chat Nela ya 😊</div>`;
+    return;
+  }
+
+  const renderMenuCards = (items, showBackBtn, folderTitle) => {
+    const hdr = showBackBtn
+      ? `<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; background:#f0fdf4; border:1px solid #86efac; border-radius:10px; padding:7px 10px;">
+          <button type="button" onclick="bukaFolderKatalogCust('')" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:4px 9px; font-size:11px; font-weight:900; color:#0f172a; cursor:pointer;">← Semua Folder</button>
+          <b style="font-size:11.5px; color:#065f46;">📁 ${escapeHtml(folderTitle)} (${items.length})</b>
+        </div>`
+      : '';
+    return hdr + `<div class="katalog-grid-cust">` + items.map(m => {
+      const dt = m.createdAt ? new Date(m.createdAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+      const isClosed = custClosedTodayList.some(c => normalizeKeyword(c.shopName) && normalizeKeyword(m.warungName).includes(normalizeKeyword(c.shopName)));
+      return `<div class="katalog-card-cust">
+        <div style="position:relative; cursor:pointer;" onclick="bukaModalDetailMenuCust('${escapeHtml(m.id)}')">
+          <img src="${m.imageData}" alt="${escapeHtml(m.warungName || 'Menu')}">
+          <span style="position:absolute; left:5px; bottom:5px; background:rgba(15,23,42,0.82); color:#fde047; font-size:9px; font-weight:800; padding:2px 6px; border-radius:6px;">📍 ${escapeHtml(m.kecamatan || '-')} ${dt ? '• ' + escapeHtml(dt) : ''}</span>
+        </div>
+        <div class="katalog-meta-cust">
+          <div style="cursor:pointer;" onclick="bukaModalDetailMenuCust('${escapeHtml(m.id)}')">
+            <div style="font-size:11.8px; font-weight:900; color:#0f172a; line-height:1.25;">${escapeHtml(m.warungName || 'Warung')}</div>
+            ${m.note ? `<div style="font-size:9.8px; color:#64748b; margin-top:2px;">${escapeHtml(m.note)}</div>` : ''}
+            <div style="font-size:9.2px; color:#0284c7; font-weight:800; margin-top:2px;">🔍 Ketuk gambar untuk detail &amp; tgl upload</div>
+            ${isClosed ? `<div style="font-size:9.5px; color:#b91c1c; font-weight:800; margin-top:2px;">⚠️ Tutup/habis hari ini</div>` : ''}
+          </div>
+          <button type="button" onclick="pesanDariKatalogMenuCust('${escapeHtml(m.id)}')" style="width:100%; background:#16a34a; color:#ffffff; border:none; border-radius:8px; padding:6px; font-size:11px; font-weight:900; cursor:pointer; margin-top:4px;">🛍️ Pesan Ini</button>
+        </div>
+      </div>`;
+    }).join('') + `</div>`;
+  };
+
+  // Jika sedang mengetik pencarian ATAU sudah membuka 1 folder spesifik -> langsung tampilkan semua fotonya!
+  if (q || custKatalogActiveFolder) {
+    const items = custKatalogActiveFolder
+      ? filtered.filter(m => `${m.category || 'Makanan'} ${m.kecamatan || 'Umum'}` === custKatalogActiveFolder)
+      : filtered;
+    gridEl.innerHTML = renderMenuCards(items.length ? items : filtered, !!custKatalogActiveFolder, custKatalogActiveFolder || 'Hasil Pencarian');
+    return;
+  }
+
+  // Tampilan default = GALERI BER-FOLDER (misal: Makanan Batujajar, Minuman Batujajar, Jajanan Padalarang, dll.)
+  const folders = {};
+  filtered.forEach(m => {
+    const catName = String(m.category || 'Makanan').trim();
+    const kecName = String(m.kecamatan || 'Umum').trim();
+    const fKey = `${catName} ${kecName}`;
+    if (!folders[fKey]) folders[fKey] = { key: fKey, cat: catName, kec: kecName, items: [] };
+    folders[fKey].items.push(m);
+  });
+
+  const catIcon = (c) => c === 'Minuman' ? '🧋' : (c === 'Jajanan' ? '🍩' : (c.includes('Promo') ? '🎁' : '🍜'));
+  const folderArr = Object.values(folders).sort((a, b) => b.items.length - a.items.length);
+
+  gridEl.innerHTML = `<div style="font-size:10.5px; color:#475569; font-weight:800; margin-bottom:6px;">📁 Folder Menu Referensi (${folderArr.length} Folder • ${filtered.length} Foto):</div>
+    <div class="katalog-folder-grid">` + folderArr.map(f => {
+    const cover = f.items[0]?.imageData || '';
+    const latestDt = f.items[0]?.createdAt ? new Date(f.items[0].createdAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) : '';
+    return `<div class="katalog-folder-card" onclick="bukaFolderKatalogCust('${escapeHtml(f.key).replace(/'/g, "\\'")}')">
+      <div class="katalog-folder-thumb">
+        <img src="${cover}" alt="${escapeHtml(f.key)}">
+        <span class="katalog-folder-count">${f.items.length} foto</span>
+      </div>
+      <div class="katalog-folder-title">
+        <div>${catIcon(f.cat)} ${escapeHtml(f.key)}</div>
+        <div style="font-size:9.5px; color:#64748b; font-weight:700; margin-top:2px;">Update ${escapeHtml(latestDt || 'terbaru')}</div>
+      </div>
+    </div>`;
+  }).join('') + `</div>`;
+};
+
+// 4. LAYAR AWAL KOSONG (BAIK PELANGGAN BARU MAUPUN LAMA — MENUNGGU CUSTOMER MENYAPA DULUAN!)
+muatNcSession = function() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(NC_STORAGE_KEY) || 'null');
+    if (raw && Array.isArray(raw.messages) && raw.messages.length > 0) {
+      // Hanya lanjutkan jika memang ada pesan user sebelumnya (bukan salam otomatis V22 lama)
+      const hasUserMsg = raw.messages.some(m => m && m.role === 'user');
+      if (hasUserMsg) {
+        ncMessages = raw.messages;
+        if (raw.draft) ncOrderDraft = { ...ncOrderDraft, ...raw.draft };
+        return;
+      }
+    }
+  } catch (e) {}
+  ncMessages = [];
+};
+
+mulaiSesiChatBaruNela = function() {
+  hentikanListenerOrderDiNc();
+  ncActiveOrderId = null;
+  ncWaitingAreaForDriverCheck = false;
+  ncWaitingAreaForOrder = false;
+  ncPendingConfirmOrder = false;
+  ncOrderDraft = { serviceKey: '', serviceTitle: '', itemsText: '', requestedArea: '', locLink: '', locLat: null, locLng: null, locAreaLabel: '', locPatokan: '', photoData: '' };
+  ncMessages = [];
+  simpanNcMessages();
+  bukaHalamanNelaConcierge();
+};
+
+// 5. RITME MANUSIAWI ALA AI FREELANCER VPS: CENTANG ABU -> JEDA 1-1.3 DTK -> CENTANG BIRU -> SEDANG MENGETIK -> BALASAN UTUH!
+function ncSleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function ncJedaBacaDanKetik(userMsgId, callbackFn) {
+  // Fase 1: Centang abu-abu selama 950–1250 ms (seolah baru masuk & dibaca manusia)
+  await ncSleep(950 + Math.floor(Math.random() * 300));
+  const um = ncMessages.find(m => m && m.id === userMsgId);
+  if (um) { um.read = true; simpanNcMessages(); renderNcChatMessages(); }
+
+  // Fase 2: Status header berubah "sedang mengetik..." + animasi titik mengetik
+  ncIsTyping = true;
+  perbaruiHeaderDanBarNc();
+  renderNcChatMessages();
+
+  const startTs = Date.now();
+  try {
+    await callbackFn();
+  } finally {
+    const elapsed = Date.now() - startTs;
+    const minTyping = 1150;
+    if (elapsed < minTyping) await ncSleep(minTyping - elapsed);
+    ncIsTyping = false;
+    perbaruiHeaderDanBarNc();
+    renderNcChatMessages();
+  }
+}
+
+// 6. BACA SEMUA DRIVER PER DAERAH: ONLINE FREE, SEDANG HANDLE, DAN OFFLINE!
+function cekSemuaStatusDriverPerWilayahCust(areaQuery) {
+  const normQ = normalizeKeyword(areaQuery);
+  const mergedKeys = new Set([
+    ...Object.keys(onlineDriversMap || {}),
+    ...Object.keys(allRegisteredDriversMapCust || {})
+  ]);
+  const res = { free: [], busy: [], off: [] };
+
+  mergedKeys.forEach((nrp) => {
+    const sb = (onlineDriversMap && onlineDriversMap[nrp]) || {};
+    const dr = (allRegisteredDriversMapCust && allRegisteredDriversMapCust[nrp]) || {};
+    if (dr.archived) return;
+    const name = String(sb.driverName || dr.driver || (dr.ktpData && dr.ktpData.nama) || '').trim();
+    if (!name) return;
+
+    const locsRaw = sb.locations ? Object.values(sb.locations) : (Array.isArray(dr.standbyLocations) ? dr.standbyLocations : []);
+    let areaMatch = !normQ;
+    if (normQ) {
+      const hayParts = [dr.currentArea || '', (dr.ktpData && dr.ktpData.kecamatan) || ''];
+      locsRaw.forEach(l => {
+        if (!l) return;
+        hayParts.push(l.kecamatan || '', l.desa || '', l.jalan || '', l.kota || '', l.normKecamatan || '', l.normDesa || '');
+      });
+      const hayNorm = normalizeKeyword(hayParts.join(' '));
+      areaMatch = hayNorm.includes(normQ) || (normQ.length >= 4 && locsRaw.some(l => l && l.normKecamatan && normQ.includes(l.normKecamatan)));
+    }
+    if (!areaMatch) return;
+
+    const isOnline = isDriverAktifBukanHantu(sb);
+    const isBusy = isOnline && sb.availabilityStatus === 'busy';
+    const item = { nrp, name, motor: sb.motor || dr.motor || '', busySinceTime: sb.busySinceTime || '', activeQueueCount: parseInt(sb.activeQueueCount || 0, 10) || 0, ratingAvg: sb.ratingAvg || 5 };
+    if (!isOnline) res.off.push(item);
+    else if (isBusy) res.busy.push(item);
+    else res.free.push(item);
+  });
+  return res;
+}
+
+function susunTeksStatusDriverPerArea(areaLabel, stats) {
+  const lines = [`Ini status driver NEXT LEVEL daerah *${areaLabel}* saat ini ya Kak 😊:`];
+  if (stats.free.length > 0) {
+    lines.push(`\n🟢 *Online (Free / Kosong):*`);
+    stats.free.forEach(d => lines.push(`• *${d.name}*${d.motor ? ' (' + d.motor + ')' : ''}`));
+  } else {
+    lines.push(`\n🟢 *Online (Free / Kosong):* Belum ada`);
+  }
+
+  if (stats.busy.length > 0) {
+    lines.push(`\n🔴 *Sedang Handle (Bisa Antre):*`);
+    stats.busy.forEach(d => lines.push(`• *${d.name}*${d.busySinceTime ? ' (sejak ' + d.busySinceTime + ')' : ''}`));
+  } else {
+    lines.push(`\n🔴 *Sedang Handle:* Tidak ada`);
+  }
+
+  if (stats.off.length > 0) {
+    lines.push(`\n⚫ *Offline (Istirahat):*`);
+    lines.push(`• ${stats.off.map(d => d.name).join(', ')}`);
+  }
+
+  if (stats.free.length === 0 && stats.busy.length === 0 && stats.off.length === 0) {
+    return `Mohon maaf Kak 🙏 di database belum ada driver yang terdaftar standby khusus di *${areaLabel}*. Kalau Kakak tetap mau dibantu carikan driver dari area terdekat, boleh kabari Nela atau hubungi WA Pengaduan/Admin di *0881-0236-96881* ya 😊`;
+  }
+
+  lines.push(`\nKalau Kakak sudah fix mau pesan (Jastip / Ojek / Ambil Pesanan / Jasa Khusus), tinggal tulis aja mau pesan apa & ke mana nanti Nela bantu proses ya Kak 🙏`);
+  return lines.join('\n');
+}
+
+// 7. RENDER CHAT MESSAGES: EMPTY BANNER + CENTANG ABU/BIRU + AUDIO PLAYER + KONFIRMASI SINGKAT
+const _v221OrigRenderNcMsgs = renderNcChatMessages;
+renderNcChatMessages = function() {
+  const box = document.getElementById('ncChatMessagesBox');
+  if (!box) return;
+
+  if (ncActiveOrderId) {
+    _v221OrigRenderNcMsgs();
+    return;
+  }
+
+  let html = `<div class="nc-empty-banner">🔒 <b>WhatsApp Resmi NEXT LEVEL</b><br>Sapa atau tulis langsung kebutuhanmu di bawah (Jastip, Ojek, Ambil Pesanan, Jasa Khusus, atau cek driver online) 😊</div>`;
+
+  html += ncMessages.map((m) => {
+    const isOut = m.role === 'user';
+    const cls = isOut ? 'bubble-out' : 'bubble-in';
+    const sLabel = !isOut ? `<div class="bubble-sender"><img class="bubble-sender-mini-logo" src="${NELA_AVATAR_URL}" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela"><span>Nela (Next Level Asisten)</span></div>` : '';
+    let extraHtml = '';
+
+    if (m.mediaDataUrl) {
+      extraHtml += `<div class="bubble-media-wrap"><img src="${m.mediaDataUrl}" alt="Foto" style="cursor:pointer;" onclick="bukaFullImgCust(this.src)"></div>`;
+    }
+    if (m.audioDataUrl) {
+      extraHtml += buildWaAudioBubbleCust(m.id || ('ncvn' + Math.random()), m.audioDataUrl, m.text || '0:00');
+    }
+
+    if (m.kind === 'ask_location') {
+      const savedList = getAllSavedAddressesForNela();
+      const savedBtns = savedList.map(a =>
+        `<button type="button" class="nc-inline-btn soft" onclick="ncPakaiAlamatTersimpan('${escapeHtml(a.id)}')"><span>${escapeHtml(a.label)}</span><span>➔</span></button>`
+      ).join('');
+      extraHtml += `<div class="nc-inline-actions">
+        ${savedBtns}
+        <button type="button" class="nc-inline-btn green" onclick="ncKirimLokasiSaatIni()"><span>📍 Kirim Lokasi Saya Saat Ini (Otomatis)</span><span>➔</span></button>
+        <button type="button" class="nc-inline-btn blue" onclick="bukaMapPickerCust('nc_loc')"><span>🗺️ Tandai Posisi di Peta (Geser Pin)</span><span>➔</span></button>
+      </div>`;
+    } else if (m.kind === 'confirm_order_summary') {
+      extraHtml += `<div class="nc-inline-actions">
+        <button type="button" class="nc-inline-btn green" onclick="ncKonfirmasiLanjutPilihDriver()"><span>✅ Ya, Sudah Pas — Lanjut Pilih Driver</span><span>➔</span></button>
+        <button type="button" class="nc-inline-btn amber" onclick="ncUbahDetailPesanan()"><span>✏️ Ada yang Mau Diubah</span><span></span></button>
+      </div>`;
+    } else if (m.kind === 'gps_help') {
+      extraHtml += `<div class="nc-inline-actions">
+        <button type="button" class="nc-inline-btn amber" onclick="bukaModalGpsBigGuideCust(null, ncKirimLokasiSaatIni)"><span>📖 Bantu Perbaiki GPS Chrome HP</span><span>➔</span></button>
+        <button type="button" class="nc-inline-btn blue" onclick="bukaMapPickerCust('nc_loc')"><span>🗺️ Pilih Titik di Peta (Tanpa GPS)</span><span>➔</span></button>
+        <a class="nc-inline-btn wa" href="https://wa.me/62881023696881?text=${encodeURIComponent('Halo Admin NEXT LEVEL, saya kirim shareloc lokasi saya untuk pesanan di aplikasi ya 🙏')}" target="_blank" onclick="ncTandaiSharelocWaAdmin()">💬 Kirim Shareloc via WA Admin (0881-0236-96881)</a>
+      </div>`;
+    } else if (m.kind === 'save_home_prompt' && m.meta) {
+      extraHtml += `<div class="nc-inline-actions">
+        <button type="button" class="nc-inline-btn soft" onclick="ncJadikanAlamatRumah(${Number(m.meta.lat)||0}, ${Number(m.meta.lng)||0}, '${escapeHtml(m.meta.link||'').replace(/'/g, "\\'")}', '${escapeHtml(m.meta.areaLabel||'').replace(/'/g, "\\'")}')"><span>🏠 Simpan "${escapeHtml(m.meta.areaLabel || 'Lokasi Ini')}" sebagai Alamat Rumah Saya</span><span>✓</span></button>
+      </div>`;
+    } else if (m.kind === 'driver_list' && m.meta) {
+      const drvs = Array.isArray(m.meta.drivers) ? m.meta.drivers : [];
+      const cards = drvs.map(d => {
+        const isFree = d.availabilityStatus !== 'busy';
+        const nextQ = parseInt(d.activeQueueCount || 0, 10) + 1;
+        return `<div class="nc-drv-card-mini ${isFree ? '' : 'busy'}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <div>
+              <b style="font-size:12.5px; color:#0f172a;">${escapeHtml(d.driverName || 'Driver')}</b>
+              <div style="font-size:10.5px; color:#475569;">🛵 ${escapeHtml(d.motor || 'Motor')} • ⭐ ${Number(d.ratingAvg || 5).toFixed(1)} (${d.ratingCount || 0})</div>
+              <div style="font-size:10px; font-weight:800; color:${isFree ? '#15803d' : '#b91c1c'}; margin-top:2px;">${isFree ? '🟢 Free — Siap langsung jalan!' : `🔴 Sedang Handle sejak ${escapeHtml(d.busySinceTime || '-')} (Bisa Antre #${nextQ})`}</div>
+            </div>
+            <button type="button" onclick="bukaModalUlasanDriver('${escapeHtml(d.nrp)}')" style="background:#fefce8; border:1px solid #facc15; color:#92400e; border-radius:8px; padding:4px 7px; font-size:10px; font-weight:800; cursor:pointer;">⭐ Ulasan</button>
+          </div>
+          <button type="button" onclick="ncPilihDriverDanSambungkan('${escapeHtml(d.nrp)}')" style="margin-top:7px; width:100%; border:none; border-radius:9px; padding:8px; font-size:11.5px; font-weight:900; color:#ffffff; cursor:pointer; background:${isFree ? '#16a34a' : '#ea580c'};">
+            ${isFree ? `✅ Pilih ${escapeHtml(d.driverName || 'Driver')} Sekarang ➔` : `🟠 Antre ke ${escapeHtml(d.driverName || 'Driver')} (#${nextQ}) ➔`}
+          </button>
+        </div>`;
+      }).join('');
+      const waFallback = m.meta.showAdminWa
+        ? `<div class="nc-inline-actions"><a class="nc-inline-btn wa" href="https://wa.me/62881023696881?text=${encodeURIComponent('Halo Admin NEXT LEVEL, di area ' + (m.meta.areaName || '') + ' belum ada driver online, mohon bantuannya 🙏')}" target="_blank">💬 Hubungi Admin Resmi (0881-0236-96881)</a></div>`
+        : '';
+      extraHtml += cards + waFallback;
+    } else if (m.kind === 'menu_cards' && m.meta && Array.isArray(m.meta.menus)) {
+      extraHtml += `<div class="nc-menu-carousel">` + m.meta.menus.map(it => {
+        const dt = it.createdAt ? new Date(it.createdAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) : '';
+        return `<div class="nc-menu-mini-card">
+          <img src="${it.imageData}" alt="${escapeHtml(it.warungName || 'Menu')}" onclick="bukaModalDetailMenuCust('${escapeHtml(it.id)}')">
+          <div style="padding:6px; display:flex; flex-direction:column; gap:3px;">
+            <b style="font-size:11px; color:#0f172a; line-height:1.2;">${escapeHtml(it.warungName || 'Warung')}</b>
+            <span style="font-size:9.5px; color:#64748b;">📍 ${escapeHtml(it.kecamatan || '-')} ${dt ? '• ' + dt : ''}</span>
+            <button type="button" onclick="pesanDariKatalogMenuCust('${escapeHtml(it.id)}')" style="background:#16a34a; color:#fff; border:none; border-radius:7px; padding:5px; font-size:10px; font-weight:900; cursor:pointer; margin-top:2px;">🛍️ Pesan Ini</button>
+          </div>
+        </div>`;
+      }).join('') + `</div>`;
+    }
+
+    const chk = isOut ? (m.read === false ? '<span class="check-gray">✓✓</span>' : '<span class="check-blue">✓✓</span>') : '';
+    const bodyTxt = m.audioDataUrl ? '' : (m.text ? `<div>${formatRichTextWithLinks(m.text)}</div>` : '');
+    return `<div class="bubble ${cls}">${sLabel}${extraHtml}${bodyTxt}<div class="bubble-meta"><span>${escapeHtml(m.time || '')}</span>${chk}</div></div>`;
+  }).join('');
+
+  if (ncIsTyping) {
+    html += `<div class="bubble bubble-in" style="padding:9px 13px;"><div class="nc-typing-dots"><span></span><span></span><span></span></div></div>`;
+  }
+
+  box.innerHTML = html;
+  box.scrollTop = box.scrollHeight;
+};
+
+// Update ncTanyaAiNelaDenganKatalog to support optional Voice Note audio attachment + fallback to WA 0881-0236-96881
+ncTanyaAiNelaDenganKatalog = async function(userTxt, askedArea, audioMedia = null) {
+  try {
+    const savedAreas = getAllSavedAddressesForNela().map(a => a.areaName).filter(Boolean);
+    const recentMsgs = ncMessages.slice(-6).map(m => ({ role: m.role === 'user' ? 'user' : 'model', text: m.text || '' }));
+    if (audioMedia && recentMsgs.length > 0) {
+      recentMsgs[recentMsgs.length - 1].mediaData = audioMedia.data;
+      recentMsgs[recentMsgs.length - 1].mediaMime = audioMedia.mime;
+      recentMsgs[recentMsgs.length - 1].text = userTxt || 'Customer mengirim Voice Note';
+    }
+    const resp = await fetch(NELA_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'chat',
+        stream: false,
+        sessionId: 'cust_concierge_' + (customerProfile.nrp || 'guest'),
+        appContext: 'customer_concierge',
+        userIdentity: {
+          name: customerProfile.name || '',
+          nrp: customerProfile.nrp || '',
+          waPhone: customerProfile.waPhone || '',
+          savedAreas
+        },
+        messages: recentMsgs
+      })
+    });
+    const data = await resp.json().catch(() => ({}));
+    const reply = data.reply || 'Mohon maaf Kak 🙏 untuk hal tersebut Kakak bisa langsung hubungi tim pengaduan/Admin kami di WhatsApp *0881-0236-96881* ya biar langsung dibantu cepat 😊';
+    let matchedMenus = [];
+    if (/(menu|makanan|jajanan|bingung|rekomendasi|toko|warung)/i.test(userTxt)) {
+      const targetArea = askedArea || ncOrderDraft.requestedArea || '';
+      matchedMenus = custBankMenuList.filter(m => !targetArea || normalizeKeyword(m.kecamatan).includes(normalizeKeyword(targetArea))).slice(0, 6);
+    }
+    if (matchedMenus.length > 0) ncAddNelaMsg(reply, 'menu_cards', { menus: matchedMenus });
+    else ncAddNelaMsg(reply);
+  } catch (e) {
+    ncAddNelaMsg('Mohon maaf Kak 🙏 jaringan ke asisten sedang sibuk. Kakak bisa coba kirim ulang, atau langsung chat nomor pengaduan/Admin resmi kami di WhatsApp *0881-0236-96881* ya 😊');
+  }
+};
+
+// 8. KONFIRMASI SINGKAT SEBELUM LEMPAR KE DRIVER
+function ncKonfirmasiLanjutPilihDriver() {
+  ncPendingConfirmOrder = false;
+  ncTampilkanDriverOnlineDiChat();
+}
+
+function ncUbahDetailPesanan() {
+  ncPendingConfirmOrder = false;
+  ncOrderDraft.itemsText = '';
+  ncAddNelaMsg('Siap Kak! 😊 Silakan ketik ulang atau tambahkan detail pesanan / alamat yang mau diubah ya.');
+}
+
+const _v221OrigLanjutLangkah = ncLanjutLangkahBerikutnya;
+ncLanjutLangkahBerikutnya = function() {
+  if (!customerProfile.name) {
+    ncAddNelaMsg(`Oke siap Kak, pesanannya sudah Nela catat! 😊 Sebelum Nela proses, boleh tahu *nama panggilan Kakak* siapa ya?`);
+    return;
+  }
+  if (!ncOrderDraft.serviceKey || !ncOrderDraft.itemsText) {
+    ncAddNelaMsg(`Baik Kak *${customerProfile.name}* 😊 mau pesan apa aja hari ini? Tulis aja detailnya di sini ya!`);
+    return;
+  }
+  if (!ncOrderDraft.requestedArea && !ncOrderDraft.locLink) {
+    ncWaitingAreaForOrder = true;
+    ncAddNelaMsg(`Oh boleh Kak *${customerProfile.name}*! 😊 Itu belinya / tujuannya di daerah mana ya, biar Nela cekin dulu driver yang aktif di daerah sana?`);
+    return;
+  }
+  if (!ncOrderDraft.locLink) {
+    const savedList = getAllSavedAddressesForNela();
+    const msgLoc = savedList.length > 0
+      ? `Sip Kak *${customerProfile.name}*! 👍 Mau diantar/dijemput ke alamat yang mana nih? Pilih alamat tersimpan Kakak di bawah, atau kirim lokasi baru ya:`
+      : `Sip Kak *${customerProfile.name}*! 👍 Boleh minta *shareloc lokasi Kakak* (tujuan antar / titik jemput) supaya driver langsung paham rutenya? Tinggal ketuk tombol di bawah ya:`;
+    ncAddNelaMsg(msgLoc, 'ask_location');
+    return;
+  }
+  if (!customerProfile.waPhone) {
+    ncAddNelaMsg(`Sip lokasi beres! 👌 Oh iya Kak *${customerProfile.name}*, karena baru pertama kali pesan di aplikasi, boleh minta *Nomor WhatsApp aktif* Kakak sekali ini saja ya? Tenang, nomor ini khusus disimpan aman di Admin NEXT LEVEL (tidak tampil di driver) dan besok-besok nggak ditanya lagi 😊`);
+    return;
+  }
+  // Rangkuman konfirmasi singkat sebelum pilih driver!
+  if (!ncPendingConfirmOrder) {
+    ncPendingConfirmOrder = true;
+    ncAddNelaMsg(
+      `Oke Kak *${customerProfile.name}*, Nela pastiin dulu ya biar nggak salah input ke driver 😊:\n• *Layanan:* ${ncOrderDraft.serviceTitle}\n• *Pesanan / Tujuan:* ${ncOrderDraft.itemsText}\n• *Lokasi:* ${ncOrderDraft.locAreaLabel || ncOrderDraft.requestedArea || 'Sudah ditandai'}\n\nSudah pas Kak?`,
+      'confirm_order_summary'
+    );
+    return;
+  }
+  ncTampilkanDriverOnlineDiChat();
+};
+
+// 9. OVERRIDE ncKirimPesan: RITME MANUSIAWI + SAPAAN PELANGGAN LAMA + CEK DRIVER ONLINE/HANDLE/OFFLINE TANPA TODONG SHARELOC!
+ncKirimPesan = async function() {
+  const inp = document.getElementById('ncChatInput');
+  const txt = (inp ? inp.value : '').trim();
+  if (!txt) return;
+  inp.value = '';
+  inp.style.height = 'auto';
+  perbaruiTombolPintarNc();
+  tutupPanelBawahNc();
+
+  // Mode Live Order -> kirim langsung ke driver di Firebase!
+  if (ncActiveOrderId) {
+    activeOrderId = ncActiveOrderId;
+    activeOrderData = myOrdersMap[ncActiveOrderId] || activeOrderData;
+    pushPesanCustomer({ text: txt, preview: txt });
+    return;
+  }
+
+  const msgId = 'ncm_' + Date.now();
+  ncMessages.push({ id: msgId, role: 'user', text: txt, time: getJam(), read: false });
+  simpanNcMessages();
+  renderNcChatMessages();
+
+  await ncJedaBacaDanKetik(msgId, async () => {
+    const low = txt.toLowerCase();
+
+    // A. Cek apakah user menempel link Google Maps
+    const pastedLink = ekstrakLinkPertamaDariTeks(txt);
+    if (isLinkGoogleMapsValid(pastedLink)) {
+      let c = ekstrakKoordinatDariLink(pastedLink);
+      if (!c && isShortGoogleMapsLink(pastedLink)) {
+        c = await uraiShortLinkGoogleMapsCust(pastedLink);
+      }
+      custRealGpsObj = { lat: c ? c.lat : null, lng: c ? c.lng : null, method: 'manual_link', mapsLink: pastedLink };
+      let areaLbl = deteksiWilayahDariTeksCust(txt) || 'Link Google Maps';
+      let kec = deteksiWilayahDariTeksCust(txt) || '';
+      if (c) {
+        const geo = await reverseGeocodeAreaCust(c.lat, c.lng);
+        areaLbl = geo.label; kec = geo.kec || kec;
+      }
+      ncOrderDraft.locLink = pastedLink;
+      ncOrderDraft.locLat = c ? c.lat : null;
+      ncOrderDraft.locLng = c ? c.lng : null;
+      ncOrderDraft.locAreaLabel = areaLbl;
+      if (kec) ncOrderDraft.requestedArea = kec;
+      simpanAutoAddressCust(ncOrderDraft.locLat, ncOrderDraft.locLng, pastedLink, areaLbl, /simpan.*rumah/i.test(txt));
+      ncAddNelaMsg(`Sip Kak! Link lokasi *${areaLbl}* sudah Nela simpan aman 👍`);
+      ncLanjutLangkahBerikutnya();
+      return;
+    }
+
+    // B. Cek Nomor WA
+    const waMatch = txt.match(/(?:\+?62|0)8[\d\s\-]{7,14}/);
+    if (waMatch && !customerProfile.waPhone) {
+      const waDigits = waMatch[0].replace(/\D/g, '');
+      customerProfile.waPhone = waDigits;
+      custSecVerifiedOnce = true;
+      localStorage.setItem('nl_cust_wa_phone', waDigits);
+      localStorage.setItem('nl_cust_sec_verified_once', 'true');
+      if (typeof sinkronKeamananCustomerKeFirebase === 'function') sinkronKeamananCustomerKeFirebase();
+      renderProfileElements();
+      ncAddNelaMsg(`Terima kasih Kak *${customerProfile.name || ''}*! 😊 Nomor WA Kakak sudah Nela simpan aman khusus di Admin (tidak tampil di driver, dan besok-besok nggak ditanya lagi ya 🙏)`);
+      ncLanjutLangkahBerikutnya();
+      return;
+    }
+
+    // C. PRIORITAS TINGGI (INTERUPSI KAPAN SAJA!): PERTANYAAN CEK DRIVER ONLINE / KOSONG / SIAPA YANG AKTIF!
+    const askedArea = deteksiWilayahDariTeksCust(txt);
+    const isAskingDriverAvail = /(ada\s*(yg|yang)?\s*(kosong|free|online|aktif|ready|standby|narik)|siapa\s*(aja|saja)?\s*(driver|yg|yang)?\s*(online|aktif|kosong|free|handle|off)|driver\s*(yg|yang)?\s*(online|aktif|kosong|ready)|cek\s*driver)/i.test(low);
+
+    if (isAskingDriverAvail) {
+      if (askedArea) {
+        ncWaitingAreaForDriverCheck = false;
+        const stats = cekSemuaStatusDriverPerWilayahCust(askedArea);
+        ncAddNelaMsg(susunTeksStatusDriverPerArea(askedArea, stats));
+      } else {
+        ncWaitingAreaForDriverCheck = true;
+        ncAddNelaMsg(`Baik Kak${customerProfile.name ? ' *' + customerProfile.name + '*' : ''}, sebentar saya cek dulu ya 😊 Ngomong-ngomong Kakak butuh driver daerah mana?`);
+      }
+      return;
+    }
+
+    // Jika sebelumnya Nela baru saja menanyakan daerah untuk cek driver -> langsung jawab daftar Online/Handle/Offline TANPA todong shareloc!
+    if (ncWaitingAreaForDriverCheck) {
+      ncWaitingAreaForDriverCheck = false;
+      const areaTarget = askedArea || txt.replace(/^(di|daerah|area|wilayah|kecamatan|sekitar)\s+/i, '').trim();
+      const stats = cekSemuaStatusDriverPerWilayahCust(areaTarget);
+      ncAddNelaMsg(susunTeksStatusDriverPerArea(areaTarget, stats));
+      return;
+    }
+
+    // D. SAPAAN AWAL MURNI (Halo / P / Assalamualaikum / Permisi / Kak)
+    const isPureGreeting = /^(halo+|hallo+|hai+|hi+|p+|ping|ass?alam\w*|permisi|selamat\s*(pagi|siang|sore|malam)|kak|min|admin|nela|tes|cek)[\s!?.😊🙏]*$/i.test(txt);
+    if (isPureGreeting) {
+      const nm = (customerProfile && customerProfile.name) ? customerProfile.name.trim() : '';
+      if (nm) {
+        ncAddNelaMsg(`Halo Kak *${nm}*, selamat datang kembali! 😊 Senang bisa bertemu Anda kembali rasanya. Apakah ada yang bisa Nela bantu untuk hari ini? Mau *Jastip*, *Ambil Pesanan*, *Ojek*, *Orderan Khusus*, atau mau tanya-tanya dulu? 🙏`);
+      } else {
+        ncAddNelaMsg(`Halo Kak! Selamat datang di WhatsApp NEXT LEVEL 😊🙏\n\nAda yang bisa Nela bantu hari ini? Mau tanya-tanya driver yang kosong, lihat menu referensi (di titik tiga ⋮ kanan atas), atau mau langsung pesan *Jastip, Ojek, Ambil Pesanan, Jasa Khusus*?`);
+      }
+      return;
+    }
+
+    // E. Jika sebelumnya Nela bertanya "belinya di daerah mana?" untuk pesanan to-the-point
+    if (ncWaitingAreaForOrder) {
+      ncWaitingAreaForOrder = false;
+      const areaOrder = askedArea || txt.replace(/^(di|daerah|area|wilayah|kecamatan|sekitar)\s+/i, '').trim();
+      ncOrderDraft.requestedArea = areaOrder;
+      const stats = cekSemuaStatusDriverPerWilayahCust(areaOrder);
+      const summaryLine = (stats.free.length > 0)
+        ? `Alhamdulillah di daerah *${areaOrder}* ada *${stats.free.length} driver Free* (${stats.free.map(d => d.name).join(', ')})!`
+        : (stats.busy.length > 0
+          ? `Di *${areaOrder}* saat ini ada ${stats.busy.length} driver sedang handle (${stats.busy.map(d => d.name).join(', ')}, bisa antre).`
+          : `Info dulu ya Kak, saat ini driver khusus *${areaOrder}* sedang Offline, nanti Nela tawarkan driver aktif terdekat atau bisa lewat Admin.`);
+      ncAddNelaMsg(`Baik Kak, Nela cek dulu ya... ${summaryLine} 😊`);
+      ncLanjutLangkahBerikutnya();
+      return;
+    }
+
+    if (askedArea) ncOrderDraft.requestedArea = askedArea;
+
+    // F. Rekomendasi menu / lihat menu -> arahkan juga ke titik tiga (⋮) -> Menu Referensi
+    if (/(bingung|rekomendasi|menu|makanan apa|jajanan apa|toko apa|ada apa)/i.test(low) && !ncOrderDraft.itemsText) {
+      await ncTanyaAiNelaDenganKatalog(txt, askedArea);
+      return;
+    }
+
+    // G. Nama pelanggan baru
+    const detectedSvc = deteksiJasaDariTeksCust(txt);
+    const isQuestion = /(\?|berapa|ongkir|fee|tarif|menu|rekomendasi|bingung|gimana|bagaimana|apa aja|ada apa|driver|tutup|buka|daftar|cara)/i.test(low);
+    if (!customerProfile.name && !detectedSvc && !isQuestion && txt.length <= 32 && !/\d{5,}/.test(txt)) {
+      const cleanNm = txt.replace(/^(nama\s*saya|saya|aku|panggil\s*aja|namaku)\s+/i, '').trim();
+      if (cleanNm.length >= 2) {
+        customerProfile.name = cleanNm.replace(/\b\w/g, c => c.toUpperCase());
+        localStorage.setItem('nl_wa_nama', customerProfile.name);
+        renderProfileElements();
+        if (ncOrderDraft.serviceKey && ncOrderDraft.itemsText) {
+          ncAddNelaMsg(`Salam kenal Kak *${customerProfile.name}*! 😊🙏`);
+          ncLanjutLangkahBerikutnya();
+        } else {
+          ncAddNelaMsg(`Salam kenal Kak *${customerProfile.name}*! 😊🙏\n\nAda yang bisa Nela bantu hari ini? Mau *Jastip, Ojek Panggilan, Ambil Pesanan, Orderan Khusus*, atau mau tanya-tanya dulu?`);
+        }
+        return;
+      }
+    }
+
+    if (/simpan.*rumah|jadikan.*rumah/i.test(low) && ncOrderDraft.locLink) {
+      simpanAutoAddressCust(ncOrderDraft.locLat, ncOrderDraft.locLng, ncOrderDraft.locLink, ncOrderDraft.locAreaLabel || 'Rumah', true);
+      ncAddNelaMsg(`Siap Kak! 🏠 Alamat *${ncOrderDraft.locAreaLabel || 'tadi'}* sudah Nela kunci sebagai *Rumah 1* Kakak ya 😊`);
+      return;
+    }
+
+    if (isQuestion && !detectedSvc && !ncOrderDraft.serviceKey) {
+      await ncTanyaAiNelaDenganKatalog(txt, askedArea);
+      return;
+    }
+
+    // H. Tangkap alur pesanan to-the-point ("Aku pengin ini dong beliin...", "Mau Jastip", dll.)
+    if (detectedSvc && !ncOrderDraft.serviceKey) {
+      ncOrderDraft.serviceKey = detectedSvc.key;
+      ncOrderDraft.serviceTitle = detectedSvc.title;
+      const stripped = txt.replace(/(mau|pengen|pengin|pesan|tolong|jastip|ojek|panggilan|ambil|antar|pesanan|jasa|khusus|custom|kak|nela|dong|ya|aku|saya|ini)/gi, '').trim();
+      if (stripped.length >= 5) {
+        ncOrderDraft.itemsText = txt;
+      } else {
+        const promptMap = {
+          jastip: `Oke siap Kak${customerProfile.name ? ' *' + customerProfile.name + '*' : ''}! 🛍️ Mau jastip apa aja nih? Tulis aja pesanannya (dan daerah warungnya ya), biar Nela bantu cekin driver di sana 😊`,
+          ojek: `Siap Kak${customerProfile.name ? ' *' + customerProfile.name + '*' : ''}! 🏍️ Mau dijemput dari mana dan tujuan ke mana nih Kak?`,
+          ambil: `Oke Kak${customerProfile.name ? ' *' + customerProfile.name + '*' : ''}! 📦 Mau ambil pesanan di mana (atau antar jualan ke mana)? Tulis aja singkat ya Kak 😊`,
+          custom: `Siap Kak${customerProfile.name ? ' *' + customerProfile.name + '*' : ''}! ⭐ Boleh ceritain kebutuhan khususnya apa nih? InsyaAllah aman & privasi terjaga 😊`
+        };
+        ncAddNelaMsg(promptMap[detectedSvc.key] || 'Siap Kak! Boleh sebutkan detail pesanannya ya 😊');
+        return;
+      }
+    } else if (ncOrderDraft.serviceKey && !ncOrderDraft.itemsText) {
+      ncOrderDraft.itemsText = txt;
+    } else if (!ncOrderDraft.serviceKey) {
+      ncOrderDraft.serviceKey = 'jastip';
+      ncOrderDraft.serviceTitle = '🛍️ Jastip / Belanja';
+      ncOrderDraft.itemsText = txt;
+    } else {
+      ncOrderDraft.itemsText = ncOrderDraft.itemsText ? (ncOrderDraft.itemsText + ' | ' + txt) : txt;
+    }
+
+    ncLanjutLangkahBerikutnya();
+  });
+};
+
+// 10. SERAH TERIMA 1 ROOM UTUH: SALIN SELURUH RIWAYAT CHAT NELA (DARI PESAN PERTAMA, TERMASUK FOTO & VN!) + KARTU RINGKASAN PESANAN KE HP DRIVER!
+ncPilihDriverDanSambungkan = async function(driverNrp) {
+  if (isCustBlacklisted) return;
+  const drv = onlineDriversMap && onlineDriversMap[driverNrp];
+  if (!drv || !isDriverAktifBukanHantu(drv)) {
+    alert('⚠️ Driver tersebut baru saja Offline. Silakan pilih driver lain ya Kak.');
+    ncTampilkanDriverOnlineDiChat();
+    return;
+  }
+
+  const isFree = drv.availabilityStatus !== 'busy';
+  const queueType = isFree ? 'direct_request' : 'queue';
+  const nextQNum = parseInt(drv.activeQueueCount || 0, 10) + 1;
+
+  setLoader(true, 'Menghubungkan ke Driver...', `Mengirim pesanan & riwayat chat ke ${drv.driverName || driverNrp}`);
+  try {
+    const nrp = await pastikanCustomerNrpTersedia();
+    const nrpKey = toFbKey(nrp);
+    const nowTs = Date.now();
+    const jam = getJam();
+    const svcKey = ncOrderDraft.serviceKey || 'jastip';
+    const svcTitle = ncOrderDraft.serviceTitle || '🛍️ Jastip / Belanja';
+    const areaDisp = ncOrderDraft.requestedArea || (drv.locations && Object.values(drv.locations)[0]?.kecamatan) || 'Batujajar';
+    const newOrderId = `ord-${nowTs}-${Math.floor(100 + Math.random() * 900)}`;
+
+    const pl = {
+      serviceKey: svcKey,
+      pickupSource: 'nela_concierge',
+      pickupLabel: ncOrderDraft.locAreaLabel || areaDisp,
+      pickupMapsLink: ncOrderDraft.locLink || '',
+      pickupLat: ncOrderDraft.locLat || null,
+      pickupLng: ncOrderDraft.locLng || null,
+      pickupPatokan: ncOrderDraft.locPatokan || ncOrderDraft.locAreaLabel || '',
+      destLocations: [],
+      customDesc: ncOrderDraft.itemsText || '',
+      extraServices: [],
+      driverNote: ncOrderDraft.itemsText || '',
+      paymentMethod: 'TUNAI (COD)',
+      viaNelaConcierge: true
+    };
+
+    const previewTxt = (ncOrderDraft.itemsText || svcTitle).slice(0, 120);
+    const orderRoot = {
+      id: newOrderId,
+      customerNrp: nrp,
+      customerName: customerProfile.name || nrp,
+      customerPhoto: customerProfile.photo || '',
+      customerLocation: (pl.pickupLat && pl.pickupLng) ? { lat: pl.pickupLat, lng: pl.pickupLng, src: 'GPS' } : null,
+      service: svcTitle,
+      serviceIcon: svcKey === 'ojek' ? '🏍️' : (svcKey === 'ambil' ? '📦' : (svcKey === 'custom' ? '⭐' : '🛍️')),
+      pickupArea: areaDisp,
+      orderFlowMode: 'nela_concierge_v22_1',
+      status: 'antrean',
+      requestStatus: queueType === 'queue' ? 'queued' : 'pending_driver',
+      targetDriverNrp: String(driverNrp),
+      targetDriverName: drv.driverName || 'Mitra Driver',
+      requestedAt: nowTs,
+      assignedTo: null,
+      driverNrp: null,
+      driverName: null,
+      driverMotor: null,
+      reviewSubmitted: false,
+      orderPayload: pl,
+      time: jam,
+      createdAt: nowTs,
+      lastTimestamp: nowTs,
+      lastMessage: previewTxt,
+      lastSender: 'customer',
+      lastDelivered: true,
+      lastRead: false,
+      unreadDriver: 1,
+      unreadCustomer: 0
+    };
+
+    await db.ref(`${ORDERS_NODE}/${newOrderId}`).set(orderRoot);
+    await db.ref(`${QUEUES_NODE}/${driverNrp}/${newOrderId}`).set({
+      orderId: newOrderId,
+      driverNrp: String(driverNrp),
+      customerNrp: nrp,
+      customerName: customerProfile.name || nrp,
+      customerPhoto: customerProfile.photo || '',
+      service: svcTitle,
+      serviceKey: svcKey,
+      queueType: queueType,
+      queueStatus: 'waiting',
+      orderSummaryPreview: previewTxt,
+      orderPayload: pl,
+      createdAt: nowTs,
+      updatedAt: nowTs
+    });
+
+    // SALIN SELURUH RIWAYAT CHAT DARI PESAN PERTAMA CUSTOMER <-> NELA (TEKS, FOTO & VOICE NOTE!) AGAR DRIVER LANGSUNG PAHAM PENUH!
+    let msgOffset = 0;
+    const fullTranscript = ncMessages.filter(m => m && (m.text || m.mediaDataUrl || m.audioDataUrl));
+    for (const tm of fullTranscript) {
+      msgOffset += 5;
+      const isCust = tm.role === 'user';
+      const entry = {
+        sender: isCust ? 'customer' : 'system',
+        senderName: isCust ? getCustomerDisplayLabel() : 'Nela (Admin Pertama)',
+        text: isCust ? (tm.text || '') : `🤖 Nela: ${tm.text || ''}`,
+        time: tm.time || jam,
+        timestamp: nowTs - 120000 + msgOffset,
+        delivered: true,
+        read: true
+      };
+      if (tm.mediaDataUrl) { entry.media = tm.mediaDataUrl; entry.mediaType = 'image'; }
+      if (tm.audioDataUrl) { entry.media = tm.audioDataUrl; entry.mediaType = 'audio'; }
+      await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push(entry);
+    }
+
+    // Kirim Kartu Ringkasan Pesanan resmi untuk Auto-Fill Form Bill di HP Driver!
+    await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
+      sender: 'customer',
+      senderName: getCustomerDisplayLabel(),
+      msgType: 'order_summary_card',
+      orderPayload: pl,
+      text: `📋 Ringkasan Pesanan (${svcTitle}): ${previewTxt}`,
+      time: jam,
+      timestamp: nowTs + 6,
+      delivered: true,
+      read: false
+    });
+
+    if (pl.pickupLat && pl.pickupLng) {
+      await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
+        sender: 'customer',
+        senderName: getCustomerDisplayLabel(),
+        text: `📍 Lokasi Customer (${pl.pickupLabel})`,
+        mediaType: 'location',
+        lat: String(pl.pickupLat),
+        lng: String(pl.pickupLng),
+        time: jam,
+        timestamp: nowTs + 10,
+        delivered: true,
+        read: false
+      });
+    }
+
+    await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
+      sender: 'system',
+      senderName: 'Sistem NEXT LEVEL',
+      text: isFree
+        ? `✨ Nela telah meneruskan pesanan & seluruh riwayat obrolan ke ${drv.driverName || driverNrp}. Menunggu driver menekan Terima di room ini ya Kak 🙏`
+        : `🟠 Pesanan masuk ke Antrean #${nextQNum} milik ${drv.driverName || driverNrp}. Begitu diterima, driver langsung masuk ke room chat ini.`,
+      time: jam,
+      timestamp: nowTs + 20,
+      delivered: true,
+      read: true
+    });
+
+    await db.ref(`customers/${nrpKey}/orderIds/${newOrderId}`).set(nowTs);
+    if (typeof sinkronKeamananCustomerKeFirebase === 'function') sinkronKeamananCustomerKeFirebase();
+
+    if (typeof kirimFcmPushDariCustomer === 'function') {
+      kirimFcmPushDariCustomer(
+        'driver',
+        String(driverNrp),
+        isFree ? `🛵 ORDER MASUK: ${svcTitle}` : `🟠 ANTREAN #${nextQNum}: ${svcTitle}`,
+        `Dari ${getCustomerDisplayLabel()}: ${previewTxt}`,
+        `https://nextlevel-driver.vercel.app/?page=pesanan-menu`
+      );
+    }
+
+    myOrdersMap[newOrderId] = orderRoot;
+    myOrderInitialDone[newOrderId] = true;
+    myOrderLastNotifiedTs[newOrderId] = nowTs;
+
+    sambungkanNcKeOrderLive(newOrderId);
+    showToast(`✅ Pesanan dikirim ke ${drv.driverName || driverNrp}!`);
+  } catch (err) {
+    alert('❌ Gagal menghubungi driver karena kendala koneksi. Coba lagi ya Kak.');
+  } finally {
+    setLoader(false);
+  }
+};
+
+// Pastikan header berubah total ke akun Driver saat status aktif & tombol pintar sinkron
+const _v221OrigPerbaruiHeaderNc = perbaruiHeaderDanBarNc;
+perbaruiHeaderDanBarNc = function() {
+  _v221OrigPerbaruiHeaderNc();
+  const chipsBar = document.getElementById('ncQuickChipsBar');
+  if (chipsBar) chipsBar.classList.add('hidden');
+  const vBadge = document.getElementById('ncVerifiedBadge');
+  const inp = document.getElementById('ncChatInput');
+  if (!ncActiveOrderId) {
+    if (vBadge) vBadge.classList.remove('hidden');
+    if (inp) inp.placeholder = 'Ketik pesan...';
+  } else {
+    const ord = myOrdersMap[ncActiveOrderId] || activeOrderData || {};
+    if (ord.status === 'aktif' && vBadge) vBadge.classList.add('hidden');
+  }
+  perbaruiTombolPintarNc();
+};
+
+// Hook bootCustApp agar langsung mendengar semua driver terdaftar (untuk info Online/Handle/Offline)
+const _v221OrigBootCust = bootCustApp;
+bootCustApp = function() {
+  _v221OrigBootCust();
+  mulaiDengarkanSemuaDriverUntukCekNela();
+  perbaruiTombolPintarNc();
+};
+
+window.addEventListener('popstate', () => {
+  const md = document.getElementById('modalMenuDetailCust');
+  if (md && md.classList.contains('open')) tutupModalMenuDetailCust();
+});
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
 else bootCustApp();
 </script>
 
+
+
+<!-- ==================== V22.1 CUSTOMER MODAL: DETAIL FOTO MENU REFERENSI ==================== -->
+<div class="custom-modal" id="modalMenuDetailCust" style="z-index:920;">
+  <div class="modal-box" style="border:2.5px solid #16a34a; max-height:92vh; display:flex; flex-direction:column; padding:14px;">
+    <div class="modal-head" style="margin-bottom:8px;">
+      <div style="min-width:0;">
+        <div class="modal-title" id="menuDetTitleCust" style="color:#065f46;">Detail Menu</div>
+        <div style="font-size:10.5px; color:#64748b; font-weight:700;" id="menuDetSubCust">-</div>
+      </div>
+      <button type="button" class="modal-close" onclick="tutupModalMenuDetailCust()">✕</button>
+    </div>
+    <div style="flex:1; overflow-y:auto;">
+      <div style="background:#0f172a; border-radius:12px; padding:6px; text-align:center; margin-bottom:10px;">
+        <img id="menuDetImgCust" src="" alt="Menu" onclick="bukaFullImgCust(this.src)" style="max-width:100%; max-height:46vh; object-fit:contain; border-radius:8px; cursor:pointer;">
+      </div>
+      <div id="menuDetInfoCust" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:11px; padding:10px; font-size:12px; line-height:1.55; color:#1e293b; margin-bottom:10px;"></div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" id="btnMenuDetOrderCust" style="flex:1; background:#16a34a; color:#ffffff; border:none; border-radius:10px; padding:11px; font-size:12px; font-weight:900; cursor:pointer;">🛍️ Pesan Menu Ini Sekarang</button>
+      <button type="button" onclick="tutupModalMenuDetailCust()" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:10px; padding:11px 14px; font-size:12px; font-weight:800; cursor:pointer;">Tutup</button>
+    </div>
+  </div>
+</div>
 
 <!-- ==================== V22-B CUSTOMER MODAL: KATALOG MENU & JUALAN SEKITAR ==================== -->
 <div class="custom-modal" id="modalKatalogMenuCust" style="z-index:880;">
   <div class="modal-box" style="border:2.5px solid #16a34a; max-height:92vh; display:flex; flex-direction:column; padding:14px;">
     <div class="modal-head" style="margin-bottom:8px;">
       <div>
-        <div class="modal-title" style="color:#065f46;">🍽️ Katalog Menu &amp; Jualan Sekitar</div>
+        <div class="modal-title" style="color:#065f46;">🍽️ Menu Referensi &amp; Katalog</div>
         <div style="font-size:10.5px; color:#64748b; font-weight:700;">Referensi jajanan, menu warung &amp; promo NEXT LEVEL</div>
       </div>
       <button type="button" class="modal-close" onclick="tutupModalKatalogMenuCust()">✕</button>
@@ -12307,7 +13558,7 @@ else bootCustApp();
     <div id="katalogPromoBannerCust" class="hidden" style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border:1.5px solid #f59e0b; border-radius:10px; padding:8px 10px; font-size:11px; color:#78350f; margin-bottom:8px; line-height:1.4;"></div>
 
     <div style="display:flex; gap:6px; margin-bottom:7px;">
-      <input type="text" id="katalogSearchInpCust" placeholder="🔍 Cari makanan, warung, kecamatan..." oninput="renderKatalogMenuCust()" style="flex:1; border:1.5px solid #cbd5e1; border-radius:10px; padding:8px 10px; font-size:12px; font-weight:700; outline:none;">
+      <input type="text" id="katalogSearchInpCust" placeholder="🔍 Cari misal: Makanan Batujajar, Minuman, Bakso..." oninput="renderKatalogMenuCust()" style="flex:1; border:1.5px solid #cbd5e1; border-radius:10px; padding:8px 10px; font-size:12px; font-weight:700; outline:none;">
       <select id="katalogCatSelCust" onchange="renderKatalogMenuCust()" style="border:1.5px solid #cbd5e1; border-radius:10px; padding:7px 8px; font-size:11px; font-weight:800; background:#f8fafc;">
         <option value="ALL">Semua</option>
         <option value="Makanan">🍜 Makanan</option>

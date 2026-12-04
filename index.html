@@ -14590,6 +14590,881 @@ ncPilihDriverDanSambungkan = async function(driverNrp) {
   }
 };
 
+
+/* ==================== REVISI V23.2 CUSTOMER: FIX 3 BUG CHAT NELA (BUBBLE GANTI DRIVER, KUNCI DISPATCH SEBELUM DATA+LOKASI LENGKAP, POSISI PAMIT NELA 1X DI ATAS DRIVER) ==================== */
+
+// Pastikan reset draft di mulaiSesiChatBaruNela juga mereset preselectedDriver & summaryConfirmed
+const _v232OrigMulaiBaru = mulaiSesiChatBaruNela;
+mulaiSesiChatBaruNela = function() {
+  _v232OrigMulaiBaru();
+  ncOrderDraft.preselectedDriverNrp = '';
+  ncOrderDraft.preselectedDriverName = '';
+  ncOrderDraft.summaryConfirmed = false;
+  ncMessages = [];
+  simpanNcMessages();
+  renderNcChatMessages();
+};
+
+// BUG 2 HELPER: Cek kelengkapan data pesanan sebelum diizinkan menembak ke HP driver
+function getNcMissingOrderRequirementsV232() {
+  const missing = [];
+  if (!ncOrderDraft.serviceKey) missing.push('jenis layanan');
+  const rawItems = String(ncOrderDraft.itemsText || '').trim();
+  const cleanItems = rawItems.replace(/^(mau|pengen|pengin|pesan|jastip|ojek|ambil|pesanan|custom|khusus|batujajar|padalarang|cimahi|bandung|kak|nela|\s)+$/gi, '').trim();
+  if (rawItems.length < 3 || cleanItems.length < 2) {
+    missing.push('rincian pesanan / tujuan');
+  }
+  const hasLoc = !!(ncOrderDraft.locLink || (ncOrderDraft.locLat && ncOrderDraft.locLng));
+  if (!hasLoc) missing.push('lokasi pengiriman / titik jemput (shareloc atau konfirmasi rumah)');
+  const waDigits = String(customerProfile.waPhone || '').replace(/\D/g, '');
+  if (waDigits.length < 9) missing.push('nomor WhatsApp aktif (1x saja untuk Admin)');
+  return missing;
+}
+
+// Handler konfirmasi ringkasan ketika driver belum dipilih
+function ncKonfirmasiRingkasanLanjutPilihDriver() {
+  ncOrderDraft.summaryConfirmed = true;
+  ncKirimPesanProgramatik('Oke sudah pas Kak, lanjut pilih driver ya');
+}
+
+// Handler konfirmasi ringkasan ketika driver SUDAH dikunci di awal
+async function ncKonfirmasiDanKirimKePreselectedDriver() {
+  const targetNrp = ncOrderDraft.preselectedDriverNrp;
+  const targetName = ncOrderDraft.preselectedDriverName || 'Driver';
+  if (!targetNrp) {
+    ncKonfirmasiRingkasanLanjutPilihDriver();
+    return;
+  }
+  const missing = getNcMissingOrderRequirementsV232();
+  if (missing.length > 0) {
+    ncKirimPesanProgramatik('Oke sudah pas Kak, tolong cek lagi apakah masih ada data yang kurang ya');
+    return;
+  }
+  ncOrderDraft.summaryConfirmed = true;
+  const msgId = 'ncm_okdrv_' + Date.now();
+  ncMessages.push({
+    id: msgId,
+    role: 'user',
+    text: `Oke sudah pas Kak, langsung hubungi ${targetName} ya`,
+    time: getJam(),
+    read: true
+  });
+  simpanNcMessages();
+  renderNcChatMessages();
+  await ncPilihDriverDanSambungkan(targetNrp, true);
+}
+
+// Handler jika customer ingin mengganti driver preselected sebelum dikirim
+function ncBatalPreselectDriverDanTampilkanSemua() {
+  ncOrderDraft.preselectedDriverNrp = '';
+  ncOrderDraft.preselectedDriverName = '';
+  ncOrderDraft.summaryConfirmed = true;
+  ncKirimPesanProgramatik('Ganti pilih driver lain aja Kak');
+}
+
+// BUG 1 FIX: Klik "Ganti ke Driver Lain" (baik di tombol 1-menit maupun bar atas) -> WAJIB muncul gelembung hijau Customer dulu + jeda mengetik!
+async function ncKlikGantiDriverLainDiLiveChat(excludeNrp = '') {
+  const ord = myOrdersMap[ncActiveOrderId] || activeOrderData || {};
+  const excl = excludeNrp || ord.targetDriverNrp || '';
+  const area = ncOrderDraft.requestedArea || ncOrderDraft.searchArea || ord.pickupArea || '';
+  const custAlId = 'al_u_sw_' + Date.now();
+
+  ncLiveAlerts.push({
+    id: custAlId,
+    role: 'user',
+    text: 'Ganti ke driver lain aja Kak',
+    time: getJam(),
+    timestamp: Date.now(),
+    read: false
+  });
+  renderNcChatMessages();
+
+  await ncSleep(380);
+  const custItem = ncLiveAlerts.find(x => x.id === custAlId);
+  if (custItem) custItem.read = true;
+  ncIsTyping = true;
+  perbaruiHeaderDanBarNc();
+  renderNcChatMessages();
+
+  await ncSleep(650);
+  ncIsTyping = false;
+  perbaruiHeaderDanBarNc();
+
+  ncLiveAlerts.push({
+    id: 'al_sw_' + Date.now(),
+    role: 'nela',
+    text: 'Siap Kak, ini daftar driver lain yang siap sekarang 👇',
+    kind: 'driver_cards_v23',
+    meta: { areaName: area, excludeNrps: excl ? [String(excl)] : [] },
+    time: getJam(),
+    timestamp: Date.now()
+  });
+  bunyiNotifPesanMasukCust();
+  renderNcChatMessages();
+}
+
+// Override tombol "🔄 Ganti Driver" di bar status kuning atas supaya tetap di 1 room + keluar bubble customer
+ncTampilkanPilihanDriverUlang = function() {
+  if (ncActiveOrderId) {
+    const ord = myOrdersMap[ncActiveOrderId] || activeOrderData || {};
+    ncKlikGantiDriverLainDiLiveChat(ord.targetDriverNrp || '');
+    return;
+  }
+  ncKirimPesanProgramatik('Ganti ke driver lain aja Kak');
+};
+
+// Override ncTungguDriverSebentarLagi & ncTampilkanKartuGantiDriverDiLiveChat & ncStartUnresponsiveTimer agar SEMUA punya timestamp akurat!
+ncTungguDriverSebentarLagi = function() {
+  const now = Date.now();
+  ncLiveAlerts.push({
+    id: 'al_wait_u_' + now,
+    role: 'user',
+    text: 'Oke saya tunggu sebentar lagi ya Kak',
+    time: getJam(),
+    timestamp: now,
+    read: true
+  });
+  ncLiveAlerts.push({
+    id: 'al_wait_n_' + (now + 10),
+    role: 'nela',
+    text: 'Siap Kak 🙏 Nela bantu pantau terus ya, tunggu di sini sebentar lagi kalau belum ada respon Nela kabarin lagi 😊',
+    time: getJam(),
+    timestamp: now + 10
+  });
+  renderNcChatMessages();
+  ncStartUnresponsiveTimer(ncActiveOrderId);
+};
+
+ncTampilkanKartuGantiDriverDiLiveChat = function(reasonText = '', excludeNrp = '') {
+  const area = ncOrderDraft.requestedArea || ncOrderDraft.searchArea || (activeOrderData && activeOrderData.pickupArea) || '';
+  ncLiveAlerts.push({
+    id: 'al_sw_' + Date.now(),
+    role: 'nela',
+    text: reasonText || 'Oke Kak, yuk pilih driver lain yang siap di bawah ini ya 😊:',
+    kind: 'driver_cards_v23',
+    meta: { areaName: area, excludeNrps: excludeNrp ? [String(excludeNrp)] : [] },
+    time: getJam(),
+    timestamp: Date.now()
+  });
+  renderNcChatMessages();
+};
+
+ncStartUnresponsiveTimer = function(orderId) {
+  if (ncUnresponsiveTimer) { clearTimeout(ncUnresponsiveTimer); ncUnresponsiveTimer = null; }
+  if (!orderId) return;
+  ncUnresponsiveTimer = setTimeout(() => {
+    if (ncActiveOrderId !== orderId) return;
+    const ord = myOrdersMap[orderId] || activeOrderData || {};
+    if (ord.status !== 'antrean' || ord.requestStatus === 'rejected') return;
+    const drvName = ord.targetDriverName || 'Driver';
+    ncLiveAlerts.push({
+      id: 'al_to_' + Date.now(),
+      role: 'nela',
+      text: `Kak${customerProfile.name ? ' *' + customerProfile.name + '*' : ''}, ini drivernya (*${drvName}*) masih belum ada tanggapan ya 🙏\n\nApakah Kakak mau ganti ke driver lain aja yang siap, atau masih mau nunggu sebentar lagi?`,
+      kind: 'unresponsive_choice',
+      meta: { driverNrp: ord.targetDriverNrp || '' },
+      time: getJam(),
+      timestamp: Date.now()
+    });
+    bunyiNotifPesanMasukCust();
+    renderNcChatMessages();
+  }, 60000);
+};
+
+// BUG 1B: Saat customer memilih driver pengganti di Live Chat -> masukkan juga bubble customer "Saya pilih [Nama Driver] ya Kak"
+ncGantiPilihDriverLangsung = async function(newDriverNrp) {
+  if (!ncActiveOrderId) {
+    ncPilihDriverDanSambungkan(newDriverNrp);
+    return;
+  }
+  const allStats = getAllDriversByAreaV23('', []);
+  const drv = [...allStats.free, ...allStats.busy].find(x => x.nrp === String(newDriverNrp));
+  if (!drv) { alert('⚠️ Driver tersebut sedang Offline. Pilih driver lain ya Kak.'); return; }
+  const ordId = ncActiveOrderId;
+  const oldOrd = myOrdersMap[ordId] || activeOrderData || {};
+  const oldDrvNrp = oldOrd.targetDriverNrp || '';
+  const nowTs = Date.now();
+  const jam = getJam();
+  const isFree = drv.availabilityStatus !== 'busy';
+  const nextQ = (drv.activeQueueCount || 0) + 1;
+
+  setLoader(true, 'Mengalihkan ke Driver Baru...', `Menghubungi ${drv.driverName}`);
+  try {
+    if (oldDrvNrp && String(oldDrvNrp) !== String(newDriverNrp)) {
+      await db.ref(`${QUEUES_NODE}/${oldDrvNrp}/${ordId}`).update({ queueStatus: 'switched_driver', updatedAt: nowTs }).catch(() => {});
+    }
+    const nrp = await pastikanCustomerNrpTersedia();
+    await db.ref(`${QUEUES_NODE}/${newDriverNrp}/${ordId}`).set({
+      orderId: ordId,
+      driverNrp: String(newDriverNrp),
+      customerNrp: nrp,
+      customerName: customerProfile.name || nrp,
+      customerPhoto: customerProfile.photo || '',
+      service: oldOrd.service || ncOrderDraft.serviceTitle || '🛍️ Jastip / Belanja',
+      serviceKey: (oldOrd.orderPayload && oldOrd.orderPayload.serviceKey) || ncOrderDraft.serviceKey || 'jastip',
+      queueType: isFree ? 'direct_request' : 'queue',
+      queueStatus: 'waiting',
+      orderSummaryPreview: oldOrd.lastMessage || ncOrderDraft.itemsText || 'Pesanan NEXT LEVEL',
+      orderPayload: oldOrd.orderPayload || null,
+      createdAt: nowTs,
+      updatedAt: nowTs
+    });
+
+    await db.ref(`${ORDERS_NODE}/${ordId}`).update({
+      status: 'antrean',
+      requestStatus: isFree ? 'pending_driver' : 'queued',
+      targetDriverNrp: String(newDriverNrp),
+      targetDriverName: drv.driverName,
+      lastRejectedByNrp: null,
+      lastRejectedByName: null,
+      lastRejectedReason: null,
+      requestedAt: nowTs,
+      lastTimestamp: nowTs,
+      time: jam,
+      unreadDriver: 1
+    });
+
+    await db.ref(`${MESSAGES_NODE}/${ordId}`).push({
+      sender: 'customer',
+      senderName: getCustomerDisplayLabel(),
+      text: `Saya pilih driver ${drv.driverName} ya Kak`,
+      time: jam,
+      timestamp: nowTs,
+      delivered: true,
+      read: true
+    });
+
+    await db.ref(`${MESSAGES_NODE}/${ordId}`).push({
+      sender: 'system',
+      senderName: 'Nela (Next Level Asisten)',
+      text: `🤖 Nela: Oke Kak, Nela kabarin dulu ke *${drv.driverName}* ya! Tunggu di sini dulu jangan ke mana-mana, nanti drivernya langsung menghubungi Kakak di sini. Mohon tunggu sebentar 🙏`,
+      time: jam,
+      timestamp: nowTs + 10,
+      delivered: true,
+      read: true
+    });
+
+    if (typeof kirimFcmPushDariCustomer === 'function') {
+      kirimFcmPushDariCustomer(
+        'driver',
+        String(newDriverNrp),
+        isFree ? `🛵 ORDER MASUK: ${oldOrd.service || 'NEXT LEVEL'}` : `🟠 ANTREAN #${nextQ}: ${oldOrd.service || 'NEXT LEVEL'}`,
+        `Dari ${getCustomerDisplayLabel()}: ${oldOrd.lastMessage || ''}`,
+        `https://nextlevel-driver.vercel.app/?page=pesanan-menu`
+      );
+    }
+
+    ncNotifiedRejectionKey = '';
+    ncLiveAlerts = [];
+    ncStartUnresponsiveTimer(ordId);
+    perbaruiHeaderDanBarNc();
+    renderNcChatMessages();
+    showToast(`✅ Pesanan dialihkan ke ${drv.driverName}!`);
+  } catch (e) {
+    alert('❌ Gagal mengalihkan driver. Periksa sinyal internet Anda.');
+  } finally {
+    setLoader(false);
+  }
+};
+
+// BUG 2 FIX: Kirim preselectedDriverName & missingRequirements ke Gemini + dukung uiAction='dispatch_preselected_driver'
+ncPanggilGeminiConciergeV23 = async function({ audioMedia = null, justReceivedLocation = null } = {}) {
+  const h = customerProfile.savedLocations && customerProfile.savedLocations.rumah1;
+  const homeAddr = (h && h.mapsLink) ? (h.patokan || 'Rumah Utama') : '';
+  const homeLink = (h && h.mapsLink) ? h.mapsLink : '';
+  const missingReqs = getNcMissingOrderRequirementsV232();
+
+  const recentMsgs = ncMessages.slice(-14).map(m => ({
+    role: m.role === 'user' ? 'user' : 'model',
+    text: m.text || (m.mediaDataUrl ? '[Customer mengirim foto referensi]' : '')
+  }));
+  if (audioMedia && recentMsgs.length > 0) {
+    recentMsgs[recentMsgs.length - 1].mediaData = audioMedia.data;
+    recentMsgs[recentMsgs.length - 1].mediaMime = audioMedia.mime;
+    recentMsgs[recentMsgs.length - 1].text = 'Customer mengirim pesan suara (Voice Note). Dengarkan dan tanggapi dengan ramah.';
+  }
+
+  const resp = await fetch(NELA_API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      action: 'concierge_chat',
+      sessionId: 'cust_v23_' + (customerProfile.nrp || 'guest'),
+      customerProfile: {
+        name: customerProfile.name || '',
+        nrp: customerProfile.nrp || '',
+        waPhone: customerProfile.waPhone || '',
+        homeAddress: homeAddr,
+        homeMapsLink: homeLink
+      },
+      currentDraft: {
+        serviceKey: ncOrderDraft.serviceKey || '',
+        serviceTitle: ncOrderDraft.serviceTitle || '',
+        itemsText: ncOrderDraft.itemsText || '',
+        searchArea: ncOrderDraft.requestedArea || ncOrderDraft.searchArea || '',
+        deliveryAddress: ncOrderDraft.locAreaLabel || '',
+        deliveryMapsLink: ncOrderDraft.locLink || '',
+        preselectedDriverName: ncOrderDraft.preselectedDriverName || '',
+        missingRequirements: missingReqs
+      },
+      justReceivedLocation,
+      messages: recentMsgs
+    })
+  });
+
+  const data = await resp.json().catch(() => null);
+  if (!data || !Array.isArray(data.replies)) {
+    ncAddNelaMsg('Mohon maaf Kak 🙏 koneksi ke Nela sedang sibuk sebentar. Coba kirim ulang ya, atau hubungi WA Admin *0881-0236-96881* 😊');
+    return;
+  }
+
+  if (data.draft && typeof data.draft === 'object') {
+    const d = data.draft;
+    if (d.customerName && !customerProfile.name) {
+      customerProfile.name = String(d.customerName).trim();
+      localStorage.setItem('nl_wa_nama', customerProfile.name);
+      renderProfileElements();
+    }
+    if (d.serviceKey) ncOrderDraft.serviceKey = d.serviceKey;
+    if (d.serviceTitle) ncOrderDraft.serviceTitle = d.serviceTitle;
+    if (d.itemsText) ncOrderDraft.itemsText = d.itemsText;
+    if (d.searchArea) { ncOrderDraft.requestedArea = d.searchArea; ncOrderDraft.searchArea = d.searchArea; }
+    if (d.deliveryAddress && !ncOrderDraft.locAreaLabel) ncOrderDraft.locAreaLabel = d.deliveryAddress;
+  }
+
+  const replies = data.replies.filter(Boolean);
+  const uiAction = String(data.uiAction || 'none');
+  const driverArea = String(data.driverArea || ncOrderDraft.requestedArea || '');
+
+  let lastKind = '';
+  let lastMeta = null;
+  if (uiAction === 'show_driver_cards') {
+    lastKind = 'driver_cards_v23';
+    lastMeta = { areaName: driverArea, excludeNrps: [] };
+  } else if (uiAction === 'confirm_home_address') {
+    lastKind = 'confirm_home_address';
+  } else if (uiAction === 'ask_current_gps') {
+    lastKind = 'ask_current_gps';
+  } else if (uiAction === 'ask_map_or_link') {
+    lastKind = 'ask_map_or_link';
+  } else if (uiAction === 'ask_save_home') {
+    lastKind = 'ask_save_home';
+  } else if (uiAction === 'confirm_order_summary') {
+    lastKind = 'confirm_order_summary';
+  } else if (uiAction === 'show_menu_cards') {
+    const matchedMenus = custBankMenuList.filter(m => !driverArea || normalizeKeyword(m.kecamatan).includes(normalizeKeyword(driverArea))).slice(0, 6);
+    if (matchedMenus.length > 0) { lastKind = 'menu_cards'; lastMeta = { menus: matchedMenus }; }
+  }
+
+  for (let i = 0; i < replies.length; i++) {
+    const isLast = (i === replies.length - 1);
+    ncAddNelaMsg(replies[i], isLast ? lastKind : '', isLast ? lastMeta : null);
+    if (!isLast) {
+      ncIsTyping = true;
+      perbaruiHeaderDanBarNc();
+      renderNcChatMessages();
+      await ncSleep(1100);
+      ncIsTyping = false;
+      perbaruiHeaderDanBarNc();
+    }
+  }
+
+  // Jika customer sudah mengonfirmasi ringkasan via ketikan dan driver sudah dikunci + data 100% lengkap -> langsung sambungkan!
+  if (uiAction === 'dispatch_preselected_driver' && ncOrderDraft.preselectedDriverNrp) {
+    const stillMissing = getNcMissingOrderRequirementsV232();
+    if (stillMissing.length === 0) {
+      ncOrderDraft.summaryConfirmed = true;
+      await ncPilihDriverDanSambungkan(ncOrderDraft.preselectedDriverNrp, true);
+    }
+  }
+};
+
+// BUG 2 FIX: Kunci dispatch di ncPilihDriverDanSambungkan sampai pesanan & lokasi pengiriman/jemput benar-benar lengkap & dikonfirmasi!
+ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
+  if (isCustBlacklisted) return;
+  const allStats = getAllDriversByAreaV23('', []);
+  const drv = [...allStats.free, ...allStats.busy].find(x => x.nrp === String(driverNrp));
+  if (!drv) {
+    alert('⚠️ Driver tersebut baru saja Offline. Silakan pilih driver lain ya Kak.');
+    ncAddNelaMsg('Driver tadi baru saja Offline Kak 🙏 Silakan pilih driver lain di bawah ini ya:', 'driver_cards_v23', { areaName: ncOrderDraft.requestedArea || '' });
+    return;
+  }
+
+  // KUNCI PENGAMAN: Jangan tembak order ke HP driver sebelum rincian pesanan, lokasi & WA lengkap serta dikonfirmasi!
+  const missingReqs = getNcMissingOrderRequirementsV232();
+  if (!forceDispatch && (missingReqs.length > 0 || !ncOrderDraft.summaryConfirmed)) {
+    ncOrderDraft.preselectedDriverNrp = String(driverNrp);
+    ncOrderDraft.preselectedDriverName = drv.driverName;
+    if (missingReqs.length > 0) {
+      ncKirimPesanProgramatik(`Saya pilih driver ${drv.driverName} ya Kak`);
+    } else {
+      ncKirimPesanProgramatik(`Saya pilih driver ${drv.driverName} ya Kak, tolong cek ulang ringkasan pesanannya dulu ya`);
+    }
+    return;
+  }
+
+  const isFree = drv.availabilityStatus !== 'busy';
+  const queueType = isFree ? 'direct_request' : 'queue';
+  const nextQNum = (drv.activeQueueCount || 0) + 1;
+
+  setLoader(true, 'Menghubungkan ke Driver...', `Mengirim pesanan & riwayat chat ke ${drv.driverName}`);
+  try {
+    const nrp = await pastikanCustomerNrpTersedia();
+    const nrpKey = toFbKey(nrp);
+    const nowTs = Date.now();
+    const jam = getJam();
+    const svcKey = ncOrderDraft.serviceKey || 'jastip';
+    const svcTitle = ncOrderDraft.serviceTitle || '🛍️ Jastip / Belanja';
+    const areaDisp = ncOrderDraft.requestedArea || ncOrderDraft.searchArea || (drv.locations[0] && drv.locations[0].kecamatan) || 'Batujajar';
+    const newOrderId = `ord-${nowTs}-${Math.floor(100 + Math.random() * 900)}`;
+
+    const pl = {
+      serviceKey: svcKey,
+      pickupSource: 'nela_concierge_v23',
+      pickupLabel: ncOrderDraft.locAreaLabel || areaDisp,
+      pickupMapsLink: ncOrderDraft.locLink || '',
+      pickupLat: ncOrderDraft.locLat || null,
+      pickupLng: ncOrderDraft.locLng || null,
+      pickupPatokan: ncOrderDraft.locPatokan || ncOrderDraft.locAreaLabel || '',
+      destLocations: [],
+      customDesc: ncOrderDraft.itemsText || '',
+      extraServices: [],
+      driverNote: ncOrderDraft.itemsText || '',
+      paymentMethod: 'TUNAI (COD)',
+      viaNelaConcierge: true
+    };
+
+    const previewTxt = (ncOrderDraft.itemsText || svcTitle).slice(0, 120);
+    const orderRoot = {
+      id: newOrderId,
+      customerNrp: nrp,
+      customerName: customerProfile.name || nrp,
+      customerPhoto: customerProfile.photo || '',
+      customerLocation: (pl.pickupLat && pl.pickupLng) ? { lat: pl.pickupLat, lng: pl.pickupLng, src: 'GPS' } : null,
+      service: svcTitle,
+      serviceIcon: svcKey === 'ojek' ? '🏍️' : (svcKey === 'ambil' ? '📦' : (svcKey === 'custom' ? '⭐' : '🛍️')),
+      pickupArea: areaDisp,
+      orderFlowMode: 'nela_concierge_v23',
+      status: 'antrean',
+      requestStatus: queueType === 'queue' ? 'queued' : 'pending_driver',
+      targetDriverNrp: String(driverNrp),
+      targetDriverName: drv.driverName,
+      requestedAt: nowTs,
+      assignedTo: null,
+      driverNrp: null,
+      driverName: null,
+      driverMotor: null,
+      reviewSubmitted: false,
+      orderPayload: pl,
+      time: jam,
+      createdAt: nowTs,
+      lastTimestamp: nowTs,
+      lastMessage: previewTxt,
+      lastSender: 'customer',
+      lastDelivered: true,
+      lastRead: false,
+      unreadDriver: 1,
+      unreadCustomer: 0
+    };
+
+    await db.ref(`${ORDERS_NODE}/${newOrderId}`).set(orderRoot);
+    await db.ref(`${QUEUES_NODE}/${driverNrp}/${newOrderId}`).set({
+      orderId: newOrderId,
+      driverNrp: String(driverNrp),
+      customerNrp: nrp,
+      customerName: customerProfile.name || nrp,
+      customerPhoto: customerProfile.photo || '',
+      service: svcTitle,
+      serviceKey: svcKey,
+      queueType: queueType,
+      queueStatus: 'waiting',
+      orderSummaryPreview: previewTxt,
+      orderPayload: pl,
+      createdAt: nowTs,
+      updatedAt: nowTs
+    });
+
+    // SALIN SELURUH RIWAYAT CHAT NELA <-> CUSTOMER DARI PESAN PERTAMA KE ROOM DRIVER!
+    let msgOffset = 0;
+    const fullTranscript = ncMessages.filter(m => m && (m.text || m.mediaDataUrl || m.audioDataUrl));
+    for (const tm of fullTranscript) {
+      msgOffset += 5;
+      const isCust = tm.role === 'user';
+      const entry = {
+        sender: isCust ? 'customer' : 'system',
+        senderName: isCust ? getCustomerDisplayLabel() : 'Nela (Admin Pertama)',
+        text: isCust ? (tm.text || '') : `🤖 Nela: ${tm.text || ''}`,
+        time: tm.time || jam,
+        timestamp: nowTs - 120000 + msgOffset,
+        delivered: true,
+        read: true
+      };
+      if (tm.mediaDataUrl) { entry.media = tm.mediaDataUrl; entry.mediaType = 'image'; }
+      if (tm.audioDataUrl) { entry.media = tm.audioDataUrl; entry.mediaType = 'audio'; }
+      await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push(entry);
+    }
+
+    await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
+      sender: 'customer',
+      senderName: getCustomerDisplayLabel(),
+      msgType: 'order_summary_card',
+      orderPayload: pl,
+      text: `📋 Ringkasan Pesanan (${svcTitle}): ${previewTxt}`,
+      time: jam,
+      timestamp: nowTs + 6,
+      delivered: true,
+      read: false
+    });
+
+    if (pl.pickupLat && pl.pickupLng) {
+      await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
+        sender: 'customer',
+        senderName: getCustomerDisplayLabel(),
+        text: `📍 Lokasi Pengiriman (${pl.pickupLabel})`,
+        mediaType: 'location',
+        lat: String(pl.pickupLat),
+        lng: String(pl.pickupLng),
+        time: jam,
+        timestamp: nowTs + 10,
+        delivered: true,
+        read: false
+      });
+    }
+
+    // Simpan pesan "Nela hubungi driver" langsung ke Firebase pada timestamp nowTs + 15 agar selalu berada DI ATAS chat susulan customer!
+    await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
+      sender: 'system',
+      senderName: 'Nela (Next Level Asisten)',
+      msgType: 'nela_waiting_driver',
+      text: `🤖 Nela: Baik Kak, Nela hubungi dulu ke *${drv.driverName}* ya! Tunggu di sini dulu jangan ke mana-mana, nanti drivernya langsung menghubungi Kakak di sini. Mohon tunggu sebentar 🙏`,
+      time: jam,
+      timestamp: nowTs + 15,
+      delivered: true,
+      read: true
+    });
+
+    await db.ref(`customers/${nrpKey}/orderIds/${newOrderId}`).set(nowTs);
+    if (typeof sinkronKeamananCustomerKeFirebase === 'function') sinkronKeamananCustomerKeFirebase();
+
+    if (typeof kirimFcmPushDariCustomer === 'function') {
+      kirimFcmPushDariCustomer(
+        'driver',
+        String(driverNrp),
+        isFree ? `🛵 ORDER MASUK: ${svcTitle}` : `🟠 ANTREAN #${nextQNum}: ${svcTitle}`,
+        `Dari ${getCustomerDisplayLabel()}: ${previewTxt}`,
+        `https://nextlevel-driver.vercel.app/?page=pesanan-menu`
+      );
+    }
+
+    ncOrderDraft.preselectedDriverNrp = '';
+    ncOrderDraft.preselectedDriverName = '';
+    ncOrderDraft.summaryConfirmed = false;
+
+    myOrdersMap[newOrderId] = orderRoot;
+    myOrderInitialDone[newOrderId] = true;
+    myOrderLastNotifiedTs[newOrderId] = nowTs;
+
+    sambungkanNcKeOrderLive(newOrderId);
+    showToast(`✅ Pesanan dikirim ke ${drv.driverName}!`);
+  } catch (err) {
+    alert('❌ Gagal menghubungi driver karena kendala koneksi. Coba lagi ya Kak.');
+  } finally {
+    setLoader(false);
+  }
+};
+
+// BUG 3 FIX: Posisi Pesan Undur Diri Nela (1 KALI SAJA, DI ATAS SAPAAN PERTAMA DRIVER, IKUT TERGULUNG NORMAL SAAT CHAT!)
+sambungkanNcKeOrderLive = function(orderId) {
+  hentikanListenerOrderDiNc();
+  ncActiveOrderId = orderId;
+  activeOrderId = orderId;
+  activeOrderData = myOrdersMap[orderId] || { id: orderId, status: 'antrean' };
+  ncOrderLiveMsgs = {};
+  ncLiveAlerts = [];
+  ncNotifiedRejectionKey = '';
+
+  if (activeOrderData.status === 'antrean') {
+    ncStartUnresponsiveTimer(orderId);
+  }
+
+  perbaruiHeaderDanBarNc();
+  renderNcChatMessages();
+  setCustomerPresence(true);
+
+  let announcedJoined = (activeOrderData.status === 'aktif');
+
+  const tulisPamitNelaSekaliDiAtasDriver = (val) => {
+    const dName = val.driverName || 'Driver';
+    const notifOk = isCustNotificationActiveV23();
+    const byeText = notifOk
+      ? `🤖 Nela: Alhamdulillah pesanan Kakak sudah diterima oleh *${dName}*! 😊\n\nMohon Nela undur diri dulu ya Kak 🙏 Chat-nya langsung diambil alih sama *${dName}* sekarang. Santai aja Kak, notifikasi HP Kakak sudah aktif kok!`
+      : `🤖 Nela: Alhamdulillah pesanan Kakak sudah diterima oleh *${dName}*! 😊\n\nMohon Nela undur diri dulu ya Kak 🙏 Chat-nya langsung diambil alih sama *${dName}* sekarang.\n\n⚠️ *Catatan penting:* Kakak *jangan ke mana-mana dulu ya*, apalagi notifikasi HP Kakak terdeteksi *belum aktif* — takutnya nanti ketinggalan kabar dari driver. Kakak bisa cek berkala di layar ini, atau ketuk tombol di bawah biar Nela bantu aktifkan notifikasinya sekarang:`;
+
+    // Hitung timestamp tepat di bawah kartu ringkasan driver (acceptedAt + 5) & DI ATAS sapaan pertama driver!
+    let firstDrvTs = 0;
+    Object.values(ncOrderLiveMsgs || {}).forEach(m => {
+      if (m && m.sender === 'driver' && m.timestamp) {
+        if (!firstDrvTs || m.timestamp < firstDrvTs) firstDrvTs = m.timestamp;
+      }
+    });
+    const baseAcceptTs = parseInt(val.acceptedAt || Date.now(), 10) || Date.now();
+    const byeTs = firstDrvTs ? Math.min(baseAcceptTs + 12, firstDrvTs - 10) : (baseAcceptTs + 12);
+
+    // Pakai deterministic key `_nela_handover_bye` + transaction agar DIJAMIN hanya tertulis 1x selamanya!
+    db.ref(`${MESSAGES_NODE}/${orderId}/_nela_handover_bye`).transaction((cur) => {
+      if (cur) return;
+      return {
+        sender: 'system',
+        senderName: 'Nela (Next Level Asisten)',
+        msgType: 'nela_handover_bye',
+        showNotifBtn: !notifOk,
+        text: byeText,
+        time: val.acceptedTime || getJam(),
+        timestamp: byeTs,
+        delivered: true,
+        read: true
+      };
+    }).catch(() => {});
+  };
+
+  ncOrderRef = db.ref(`${ORDERS_NODE}/${orderId}`);
+  ncOrderRef.on('value', (snap) => {
+    const val = snap.val();
+    if (!val || ncActiveOrderId !== orderId) return;
+    const prevSt = activeOrderData ? activeOrderData.status : '';
+    activeOrderData = { ...val, id: orderId };
+    myOrdersMap[orderId] = activeOrderData;
+
+    // A. JIKA DRIVER MENOLAK -> NELA KABARIN ALASANNYA + TAMPILKAN KARTU DRIVER LAIN!
+    if (val.status === 'antrean' && val.requestStatus === 'rejected') {
+      const rejKey = `${val.lastRejectedByNrp || ''}_${val.lastRejectionId || val.lastTimestamp || ''}`;
+      if (rejKey !== ncNotifiedRejectionKey) {
+        ncNotifiedRejectionKey = rejKey;
+        if (ncUnresponsiveTimer) { clearTimeout(ncUnresponsiveTimer); ncUnresponsiveTimer = null; }
+        const rejName = val.lastRejectedByName || val.targetDriverName || 'Driver';
+        const rejReason = val.lastRejectedReason || 'ada keperluan mendadak';
+        ncTampilkanKartuGantiDriverDiLiveChat(
+          `Aduh mohon maaf Kak 🙏 kebetulan *${rejName}* barusan lagi belum bisa (*${rejReason}*).\n\nKakak mau pilih driver lain aja? Masih ada kok driver lain yang siap (atau bisa antre) di bawah ini 👇`,
+          val.lastRejectedByNrp || val.targetDriverNrp || ''
+        );
+        bunyiNotifPesanMasukCust();
+      }
+    }
+
+    // B. JIKA DRIVER MENERIMA -> BERSIHKAN ALERT SEMENTARA + TULIS PAMIT NELA 1X DI ATAS SAPAAN DRIVER!
+    if (val.status === 'aktif') {
+      if (ncUnresponsiveTimer) { clearTimeout(ncUnresponsiveTimer); ncUnresponsiveTimer = null; }
+      ncLiveAlerts = [];
+      if (!announcedJoined) {
+        announcedJoined = true;
+        tulisPamitNelaSekaliDiAtasDriver(val);
+        bunyiNotifPesanMasukCust();
+        showToast(`🛵 ${val.driverName || 'Driver'} telah mengambil alih chat ini!`);
+      }
+      renderNcChatMessages();
+    }
+
+    if (val.status === 'selesai' && !val.reviewSubmitted && prevSt !== 'selesai') {
+      bukaKuesionerOtomatisJikaPerlu(activeOrderData);
+    }
+    perbaruiHeaderDanBarNc();
+  });
+
+  ncOrderMsgRef = db.ref(`${MESSAGES_NODE}/${orderId}`).limitToLast(ROOM_MSG_LIMIT);
+  ncOrderMsgRef.on('child_added', (snap) => {
+    const v = snap.val();
+    if (!v || ncActiveOrderId !== orderId) return;
+    ncOrderLiveMsgs[snap.key] = { ...v, _key: snap.key };
+    activeMessagesMap = ncOrderLiveMsgs;
+    renderNcChatMessages();
+    markDriverMessagesAsRead();
+  });
+  ncOrderMsgRef.on('child_changed', (snap) => {
+    const v = snap.val();
+    if (!v || ncActiveOrderId !== orderId) return;
+    ncOrderLiveMsgs[snap.key] = { ...v, _key: snap.key };
+    activeMessagesMap = ncOrderLiveMsgs;
+    renderNcChatMessages();
+  });
+};
+
+// BUG 1, 2 & 3 RENDERER FIX:
+// - Mode B menggabungkan pesan Firebase + ncLiveAlerts (khusus saat antrean) lalu mengurutkan secara KRONOLOGIS berdasarkan timestamp!
+// - Pesan `_nela_handover_bye` tampil 1x di posisi kronologisnya (DI ATAS sapaan driver) dan tergulung normal!
+// - Tombol `unresponsive_choice` memanggil `ncKlikGantiDriverLainDiLiveChat` (memunculkan bubble customer!).
+// - Tombol `confirm_order_summary` otomatis menyesuaikan jika driver sudah dipilih di awal (`preselectedDriverNrp`).
+renderNcChatMessages = function() {
+  const box = document.getElementById('ncChatMessagesBox');
+  if (!box) return;
+
+  const renderInlineExtra = (m, idxKey) => {
+    let extraHtml = '';
+    if (m.kind === 'driver_cards_v23') {
+      const area = (m.meta && m.meta.areaName) || ncOrderDraft.requestedArea || ncOrderDraft.searchArea || '';
+      const excl = (m.meta && m.meta.excludeNrps) || [];
+      extraHtml += buildRichDriverCardsHtmlV23(area, excl, 'grp_' + idxKey);
+    } else if (m.kind === 'confirm_home_address') {
+      const h = customerProfile.savedLocations && customerProfile.savedLocations.rumah1;
+      const hLink = (h && h.mapsLink) || '';
+      extraHtml += `<div class="nc-inline-actions">
+        ${hLink ? `<a class="nc-inline-btn soft" href="${escapeHtml(hLink)}" target="_blank"><span>🗺️ Lihat Lokasi Rumah di Peta</span><span>↗️</span></a>` : ''}
+        <button type="button" class="nc-inline-btn green" onclick="ncKonfirmasiPakaiRumahUtama()"><span>✅ Ya, Benar Kirim ke Rumah Itu</span><span>➔</span></button>
+        <button type="button" class="nc-inline-btn blue" onclick="ncPilihKirimLokasiLain()"><span>📍 Kirim ke Lokasi Lain</span><span>➔</span></button>
+      </div>`;
+    } else if (m.kind === 'ask_current_gps') {
+      extraHtml += `<div class="nc-inline-actions">
+        <button type="button" class="nc-inline-btn green" onclick="ncKirimLokasiSaatIni()"><span>📍 Kirim Lokasi Saya Saat Ini (Otomatis)</span><span>➔</span></button>
+        <button type="button" class="nc-inline-btn soft" onclick="bukaMapPickerCust('nc_loc')"><span>🗺️ Kalau error / lokasi lain, Pilih di Peta</span><span>➔</span></button>
+      </div>`;
+    } else if (m.kind === 'ask_map_or_link') {
+      extraHtml += `<div class="nc-inline-actions">
+        <button type="button" class="nc-inline-btn blue" onclick="bukaMapPickerCust('nc_loc')"><span>🗺️ Cari / Pilih Lokasi di Peta (Geser Pin)</span><span>➔</span></button>
+      </div>`;
+    } else if (m.kind === 'gps_help') {
+      extraHtml += `<div class="nc-inline-actions">
+        <button type="button" class="nc-inline-btn amber" onclick="bukaModalGpsBigGuideCust(null, ncKirimLokasiSaatIni)"><span>🔧 Bantu Perbaiki Izin Lokasi HP (Chrome)</span><span>➔</span></button>
+        <button type="button" class="nc-inline-btn blue" onclick="bukaMapPickerCust('nc_loc')"><span>🗺️ Tandai Manual di Peta (Geser Pin)</span><span>➔</span></button>
+        <a class="nc-inline-btn wa" href="https://wa.me/62881023696881?text=${encodeURIComponent('Halo Admin NEXT LEVEL, saya kirim shareloc lokasi saya untuk pesanan di aplikasi ya 🙏')}" target="_blank" onclick="ncTandaiSharelocWaAdmin()">💬 Kirim Shareloc via WA Admin (0881-0236-96881)</a>
+      </div>`;
+    } else if (m.kind === 'ask_save_home') {
+      extraHtml += `<div class="nc-inline-actions">
+        <button type="button" class="nc-inline-btn green" onclick="ncJawabSimpanRumahUtama(true)"><span>🏠 Ya, Simpan sebagai Rumah Utama Saya</span><span>✓</span></button>
+        <button type="button" class="nc-inline-btn soft" onclick="ncJawabSimpanRumahUtama(false)"><span>Bukan, Untuk Pesanan Kali Ini Saja</span><span>➔</span></button>
+      </div>`;
+    } else if (m.kind === 'confirm_order_summary') {
+      if (ncOrderDraft.preselectedDriverNrp && ncOrderDraft.preselectedDriverName) {
+        extraHtml += `<div class="nc-inline-actions">
+          <button type="button" class="nc-inline-btn green" onclick="ncKonfirmasiDanKirimKePreselectedDriver()"><span>✅ Ya, Sudah Pas — Kirim ke ${escapeHtml(ncOrderDraft.preselectedDriverName)} Sekarang</span><span>➔</span></button>
+          <button type="button" class="nc-inline-btn soft" onclick="ncBatalPreselectDriverDanTampilkanSemua()"><span>🔄 Ganti Pilih Driver Lain</span><span>➔</span></button>
+          <button type="button" class="nc-inline-btn amber" onclick="ncKirimPesanProgramatik('Ada yang mau saya ubah dulu Kak')"><span>✏️ Ada yang Mau Diubah</span><span></span></button>
+        </div>`;
+      } else {
+        extraHtml += `<div class="nc-inline-actions">
+          <button type="button" class="nc-inline-btn green" onclick="ncKonfirmasiRingkasanLanjutPilihDriver()"><span>✅ Ya, Sudah Pas — Lanjut Pilih Driver</span><span>➔</span></button>
+          <button type="button" class="nc-inline-btn amber" onclick="ncKirimPesanProgramatik('Ada yang mau saya ubah dulu Kak')"><span>✏️ Ada yang Mau Diubah</span><span></span></button>
+        </div>`;
+      }
+    } else if (m.kind === 'unresponsive_choice') {
+      const excl = (m.meta && m.meta.driverNrp) ? m.meta.driverNrp : '';
+      extraHtml += `<div class="nc-inline-actions">
+        <button type="button" class="nc-inline-btn green" onclick="ncKlikGantiDriverLainDiLiveChat('${escapeHtml(excl)}')"><span>🔄 Ganti ke Driver Lain</span><span>➔</span></button>
+        <button type="button" class="nc-inline-btn soft" onclick="ncTungguDriverSebentarLagi()"><span>⏳ Tunggu Sebentar Lagi</span><span></span></button>
+      </div>`;
+    } else if (m.kind === 'enable_notif_cta') {
+      if (!isCustNotificationActiveV23()) {
+        extraHtml += `<div class="nc-inline-actions">
+          <button type="button" class="nc-inline-btn green" onclick="aktifkanFcmCustomer(true)"><span>🔔 Aktifkan Notifikasi HP Sekarang</span><span>➔</span></button>
+        </div>`;
+      }
+    } else if (m.kind === 'menu_cards' && m.meta && Array.isArray(m.meta.menus)) {
+      extraHtml += `<div class="nc-menu-carousel">` + m.meta.menus.map(it => {
+        const dt = it.createdAt ? new Date(it.createdAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) : '';
+        return `<div class="nc-menu-mini-card">
+          <img src="${it.imageData}" alt="${escapeHtml(it.warungName || 'Menu')}" onclick="bukaModalDetailMenuCust('${escapeHtml(it.id)}')">
+          <div style="padding:6px; display:flex; flex-direction:column; gap:3px;">
+            <b style="font-size:11px; color:#0f172a; line-height:1.2;">${escapeHtml(it.warungName || 'Warung')}</b>
+            <span style="font-size:9.5px; color:#64748b;">📍 ${escapeHtml(it.kecamatan || '-')} ${dt ? '• ' + dt : ''}</span>
+            <button type="button" onclick="pesanDariKatalogMenuCust('${escapeHtml(it.id)}')" style="background:#16a34a; color:#fff; border:none; border-radius:7px; padding:5px; font-size:10px; font-weight:900; cursor:pointer; margin-top:2px;">🛍️ Pesan Ini</button>
+          </div>
+        </div>`;
+      }).join('') + `</div>`;
+    }
+    return extraHtml;
+  };
+
+  // MODE B: LIVE ORDER (WAITING / REJECTED / HANDED OVER TO DRIVER IN SAME ROOM)
+  if (ncActiveOrderId) {
+    const ordStNow = (activeOrderData && activeOrderData.status) || 'antrean';
+    const fbItems = Object.values(ncOrderLiveMsgs).map(m => ({ ...m, _src: 'fb' }));
+    const alertItems = (ordStNow === 'aktif' || ordStNow === 'selesai' || ordStNow === 'dibatalkan')
+      ? []
+      : ncLiveAlerts.map((al, i) => ({ ...al, _src: 'alert', _alIdx: i, timestamp: al.timestamp || (Date.now() + i) }));
+
+    const mergedTimeline = [...fbItems, ...alertItems].sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+    let liveHtml = '';
+    if (mergedTimeline.length === 0) {
+      liveHtml = `<div class="bubble-sys">⏳ Menghubungkan ke driver pilihan Kakak...</div>`;
+    } else {
+      liveHtml = mergedTimeline.map((item, idx) => {
+        if (item._src === 'alert') {
+          const isOut = item.role === 'user';
+          const cls = isOut ? 'bubble-out' : 'bubble-in';
+          const sLabel = !isOut ? `<div class="bubble-sender"><img class="bubble-sender-mini-logo" src="${NELA_AVATAR_URL}" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela"><span>Nela (Next Level Asisten)</span></div>` : '';
+          const bodyTxt = item.text ? `<div>${formatRichTextWithLinks(item.text)}</div>` : '';
+          const extra = renderInlineExtra(item, 'live_' + idx);
+          const chk = isOut ? (item.read === false ? '<span class="check-gray">✓✓</span>' : '<span class="check-blue">✓✓</span>') : '';
+          return `<div class="bubble ${cls}">${sLabel}${bodyTxt}${extra}<div class="bubble-meta"><span>${escapeHtml(item.time || '')}</span>${chk}</div></div>`;
+        }
+
+        const m = item;
+        if (m.msgType === 'order_summary_card' && m.orderPayload) return renderKartuRingkasanCustChat(m.orderPayload, m.time);
+        const isHandoverBye = (m.msgType === 'nela_handover_bye' || m._key === '_nela_handover_bye');
+        const isNelaSys = isHandoverBye || (m.sender === 'system' && String(m.text || '').startsWith('🤖 Nela:'));
+        if (m.sender === 'system' && !isNelaSys) {
+          return `<div class="bubble-sys">${formatRichTextWithLinks(m.text || '')}</div>`;
+        }
+        const isOut = m.sender === 'customer';
+        const cls = isOut ? 'bubble-out' : (m.sender === 'admin' ? 'bubble-admin' : 'bubble-in');
+        const dispText = isNelaSys ? String(m.text || '').replace(/^🤖\s*Nela:\s*/i, '') : (m.text || '');
+        const sLabel = !isOut ? `<div class="bubble-sender"><img class="bubble-sender-mini-logo" src="${isNelaSys ? NELA_AVATAR_URL : LOGO_NEXT_LEVEL}" onerror="this.src=LOGO_NEXT_LEVEL" alt="NL"><span>${escapeHtml(isNelaSys ? 'Nela (Next Level Asisten)' : (m.senderName || (m.sender === 'admin' ? 'Admin NEXT LEVEL' : 'Driver NEXT LEVEL')))}</span></div>` : '';
+        let mediaHtml = '';
+        if (m.media) {
+          if (m.mediaType === 'video') mediaHtml = `<div class="bubble-media-wrap"><video src="${m.media}" controls playsinline></video></div>`;
+          else if (m.mediaType === 'audio') mediaHtml = buildWaAudioBubbleCust(m._key, m.media, m.text);
+          else if (m.mediaType === 'file') mediaHtml = `<a class="bubble-file-link" href="${m.media}" download="${escapeHtml(m.fileName || 'dokumen')}">📄 <span>${escapeHtml(m.fileName || 'Unduh File')}</span></a>`;
+          else mediaHtml = `<div class="bubble-media-wrap"><img src="${m.media}" alt="Foto" style="cursor:pointer;" onclick="bukaFullImgCust(this.src)"></div>`;
+        }
+        if (m.mediaType === 'location' && m.lat && m.lng) {
+          mediaHtml += `<a class="bubble-loc-link" href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank">📍 <span>Buka Lokasi di Google Maps ➔</span></a>`;
+        }
+        let extraByeHtml = '';
+        if (isHandoverBye && m.showNotifBtn && !isCustNotificationActiveV23()) {
+          extraByeHtml = renderInlineExtra({ kind: 'enable_notif_cta' }, 'bye_' + idx);
+        }
+        const chk = isOut ? renderCheckCust(m.delivered !== false, !!m.read) : '';
+        const textHtml = (m.mediaType === 'audio') ? '' : (dispText ? `<div>${formatRichTextWithLinks(dispText)}</div>` : '');
+        return `<div class="bubble ${cls}">${sLabel}${mediaHtml}${textHtml}${extraByeHtml}<div class="bubble-meta"><span>${escapeHtml(m.time || '')}</span>${chk}</div></div>`;
+      }).join('');
+    }
+
+    if (ncIsTyping) {
+      liveHtml += `<div class="bubble bubble-in" style="padding:9px 13px;"><div class="nc-typing-dots"><span></span><span></span><span></span></div></div>`;
+    }
+
+    box.innerHTML = liveHtml;
+    box.scrollTop = box.scrollHeight;
+    return;
+  }
+
+  // MODE A: PURE NELA GEMINI CONCIERGE CHAT
+  let html = `<div class="nc-empty-banner">🔒 <b>WhatsApp Resmi NEXT LEVEL</b><br>Sapa atau tulis langsung kebutuhanmu di bawah (Jastip, Ojek, Ambil Pesanan, Jasa Khusus, atau cek driver online) 😊</div>`;
+
+  html += ncMessages.map((m, idx) => {
+    const isOut = m.role === 'user';
+    const cls = isOut ? 'bubble-out' : 'bubble-in';
+    const sLabel = !isOut ? `<div class="bubble-sender"><img class="bubble-sender-mini-logo" src="${NELA_AVATAR_URL}" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela"><span>Nela (Next Level Asisten)</span></div>` : '';
+    let mediaHtml = '';
+    if (m.mediaDataUrl) {
+      mediaHtml += `<div class="bubble-media-wrap"><img src="${m.mediaDataUrl}" alt="Foto" style="cursor:pointer;" onclick="bukaFullImgCust(this.src)"></div>`;
+    }
+    if (m.audioDataUrl) {
+      mediaHtml += buildWaAudioBubbleCust(m.id || ('ncvn' + idx), m.audioDataUrl, m.text || '0:00');
+    }
+    const bodyTxt = m.audioDataUrl ? '' : (m.text ? `<div>${formatRichTextWithLinks(m.text)}</div>` : '');
+    const extraHtml = renderInlineExtra(m, 'm_' + idx);
+    const chk = isOut ? (m.read === false ? '<span class="check-gray">✓✓</span>' : '<span class="check-blue">✓✓</span>') : '';
+    return `<div class="bubble ${cls}">${sLabel}${mediaHtml}${bodyTxt}${extraHtml}<div class="bubble-meta"><span>${escapeHtml(m.time || '')}</span>${chk}</div></div>`;
+  }).join('');
+
+  if (ncIsTyping) {
+    html += `<div class="bubble bubble-in" style="padding:9px 13px;"><div class="nc-typing-dots"><span></span><span></span><span></span></div></div>`;
+  }
+
+  box.innerHTML = html;
+  box.scrollTop = box.scrollHeight;
+};
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
 else bootCustApp();
 </script>

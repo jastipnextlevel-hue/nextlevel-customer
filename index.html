@@ -6059,6 +6059,9 @@ async function pilihAtauAntreDriver(driverNrp) {
         `${baseUrl}/?page=pesanan-menu`,
         "urgent"
       );
+      if (typeof kirimNotifGrupWaFonnteCust === 'function') {
+        kirimNotifGrupWaFonnteCust({ orderId: existingOrderId, eventType: 'switch_driver', queueNum: nextQNum });
+      }
 
       switchingDriverForOrderId = null;
       bukaLayarRadarPencarian(existingOrderId);
@@ -6167,6 +6170,9 @@ async function pilihAtauAntreDriver(driverNrp) {
       `${baseUrl}/?page=pesanan-menu`,
       "urgent"
     );
+    if (typeof kirimNotifGrupWaFonnteCust === 'function') {
+      kirimNotifGrupWaFonnteCust({ orderId: newOrderId, eventType: isFree ? 'new_order' : 'queue_order', queueNum: nextQNum });
+    }
 
     hapusPreOrderPhoto();
     pendingPreparedOrder = null;
@@ -14853,6 +14859,9 @@ ncGantiPilihDriverLangsung = async function(newDriverNrp) {
         `https://nextlevel-driver.vercel.app/?page=pesanan-menu`
       );
     }
+    if (typeof kirimNotifGrupWaFonnteCust === 'function') {
+      kirimNotifGrupWaFonnteCust({ orderId: ordId, eventType: 'switch_driver', queueNum: nextQ });
+    }
 
     ncNotifiedRejectionKey = '';
     ncLiveAlerts = [];
@@ -15154,6 +15163,9 @@ ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
         `Dari ${getCustomerDisplayLabel()}: ${previewTxt}`,
         `https://nextlevel-driver.vercel.app/?page=pesanan-menu`
       );
+    }
+    if (typeof kirimNotifGrupWaFonnteCust === 'function') {
+      kirimNotifGrupWaFonnteCust({ orderId: newOrderId, eventType: isFree ? 'new_order' : 'queue_order', queueNum: nextQNum });
     }
 
     ncOrderDraft.preselectedDriverNrp = '';
@@ -15464,6 +15476,24 @@ renderNcChatMessages = function() {
   box.innerHTML = html;
   box.scrollTop = box.scrollHeight;
 };
+
+
+/* ==================== REVISI V23.3 CUSTOMER: TRIGGER NOTIFIKASI GRUP WA DRIVER (FONNTE VIA VERCEL) ==================== */
+function kirimNotifGrupWaFonnteCust({ orderId = '', eventType = 'new_order', queueNum = 1 } = {}) {
+  if (!orderId) return;
+  try {
+    fetch(NELA_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'send_wa_group',
+        orderId: String(orderId),
+        eventType: String(eventType || 'new_order'),
+        queueNum: parseInt(queueNum || 1, 10) || 1
+      })
+    }).catch(() => {});
+  } catch (e) {}
+}
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
 else bootCustApp();

@@ -2078,6 +2078,13 @@
         <span>📲</span>
         <span>Pasang ke Layar Depan HP</span>
       </button>
+      <a class="wa-drop-item" href="https://wa.me/62881022186539?text=Halo%20Tim%20Khusus%20NEXT%20LEVEL,%20saya%20mau%20order%20beli/jual%20emas,%20tarik%20tunai%20uang%20besar,%20atau%20barang%20berharga" target="_blank" onclick="tutupNelaConciergeMenu();">
+        <span>💰</span>
+        <div>
+          Emas / Tarik Tunai / Barang Berharga
+          <span class="wa-drop-sub">Tim Khusus Terpercaya (0881-0221-86539)</span>
+        </div>
+      </a>
       <a class="wa-drop-item" href="https://wa.me/62881023696881?text=Halo%20Admin%20NEXT%20LEVEL,%20saya%20butuh%20bantuan" target="_blank" onclick="tutupNelaConciergeMenu();">
         <span>📞</span>
         <div>
@@ -2319,7 +2326,7 @@
         <span>🏠</span>
         <span>Info Layanan Next Level</span>
       </button>
-      <a class="wa-drop-item" href="https://wa.me/6288971320461?text=Halo%20Admin%20Next%20Level,%20saya%20mau%20order%20khusus%20barang%20berharga/tarik%20tunai" target="_blank" onclick="tutupHomeMenuCust();">
+      <a class="wa-drop-item" href="https://wa.me/62881022186539?text=Halo%20Tim%20Khusus%20NEXT%20LEVEL,%20saya%20mau%20order%20khusus%20beli/jual%20emas,%20tarik%20tunai%20uang%20besar,%20atau%20barang%20berharga" target="_blank" onclick="tutupHomeMenuCust();">
         <span>💰</span>
         <div>
           Order Barang Berharga
@@ -2559,8 +2566,8 @@
         <div class="berharga-card">
           💰 <b>Order Barang Berharga / Tarik Tunai?</b><br>
           Untuk emas, perhiasan, dokumen penting, atau tarik tunai ATM, hubungi Admin langsung agar ditangani Driver Khusus:
-          <a href="https://wa.me/6288971320461?text=Halo%20Admin%20Next%20Level,%20saya%20mau%20order%20khusus%20barang%20berharga/tarik%20tunai" class="btn-admin-wa" target="_blank">
-            💬 HUBUNGI ADMIN KHUSUS (0889-7132-0461)
+          <a href="https://wa.me/62881022186539?text=Halo%20Tim%20Khusus%20NEXT%20LEVEL,%20saya%20mau%20order%20khusus%20beli/jual%20emas,%20tarik%20tunai%20uang%20besar,%20atau%20barang%20berharga" class="btn-admin-wa" target="_blank">
+            💰 HUBUNGI TIM KHUSUS BARANG BERHARGA (0881-0221-86539)
           </a>
         </div>
       </div>
@@ -15495,6 +15502,1001 @@ function kirimNotifGrupWaFonnteCust({ orderId = '', eventType = 'new_order', que
   } catch (e) {}
 }
 
+
+/* ==================== REVISI V23.4 CUSTOMER: SMART AREA MATCHING (JALAN->DESA->KEC), TANYA DULU BILA KOSONG, 2 SLOT LOKASI (PICKUP+DELIVERY), NO. BARANG BERHARGA 0881-0221-86539 & SKEMA C LINK TAMU PENERIMA ==================== */
+const HIGH_VALUE_WA_NUMBER = '62881022186539';
+const HIGH_VALUE_WA_DISPLAY = '0881-0221-86539';
+
+// Reset tambahan untuk field V23.4 saat mulai chat baru
+const _v234OrigMulaiBaru = mulaiSesiChatBaruNela;
+mulaiSesiChatBaruNela = function() {
+  _v234OrigMulaiBaru();
+  Object.assign(ncOrderDraft, {
+    areaKeywords: [],
+    allowOtherArea: false,
+    activeLocationSlot: 'delivery',
+    pickupLink: '', pickupLat: null, pickupLng: null, pickupLabel: '', pickupPatokan: '',
+    deliveryLink: '', deliveryLat: null, deliveryLng: null, deliveryLabel: '', deliveryPatokan: '',
+    orderDirection: '', ongkirPayer: '', itemPaymentStatus: '', paymentMethod: 'TUNAI (COD)',
+    tripMode: '', scheduleNote: '', extraServicesNote: '', itemsQtyConfirmed: false
+  });
+};
+
+// 1. PENCOCOKAN WILAYAH CERDAS & BERJENJANG (JALAN -> DESA/KELURAHAN -> KECAMATAN -> KOTA)
+function getAllDriversByAreaV234(areaQuery = '', excludeNrps = [], areaKeywords = []) {
+  const kwRawList = [];
+  if (areaQuery) {
+    String(areaQuery).split(/[,/|-]+/).forEach(p => { const c = p.trim(); if (c) kwRawList.push(c); });
+    kwRawList.push(String(areaQuery).trim());
+  }
+  if (Array.isArray(areaKeywords)) {
+    areaKeywords.forEach(k => { const c = String(k || '').trim(); if (c) kwRawList.push(c); });
+  }
+  const normKeywords = Array.from(new Set(
+    kwRawList
+      .map(k => normalizeKeyword(k.replace(/^(kec\.?|kecamatan|desa|kel\.?|kelurahan|jl\.?|jalan|komplek|komp\.?|kota|kab\.?|kabupaten)\s+/i, '')))
+      .filter(k => k.length >= 3)
+  ));
+  const hasFilter = normKeywords.length > 0;
+  const exclSet = new Set((excludeNrps || []).map(x => String(x)));
+  const mergedKeys = new Set([
+    ...Object.keys(onlineDriversMap || {}),
+    ...Object.keys(allRegisteredDriversMapCust || {})
+  ]);
+  const res = { free: [], busy: [], off: [] };
+
+  mergedKeys.forEach((nrp) => {
+    if (exclSet.has(String(nrp))) return;
+    const sb = (onlineDriversMap && onlineDriversMap[nrp]) || {};
+    const dr = (allRegisteredDriversMapCust && allRegisteredDriversMapCust[nrp]) || {};
+    if (dr.archived) return;
+    const name = String(sb.driverName || dr.driver || (dr.ktpData && dr.ktpData.nama) || '').trim();
+    if (!name) return;
+
+    const locsRaw = sb.locations ? Object.values(sb.locations).filter(Boolean)
+      : (Array.isArray(dr.standbyLocations) ? dr.standbyLocations.filter(Boolean) : []);
+
+    let matchScore = hasFilter ? 0 : 1;
+    let matchTag = '';
+
+    if (hasFilter) {
+      const checkField = (rawVal, scoreVal, labelTxt) => {
+        const nf = normalizeKeyword(rawVal);
+        if (!nf || nf.length < 3) return;
+        for (const kw of normKeywords) {
+          if (nf.includes(kw) || (nf.length >= 4 && kw.includes(nf))) {
+            if (scoreVal > matchScore) { matchScore = scoreVal; matchTag = labelTxt; }
+            return;
+          }
+        }
+      };
+      locsRaw.forEach(l => {
+        checkField(l.jalan || l.normJalan, 4, 'Cocok Jalan');
+        checkField(l.desa || l.normDesa, 3, 'Cocok Desa/Kel.');
+        checkField(l.kecamatan || l.normKecamatan, 2, 'Cocok Kecamatan');
+        checkField(l.kota || l.normKota, 1, 'Cocok Kota/Kab.');
+      });
+      if (matchScore === 0) {
+        checkField(dr.currentArea, 2, 'Cocok Area');
+        if (dr.ktpData) {
+          checkField(dr.ktpData.kelDesa, 3, 'Cocok Desa/Kel.');
+          checkField(dr.ktpData.kecamatan, 2, 'Cocok Kecamatan');
+        }
+      }
+    }
+    if (hasFilter && matchScore === 0) return;
+
+    const isOnline = (sb.isOnline === true) || (sb.isOnline === undefined && dr.isOnline === true);
+    const isBusy = isOnline && (sb.availabilityStatus === 'busy' || dr.availabilityStatus === 'busy');
+    const photoUrl = (typeof getDriverAvatarUrlCust === 'function') ? getDriverAvatarUrlCust(nrp) : (dr.profilePhoto || LOGO_NEXT_LEVEL);
+    const primaryStandbyLabel = (locsRaw.length > 0)
+      ? Array.from(new Set(locsRaw.map(l => [l.desa, l.kecamatan].filter(Boolean).join(', ') || l.kecamatan || l.kota).filter(Boolean))).slice(0, 2).join(' • ')
+      : (dr.currentArea || (dr.ktpData && dr.ktpData.kecamatan) || 'Batujajar');
+
+    const item = {
+      nrp: String(nrp),
+      driverName: name,
+      motor: sb.motor || dr.motor || 'Motor',
+      photo: photoUrl,
+      availabilityStatus: isBusy ? 'busy' : 'free',
+      busySinceTime: sb.busySinceTime || dr.busySinceTime || '',
+      activeQueueCount: parseInt(sb.activeQueueCount || 0, 10) || 0,
+      ratingAvg: Number(sb.ratingAvg !== undefined ? sb.ratingAvg : 5.0),
+      ratingCount: parseInt(sb.ratingCount || 0, 10) || 0,
+      locations: locsRaw,
+      standbyShort: primaryStandbyLabel || 'Batujajar',
+      areaFallback: dr.currentArea || (dr.ktpData && dr.ktpData.kecamatan) || 'Batujajar',
+      matchScore,
+      matchTag
+    };
+
+    if (!isOnline) res.off.push(item);
+    else if (isBusy) res.busy.push(item);
+    else res.free.push(item);
+  });
+
+  const sorter = (a, b) => (b.matchScore - a.matchScore) || ((b.ratingAvg || 5) - (a.ratingAvg || 5));
+  res.free.sort(sorter);
+  res.busy.sort((a, b) => (b.matchScore - a.matchScore) || ((a.activeQueueCount || 0) - (b.activeQueueCount || 0)));
+  return res;
+}
+
+getAllDriversByAreaV23 = function(areaQuery = '', excludeNrps = []) {
+  return getAllDriversByAreaV234(areaQuery, excludeNrps, ncOrderDraft.areaKeywords || []);
+};
+
+function getOnlineAreasSummaryTextV234() {
+  const all = getAllDriversByAreaV234('', [], []);
+  const online = [...all.free, ...all.busy];
+  const areaSet = new Set();
+  online.forEach(d => {
+    if (d.locations && d.locations.length > 0) {
+      d.locations.forEach(l => { if (l && l.kecamatan) areaSet.add(l.kecamatan); });
+    } else if (d.areaFallback) {
+      areaSet.add(d.areaFallback);
+    }
+  });
+  return Array.from(areaSet);
+}
+
+// 2. KARTU DRIVER V23.4: TAMPILKAN STANDBY DI DEPAN + HAPUS AUTO-FALLBACK BATUJAJAR (WAJIB TANYA PERSETUJUAN DULU!)
+function ncSetujuLihatDriverDaerahLain() {
+  ncOrderDraft.allowOtherArea = true;
+  const allAreas = getOnlineAreasSummaryTextV234();
+  const areaTxt = allAreas.length > 0 ? allAreas.join(', ') : 'daerah terdekat';
+  const custMsgId = 'ncm_acc_near_' + Date.now();
+  ncMessages.push({
+    id: custMsgId,
+    role: 'user',
+    text: `Oke boleh Kak, coba lihat driver terdekat dari daerah lain (${areaTxt}) ya`,
+    time: getJam(),
+    read: true
+  });
+  ncMessages.push({
+    id: 'ncm_show_near_' + (Date.now() + 5),
+    role: 'nela',
+    text: `Siap Kak 🙏 Ini daftar driver yang sedang online di area sekitar (*${areaTxt}*). Ongkir nanti menyesuaikan jarak dari titik driver ya Kak 😊:`,
+    kind: 'driver_cards_v23',
+    meta: { areaName: '', excludeNrps: [], allowOtherArea: true },
+    time: getJam()
+  });
+  simpanNcMessages();
+  renderNcChatMessages();
+}
+
+buildRichDriverCardsHtmlV23 = function(areaName, excludeNrps = [], cardGroupPrefix = 'drv', opts = {}) {
+  const allowOther = !!(opts.allowOtherArea || ncOrderDraft.allowOtherArea);
+  const kwList = (opts && Array.isArray(opts.areaKeywords)) ? opts.areaKeywords : (ncOrderDraft.areaKeywords || []);
+  const stats = getAllDriversByAreaV234(allowOther ? '' : areaName, excludeNrps, allowOther ? [] : kwList);
+  const displayDrvs = [...stats.free, ...stats.busy];
+  let html = '';
+
+  // JIKA 0 DRIVER ONLINE DI AREA TUJUAN & CUSTOMER BELUM SETUJU AREA LAIN -> JUJUR & TANYA PERSETUJUAN DULU!
+  if (displayDrvs.length === 0 && areaName && !allowOther) {
+    const allAnywhere = getAllDriversByAreaV234('', excludeNrps, []);
+    const otherOnlineCnt = allAnywhere.free.length + allAnywhere.busy.length;
+    const onlineAreas = getOnlineAreasSummaryTextV234();
+    const areasStr = onlineAreas.length > 0 ? onlineAreas.join(', ') : 'area lain';
+    const isOfflineInArea = stats.off.length > 0;
+    const statusReason = isOfflineInArea
+      ? `Driver khusus area <b>${escapeHtml(areaName)}</b> sedang <b>Offline</b> semua saat ini.`
+      : `Saat ini <b>belum ada driver yang standby/online</b> khusus di daerah <b>${escapeHtml(areaName)}</b>.`;
+
+    html += `<div style="margin-top:8px; padding:9px 10px; background:#fffbeb; border:1.5px solid #f59e0b; border-radius:10px; font-size:11.5px; color:#92400e; line-height:1.45;">
+      ℹ️ ${statusReason}${otherOnlineCnt > 0 ? `<br>Driver kami yang sedang online sekarang ada <b>${otherOnlineCnt} driver</b> di daerah <b>${escapeHtml(areasStr)}</b>. Mau lihat driver terdekat dari sana (ongkir menyesuaikan jarak)?` : ''}
+    </div>`;
+    html += `<div class="nc-inline-actions">`;
+    if (otherOnlineCnt > 0) {
+      html += `<button type="button" class="nc-inline-btn green" onclick="ncSetujuLihatDriverDaerahLain()"><span>🛵 Ya, Lihat Driver Terdekat (${escapeHtml(areasStr)})</span><span>➔</span></button>`;
+    }
+    html += `<a class="nc-inline-btn wa" href="https://wa.me/62881023696881?text=${encodeURIComponent('Halo Admin NEXT LEVEL, di daerah ' + (areaName || '') + ' belum ada driver online, mohon bantuannya 🙏')}" target="_blank">💬 Tanya Admin Resmi (0881-0236-96881)</a>`;
+    html += `</div>`;
+    return html;
+  }
+
+  html += displayDrvs.slice(0, 10).map((d) => {
+    const isFree = d.availabilityStatus !== 'busy';
+    const nextQ = (d.activeQueueCount || 0) + 1;
+    const cardKey = `${cardGroupPrefix}_${d.nrp}`;
+    const isExp = !!ncExpandedCardMap[cardKey];
+    const stars = '★'.repeat(Math.max(1, Math.min(5, Math.round(d.ratingAvg || 5))));
+    const locsHtml = (d.locations && d.locations.length > 0)
+      ? d.locations.map((l, idx) => `<div style="margin-top:3px;">📌 <b>Lokasi ${idx + 1}:</b> ${escapeHtml(l.jalan || '-')}, Desa/Kel. ${escapeHtml(l.desa || '-')}, Kec. <b>${escapeHtml(l.kecamatan || '-')}</b>, ${escapeHtml(l.kota || '-')}</div>`).join('')
+      : `<div style="margin-top:3px;">📌 <b>Area Standby:</b> ${escapeHtml(d.areaFallback || 'Batujajar')}</div>`;
+
+    const detailPanel = isExp
+      ? `<div class="nc-drv-detail-panel">
+          <div>🛵 <b>Motor:</b> ${escapeHtml(d.motor || '-')}</div>
+          <div style="margin-top:2px;">⭐ <b>Rating:</b> <span style="color:#d97706; font-weight:900;">${stars} ${Number(d.ratingAvg || 5).toFixed(1)}</span> (${d.ratingCount || 0} ulasan)
+            <button type="button" onclick="bukaModalUlasanDriver('${escapeHtml(d.nrp)}')" style="margin-left:5px; background:#fefce8; border:1px solid #facc15; color:#92400e; border-radius:6px; padding:2px 7px; font-size:10px; font-weight:800; cursor:pointer;">Lihat Ulasan</button>
+          </div>
+          ${locsHtml}
+        </div>`
+      : '';
+
+    const pickFn = ncActiveOrderId ? `ncGantiPilihDriverLangsung('${escapeHtml(d.nrp)}')` : `ncPilihDriverDanSambungkan('${escapeHtml(d.nrp)}')`;
+
+    return `<div class="nc-drv-rich-card ${isFree ? '' : 'busy'}">
+      <div class="nc-drv-rich-head">
+        <img class="nc-drv-rich-avatar" src="${escapeHtml(d.photo || LOGO_NEXT_LEVEL)}" onerror="this.src=LOGO_NEXT_LEVEL" alt="${escapeHtml(d.driverName)}" onclick="bukaZoomFotoProfilCust(this.src, '${escapeHtml(d.driverName).replace(/'/g, "\\'")}', event)">
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:13px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(d.driverName)}</div>
+          <div style="font-size:10.5px; color:#64748b; font-weight:700;">NRP: ${escapeHtml(d.nrp)} • ⭐ ${Number(d.ratingAvg || 5).toFixed(1)} (${d.ratingCount || 0})</div>
+          <div style="font-size:10.5px; color:#0369a1; font-weight:800; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">📍 Standby: ${escapeHtml(d.standbyShort || d.areaFallback || 'Batujajar')}</div>
+          <span class="nc-drv-lamp ${isFree ? 'free' : 'busy'}">${isFree ? '🟢 Free — Siap Terima' : `🔴 Sedang Handle${d.busySinceTime ? ' (' + escapeHtml(d.busySinceTime) + ')' : ''} • Bisa Antre #${nextQ}`}</span>
+        </div>
+      </div>
+      <button type="button" class="nc-drv-expand-btn" onclick="ncToggleDriverCardDetail('${escapeHtml(cardKey)}')">
+        ${isExp ? '▲ Tutup info lengkap driver' : '▼ Klik di sini untuk info lengkap driver ini'}
+      </button>
+      ${detailPanel}
+      <button type="button" onclick="${pickFn}" style="margin-top:7px; width:100%; border:none; border-radius:9px; padding:8.5px; font-size:11.5px; font-weight:900; color:#ffffff; cursor:pointer; background:${isFree ? '#16a34a' : '#ea580c'};">
+        ${isFree ? `✅ Pilih ${escapeHtml(d.driverName)} Sekarang ➔` : `🟠 Pilih &amp; Antre ke ${escapeHtml(d.driverName)} (#${nextQ}) ➔`}
+      </button>
+    </div>`;
+  }).join('');
+
+  if (stats.off.length > 0 && !allowOther) {
+    html += `<div style="margin-top:7px; font-size:10.5px; color:#64748b; padding:5px 8px; background:#f8fafc; border-radius:8px;">⚫ <b>Offline saat ini${areaName ? ' (' + escapeHtml(areaName) + ')' : ''}:</b> ${escapeHtml(stats.off.map(x => x.driverName).join(', '))}</div>`;
+  }
+
+  if (displayDrvs.length === 0) {
+    html += `<div class="nc-inline-actions"><a class="nc-inline-btn wa" href="https://wa.me/62881023696881?text=${encodeURIComponent('Halo Admin NEXT LEVEL, belum ada driver online saat ini, mohon bantuannya 🙏')}" target="_blank">💬 Hubungi Admin Resmi (0881-0236-96881)</a></div>`;
+  }
+  return html;
+};
+
+// 3. 2 SLOT LOKASI TERPISAH (PICKUP & DELIVERY) + VALIDASI KETAT SEBELUM RINGKASAN / DISPATCH
+function ncSimpanLokasiKeSlotAktifV234(lat, lng, link, fullAddr, kec = '') {
+  const isTwoSlotSvc = (ncOrderDraft.serviceKey === 'ojek' || ncOrderDraft.serviceKey === 'ambil');
+  let targetSlot = ncOrderDraft.activeLocationSlot || 'delivery';
+  if (isTwoSlotSvc) {
+    // Jika slot pickup belum terisi dan slot tidak dipaksa ke delivery -> isi pickup dulu; kalau pickup sudah ada -> isi delivery!
+    if (targetSlot === 'pickup' || (!ncOrderDraft.pickupLink && targetSlot !== 'delivery')) {
+      targetSlot = 'pickup';
+    } else {
+      targetSlot = 'delivery';
+    }
+  } else {
+    targetSlot = 'delivery';
+  }
+
+  if (targetSlot === 'pickup') {
+    ncOrderDraft.pickupLink = link;
+    ncOrderDraft.pickupLat = lat || null;
+    ncOrderDraft.pickupLng = lng || null;
+    ncOrderDraft.pickupLabel = fullAddr;
+    if (!ncOrderDraft.pickupPatokan) ncOrderDraft.pickupPatokan = fullAddr;
+    // Pindahkan slot aktif berikutnya otomatis ke delivery
+    ncOrderDraft.activeLocationSlot = 'delivery';
+  } else {
+    ncOrderDraft.deliveryLink = link;
+    ncOrderDraft.deliveryLat = lat || null;
+    ncOrderDraft.deliveryLng = lng || null;
+    ncOrderDraft.deliveryLabel = fullAddr;
+    if (!ncOrderDraft.deliveryPatokan) ncOrderDraft.deliveryPatokan = fullAddr;
+  }
+  // Sinkronisasi kompatibilitas lama
+  ncOrderDraft.locLink = ncOrderDraft.deliveryLink || ncOrderDraft.pickupLink || link;
+  ncOrderDraft.locLat = ncOrderDraft.deliveryLat || ncOrderDraft.pickupLat || lat || null;
+  ncOrderDraft.locLng = ncOrderDraft.deliveryLng || ncOrderDraft.pickupLng || lng || null;
+  ncOrderDraft.locAreaLabel = ncOrderDraft.deliveryLabel || ncOrderDraft.pickupLabel || fullAddr;
+  if (kec && !ncOrderDraft.requestedArea) ncOrderDraft.requestedArea = kec;
+  return targetSlot;
+}
+
+ncKonfirmasiPakaiRumahUtama = function() {
+  const h = customerProfile.savedLocations && customerProfile.savedLocations.rumah1;
+  if (!h || !h.mapsLink) { ncKirimLokasiSaatIni(); return; }
+  const addrLabel = h.patokan || 'Rumah Utama';
+  const slotUsed = ncSimpanLokasiKeSlotAktifV234(h.lat || null, h.lng || null, h.mapsLink, addrLabel, deteksiWilayahDariTeksCust(addrLabel) || '');
+  const verb = slotUsed === 'pickup' ? 'jemput/ambil di' : 'kirim ke';
+  ncKirimPesanProgramatik(`✅ Ya benar Kak, ${verb} rumah saya di ${addrLabel}`);
+};
+
+ncTerimaLokasiDariUser = async function(lat, lng, link, areaLabel, detectedKec = '') {
+  const fullAddr = areaLabel || detectedKec || 'Lokasi Customer';
+  const finalLink = link || (lat && lng ? buatLinkGoogleMapsTitik(lat, lng) : '');
+  const slotUsed = ncSimpanLokasiKeSlotAktifV234(lat, lng, finalLink, fullAddr, detectedKec);
+
+  simpanAutoAddressCust(lat, lng, finalLink, fullAddr, false);
+  ncPendingNewLocationMeta = { lat, lng, link: finalLink, fullAddress: fullAddr };
+
+  const slotTitle = slotUsed === 'pickup' ? 'Lokasi Jemput/Ambil' : 'Lokasi Pengiriman/Tujuan';
+  const msgId = 'ncm_loc_' + Date.now();
+  ncMessages.push({ id: msgId, role: 'user', text: `📍 ${slotTitle}: ${fullAddr}\n${finalLink}`, time: getJam(), read: false });
+  simpanNcMessages();
+  renderNcChatMessages();
+
+  await ncJedaBacaDanKetik(msgId, async () => {
+    await ncPanggilGeminiConciergeV23({
+      justReceivedLocation: { slot: slotUsed, fullAddress: fullAddr, kec: detectedKec, link: finalLink }
+    });
+  });
+};
+
+getNcMissingOrderRequirementsV232 = function() {
+  const missing = [];
+  const svc = ncOrderDraft.serviceKey || '';
+  if (!svc) missing.push('jenis layanan');
+  const rawItems = String(ncOrderDraft.itemsText || '').trim();
+  const cleanItems = rawItems.replace(/^(mau|pengen|pengin|pesan|jastip|ojek|ambil|pesanan|custom|khusus|batujajar|padalarang|cimahi|bandung|kak|nela|\s)+$/gi, '').trim();
+  if (svc !== 'ojek' && (rawItems.length < 3 || cleanItems.length < 2)) {
+    missing.push('rincian pesanan / barang / tugas');
+  }
+  if (svc === 'jastip' && !ncOrderDraft.itemsQtyConfirmed && !/\d/.test(rawItems)) {
+    missing.push('jumlah barang yang dipesan (berapa bungkus/porsi/pcs)');
+  }
+  const hasPickup = !!(ncOrderDraft.pickupLink || (ncOrderDraft.pickupLat && ncOrderDraft.pickupLng));
+  const hasDelivery = !!(ncOrderDraft.deliveryLink || (ncOrderDraft.deliveryLat && ncOrderDraft.deliveryLng) || ncOrderDraft.locLink || (ncOrderDraft.locLat && ncOrderDraft.locLng));
+  if (svc === 'ojek' || svc === 'ambil') {
+    if (!hasPickup) missing.push('titik Google Maps / Shareloc lokasi jemput atau ambil');
+    if (!hasDelivery) missing.push('titik Google Maps / Shareloc lokasi tujuan atau pengiriman');
+  } else {
+    if (!hasDelivery) missing.push('titik Google Maps / Shareloc lokasi pengiriman (bukan hanya ketikan alamat)');
+  }
+  const waDigits = String(customerProfile.waPhone || '').replace(/\D/g, '');
+  if (waDigits.length < 9) missing.push('nomor WhatsApp aktif (1x saja untuk Admin)');
+  return missing;
+};
+
+// Upgrade ncPanggilGeminiConciergeV23 untuk mendukung 2 slot lokasi, areaKeywords, show_high_value_wa & ask_nearby_driver_consent
+ncPanggilGeminiConciergeV23 = async function({ audioMedia = null, justReceivedLocation = null } = {}) {
+  const h = customerProfile.savedLocations && customerProfile.savedLocations.rumah1;
+  const homeAddr = (h && h.mapsLink) ? (h.patokan || 'Rumah Utama') : '';
+  const homeLink = (h && h.mapsLink) ? h.mapsLink : '';
+  const missingReqs = getNcMissingOrderRequirementsV232();
+
+  const recentMsgs = ncMessages.slice(-14).map(m => ({
+    role: m.role === 'user' ? 'user' : 'model',
+    text: m.text || (m.mediaDataUrl ? '[Customer mengirim foto referensi]' : '')
+  }));
+  if (audioMedia && recentMsgs.length > 0) {
+    recentMsgs[recentMsgs.length - 1].mediaData = audioMedia.data;
+    recentMsgs[recentMsgs.length - 1].mediaMime = audioMedia.mime;
+    recentMsgs[recentMsgs.length - 1].text = 'Customer mengirim pesan suara (Voice Note). Dengarkan dan tanggapi dengan ramah.';
+  }
+
+  const resp = await fetch(NELA_API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      action: 'concierge_chat',
+      sessionId: 'cust_v23_' + (customerProfile.nrp || 'guest'),
+      customerProfile: {
+        name: customerProfile.name || '',
+        nrp: customerProfile.nrp || '',
+        waPhone: customerProfile.waPhone || '',
+        homeAddress: homeAddr,
+        homeMapsLink: homeLink
+      },
+      currentDraft: {
+        serviceKey: ncOrderDraft.serviceKey || '',
+        serviceTitle: ncOrderDraft.serviceTitle || '',
+        itemsText: ncOrderDraft.itemsText || '',
+        itemsQtyConfirmed: !!ncOrderDraft.itemsQtyConfirmed,
+        searchArea: ncOrderDraft.requestedArea || ncOrderDraft.searchArea || '',
+        areaKeywords: ncOrderDraft.areaKeywords || [],
+        allowOtherArea: !!ncOrderDraft.allowOtherArea,
+        activeLocationSlot: ncOrderDraft.activeLocationSlot || 'delivery',
+        pickupAddress: ncOrderDraft.pickupLabel || ncOrderDraft.pickupPatokan || '',
+        pickupMapsLink: ncOrderDraft.pickupLink || '',
+        deliveryAddress: ncOrderDraft.deliveryLabel || ncOrderDraft.locAreaLabel || '',
+        deliveryMapsLink: ncOrderDraft.deliveryLink || ncOrderDraft.locLink || '',
+        orderDirection: ncOrderDraft.orderDirection || '',
+        ongkirPayer: ncOrderDraft.ongkirPayer || '',
+        itemPaymentStatus: ncOrderDraft.itemPaymentStatus || '',
+        paymentMethod: ncOrderDraft.paymentMethod || '',
+        tripMode: ncOrderDraft.tripMode || '',
+        scheduleNote: ncOrderDraft.scheduleNote || '',
+        extraServicesNote: ncOrderDraft.extraServicesNote || '',
+        preselectedDriverName: ncOrderDraft.preselectedDriverName || '',
+        missingRequirements: missingReqs
+      },
+      justReceivedLocation,
+      messages: recentMsgs
+    })
+  });
+
+  const data = await resp.json().catch(() => null);
+  if (!data || !Array.isArray(data.replies)) {
+    ncAddNelaMsg('Mohon maaf Kak 🙏 koneksi ke Nela sedang sibuk sebentar. Coba kirim ulang ya, atau hubungi WA Admin *0881-0236-96881* 😊');
+    return;
+  }
+
+  if (data.draft && typeof data.draft === 'object') {
+    const d = data.draft;
+    if (d.customerName && !customerProfile.name) {
+      customerProfile.name = String(d.customerName).trim();
+      localStorage.setItem('nl_wa_nama', customerProfile.name);
+      renderProfileElements();
+    }
+    if (d.serviceKey) ncOrderDraft.serviceKey = d.serviceKey;
+    if (d.serviceTitle) ncOrderDraft.serviceTitle = d.serviceTitle;
+    if (d.itemsText) ncOrderDraft.itemsText = d.itemsText;
+    if (d.itemsQtyConfirmed === true) ncOrderDraft.itemsQtyConfirmed = true;
+    if (d.searchArea) { ncOrderDraft.requestedArea = d.searchArea; ncOrderDraft.searchArea = d.searchArea; }
+    if (Array.isArray(d.areaKeywords) && d.areaKeywords.length > 0) ncOrderDraft.areaKeywords = d.areaKeywords;
+    if (d.allowOtherArea === true) ncOrderDraft.allowOtherArea = true;
+    if (d.activeLocationSlot === 'pickup' || d.activeLocationSlot === 'delivery') ncOrderDraft.activeLocationSlot = d.activeLocationSlot;
+    if (d.pickupAddress) ncOrderDraft.pickupPatokan = d.pickupAddress;
+    if (d.deliveryAddress) ncOrderDraft.deliveryPatokan = d.deliveryAddress;
+    if (d.orderDirection) ncOrderDraft.orderDirection = d.orderDirection;
+    if (d.ongkirPayer) ncOrderDraft.ongkirPayer = d.ongkirPayer;
+    if (d.itemPaymentStatus) ncOrderDraft.itemPaymentStatus = d.itemPaymentStatus;
+    if (d.paymentMethod) ncOrderDraft.paymentMethod = d.paymentMethod;
+    if (d.tripMode) ncOrderDraft.tripMode = d.tripMode;
+    if (d.scheduleNote) ncOrderDraft.scheduleNote = d.scheduleNote;
+    if (d.extraServicesNote) ncOrderDraft.extraServicesNote = d.extraServicesNote;
+  }
+
+  const replies = data.replies.filter(Boolean);
+  let uiAction = String(data.uiAction || 'none');
+  const driverArea = String(data.driverArea || ncOrderDraft.requestedArea || '');
+
+  // Pengaman sisi client: jangan pernah tampilkan tombol confirm_order_summary kalau titik Maps belum ada!
+  const missingAfterSync = getNcMissingOrderRequirementsV232();
+  if (uiAction === 'confirm_order_summary' && missingAfterSync.some(x => x.includes('Google Maps'))) {
+    uiAction = 'ask_map_or_link';
+  }
+
+  let lastKind = '';
+  let lastMeta = null;
+  if (uiAction === 'show_high_value_wa') {
+    lastKind = 'high_value_wa';
+  } else if (uiAction === 'ask_nearby_driver_consent') {
+    lastKind = 'nearby_driver_consent';
+    lastMeta = { areaName: driverArea };
+  } else if (uiAction === 'show_driver_cards') {
+    lastKind = 'driver_cards_v23';
+    lastMeta = { areaName: driverArea, excludeNrps: [], allowOtherArea: !!ncOrderDraft.allowOtherArea, areaKeywords: ncOrderDraft.areaKeywords || [] };
+  } else if (uiAction === 'confirm_home_address') {
+    lastKind = 'confirm_home_address';
+  } else if (uiAction === 'ask_current_gps') {
+    lastKind = 'ask_current_gps';
+  } else if (uiAction === 'ask_map_or_link') {
+    lastKind = 'ask_map_or_link';
+  } else if (uiAction === 'ask_save_home') {
+    lastKind = 'ask_save_home';
+  } else if (uiAction === 'confirm_order_summary') {
+    lastKind = 'confirm_order_summary';
+  } else if (uiAction === 'show_menu_cards') {
+    const matchedMenus = custBankMenuList.filter(m => !driverArea || normalizeKeyword(m.kecamatan).includes(normalizeKeyword(driverArea))).slice(0, 6);
+    if (matchedMenus.length > 0) { lastKind = 'menu_cards'; lastMeta = { menus: matchedMenus }; }
+  }
+
+  for (let i = 0; i < replies.length; i++) {
+    const isLast = (i === replies.length - 1);
+    ncAddNelaMsg(replies[i], isLast ? lastKind : '', isLast ? lastMeta : null);
+    if (!isLast) {
+      ncIsTyping = true;
+      perbaruiHeaderDanBarNc();
+      renderNcChatMessages();
+      await ncSleep(1100);
+      ncIsTyping = false;
+      perbaruiHeaderDanBarNc();
+    }
+  }
+
+  if (uiAction === 'dispatch_preselected_driver' && ncOrderDraft.preselectedDriverNrp) {
+    const stillMissing = getNcMissingOrderRequirementsV232();
+    if (stillMissing.length === 0) {
+      ncOrderDraft.summaryConfirmed = true;
+      await ncPilihDriverDanSambungkan(ncOrderDraft.preselectedDriverNrp, true);
+    }
+  }
+};
+
+// Upgrade ncPilihDriverDanSambungkan agar membawa 2 slot lokasi (pickup & delivery) + metadata lengkap ke Kartu Ringkasan Driver!
+ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
+  if (isCustBlacklisted) return;
+  const allStats = getAllDriversByAreaV234('', [], []);
+  const drv = [...allStats.free, ...allStats.busy].find(x => x.nrp === String(driverNrp));
+  if (!drv) {
+    alert('⚠️ Driver tersebut baru saja Offline. Silakan pilih driver lain ya Kak.');
+    ncAddNelaMsg('Driver tadi baru saja Offline Kak 🙏 Silakan pilih driver lain di bawah ini ya:', 'driver_cards_v23', { areaName: ncOrderDraft.requestedArea || '' });
+    return;
+  }
+
+  const missingReqs = getNcMissingOrderRequirementsV232();
+  if (!forceDispatch && (missingReqs.length > 0 || !ncOrderDraft.summaryConfirmed)) {
+    ncOrderDraft.preselectedDriverNrp = String(driverNrp);
+    ncOrderDraft.preselectedDriverName = drv.driverName;
+    if (missingReqs.length > 0) {
+      ncKirimPesanProgramatik(`Saya pilih driver ${drv.driverName} ya Kak`);
+    } else {
+      ncKirimPesanProgramatik(`Saya pilih driver ${drv.driverName} ya Kak, tolong cek ulang ringkasan pesanannya dulu ya`);
+    }
+    return;
+  }
+
+  const isFree = drv.availabilityStatus !== 'busy';
+  const queueType = isFree ? 'direct_request' : 'queue';
+  const nextQNum = (drv.activeQueueCount || 0) + 1;
+
+  setLoader(true, 'Menghubungkan ke Driver...', `Mengirim pesanan & riwayat chat ke ${drv.driverName}`);
+  try {
+    const nrp = await pastikanCustomerNrpTersedia();
+    const nrpKey = toFbKey(nrp);
+    const nowTs = Date.now();
+    const jam = getJam();
+    const svcKey = ncOrderDraft.serviceKey || 'jastip';
+    const svcTitle = ncOrderDraft.serviceTitle || '🛍️ Jastip / Belanja';
+    const areaDisp = ncOrderDraft.requestedArea || ncOrderDraft.searchArea || (drv.locations[0] && drv.locations[0].kecamatan) || 'Batujajar';
+    const newOrderId = `ord-${nowTs}-${Math.floor(100 + Math.random() * 900)}`;
+
+    const isTwoSlot = (svcKey === 'ojek' || svcKey === 'ambil');
+    const mainPickupLink = isTwoSlot ? (ncOrderDraft.pickupLink || ncOrderDraft.locLink || '') : (ncOrderDraft.deliveryLink || ncOrderDraft.locLink || '');
+    const mainPickupLat = isTwoSlot ? (ncOrderDraft.pickupLat || ncOrderDraft.locLat || null) : (ncOrderDraft.deliveryLat || ncOrderDraft.locLat || null);
+    const mainPickupLng = isTwoSlot ? (ncOrderDraft.pickupLng || ncOrderDraft.locLng || null) : (ncOrderDraft.deliveryLng || ncOrderDraft.locLng || null);
+    const mainPickupLabel = isTwoSlot ? (ncOrderDraft.pickupLabel || ncOrderDraft.pickupPatokan || areaDisp) : (ncOrderDraft.deliveryLabel || ncOrderDraft.locAreaLabel || areaDisp);
+    const mainPickupPatokan = isTwoSlot ? (ncOrderDraft.pickupPatokan || ncOrderDraft.pickupLabel || '') : (ncOrderDraft.deliveryPatokan || ncOrderDraft.locAreaLabel || '');
+
+    const destLocations = [];
+    if (isTwoSlot && (ncOrderDraft.deliveryLink || ncOrderDraft.deliveryLabel || ncOrderDraft.deliveryPatokan)) {
+      destLocations.push({
+        name: svcKey === 'ojek' ? 'Tujuan Antar Ojek' : 'Lokasi Penerima / Pengiriman',
+        mapsLink: ncOrderDraft.deliveryLink || '',
+        lat: ncOrderDraft.deliveryLat || null,
+        lng: ncOrderDraft.deliveryLng || null,
+        patokan: ncOrderDraft.deliveryPatokan || ncOrderDraft.deliveryLabel || '',
+        products: []
+      });
+    } else if (svcKey === 'jastip' && ncOrderDraft.requestedArea) {
+      destLocations.push({
+        name: `Area Pembelian: ${ncOrderDraft.requestedArea}`,
+        mapsLink: '',
+        lat: null,
+        lng: null,
+        patokan: ncOrderDraft.itemsText || '',
+        products: []
+      });
+    }
+
+    const noteParts = [ncOrderDraft.itemsText || ''];
+    if (ncOrderDraft.orderDirection) noteParts.push(`Arah: ${ncOrderDraft.orderDirection}`);
+    if (ncOrderDraft.ongkirPayer) noteParts.push(`Ongkir dibayar: ${ncOrderDraft.ongkirPayer}`);
+    if (ncOrderDraft.itemPaymentStatus) noteParts.push(`Status barang: ${ncOrderDraft.itemPaymentStatus}`);
+    if (ncOrderDraft.tripMode) noteParts.push(`Perjalanan: ${ncOrderDraft.tripMode}`);
+    if (ncOrderDraft.scheduleNote) noteParts.push(`Jadwal: ${ncOrderDraft.scheduleNote}`);
+    if (ncOrderDraft.extraServicesNote) noteParts.push(`Tambahan: ${ncOrderDraft.extraServicesNote}`);
+    const fullNote = noteParts.filter(Boolean).join(' • ');
+
+    const pl = {
+      serviceKey: svcKey,
+      pickupSource: 'nela_concierge_v234',
+      pickupLabel: mainPickupLabel,
+      pickupMapsLink: mainPickupLink,
+      pickupLat: mainPickupLat,
+      pickupLng: mainPickupLng,
+      pickupPatokan: mainPickupPatokan,
+      destLocations,
+      customDesc: fullNote,
+      extraServices: ncOrderDraft.extraServicesNote ? [{ jenis: 'Tambahan', desc: ncOrderDraft.extraServicesNote }] : [],
+      driverNote: fullNote,
+      paymentMethod: ncOrderDraft.paymentMethod || 'TUNAI (COD)',
+      viaNelaConcierge: true
+    };
+
+    const previewTxt = (ncOrderDraft.itemsText || svcTitle).slice(0, 120);
+    const orderRoot = {
+      id: newOrderId,
+      customerNrp: nrp,
+      customerName: customerProfile.name || nrp,
+      customerPhoto: customerProfile.photo || '',
+      customerLocation: (pl.pickupLat && pl.pickupLng) ? { lat: pl.pickupLat, lng: pl.pickupLng, src: 'GPS' } : null,
+      service: svcTitle,
+      serviceIcon: svcKey === 'ojek' ? '🏍️' : (svcKey === 'ambil' ? '📦' : (svcKey === 'custom' ? '⭐' : '🛍️')),
+      pickupArea: areaDisp,
+      orderFlowMode: 'nela_concierge_v234',
+      status: 'antrean',
+      requestStatus: queueType === 'queue' ? 'queued' : 'pending_driver',
+      targetDriverNrp: String(driverNrp),
+      targetDriverName: drv.driverName,
+      requestedAt: nowTs,
+      assignedTo: null,
+      driverNrp: null,
+      driverName: null,
+      driverMotor: null,
+      reviewSubmitted: false,
+      orderPayload: pl,
+      time: jam,
+      createdAt: nowTs,
+      lastTimestamp: nowTs,
+      lastMessage: previewTxt,
+      lastSender: 'customer',
+      lastDelivered: true,
+      lastRead: false,
+      unreadDriver: 1,
+      unreadCustomer: 0
+    };
+
+    await db.ref(`${ORDERS_NODE}/${newOrderId}`).set(orderRoot);
+    await db.ref(`${QUEUES_NODE}/${driverNrp}/${newOrderId}`).set({
+      orderId: newOrderId,
+      driverNrp: String(driverNrp),
+      customerNrp: nrp,
+      customerName: customerProfile.name || nrp,
+      customerPhoto: customerProfile.photo || '',
+      service: svcTitle,
+      serviceKey: svcKey,
+      queueType: queueType,
+      queueStatus: 'waiting',
+      orderSummaryPreview: previewTxt,
+      orderPayload: pl,
+      createdAt: nowTs,
+      updatedAt: nowTs
+    });
+
+    let msgOffset = 0;
+    const fullTranscript = ncMessages.filter(m => m && (m.text || m.mediaDataUrl || m.audioDataUrl));
+    for (const tm of fullTranscript) {
+      msgOffset += 5;
+      const isCust = tm.role === 'user';
+      const entry = {
+        sender: isCust ? 'customer' : 'system',
+        senderName: isCust ? getCustomerDisplayLabel() : 'Nela (Admin Pertama)',
+        text: isCust ? (tm.text || '') : `🤖 Nela: ${tm.text || ''}`,
+        time: tm.time || jam,
+        timestamp: nowTs - 120000 + msgOffset,
+        delivered: true,
+        read: true
+      };
+      if (tm.mediaDataUrl) { entry.media = tm.mediaDataUrl; entry.mediaType = 'image'; }
+      if (tm.audioDataUrl) { entry.media = tm.audioDataUrl; entry.mediaType = 'audio'; }
+      await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push(entry);
+    }
+
+    await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
+      sender: 'customer',
+      senderName: getCustomerDisplayLabel(),
+      msgType: 'order_summary_card',
+      orderPayload: pl,
+      text: `📋 Ringkasan Pesanan (${svcTitle}): ${previewTxt}`,
+      time: jam,
+      timestamp: nowTs + 6,
+      delivered: true,
+      read: false
+    });
+
+    if (pl.pickupLat && pl.pickupLng) {
+      await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
+        sender: 'customer',
+        senderName: getCustomerDisplayLabel(),
+        text: `📍 ${isTwoSlot ? 'Lokasi Jemput / Ambil' : 'Lokasi Pengiriman'} (${pl.pickupLabel})`,
+        mediaType: 'location',
+        lat: String(pl.pickupLat),
+        lng: String(pl.pickupLng),
+        time: jam,
+        timestamp: nowTs + 10,
+        delivered: true,
+        read: false
+      });
+    }
+    if (isTwoSlot && destLocations[0] && destLocations[0].lat && destLocations[0].lng) {
+      await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
+        sender: 'customer',
+        senderName: getCustomerDisplayLabel(),
+        text: `📍 ${destLocations[0].name} (${destLocations[0].patokan || ''})`,
+        mediaType: 'location',
+        lat: String(destLocations[0].lat),
+        lng: String(destLocations[0].lng),
+        time: jam,
+        timestamp: nowTs + 12,
+        delivered: true,
+        read: false
+      });
+    }
+
+    await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
+      sender: 'system',
+      senderName: 'Nela (Next Level Asisten)',
+      msgType: 'nela_waiting_driver',
+      text: `🤖 Nela: Baik Kak, Nela hubungi dulu ke *${drv.driverName}* ya! Tunggu di sini dulu jangan ke mana-mana, nanti drivernya langsung menghubungi Kakak di sini. Mohon tunggu sebentar 🙏`,
+      time: jam,
+      timestamp: nowTs + 15,
+      delivered: true,
+      read: true
+    });
+
+    await db.ref(`customers/${nrpKey}/orderIds/${newOrderId}`).set(nowTs);
+    if (typeof sinkronKeamananCustomerKeFirebase === 'function') sinkronKeamananCustomerKeFirebase();
+
+    if (typeof kirimFcmPushDariCustomer === 'function') {
+      kirimFcmPushDariCustomer(
+        'driver',
+        String(driverNrp),
+        isFree ? `🛵 ORDER MASUK: ${svcTitle}` : `🟠 ANTREAN #${nextQNum}: ${svcTitle}`,
+        `Dari ${getCustomerDisplayLabel()}: ${previewTxt}`,
+        `https://nextlevel-driver.vercel.app/?page=pesanan-menu`
+      );
+    }
+    if (typeof kirimNotifGrupWaFonnteCust === 'function') {
+      kirimNotifGrupWaFonnteCust({ orderId: newOrderId, eventType: isFree ? 'new_order' : 'queue_order', queueNum: nextQNum });
+    }
+
+    ncOrderDraft.preselectedDriverNrp = '';
+    ncOrderDraft.preselectedDriverName = '';
+    ncOrderDraft.summaryConfirmed = false;
+
+    myOrdersMap[newOrderId] = orderRoot;
+    myOrderInitialDone[newOrderId] = true;
+    myOrderLastNotifiedTs[newOrderId] = nowTs;
+
+    sambungkanNcKeOrderLive(newOrderId);
+    showToast(`✅ Pesanan dikirim ke ${drv.driverName}!`);
+  } catch (err) {
+    alert('❌ Gagal menghubungi driver karena kendala koneksi. Coba lagi ya Kak.');
+  } finally {
+    setLoader(false);
+  }
+};
+
+// 4. RENDERER SUPPORT FOR high_value_wa & nearby_driver_consent + PASSING opts TO buildRichDriverCardsHtmlV23
+const _v234OrigRenderNcChat = renderNcChatMessages;
+renderNcChatMessages = function() {
+  _v234OrigRenderNcChat();
+  // Sisipkan tombol khusus jika bubble terakhir berjenis high_value_wa atau nearby_driver_consent
+  if (ncActiveOrderId) return;
+  const box = document.getElementById('ncChatMessagesBox');
+  if (!box) return;
+  const bubbles = box.querySelectorAll('.bubble');
+  ncMessages.forEach((m, idx) => {
+    const bEl = bubbles[idx];
+    if (!bEl || bEl.dataset.v234Extra === '1') return;
+    if (m.kind === 'high_value_wa') {
+      bEl.dataset.v234Extra = '1';
+      const metaEl = bEl.querySelector('.bubble-meta');
+      const wrap = document.createElement('div');
+      wrap.className = 'nc-inline-actions';
+      wrap.innerHTML = `<a class="nc-inline-btn wa" href="https://wa.me/${HIGH_VALUE_WA_NUMBER}?text=${encodeURIComponent('Halo Tim Khusus NEXT LEVEL, saya mau pesan layanan khusus (pembelian/jual emas, tarik tunai uang besar, atau barang berharga) 🙏')}" target="_blank">💰 Hubungi Tim Khusus (${HIGH_VALUE_WA_DISPLAY}) ➔</a>`;
+      if (metaEl) bEl.insertBefore(wrap, metaEl); else bEl.appendChild(wrap);
+    } else if (m.kind === 'nearby_driver_consent') {
+      bEl.dataset.v234Extra = '1';
+      const metaEl = bEl.querySelector('.bubble-meta');
+      const onlineAreas = getOnlineAreasSummaryTextV234();
+      const areasStr = onlineAreas.length > 0 ? onlineAreas.join(', ') : 'area sekitar';
+      const reqArea = (m.meta && m.meta.areaName) || ncOrderDraft.requestedArea || '';
+      const wrap = document.createElement('div');
+      wrap.className = 'nc-inline-actions';
+      wrap.innerHTML = `
+        ${onlineAreas.length > 0 ? `<button type="button" class="nc-inline-btn green" onclick="ncSetujuLihatDriverDaerahLain()"><span>🛵 Ya, Lihat Driver Terdekat (${escapeHtml(areasStr)})</span><span>➔</span></button>` : ''}
+        <a class="nc-inline-btn wa" href="https://wa.me/62881023696881?text=${encodeURIComponent('Halo Admin NEXT LEVEL, di daerah ' + reqArea + ' belum ada driver online, mohon bantuannya 🙏')}" target="_blank">💬 Tanya Admin Resmi (0881-0236-96881)</a>
+      `;
+      if (metaEl) bEl.insertBefore(wrap, metaEl); else bEl.appendChild(wrap);
+    }
+  });
+  box.scrollTop = box.scrollHeight;
+};
+
+// 5. SKEMA C: TOMBOL "🔗 Link Penerima" DI STRIP CHAT LIVE + MODAL BAGIKAN + MODE TAMU PENERIMA 3 PIHAK
+let currentGuestShareUrlCust = '';
+
+const _v234OrigPerbaruiHeaderNc = perbaruiHeaderDanBarNc;
+perbaruiHeaderDanBarNc = function() {
+  _v234OrigPerbaruiHeaderNc();
+  if (!ncActiveOrderId) return;
+  const ord = myOrdersMap[ncActiveOrderId] || activeOrderData || {};
+  const stripBtns = document.getElementById('ncOrderStatusBtns');
+  if (!stripBtns) return;
+  if (ord.status === 'aktif' || ord.status === 'antrean') {
+    if (!stripBtns.querySelector('.btn-share-guest-nc')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-share-guest-nc';
+      btn.style.cssText = 'background:#0284c7; color:#fff; border:none; border-radius:7px; padding:4px 8px; font-size:10px; font-weight:800; cursor:pointer; white-space:nowrap;';
+      btn.innerText = '🔗 Link Penerima';
+      btn.onclick = () => bukaModalBagikanLinkPenerimaCust(ncActiveOrderId);
+      stripBtns.prepend(btn);
+    }
+  }
+};
+
+async function bukaModalBagikanLinkPenerimaCust(orderId) {
+  if (!orderId) return;
+  const modal = document.getElementById('modalShareGuestLinkCust');
+  const disp = document.getElementById('shareGuestLinkDisplay');
+  if (!modal || !disp) return;
+  disp.innerText = '⏳ Menyiapkan link chat aman...';
+  modal.classList.add('open');
+
+  try {
+    const snap = await db.ref(`${ORDERS_NODE}/${orderId}/guestAccess`).once('value');
+    let ga = snap.val();
+    if (!ga || !ga.token) {
+      const newTok = Math.random().toString(36).slice(2, 7) + Math.random().toString(36).slice(2, 7);
+      ga = { token: newTok, active: true, createdAt: Date.now() };
+      await db.ref(`${ORDERS_NODE}/${orderId}/guestAccess`).set(ga);
+    }
+    const base = window.location.origin + window.location.pathname;
+    currentGuestShareUrlCust = `${base}?guestOrder=${encodeURIComponent(orderId)}&gt=${encodeURIComponent(ga.token)}`;
+    disp.innerText = currentGuestShareUrlCust;
+  } catch (e) {
+    disp.innerText = '❌ Gagal membuat link. Periksa koneksi internet Anda.';
+  }
+}
+
+function tutupModalBagikanLinkPenerima() {
+  document.getElementById('modalShareGuestLinkCust')?.classList.remove('open');
+}
+
+function salinLinkPenerimaKeClipboard() {
+  if (!currentGuestShareUrlCust) return;
+  salinTeksCust(currentGuestShareUrlCust, '✅ Link chat penerima disalin!');
+}
+
+function kirimLinkPenerimaKeWa() {
+  if (!currentGuestShareUrlCust) return;
+  const txt = `Halo, ini link pantau & chat langsung dengan Driver NEXT LEVEL untuk pesanan/kiriman kita ya (tinggal klik di Chrome, tanpa download aplikasi):\n\n${currentGuestShareUrlCust}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+}
+
+// MODE TAMU PENERIMA (3 PIHAK) — AKTIF OTOMATIS JIKA URL MENGANDUNG ?guestOrder=...&gt=...
+let guestActiveOrderId = '';
+let guestActiveToken = '';
+let guestOrderObj = null;
+let guestMsgsMap = {};
+let guestDisplayName = localStorage.getItem('nl_guest_recipient_name') || 'Penerima';
+
+function ubahNamaTamuPenerima() {
+  const baru = prompt('Masukkan nama panggilan Anda agar driver mudah menyapa:', guestDisplayName);
+  if (baru && baru.trim()) {
+    guestDisplayName = baru.trim().slice(0, 30);
+    localStorage.setItem('nl_guest_recipient_name', guestDisplayName);
+    showToast(`✅ Nama diubah menjadi ${guestDisplayName}`);
+  }
+}
+
+function renderGuestMessagesV234() {
+  const box = document.getElementById('guestChatMessagesBox');
+  if (!box) return;
+  const msgs = Object.values(guestMsgsMap).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+  if (msgs.length === 0) {
+    box.innerHTML = `<div class="bubble-sys">🤝 Anda terhubung sebagai Penerima (Tamu). Silakan chat atau kirim lokasi/foto patokan ke driver di bawah ini.</div>`;
+    return;
+  }
+  box.innerHTML = msgs.map(m => {
+    if (m.msgType === 'order_summary_card') return '';
+    if (m.sender === 'system' && !String(m.text || '').startsWith('🤖 Nela:')) {
+      return `<div class="bubble-sys">${formatRichTextWithLinks(m.text || '')}</div>`;
+    }
+    const isGuestMe = !!m.isGuestRecipient;
+    const isOut = isGuestMe;
+    const cls = isOut ? 'bubble-out' : (m.sender === 'admin' ? 'bubble-admin' : 'bubble-in');
+    const isNelaSys = (m.sender === 'system' && String(m.text || '').startsWith('🤖 Nela:'));
+    const dispTxt = isNelaSys ? String(m.text || '').replace(/^🤖\s*Nela:\s*/i, '') : (m.text || '');
+    const senderLbl = isOut ? '' : `<div class="bubble-sender"><span>${escapeHtml(isNelaSys ? 'Nela (Asisten)' : (m.sender === 'customer' ? '👤 Pemesan' : (m.senderName || '🛵 Driver NEXT LEVEL')))}</span></div>`;
+    let mediaHtml = '';
+    if (m.media) {
+      if (m.mediaType === 'image') mediaHtml = `<div class="bubble-media-wrap"><img src="${m.media}" alt="Foto" onclick="bukaFullImgCust(this.src)" style="cursor:pointer;"></div>`;
+      else if (m.mediaType === 'audio') mediaHtml = buildWaAudioBubbleCust(m._key, m.media, m.text);
+    }
+    if (m.mediaType === 'location' && m.lat && m.lng) {
+      mediaHtml += `<a class="bubble-loc-link" href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank">📍 <span>Buka Lokasi di Google Maps ➔</span></a>`;
+    }
+    return `<div class="bubble ${cls}">${senderLbl}${mediaHtml}${dispTxt ? `<div>${formatRichTextWithLinks(dispTxt)}</div>` : ''}<div class="bubble-meta"><span>${escapeHtml(m.time || '')}</span></div></div>`;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+async function guestPushMessageV234(payload) {
+  if (!guestActiveOrderId || !guestOrderObj) return;
+  if (guestOrderObj.status === 'selesai' || guestOrderObj.status === 'dibatalkan') {
+    alert('Pesanan ini sudah selesai.');
+    return;
+  }
+  const nowTs = Date.now(), jam = getJam();
+  const sName = `🤝 Penerima (${guestDisplayName})`;
+  const entry = {
+    sender: 'customer',
+    senderName: sName,
+    isGuestRecipient: true,
+    text: payload.text || '',
+    time: jam,
+    timestamp: nowTs,
+    delivered: true,
+    read: false
+  };
+  if (payload.media) { entry.media = payload.media; entry.mediaType = payload.mediaType || 'image'; }
+  if (payload.lat && payload.lng) { entry.mediaType = 'location'; entry.lat = String(payload.lat); entry.lng = String(payload.lng); }
+  await db.ref(`${MESSAGES_NODE}/${guestActiveOrderId}`).push(entry);
+  await db.ref(`${ORDERS_NODE}/${guestActiveOrderId}`).update({
+    lastMessage: `${sName}: ${payload.preview || payload.text || 'Media'}`,
+    lastSender: 'customer',
+    lastTimestamp: nowTs,
+    time: jam
+  });
+  await db.ref(`${ORDERS_NODE}/${guestActiveOrderId}/unreadDriver`).transaction(c => (c || 0) + 1);
+}
+
+function guestKirimPesanTeks() {
+  const inp = document.getElementById('guestChatInput');
+  const txt = (inp ? inp.value : '').trim();
+  if (!txt) return;
+  inp.value = '';
+  guestPushMessageV234({ text: txt, preview: txt });
+}
+
+function guestKirimSharelocSekarang() {
+  showToast('📍 Mengambil lokasi Anda...');
+  ambilGpsDenganCadanganCust(
+    (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6)), lng = Number(pos.coords.longitude.toFixed(6));
+      guestPushMessageV234({ text: `📍 Lokasi penerima saat ini (${guestDisplayName})`, mediaType: 'location', lat, lng, preview: '📍 Lokasi Penerima' });
+      showToast('✅ Lokasi berhasil dikirim ke driver!');
+    },
+    () => alert('⚠️ GPS HP belum aktif atau diblokir. Aktifkan GPS HP atau kirim patokan/link Maps lewat chat teks ya.')
+  );
+}
+
+async function guestUploadFotoPatokan(e) {
+  const file = e.target.files ? e.target.files[0] : null;
+  e.target.value = '';
+  if (!file || !file.type.startsWith('image/')) return;
+  showToast('⏳ Mengirim foto patokan...');
+  const comp = await kompresGambar(file, 900, 0.70, false);
+  await guestPushMessageV234({ text: '📷 Foto patokan penerima', media: comp, mediaType: 'image', preview: '📷 Foto Patokan' });
+  showToast('✅ Foto terkirim!');
+}
+
+async function bootGuestOrderModeCust(orderId, token) {
+  guestActiveOrderId = orderId;
+  guestActiveToken = token;
+  const ov = document.getElementById('guestRecipientOverlay');
+  if (ov) ov.classList.remove('hidden');
+
+  try {
+    const snap = await db.ref(`${ORDERS_NODE}/${orderId}`).once('value');
+    const ord = snap.val();
+    if (!ord || !ord.guestAccess || ord.guestAccess.token !== token) {
+      document.getElementById('guestOrderBannerTxt').innerText = '❌ Link tamu tidak valid atau sudah kadaluarsa.';
+      document.getElementById('guestComposerBar')?.classList.add('hidden');
+      document.getElementById('guestClosedBar')?.classList.remove('hidden');
+      document.getElementById('guestClosedTxt').innerText = '❌ Link akses penerima tidak valid atau pesanan tidak ditemukan.';
+      return;
+    }
+
+    db.ref(`${ORDERS_NODE}/${orderId}`).on('value', (s) => {
+      const v = s.val();
+      if (!v) return;
+      guestOrderObj = v;
+      const dName = v.driverName || v.targetDriverName || 'Driver NEXT LEVEL';
+      document.getElementById('guestHdrName').innerText = dName;
+      const isClosed = (v.status === 'selesai' || v.status === 'dibatalkan');
+      document.getElementById('guestOrderBannerTxt').innerText = isClosed
+        ? `Pesanan ${v.service || ''} (${v.status})`
+        : `🛵 ${v.service || 'Pesanan NEXT LEVEL'} • Status: ${v.status === 'aktif' ? 'Sedang ditangani Driver' : 'Menunggu Driver'}`;
+      document.getElementById('guestComposerBar')?.classList.toggle('hidden', isClosed);
+      document.getElementById('guestClosedBar')?.classList.toggle('hidden', !isClosed);
+    });
+
+    db.ref(`${MESSAGES_NODE}/${orderId}`).limitToLast(60).on('child_added', (s) => {
+      const v = s.val();
+      if (!v) return;
+      guestMsgsMap[s.key] = { ...v, _key: s.key };
+      renderGuestMessagesV234();
+    });
+  } catch (e) {
+    document.getElementById('guestOrderBannerTxt').innerText = '⚠️ Gagal memuat pesanan karena koneksi.';
+  }
+}
+
+// Intercept bootCustApp jika dibuka lewat link tamu ?guestOrder=...&gt=...
+const _v234OrigBootCust = bootCustApp;
+bootCustApp = function() {
+  const params = new URLSearchParams(window.location.search || '');
+  const gOrd = params.get('guestOrder');
+  const gTok = params.get('gt');
+  if (gOrd && gTok) {
+    if (isCustAppBooted) return;
+    isCustAppBooted = true;
+    sesuaikanTinggiLayarCust();
+    bootGuestOrderModeCust(gOrd, gTok);
+    return;
+  }
+  _v234OrigBootCust();
+};
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
 else bootCustApp();
 </script>
@@ -15572,6 +16574,65 @@ else bootCustApp();
       <div id="nelaCoachProgBar" class="nela-coach-prog-bar"></div>
     </div>
   </div>
+</div>
+
+
+<!-- ==================== V23.4 CUSTOMER: MODAL BAGIKAN LINK CHAT KE PENERIMA (SKEMA C) ==================== -->
+<div class="custom-modal" id="modalShareGuestLinkCust" style="z-index:960;">
+  <div class="modal-box" style="border:2.5px solid #0284c7; padding:15px;">
+    <div class="modal-head" style="margin-bottom:8px;">
+      <div>
+        <div class="modal-title" style="color:#0369a1;">🔗 Bagikan Link Chat ke Penerima / Penumpang</div>
+        <div style="font-size:10.5px; color:#64748b; font-weight:700;">Komunikasi 3 arah aman tanpa bocor nomor WA &amp; tanpa download!</div>
+      </div>
+      <button type="button" class="modal-close" onclick="tutupModalBagikanLinkPenerima()">✕</button>
+    </div>
+    <div style="background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:11px; padding:9px 10px; font-size:11.5px; color:#0c4a6e; line-height:1.48; margin-bottom:10px;">
+      <b>Cara kerjanya:</b> Kirim link ini ke teman/pembeli/penumpang lewat WA. Mereka tinggal klik di Chrome — langsung bisa <b>chat driver, kirim foto patokan rumah, &amp; kirim shareloc</b> di ruang chat pesanan ini tanpa daftar, dan Kakak tetap bisa pantau semuanya! Begitu pesanan selesai, link otomatis terkunci.
+    </div>
+    <div style="background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px; padding:8px 10px; font-size:11px; color:#0f172a; word-break:break-all; font-family:monospace; margin-bottom:10px;" id="shareGuestLinkDisplay">Menyiapkan link...</div>
+    <div style="display:flex; flex-direction:column; gap:7px;">
+      <button type="button" class="btn-primary-green" style="padding:11px;" onclick="kirimLinkPenerimaKeWa()">💬 Kirim Link ke WA Penerima Sekarang</button>
+      <button type="button" class="btn-secondary-outline" style="padding:10px;" onclick="salinLinkPenerimaKeClipboard()">📋 Salin Link Chat Penerima</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== V23.4 CUSTOMER: LAYAR MODE TAMU PENERIMA / PENUMPANG (3 PIHAK) ==================== -->
+<div id="guestRecipientOverlay" class="hidden" style="position:fixed; inset:0; z-index:9950; background:#efeae2; display:flex; flex-direction:column; max-width:480px; margin:0 auto;">
+  <header class="nc-header" style="background:#075e54; color:#ffffff; border-bottom:none;">
+    <div class="nc-avatar-wrap">
+      <img id="guestHdrAvatar" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="Driver" style="border-color:#facc15;">
+      <span class="nc-online-dot"></span>
+    </div>
+    <div style="flex:1; min-width:0;">
+      <div id="guestHdrName" style="font-size:14.5px; font-weight:900; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Driver NEXT LEVEL</div>
+      <div id="guestHdrSub" style="font-size:11px; color:#bbf7d0; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🤝 Mode Penerima / Penumpang (Tamu)</div>
+    </div>
+    <button type="button" onclick="window.location.reload()" style="background:rgba(255,255,255,0.18); color:#fff; border:none; border-radius:8px; padding:6px 9px; font-size:11px; font-weight:800; cursor:pointer;">🔄</button>
+  </header>
+  <div id="guestOrderBanner" style="background:#fffbeb; border-bottom:1.5px solid #fcd34d; padding:7px 11px; font-size:11px; color:#78350f; font-weight:700; display:flex; align-items:center; justify-content:space-between; gap:6px;">
+    <span id="guestOrderBannerTxt">⏳ Memuat detail pesanan...</span>
+    <button type="button" onclick="ubahNamaTamuPenerima()" style="background:#ffffff; border:1px solid #f59e0b; color:#92400e; border-radius:7px; padding:3px 7px; font-size:10px; font-weight:800; cursor:pointer; flex-shrink:0;">✏️ Nama</button>
+  </div>
+  <main class="chat-messages" id="guestChatMessagesBox" style="flex:1; background-image:radial-gradient(#d6cfc7 1px, transparent 1px); background-size:20px 20px;"></main>
+  <div id="guestClosedBar" class="hidden" style="background:#ffffff; border-top:1.5px solid #e2e8f0; padding:13px; text-align:center;">
+    <div id="guestClosedTxt" style="font-size:12px; font-weight:800; color:#334155; margin-bottom:9px;">✅ Pesanan ini sudah selesai. Link tamu telah dikunci otomatis.</div>
+    <a href="https://nextlevel-customer.vercel.app/" style="display:inline-block; background:#16a34a; color:#ffffff; text-decoration:none; border-radius:10px; padding:10px 16px; font-size:12px; font-weight:900;">✨ Coba Pesan Jasa NEXT LEVEL Sendiri</a>
+  </div>
+  <footer id="guestComposerBar" style="background:#f0f2f5; padding:7px 8px 10px 8px; border-top:1px solid #cbd5e1;">
+    <input type="file" id="guestPhotoInput" accept="image/*" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="guestUploadFotoPatokan(event)">
+    <div style="display:flex; gap:6px; margin-bottom:6px; overflow-x:auto;">
+      <button type="button" onclick="guestKirimSharelocSekarang()" style="background:#10b981; color:#fff; border:none; border-radius:999px; padding:5px 11px; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">📍 Kirim Lokasi Saya</button>
+      <label for="guestPhotoInput" style="background:#2563eb; color:#fff; border-radius:999px; padding:5px 11px; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">📷 Kirim Foto Patokan</label>
+    </div>
+    <div style="display:flex; align-items:flex-end; gap:6px;">
+      <textarea id="guestChatInput" class="wa-textarea" rows="1" placeholder="Ketik pesan ke Driver..." style="background:#ffffff; border-radius:22px; padding:9px 13px; border:1px solid #cbd5e1;" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); guestKirimPesanTeks();}"></textarea>
+      <button type="button" onclick="guestKirimPesanTeks()" class="wa-send-circle" title="Kirim">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </footer>
 </div>
 
 </body>

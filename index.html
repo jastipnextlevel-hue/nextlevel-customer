@@ -16497,6 +16497,108 @@ bootCustApp = function() {
   _v234OrigBootCust();
 };
 
+
+/* ==================== REVISI V23.5 CUSTOMER: KEYBOARD AUTO-SCROLL CHAT NELA & TAMU, TEKS WA PENERIMA NATURAL, KEMBALI KE AKUN SAYA & 2-BUBBLE GUARD ==================== */
+let currentGuestShareOrderIdCust = '';
+
+// 1. AUTO-SCROLL CHAT NELA & CHAT TAMU SAAT KEYBOARD HP NAIK (TIDAK KETUTUP KEYBOARD LAGI!)
+function scrollSemuaChatAktifKeBawahCust() {
+  ['ncChatMessagesBox', 'chatMessagesBox', 'guestChatMessagesBox'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.offsetParent !== null) {
+      el.scrollTop = el.scrollHeight;
+    }
+  });
+}
+
+const _v235OrigSesuaikanTinggi = sesuaikanTinggiLayarCust;
+sesuaikanTinggiLayarCust = function() {
+  _v235OrigSesuaikanTinggi();
+  if (window.visualViewport) {
+    const vh = Math.round(window.visualViewport.height);
+    const vTop = Math.round(window.visualViewport.offsetTop || 0);
+    const guestOv = document.getElementById('guestRecipientOverlay');
+    if (guestOv && !guestOv.classList.contains('hidden')) {
+      guestOv.style.height = vh + 'px';
+      guestOv.style.top = vTop + 'px';
+      guestOv.style.bottom = 'auto';
+    }
+    if ((window.innerHeight - vh) > 80) {
+      setTimeout(scrollSemuaChatAktifKeBawahCust, 40);
+      setTimeout(scrollSemuaChatAktifKeBawahCust, 180);
+    }
+  }
+};
+
+function pasangAutoScrollInputKeyboardCust() {
+  ['ncChatInput', 'chatInputText', 'guestChatInput'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || el.dataset.v235KbScroll === '1') return;
+    el.dataset.v235KbScroll = '1';
+    const onFocusOrTap = () => {
+      setTimeout(scrollSemuaChatAktifKeBawahCust, 120);
+      setTimeout(scrollSemuaChatAktifKeBawahCust, 340);
+    };
+    el.addEventListener('focus', onFocusOrTap);
+    el.addEventListener('click', onFocusOrTap);
+  });
+}
+
+// 2. SIMPAN ORDER ID UNTUK TEKS PENGANTAR WA PENERIMA YANG JELAS & NATURAL
+const _v235OrigBukaModalGuest = bukaModalBagikanLinkPenerimaCust;
+bukaModalBagikanLinkPenerimaCust = async function(orderId) {
+  currentGuestShareOrderIdCust = orderId || ncActiveOrderId || activeOrderId || '';
+  return await _v235OrigBukaModalGuest(orderId);
+};
+
+kirimLinkPenerimaKeWa = function() {
+  if (!currentGuestShareUrlCust) return;
+  const oid = currentGuestShareOrderIdCust || ncActiveOrderId || activeOrderId || '';
+  const ord = (oid && myOrdersMap && myOrdersMap[oid]) ? myOrdersMap[oid] : (activeOrderData || {});
+  const senderName = String(customerProfile.name || ord.customerName || 'Pengirim').split('-')[0].trim() || 'Pengirim';
+  const svcName = String(ord.service || ncOrderDraft.serviceTitle || 'Pesanan').replace(/^[^\w\s]+\s*/u, '').trim();
+  const rawItem = String((ord.orderPayload && ord.orderPayload.customDesc) || ncOrderDraft.itemsText || ord.lastMessage || '').split('•')[0].trim();
+  const cleanItem = (rawItem && rawItem.length <= 90 && !/^(halo|oke|siap|pesanan dialihkan)/i.test(rawItem)) ? rawItem : '';
+
+  const descLine = cleanItem
+    ? `atas nama *Kak ${senderName}* sedang memproses pengiriman/pesanan *${cleanItem}* (${svcName}) untuk Kakak.`
+    : `atas nama *Kak ${senderName}* sedang memproses *${svcName}* untuk Kakak.`;
+
+  const txt = [
+    'Halo Kak 🙏',
+    '',
+    `Di bawah ini adalah link resmi dari jasa *NEXT LEVEL*, dikarenakan ${descLine}`,
+    '',
+    'Supaya Kakak bisa langsung terhubung dan ngobrol dengan drivernya (kirim patokan rumah, shareloc, atau foto depan rumah) tanpa perlu download aplikasi, silakan klik link di bawah ini ya Kak:',
+    '',
+    currentGuestShareUrlCust
+  ].join('\n');
+
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+};
+
+// 3. TOMBOL "🔙 Akun Saya" DI MODE TAMU PENERIMA (KHUSUS JIKA HP PEMESAN SENDIRI YANG MENGETES LINKNYA)
+function kembaliDariTamuKeAkunSaya() {
+  const cleanUrl = window.location.origin + window.location.pathname;
+  window.location.href = cleanUrl;
+}
+
+const _v235OrigBootGuest = bootGuestOrderModeCust;
+bootGuestOrderModeCust = async function(orderId, token) {
+  pasangAutoScrollInputKeyboardCust();
+  if (localStorage.getItem('nl_customer_nrp')) {
+    document.getElementById('btnGuestBackToMyAcc')?.classList.remove('hidden');
+  }
+  return await _v235OrigBootGuest(orderId, token);
+};
+
+// 4. PASTIKAN AUTO-SCROLL KEYBOARD AKTIF DI BOOT UTAMA
+const _v235OrigBootCust = bootCustApp;
+bootCustApp = function() {
+  _v235OrigBootCust();
+  pasangAutoScrollInputKeyboardCust();
+};
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
 else bootCustApp();
 </script>
@@ -16592,7 +16694,7 @@ else bootCustApp();
     </div>
     <div style="background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px; padding:8px 10px; font-size:11px; color:#0f172a; word-break:break-all; font-family:monospace; margin-bottom:10px;" id="shareGuestLinkDisplay">Menyiapkan link...</div>
     <div style="display:flex; flex-direction:column; gap:7px;">
-      <button type="button" class="btn-primary-green" style="padding:11px;" onclick="kirimLinkPenerimaKeWa()">💬 Kirim Link ke WA Penerima Sekarang</button>
+      <button type="button" class="btn-primary-green" style="padding:11px; display:flex; align-items:center; justify-content:center; gap:8px;" onclick="kirimLinkPenerimaKeWa()"><span class="wa-btn-logo-badge on-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.59 20.15 12.05 20.15C10.56 20.15 9.11 19.74 7.85 18.98L7.55 18.8L4.43 19.62L5.26 16.55L5.06 16.24C4.24 14.93 3.81 13.44 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.11 7.39 7.9 7.62C7.69 7.86 7.1 8.42 7.1 9.55C7.1 10.68 7.93 11.77 8.05 11.92C8.17 12.08 9.66 14.38 11.9 15.34C13.79 16.15 14.17 15.99 14.58 15.95C14.99 15.91 15.89 15.42 16.07 14.89C16.26 14.36 16.26 13.91 16.2 13.82C16.15 13.73 16 13.67 15.76 13.55C15.53 13.43 14.41 12.88 14.2 12.8C13.99 12.72 13.84 12.68 13.68 12.92C13.53 13.16 13.09 13.68 12.96 13.84C12.83 14 12.7 14.02 12.46 13.9C12.23 13.78 11.48 13.53 10.59 12.73C9.89 12.11 9.42 11.35 9.28 11.11C9.15 10.87 9.27 10.74 9.39 10.62C9.5 10.5 9.64 10.31 9.77 10.15C9.9 9.99 9.94 9.87 10.03 9.71C10.12 9.55 10.08 9.41 10.01 9.29C9.95 9.17 9.45 7.94 9.23 7.44C9.03 6.96 8.82 7.03 8.67 7.03C8.54 7.03 8.39 7.33 8.53 7.33Z"/></svg></span><span>Kirim Link ke WA Penerima Sekarang</span></button>
       <button type="button" class="btn-secondary-outline" style="padding:10px;" onclick="salinLinkPenerimaKeClipboard()">📋 Salin Link Chat Penerima</button>
     </div>
   </div>
@@ -16609,7 +16711,7 @@ else bootCustApp();
       <div id="guestHdrName" style="font-size:14.5px; font-weight:900; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Driver NEXT LEVEL</div>
       <div id="guestHdrSub" style="font-size:11px; color:#bbf7d0; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🤝 Mode Penerima / Penumpang (Tamu)</div>
     </div>
-    <button type="button" onclick="window.location.reload()" style="background:rgba(255,255,255,0.18); color:#fff; border:none; border-radius:8px; padding:6px 9px; font-size:11px; font-weight:800; cursor:pointer;">🔄</button>
+    <button type="button" id="btnGuestBackToMyAcc" class="hidden" onclick="kembaliDariTamuKeAkunSaya()" style="background:#facc15; color:#0f172a; border:none; border-radius:8px; padding:6px 8px; font-size:10px; font-weight:900; cursor:pointer; white-space:nowrap;">🔙 Akun Saya</button><button type="button" onclick="window.location.reload()" style="background:rgba(255,255,255,0.18); color:#fff; border:none; border-radius:8px; padding:6px 9px; font-size:11px; font-weight:800; cursor:pointer;">🔄</button>
   </header>
   <div id="guestOrderBanner" style="background:#fffbeb; border-bottom:1.5px solid #fcd34d; padding:7px 11px; font-size:11px; color:#78350f; font-weight:700; display:flex; align-items:center; justify-content:space-between; gap:6px;">
     <span id="guestOrderBannerTxt">⏳ Memuat detail pesanan...</span>

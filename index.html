@@ -2413,7 +2413,8 @@
   flex-shrink: 0;
   z-index: 25;
 }
-.nc-det-action-bar.open { display: flex; }
+.nc-det-action-bar, .nc-det-action-bar.open { display: none !important; }
+#ncChatInput.nc-template-expanded { max-height: 250px !important; font-size: 13px; line-height: 1.42; }
 .nc-det-info {
   flex: 1;
   min-width: 0;
@@ -13629,7 +13630,7 @@ renderNcChatMessages = function() {
     return;
   }
 
-  let html = `<div class="nc-empty-banner">🔒 <b>WhatsApp Resmi NEXT LEVEL</b><br>Sapa atau tulis langsung kebutuhanmu di bawah (Jastip, Ojek, Ambil Pesanan, Jasa Khusus, atau cek driver online) 😊</div>`;
+  let html = `<div class="nc-empty-banner">🔒 <b>Anda terhubung di room obrolan WhatsApp resmi NEXT LEVEL.</b><br>Silakan isi format yang sudah tersedia di kolom pesan di bawah ini lalu kirim 😊</div>`;
 
   html += ncMessages.map((m) => {
     const isOut = m.role === 'user';
@@ -14708,7 +14709,7 @@ renderNcChatMessages = function() {
   }
 
   // MODE A: PURE NELA GEMINI CONCIERGE CHAT (TEKS DULU, BARU TOMBOL/KARTU DI BAWAH!)
-  let html = `<div class="nc-empty-banner">🔒 <b>WhatsApp Resmi NEXT LEVEL</b><br>Sapa atau tulis langsung kebutuhanmu di bawah (Jastip, Ojek, Ambil Pesanan, Jasa Khusus, atau cek driver online) 😊</div>`;
+  let html = `<div class="nc-empty-banner">🔒 <b>Anda terhubung di room obrolan WhatsApp resmi NEXT LEVEL.</b><br>Silakan isi format yang sudah tersedia di kolom pesan di bawah ini lalu kirim 😊</div>`;
 
   html += ncMessages.map((m, idx) => {
     const isOut = m.role === 'user';
@@ -16162,7 +16163,7 @@ renderNcChatMessages = function() {
   }
 
   // MODE A: PURE NELA GEMINI CONCIERGE CHAT
-  let html = `<div class="nc-empty-banner">🔒 <b>WhatsApp Resmi NEXT LEVEL</b><br>Sapa atau tulis langsung kebutuhanmu di bawah (Jastip, Ojek, Ambil Pesanan, Jasa Khusus, atau cek driver online) 😊</div>`;
+  let html = `<div class="nc-empty-banner">🔒 <b>Anda terhubung di room obrolan WhatsApp resmi NEXT LEVEL.</b><br>Silakan isi format yang sudah tersedia di kolom pesan di bawah ini lalu kirim 😊</div>`;
 
   html += ncMessages.map((m, idx) => {
     const isOut = m.role === 'user';
@@ -20536,6 +20537,104 @@ bootCustApp = function() {
   muatNcDraftV25();
   _v25OrigBootCust();
   perbaruiBarTombolPastiV25();
+};
+
+
+/* ==================== REVISI V26.0 CUSTOMER: FORMAT PESAN SIAP KIRIM (FULL TERBACA) & PILIH DRIVER LANGSUNG ==================== */
+const NC_DEFAULT_FORMAT_V26 = [
+  'Keperluan / Kebutuhan: ',
+  'Butuh Driver Stay:',
+  '- Kota/Kabupaten: ',
+  '- Kecamatan: ',
+  '- Desa/Kelurahan: ',
+  '- Nama Jalan: ',
+  '',
+  'Catatan: Kalau mau tanya-tanya aja, cukup tulis "Tanya-tanya dulu" di kolom Keperluan / Kebutuhan dan kosongkan bagian Butuh Driver Stay-nya ya.'
+].join('\n');
+
+function isiFormatAwalKolomPesanV26(force = false) {
+  const inp = document.getElementById('ncChatInput');
+  if (!inp) return;
+  if (ncActiveOrderId) {
+    inp.classList.remove('nc-template-expanded');
+    if (inp.value === NC_DEFAULT_FORMAT_V26) {
+      inp.value = '';
+      inp.style.height = 'auto';
+      if (typeof perbaruiTombolPintarNc === 'function') perbaruiTombolPintarNc();
+    }
+    return;
+  }
+  if (!force && inp.value.trim().length > 0) return;
+  inp.value = NC_DEFAULT_FORMAT_V26;
+  inp.classList.add('nc-template-expanded');
+  inp.style.height = 'auto';
+  inp.style.height = Math.min(inp.scrollHeight + 4, 245) + 'px';
+  if (typeof perbaruiTombolPintarNc === 'function') perbaruiTombolPintarNc();
+}
+
+// Perbarui perbaruiBarTombolPastiV25 agar bar oranye selalu mati & tidak muncul
+perbaruiBarTombolPastiV25 = function() {
+  const bar = document.getElementById('ncDeterministicActionBar');
+  if (bar) bar.classList.remove('open');
+};
+
+// Direct dispatch saat customer mengetuk Pilih Driver di kartu driver (tanpa ditahan syarat lokasi/item/WA!)
+const _v26OrigPilihDriver = ncPilihDriverDanSambungkan;
+ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
+  if (isCustBlacklisted) return;
+  // Pastikan draft punya teks layanan minimal agar kartu ringkasan driver tetap rapi
+  if (!ncOrderDraft.serviceKey) ncOrderDraft.serviceKey = 'jastip';
+  if (!ncOrderDraft.serviceTitle) ncOrderDraft.serviceTitle = '🛵 Pesanan NEXT LEVEL';
+  if (!ncOrderDraft.itemsText || ncOrderDraft.itemsText.trim().length < 2) {
+    const lastUserMsg = [...(ncMessages || [])].reverse().find(m => m && m.role === 'user' && m.text);
+    const cleaned = lastUserMsg ? String(lastUserMsg.text).replace(/Catatan:[\s\S]*$/i, '').trim() : '';
+    ncOrderDraft.itemsText = cleaned ? cleaned.slice(0, 220) : 'Detail pesanan dibahas langsung dengan driver di chat';
+  }
+  ncOrderDraft.summaryConfirmed = true;
+  return await _v239OrigPilihDriver(driverNrp, true);
+};
+
+// Reset tinggi input kembali normal saat pesan dikirim, dan isi format lagi saat mulai chat baru / boot awal
+const _v26OrigOnInputChange = ncOnInputChange;
+ncOnInputChange = function(el) {
+  if (typeof _v26OrigOnInputChange === 'function') _v26OrigOnInputChange(el);
+  if (el && el.value.trim().length === 0) {
+    el.classList.remove('nc-template-expanded');
+    el.style.height = 'auto';
+  } else if (el && el.classList.contains('nc-template-expanded')) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight + 4, 245) + 'px';
+  }
+};
+
+const _v26OrigMulaiBaru = mulaiSesiChatBaruNela;
+mulaiSesiChatBaruNela = function() {
+  const res = _v26OrigMulaiBaru();
+  setTimeout(() => isiFormatAwalKolomPesanV26(true), 80);
+  return res;
+};
+
+const _v26OrigSambungkanLive = sambungkanNcKeOrderLive;
+sambungkanNcKeOrderLive = function(orderId) {
+  const res = _v26OrigSambungkanLive(orderId);
+  const inp = document.getElementById('ncChatInput');
+  if (inp) {
+    inp.classList.remove('nc-template-expanded');
+    if (inp.value === NC_DEFAULT_FORMAT_V26) {
+      inp.value = '';
+      inp.style.height = 'auto';
+      if (typeof perbaruiTombolPintarNc === 'function') perbaruiTombolPintarNc();
+    }
+  }
+  return res;
+};
+
+const _v26OrigBootCust = bootCustApp;
+bootCustApp = function() {
+  _v26OrigBootCust();
+  setTimeout(() => {
+    if (!ncActiveOrderId) isiFormatAwalKolomPesanV26(false);
+  }, 180);
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);

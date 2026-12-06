@@ -2081,6 +2081,41 @@
   margin-right: 2px;
 }
 
+
+/* ==================== REVISI V23.10 CUSTOMER: GRUP PENGIRIMAN PENERIMA (3 PIHAK) & 3 OPSI LOKASI ANTI-ERROR ==================== */
+#modalCustMapPicker { z-index: 10020 !important; }
+#modalFullImg { z-index: 10030 !important; }
+#modalProfilePhotoZoomCust { z-index: 10040 !important; }
+#toastCust { z-index: 10060 !important; }
+.guest-welcome-card {
+  align-self: center;
+  width: 96%;
+  background: rgba(255, 251, 235, 0.96);
+  border: 1.5px solid #fde68a;
+  border-radius: 13px;
+  padding: 11px 13px;
+  margin: 4px auto 8px auto;
+  text-align: center;
+  font-size: 11.8px;
+  line-height: 1.48;
+  color: #451a03;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+.guest-sender-driver { color: #047857 !important; }
+.guest-sender-pengirim { color: #1d4ed8 !important; }
+.guest-sender-admin { color: #6d28d9 !important; }
+.guest-loc-opt-card {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 13px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+}
+.guest-loc-opt-card.recommended {
+  background: #f0fdf4;
+  border: 2px solid #16a34a;
+}
+
 </style>
 </head>
 <body>
@@ -15393,7 +15428,7 @@ sambungkanNcKeOrderLive = function(orderId) {
     const notifOk = isCustNotificationActiveV23();
     const needGuestLink = (typeof isOrderForThirdPartyV236 === 'function') ? isOrderForThirdPartyV236(val) : false;
     const guestNote = needGuestLink
-      ? `\n\n🔗 *Tips Komunikasi ke Penerima:* Kalau Kakak mau penerima/pembelinya bisa langsung chat & kirim patokan/shareloc ke *${dName}* tanpa tukar nomor WA, tinggal ketuk tombol hijau di bawah buat kirim link-nya ke WA mereka ya 👇`
+      ? `\n\n🔗 *Tips Komunikasi ke Penerima:* Kalau Kakak mau penerima/pembelinya bisa langsung chat & kirim patokan/shareloc ke *${dName}* tanpa tukar nomor WA, tinggal ketuk tombol hijau di bawah buat kirim link-nya ke WA penerima ya 👇`
       : '';
     const byeText = notifOk
       ? `🤖 Nela: Alhamdulillah pesanan Kakak sudah diterima oleh *${dName}*! 😊\n\nMohon Nela undur diri dulu ya Kak 🙏 Chat-nya langsung diambil alih sama *${dName}* sekarang. Santai aja Kak, notifikasi HP Kakak sudah aktif kok!${guestNote}`
@@ -17729,6 +17764,359 @@ renderChatMessagesCust = function() {
   });
 };
 
+
+/* ==================== REVISI V23.10 CUSTOMER: WA POINTER ARROWS + GRUP PENGIRIMAN PENERIMA 3 PIHAK + 3 OPSI LOKASI ANTI-ERROR ==================== */
+
+// 1. TEMPLATE PESAN WA KE PENERIMA DENGAN PENUNJUK PANAH MENCOLOK (RAMAH ORANG AWAM)
+kirimLinkPenerimaKeWa = function() {
+  if (!currentGuestShareUrlCust) return;
+  const oid = currentGuestShareOrderIdCust || ncActiveOrderId || activeOrderId || '';
+  const ord = (oid && myOrdersMap && myOrdersMap[oid]) ? myOrdersMap[oid] : (activeOrderData || {});
+  const senderName = String(customerProfile.name || ord.customerName || 'Pengirim').split('-')[0].trim() || 'Pengirim';
+  const svcName = String(ord.service || ncOrderDraft.serviceTitle || 'Pesanan').replace(/^[^\w\s]+\s*/u, '').trim();
+  const rawItem = String((ord.orderPayload && ord.orderPayload.customDesc) || ncOrderDraft.itemsText || ord.lastMessage || '').split('•')[0].trim();
+  const cleanItem = (rawItem && rawItem.length <= 90 && !/^(halo|oke|siap|pesanan dialihkan)/i.test(rawItem)) ? rawItem : '';
+
+  const descLine = cleanItem
+    ? `atas nama *Kak ${senderName}* sedang memproses pengiriman/pesanan *${cleanItem}* (${svcName}) untuk Kakak.`
+    : `atas nama *Kak ${senderName}* sedang memproses *${svcName}* untuk Kakak.`;
+
+  const txt = [
+    'Halo Kak 🙏',
+    '',
+    `Di bawah ini adalah link resmi dari jasa *NEXT LEVEL*, dikarenakan ${descLine}`,
+    '',
+    'Supaya Kakak bisa langsung terhubung dan ngobrol dengan drivernya (kirim lokasi/shareloc, patokan rumah, atau foto depan rumah) tanpa perlu download aplikasi:',
+    '',
+    '👇 *KLIK / SENTUH TULISAN BERGARIS BAWAH DI BAWAH INI UNTUK TERHUBUNG KE DRIVER:* 👇',
+    '⬇️⬇️⬇️',
+    `👉 ${currentGuestShareUrlCust}`,
+    '⬆️⬆️⬆️',
+    '_(Cukup ketuk 1 kali tulisan warna biru/hijau di atas, nanti langsung masuk ke ruang chat bersama driver ya Kak 😊)_'
+  ].join('\n');
+
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+};
+
+// 2. HELPER NAMA & FOTO DRIVER + PENGIRIM UNTUK GRUP PENGIRIMAN PENERIMA
+let guestDriverPhotoUrlV2310 = '';
+let guestDriverPhotoFetchedNrpV2310 = '';
+
+function getGuestSenderCleanNameV2310(ord) {
+  if (!ord) return 'Pengirim';
+  const raw = String(ord.customerName || '').split('-')[0].trim();
+  if (!raw || /^\d[\d.\s]+$/.test(raw)) return 'Pengirim';
+  return raw;
+}
+
+function getGuestItemSummaryV2310(ord) {
+  if (!ord) return 'Pesanan NEXT LEVEL';
+  const pl = ord.orderPayload || {};
+  const raw = String(pl.customDesc || '').split('•')[0].trim();
+  if (raw && raw.length <= 80) return raw;
+  return String(ord.service || 'Pengiriman NEXT LEVEL').replace(/^[^\w\s]+\s*/u, '').trim();
+}
+
+function muatFotoAsliDriverUntukGuestV2310(drvNrp) {
+  const cleanNrp = String(drvNrp || '').trim();
+  if (!cleanNrp || guestDriverPhotoFetchedNrpV2310 === cleanNrp) return;
+  guestDriverPhotoFetchedNrpV2310 = cleanNrp;
+
+  const setPhoto = (url) => {
+    if (!url) return;
+    guestDriverPhotoUrlV2310 = url;
+    const imgEl = document.getElementById('guestHdrAvatar');
+    if (imgEl) imgEl.src = url;
+  };
+
+  db.ref(`drivers/${cleanNrp}/photo`).once('value').then((s) => {
+    const p = s.val();
+    if (p) { setPhoto(p); return; }
+    db.ref(`${STANDBY_NODE}/${cleanNrp}/photo`).once('value').then((s2) => {
+      if (s2.val()) setPhoto(s2.val());
+    }).catch(() => {});
+  }).catch(() => {});
+}
+
+function updateGuestGroupHeaderV2310(v) {
+  if (!v) return;
+  const dName = v.driverName || v.targetDriverName || 'Driver NEXT LEVEL';
+  const pName = getGuestSenderCleanNameV2310(v);
+  const myLabel = (guestDisplayName && guestDisplayName !== 'Penerima') ? `${guestDisplayName} (Anda)` : 'Anda';
+  const drvNrp = v.driverNrp || v.targetDriverNrp || '';
+  if (drvNrp) muatFotoAsliDriverUntukGuestV2310(drvNrp);
+
+  const hdrName = document.getElementById('guestHdrName');
+  const hdrSub = document.getElementById('guestHdrSub');
+  const banTxt = document.getElementById('guestOrderBannerTxt');
+  if (hdrName) hdrName.innerText = `Grup Pengiriman • ${dName}`;
+  if (hdrSub) hdrSub.innerText = `${dName} (Driver), ${pName} (Pengirim), ${myLabel}`;
+
+  const isClosed = (v.status === 'selesai' || v.status === 'dibatalkan');
+  if (banTxt) {
+    banTxt.innerText = isClosed
+      ? `✅ Pengiriman selesai (${v.service || 'NEXT LEVEL'})`
+      : `🛵 ${getGuestItemSummaryV2310(v)} • ${v.status === 'aktif' ? 'Driver siap melayani' : 'Menunggu konfirmasi driver'}`;
+  }
+}
+
+// 3. RENDER CHAT GRUP PENGIRIMAN PENERIMA YANG BERSIH (SEMBUNYIKAN PESAN INTERNAL NELA & LABEL NAMA ASLI)
+renderGuestMessagesV234 = function() {
+  const box = document.getElementById('guestChatMessagesBox');
+  if (!box) return;
+  const ord = guestOrderObj || {};
+  const dName = ord.driverName || ord.targetDriverName || 'Driver NEXT LEVEL';
+  const pName = getGuestSenderCleanNameV2310(ord);
+  const itemLbl = getGuestItemSummaryV2310(ord);
+  const acceptedTs = parseInt(ord.acceptedAt || 0, 10) || 0;
+
+  const welcomeHtml = `<div class="guest-welcome-card">
+    <div style="font-weight:900; color:#065f46; font-size:12.5px; margin-bottom:4px;">🤝 Grup Pengiriman NEXT LEVEL</div>
+    <div>Halo Kak! Kakak terhubung langsung dengan <b>${escapeHtml(dName)} (Driver)</b> dan <b>${escapeHtml(pName)} (Pengirim)</b> untuk pengiriman <b>${escapeHtml(itemLbl)}</b>.</div>
+    <div style="margin-top:5px; color:#78350f; font-weight:700;">Silakan ketuk tombol hijau <b>📍 Kirim Lokasi</b> (tempel link Google Maps / pilih di peta), kirim foto patokan rumah, atau langsung chat di bawah ya 😊</div>
+  </div>`;
+
+  const allMsgs = Object.values(guestMsgsMap || {}).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+  const visibleMsgs = allMsgs.filter((m) => {
+    if (!m) return false;
+    // Sembunyikan pesan internal sistem, kartu ringkasan pengirim, pamitan Nela, dan pesan tawaran link penerima
+    if (m.msgType === 'order_summary_card') return false;
+    if (m.msgType === 'nela_handover_bye' || m._key === '_nela_handover_bye') return false;
+    if (m.msgType === 'share_guest_link_offer') return false;
+    if (m.sender === 'system') return false;
+    const rawTxt = String(m.text || '');
+    if (/^🤖\s*Nela:/i.test(rawTxt)) return false;
+    // Sembunyikan transkrip wawancara awal Nela <-> Pengirim sebelum driver menerima pesanan
+    if (acceptedTs > 0 && !m.isGuestRecipient && (parseInt(m.timestamp || 0, 10) || 0) < (acceptedTs - 5000)) return false;
+    // Sembunyikan pesan auto-greeting panjang referensi-customer dari driver agar tampilan awal bersih
+    if (m.sender === 'driver' && /referensi-customer\.vercel\.app/i.test(rawTxt) && /Brangkali kakak pengen tau/i.test(rawTxt)) return false;
+    return true;
+  });
+
+  const bubblesHtml = visibleMsgs.map((m) => {
+    const isOut = !!m.isGuestRecipient;
+    const cls = isOut ? 'bubble-out' : (m.sender === 'admin' ? 'bubble-admin' : 'bubble-in');
+    let senderLabelText = '';
+    let senderCls = '';
+    if (!isOut) {
+      if (m.sender === 'driver') {
+        senderLabelText = `${m.senderName || dName} (Driver)`;
+        senderCls = 'guest-sender-driver';
+      } else if (m.sender === 'admin') {
+        senderLabelText = 'Admin NEXT LEVEL';
+        senderCls = 'guest-sender-admin';
+      } else {
+        senderLabelText = `${pName} (Pengirim)`;
+        senderCls = 'guest-sender-pengirim';
+      }
+    }
+    const senderLbl = isOut ? '' : `<div class="bubble-sender ${senderCls}"><span>${escapeHtml(senderLabelText)}</span></div>`;
+    const quoteHtml = (m.replyTo && m.replyTo.text) ? buildQuotedBoxHtmlV239(m.replyTo) : '';
+
+    let mediaHtml = '';
+    if (m.media) {
+      if (m.mediaType === 'image') mediaHtml = `<div class="bubble-media-wrap"><img src="${m.media}" alt="Foto" onclick="bukaFullImgCust(this.src)" style="cursor:pointer;"></div>`;
+      else if (m.mediaType === 'audio') mediaHtml = buildWaAudioBubbleCust(m._key, m.media, m.text);
+    }
+    if (m.mediaType === 'location' && m.lat && m.lng) {
+      mediaHtml += `<a class="bubble-loc-link" href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank">📍 <span>Buka Lokasi di Google Maps ➔</span></a>`;
+    } else if (m.mediaType === 'location' && m.mapsLink) {
+      mediaHtml += `<a class="bubble-loc-link" href="${escapeHtml(m.mapsLink)}" target="_blank">📍 <span>Buka Lokasi di Google Maps ➔</span></a>`;
+    }
+    const dispTxt = m.mediaType === 'audio' ? '' : (m.text || '');
+    return `<div class="bubble ${cls}">${senderLbl}${quoteHtml}${mediaHtml}${dispTxt ? `<div>${formatRichTextWithLinks(dispTxt)}</div>` : ''}<div class="bubble-meta"><span>${escapeHtml(m.time || '')}</span></div></div>`;
+  }).join('');
+
+  box.innerHTML = welcomeHtml + bubblesHtml;
+  box.scrollTop = box.scrollHeight;
+};
+
+// 4. PERBARUI NAMA TAMU -> LANGSUNG UPDATE HEADER GRUP
+const _v2310OrigUbahNamaTamu = ubahNamaTamuPenerima;
+ubahNamaTamuPenerima = function() {
+  _v2310OrigUbahNamaTamu();
+  if (guestOrderObj) updateGuestGroupHeaderV2310(guestOrderObj);
+};
+
+// 5. HOOK bootGuestOrderModeCust AGAR HEADER GRUP & FOTO DRIVER ASLI LANGSUNG TERPASANG
+const _v2310OrigBootGuest = bootGuestOrderModeCust;
+bootGuestOrderModeCust = async function(orderId, token) {
+  await _v2310OrigBootGuest(orderId, token);
+  if (!orderId) return;
+  db.ref(`${ORDERS_NODE}/${orderId}`).on('value', (s) => {
+    const v = s.val();
+    if (!v) return;
+    guestOrderObj = v;
+    updateGuestGroupHeaderV2310(v);
+    renderGuestMessagesV234();
+  });
+};
+
+// 6. MODAL 3 OPSI KIRIM LOKASI PENERIMA (TEMPEL LINK MAPS + PETA GESER PIN + GPS CADANGAN)
+function bukaModalLokasiTamuV2310() {
+  const notice = document.getElementById('guestGpsInlineNotice');
+  if (notice) { notice.classList.add('hidden'); notice.innerText = ''; }
+  const inp = document.getElementById('guestLocLinkInput');
+  if (inp) inp.value = '';
+  document.getElementById('modalGuestLocPicker')?.classList.add('open');
+}
+
+function tutupModalLokasiTamuV2310() {
+  document.getElementById('modalGuestLocPicker')?.classList.remove('open');
+}
+
+async function guestKirimLinkMapsProsesV2310(rawUrlText, extraCaption = '') {
+  const cleanLink = ekstrakLinkPertamaDariTeks(rawUrlText);
+  if (!isLinkGoogleMapsValid(cleanLink)) {
+    alert('⚠️ Link Google Maps belum valid Kak.\n\nBuka Google Maps → pilih titik lokasi → ketuk Bagikan → Salin link → lalu tempel di sini ya.');
+    return false;
+  }
+  showToast('⏳ Memproses link Google Maps...');
+  let coords = ekstrakKoordinatDariLink(cleanLink);
+  if (!coords && isShortGoogleMapsLink(cleanLink)) {
+    coords = await uraiShortLinkGoogleMapsCust(cleanLink);
+  }
+  const labelName = guestDisplayName && guestDisplayName !== 'Penerima' ? ` (${guestDisplayName})` : '';
+  const textBody = extraCaption
+    ? `${extraCaption}\n${cleanLink}`
+    : `📍 Lokasi Penerima${labelName}:\n${cleanLink}`;
+
+  const payload = {
+    text: textBody,
+    mediaType: 'location',
+    mapsLink: cleanLink,
+    preview: `📍 Lokasi Penerima${labelName}`
+  };
+  if (coords && !isNaN(coords.lat) && !isNaN(coords.lng)) {
+    payload.lat = Number(coords.lat).toFixed(6);
+    payload.lng = Number(coords.lng).toFixed(6);
+  }
+  await guestPushMessageV2310(payload);
+  showToast('✅ Link lokasi berhasil dikirim ke driver!');
+  return true;
+}
+
+async function guestPushMessageV2310(payload) {
+  if (!guestActiveOrderId || !guestOrderObj) return;
+  if (guestOrderObj.status === 'selesai' || guestOrderObj.status === 'dibatalkan') {
+    alert('Pesanan ini sudah selesai.');
+    return;
+  }
+  const nowTs = Date.now(), jam = getJam();
+  const sName = `🤝 Penerima (${guestDisplayName})`;
+  const entry = {
+    sender: 'customer',
+    senderName: sName,
+    isGuestRecipient: true,
+    text: payload.text || '',
+    time: jam,
+    timestamp: nowTs,
+    delivered: true,
+    read: false
+  };
+  if (payload.media) { entry.media = payload.media; entry.mediaType = payload.mediaType || 'image'; }
+  if (payload.mediaType === 'location') {
+    entry.mediaType = 'location';
+    if (payload.lat && payload.lng) {
+      entry.lat = String(payload.lat);
+      entry.lng = String(payload.lng);
+    }
+    if (payload.mapsLink) entry.mapsLink = payload.mapsLink;
+  }
+  await db.ref(`${MESSAGES_NODE}/${guestActiveOrderId}`).push(entry);
+  await db.ref(`${ORDERS_NODE}/${guestActiveOrderId}`).update({
+    lastMessage: `${sName}: ${payload.preview || payload.text || 'Media'}`,
+    lastSender: 'customer',
+    lastTimestamp: nowTs,
+    time: jam
+  });
+  await db.ref(`${ORDERS_NODE}/${guestActiveOrderId}/unreadDriver`).transaction(c => (c || 0) + 1);
+}
+
+async function guestKirimLinkMapsDariModalV2310() {
+  const inp = document.getElementById('guestLocLinkInput');
+  const val = (inp ? inp.value : '').trim();
+  if (!val) {
+    alert('⚠️ Tempel dulu link Google Maps di kolom atas ya Kak.');
+    inp?.focus();
+    return;
+  }
+  const ok = await guestKirimLinkMapsProsesV2310(val);
+  if (ok) tutupModalLokasiTamuV2310();
+}
+
+function guestBukaPetaGeserPinV2310() {
+  tutupModalLokasiTamuV2310();
+  bukaMapPickerCust('guest_loc');
+}
+
+function guestKirimGpsDariModalV2310() {
+  const notice = document.getElementById('guestGpsInlineNotice');
+  if (notice) { notice.classList.remove('hidden'); notice.innerText = '⏳ Mengambil titik GPS lokasi Anda...'; }
+  ambilGpsDenganCadanganCust(
+    async (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const lnk = buatLinkGoogleMapsTitik(lat, lng);
+      const labelName = guestDisplayName && guestDisplayName !== 'Penerima' ? ` (${guestDisplayName})` : '';
+      await guestPushMessageV2310({
+        text: `📍 Lokasi Penerima saat ini${labelName}`,
+        mediaType: 'location',
+        lat: lat.toFixed(6),
+        lng: lng.toFixed(6),
+        mapsLink: lnk,
+        preview: '📍 Lokasi Penerima'
+      });
+      tutupModalLokasiTamuV2310();
+      showToast('✅ Lokasi GPS berhasil dikirim ke driver!');
+    },
+    () => {
+      if (notice) {
+        notice.classList.remove('hidden');
+        notice.innerText = '⚠️ GPS sedang diblokir browser / belum menyala. Tenang Kak, langsung pakai Opsi 1 (Tempel Link Google Maps — paling akurat) atau Opsi 2 (Pilih Sendiri di Peta Geser Pin) di atas ya 😊';
+      }
+    }
+  );
+}
+
+// 7. AUTO-DETEKSI LINK GOOGLE MAPS YANG DITEMPEL LANGSUNG DI KOLOM CHAT TAMU
+guestKirimPesanTeks = async function() {
+  const inp = document.getElementById('guestChatInput');
+  const txt = (inp ? inp.value : '').trim();
+  if (!txt) return;
+  inp.value = '';
+  const maybeLink = ekstrakLinkPertamaDariTeks(txt);
+  if (isLinkGoogleMapsValid(maybeLink)) {
+    const captionOnly = txt.replace(maybeLink, '').trim();
+    await guestKirimLinkMapsProsesV2310(maybeLink, captionOnly);
+    return;
+  }
+  await guestPushMessageV2310({ text: txt, preview: txt });
+};
+
+// 8. HOOK terapkanHasilLokasiCust UNTUK PIN PETA DARI MODE PENERIMA ('guest_loc')
+const _v2310OrigTerapkanLoc = terapkanHasilLokasiCust;
+terapkanHasilLokasiCust = function(lat, lng, src, label) {
+  if (custMapTargetSlot === 'guest_loc') {
+    const lnk = buatLinkGoogleMapsTitik(lat, lng);
+    tutupMapPickerCust();
+    const labelName = guestDisplayName && guestDisplayName !== 'Penerima' ? ` (${guestDisplayName})` : '';
+    const addrTxt = label ? `📍 Lokasi Penerima${labelName}: ${label}` : `📍 Lokasi Penerima${labelName} (Pin Peta)`;
+    guestPushMessageV2310({
+      text: addrTxt,
+      mediaType: 'location',
+      lat: Number(lat).toFixed(6),
+      lng: Number(lng).toFixed(6),
+      mapsLink: lnk,
+      preview: '📍 Lokasi Penerima'
+    }).then(() => {
+      showToast('✅ Titik peta berhasil dikirim ke driver!');
+    });
+    return;
+  }
+  _v2310OrigTerapkanLoc(lat, lng, src, label);
+};
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
 else bootCustApp();
 </script>
@@ -17820,7 +18208,7 @@ else bootCustApp();
       <button type="button" class="modal-close" onclick="tutupModalBagikanLinkPenerima()">✕</button>
     </div>
     <div style="background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:11px; padding:9px 10px; font-size:11.5px; color:#0c4a6e; line-height:1.48; margin-bottom:10px;">
-      <b>Cara kerjanya:</b> Kirim link ini ke teman/pembeli/penumpang lewat WA. Mereka tinggal klik di Chrome — langsung bisa <b>chat driver, kirim foto patokan rumah, &amp; kirim shareloc</b> di ruang chat pesanan ini tanpa daftar, dan Kakak tetap bisa pantau semuanya! Begitu pesanan selesai, link otomatis terkunci.
+      <b>Cara kerjanya:</b> Kirim link ini ke WA penerima/pembeli/penumpang. Penerima tinggal klik di Chrome — langsung bisa <b>chat driver, kirim foto patokan rumah, &amp; kirim shareloc</b> di ruang chat pesanan ini tanpa daftar, dan Kakak tetap bisa pantau semuanya! Begitu pesanan selesai, link otomatis terkunci.
     </div>
     <div style="background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px; padding:8px 10px; font-size:11px; color:#0f172a; word-break:break-all; font-family:monospace; margin-bottom:10px;" id="shareGuestLinkDisplay">Menyiapkan link...</div>
     <div style="display:flex; flex-direction:column; gap:7px;">
@@ -17830,41 +18218,87 @@ else bootCustApp();
   </div>
 </div>
 
-<!-- ==================== V23.4 CUSTOMER: LAYAR MODE TAMU PENERIMA / PENUMPANG (3 PIHAK) ==================== -->
+<!-- ==================== V23.10 CUSTOMER: LAYAR GRUP PENGIRIMAN PENERIMA (3 PIHAK ALA WA) ==================== -->
 <div id="guestRecipientOverlay" class="hidden" style="position:fixed; inset:0; z-index:9950; background:#efeae2; display:flex; flex-direction:column; max-width:480px; margin:0 auto;">
-  <header class="nc-header" style="background:#075e54; color:#ffffff; border-bottom:none;">
-    <div class="nc-avatar-wrap">
-      <img id="guestHdrAvatar" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="Driver" style="border-color:#facc15;">
+  <header class="nc-header" style="background:#075e54; color:#ffffff; border-bottom:none; padding:10px 10px 10px 12px;">
+    <div class="nc-avatar-wrap" onclick="bukaZoomFotoProfilCust(document.getElementById('guestHdrAvatar').src, document.getElementById('guestHdrName').innerText, event)">
+      <img id="guestHdrAvatar" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" onerror="this.src=LOGO_NEXT_LEVEL" alt="Driver" style="border-color:#4ade80;">
       <span class="nc-online-dot"></span>
     </div>
     <div style="flex:1; min-width:0;">
-      <div id="guestHdrName" style="font-size:14.5px; font-weight:900; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Driver NEXT LEVEL</div>
-      <div id="guestHdrSub" style="font-size:11px; color:#bbf7d0; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🤝 Mode Penerima / Penumpang (Tamu)</div>
+      <div id="guestHdrName" style="font-size:14.2px; font-weight:900; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Grup Pengiriman • Driver NEXT LEVEL</div>
+      <div id="guestHdrSub" style="font-size:10.8px; color:#d1fae5; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Driver, Pengirim, Anda</div>
     </div>
-    <button type="button" id="btnGuestBackToMyAcc" class="hidden" onclick="kembaliDariTamuKeAkunSaya()" style="background:#facc15; color:#0f172a; border:none; border-radius:8px; padding:6px 8px; font-size:10px; font-weight:900; cursor:pointer; white-space:nowrap;">🔙 Akun Saya</button><button type="button" onclick="window.location.reload()" style="background:rgba(255,255,255,0.18); color:#fff; border:none; border-radius:8px; padding:6px 9px; font-size:11px; font-weight:800; cursor:pointer;">🔄</button>
+    <button type="button" id="btnGuestBackToMyAcc" class="hidden" onclick="kembaliDariTamuKeAkunSaya()" style="background:#facc15; color:#0f172a; border:none; border-radius:8px; padding:6px 8px; font-size:10px; font-weight:900; cursor:pointer; white-space:nowrap;">🔙 Akun Saya</button>
+    <button type="button" onclick="window.location.reload()" style="background:rgba(255,255,255,0.18); color:#fff; border:none; border-radius:8px; padding:6px 9px; font-size:11px; font-weight:800; cursor:pointer;" title="Muat Ulang">🔄</button>
   </header>
-  <div id="guestOrderBanner" style="background:#fffbeb; border-bottom:1.5px solid #fcd34d; padding:7px 11px; font-size:11px; color:#78350f; font-weight:700; display:flex; align-items:center; justify-content:space-between; gap:6px;">
-    <span id="guestOrderBannerTxt">⏳ Memuat detail pesanan...</span>
-    <button type="button" onclick="ubahNamaTamuPenerima()" style="background:#ffffff; border:1px solid #f59e0b; color:#92400e; border-radius:7px; padding:3px 7px; font-size:10px; font-weight:800; cursor:pointer; flex-shrink:0;">✏️ Nama</button>
+  <div id="guestOrderBanner" style="background:#ecfdf5; border-bottom:1.5px solid #a7f3d0; padding:6px 11px; font-size:10.8px; color:#065f46; font-weight:700; display:flex; align-items:center; justify-content:space-between; gap:6px;">
+    <span id="guestOrderBannerTxt" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">⏳ Menghubungkan ke grup pengiriman...</span>
+    <button type="button" onclick="ubahNamaTamuPenerima()" style="background:#ffffff; border:1px solid #10b981; color:#047857; border-radius:7px; padding:3px 8px; font-size:10px; font-weight:800; cursor:pointer; flex-shrink:0;">✏️ Ubah Nama</button>
   </div>
   <main class="chat-messages" id="guestChatMessagesBox" style="flex:1; background-image:radial-gradient(#d6cfc7 1px, transparent 1px); background-size:20px 20px;"></main>
   <div id="guestClosedBar" class="hidden" style="background:#ffffff; border-top:1.5px solid #e2e8f0; padding:13px; text-align:center;">
-    <div id="guestClosedTxt" style="font-size:12px; font-weight:800; color:#334155; margin-bottom:9px;">✅ Pesanan ini sudah selesai. Link tamu telah dikunci otomatis.</div>
+    <div id="guestClosedTxt" style="font-size:12px; font-weight:800; color:#334155; margin-bottom:9px;">✅ Pesanan ini sudah selesai. Link grup pengiriman telah ditutup otomatis.</div>
     <a href="https://nextlevel-customer.vercel.app/" style="display:inline-block; background:#16a34a; color:#ffffff; text-decoration:none; border-radius:10px; padding:10px 16px; font-size:12px; font-weight:900;">✨ Coba Pesan Jasa NEXT LEVEL Sendiri</a>
   </div>
   <footer id="guestComposerBar" style="background:#f0f2f5; padding:7px 8px 10px 8px; border-top:1px solid #cbd5e1;">
     <input type="file" id="guestPhotoInput" accept="image/*" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="guestUploadFotoPatokan(event)">
     <div style="display:flex; gap:6px; margin-bottom:6px; overflow-x:auto;">
-      <button type="button" onclick="guestKirimSharelocSekarang()" style="background:#10b981; color:#fff; border:none; border-radius:999px; padding:5px 11px; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">📍 Kirim Lokasi Saya</button>
-      <label for="guestPhotoInput" style="background:#2563eb; color:#fff; border-radius:999px; padding:5px 11px; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">📷 Kirim Foto Patokan</label>
+      <button type="button" onclick="bukaModalLokasiTamuV2310()" style="background:#16a34a; color:#fff; border:none; border-radius:999px; padding:6px 12px; font-size:11.2px; font-weight:800; cursor:pointer; white-space:nowrap; box-shadow:0 2px 6px rgba(22,163,74,0.28);">📍 Kirim Lokasi</button>
+      <label for="guestPhotoInput" style="background:#2563eb; color:#fff; border-radius:999px; padding:6px 12px; font-size:11.2px; font-weight:800; cursor:pointer; white-space:nowrap;">📷 Kirim Foto Patokan</label>
     </div>
     <div style="display:flex; align-items:flex-end; gap:6px;">
-      <textarea id="guestChatInput" class="wa-textarea" rows="1" placeholder="Ketik pesan ke Driver..." style="background:#ffffff; border-radius:22px; padding:9px 13px; border:1px solid #cbd5e1;" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); guestKirimPesanTeks();}"></textarea>
+      <textarea id="guestChatInput" class="wa-textarea" rows="1" placeholder="Ketik pesan atau tempel link Google Maps..." style="background:#ffffff; border-radius:22px; padding:9px 13px; border:1px solid #cbd5e1;" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); guestKirimPesanTeks();}"></textarea>
       <button type="button" onclick="guestKirimPesanTeks()" class="wa-send-circle" title="Kirim">
         <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
       </button>
     </div>
   </footer>
+</div>
+
+<!-- MODAL 3 OPSI KIRIM LOKASI PENERIMA (TEMPEL LINK MAPS PALING AKURAT + PETA GESER PIN + GPS OTOMATIS) -->
+<div class="custom-modal" id="modalGuestLocPicker" style="z-index:10010;">
+  <div class="modal-box" style="border:2.5px solid #16a34a; padding:15px;">
+    <div class="modal-head" style="margin-bottom:8px;">
+      <div>
+        <div class="modal-title" style="color:#065f46;">📍 Kirim Lokasi ke Driver</div>
+        <div style="font-size:10.5px; color:#64748b; font-weight:700;">Pilih cara paling mudah (Link Google Maps paling akurat!)</div>
+      </div>
+      <button type="button" class="modal-close" onclick="tutupModalLokasiTamuV2310()">✕</button>
+    </div>
+
+    <div class="guest-loc-opt-card recommended">
+      <div style="font-size:11.8px; font-weight:900; color:#15803d; margin-bottom:4px;">1. 📋 Tempel Link Google Maps (Paling Akurat &amp; Disarankan)</div>
+      <div style="font-size:10.5px; color:#334155; line-height:1.42; margin-bottom:7px;">
+        Buka aplikasi <b>Google Maps</b> → pilih titik rumah/lokasi Kakak → ketuk <b>Bagikan</b> → <b>Salin link</b> → tempel di bawah:
+      </div>
+      <div class="link-paste-row">
+        <input type="url" id="guestLocLinkInput" placeholder="Tempel link Google Maps di sini..." style="width:100%; padding:8px 10px; border:1.5px solid #86efac; border-radius:9px; font-size:12px; background:#ffffff; outline:none;">
+        <button type="button" class="btn-paste-clip" onclick="tempelLinkKeInputCust('guestLocLinkInput')">📋 Tempel</button>
+      </div>
+      <button type="button" class="btn-primary-green" style="margin-top:8px; padding:10px; font-size:12px;" onclick="guestKirimLinkMapsDariModalV2310()">
+        🚀 Kirim Link Lokasi Ini ke Driver
+      </button>
+    </div>
+
+    <div class="guest-loc-opt-card">
+      <div style="font-size:11.8px; font-weight:900; color:#1d4ed8; margin-bottom:4px;">2. 🗺️ Pilih Sendiri di Peta (Geser Pin)</div>
+      <div style="font-size:10.5px; color:#475569; line-height:1.4; margin-bottom:7px;">
+        Cocok kalau tidak mau keluar halaman ini atau saat GPS otomatis sedang diblokir browser.
+      </div>
+      <button type="button" class="btn-loc-map-cust" style="width:100%; padding:10px; font-size:12px;" onclick="guestBukaPetaGeserPinV2310()">
+        🗺️ Buka Peta &amp; Geser Pin Lokasi
+      </button>
+    </div>
+
+    <div class="guest-loc-opt-card" style="margin-bottom:0;">
+      <div style="font-size:11.8px; font-weight:900; color:#0f172a; margin-bottom:4px;">3. 🎯 Lokasi Saya Saat Ini (GPS Otomatis)</div>
+      <button type="button" class="btn-loc-gps-cust" style="width:100%; padding:10px; font-size:12px;" onclick="guestKirimGpsDariModalV2310()">
+        🎯 Ambil Lokasi GPS Sekarang
+      </button>
+      <div id="guestGpsInlineNotice" class="hidden" style="margin-top:7px; padding:7px 9px; border-radius:8px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; font-size:10.8px; font-weight:700; line-height:1.4;"></div>
+    </div>
+  </div>
 </div>
 
 </body>

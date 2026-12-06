@@ -2214,6 +2214,102 @@
 }
 .guest-browser-hint.open { display: block; }
 
+
+/* ==================== REVISI V24.1: INLINE VISUAL ICONS (GOOGLE MAPS, TITIK BIRU, PIN MERAH, BAGIKAN, SALIN, LAMPIRAN, KAMERA, TITIK TIGA, FOTO NELA) ==================== */
+.nl-ico-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -4px;
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+  margin: 0 2px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.nl-ico-badge svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.nl-ico-badge.round {
+  border-radius: 50%;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid #22c55e;
+}
+.nl-ico-badge.round img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nl-ico-copy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: -2px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 1px 7px 1px 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 2px;
+}
+.nl-ico-copy-pill svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+
+/* ==================== REVISI V24.2 CUSTOMER: TOMBOL KREM/PUTIH LOGO WHATSAPP HIJAU BAGIKAN LINK PENERIMA ==================== */
+.wa-share-cream-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: linear-gradient(180deg, #fffdf7 0%, #fef9eb 100%);
+  color: #111827;
+  border: 1.5px solid #25d366;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 2px 7px rgba(37, 211, 102, 0.22);
+  text-align: left;
+  line-height: 1.3;
+}
+.wa-share-cream-btn:active {
+  transform: scale(0.98);
+  background: #f0fdf4;
+}
+.wa-logo-green-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #25d366;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(22, 163, 74, 0.35);
+}
+.wa-logo-green-circle svg {
+  width: 16px;
+  height: 16px;
+  fill: #ffffff;
+  display: block;
+}
+
 </style>
 </head>
 <body>
@@ -2289,10 +2385,10 @@
         </div>
       </button>
       <button type="button" class="wa-drop-item" onclick="tutupNelaConciergeMenu(); mulaiSesiChatBaruNela();">
-        <span>✨</span>
+        <span>🧹</span>
         <div>
-          Mulai Pesan / Chat Baru (Nela)
-          <span class="wa-drop-sub">Kembali ngobrol dengan Nela</span>
+          Bersihkan Chat (Mulai dari Awal)
+          <span class="wa-drop-sub">Hapus obrolan di layar &amp; mulai dari awal</span>
         </div>
       </button>
       <div class="wa-drop-divider"></div>
@@ -2323,8 +2419,11 @@
       </button>
       <div class="wa-drop-divider"></div>
       <button type="button" class="wa-drop-item" onclick="tutupNelaConciergeMenu(); bukaModalNelaCust();">
-        <span>🤖</span>
-        <span>Tanya Nela (Bantuan / Screenshot)</span>
+        <img src="https://nextlevel-asisten.vercel.app/nela.jpg" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela" style="width:22px; height:22px; border-radius:50%; object-fit:cover; border:1.5px solid #22c55e; flex-shrink:0;">
+        <div>
+          Tanya Nela (Bantuan / Screenshot)
+          <span class="wa-drop-sub">Bantuan izin lokasi Chrome &amp; kirim screenshot</span>
+        </div>
       </button>
       <button type="button" class="wa-drop-item" onclick="tutupNelaConciergeMenu(); aktifkanFcmCustomer(true);">
         <span>🔔</span>
@@ -2364,7 +2463,7 @@
       <div id="ncClosedInfo" style="font-size:12px; font-weight:800; color:#475569; margin-bottom:8px;">Pesanan ini telah selesai.</div>
       <div style="display:flex; gap:8px;">
         <button type="button" id="ncBtnBeriUlasan" class="btn-primary-yellow-wa hidden" style="padding:10px; font-size:11.5px;" onclick="bukaKuesionerUntukOrderAktif()">⭐ Beri Penilaian</button>
-        <button type="button" class="btn-primary-green" style="padding:10px; font-size:12px;" onclick="mulaiSesiChatBaruNela()">✨ Pesan / Chat Baru (Nela)</button>
+        <button type="button" class="btn-primary-green" style="padding:10px; font-size:12px;" onclick="mulaiSesiChatBaruNela()">🧹 Bersihkan Chat (Mulai dari Awal)</button>
       </div>
     </div>
 
@@ -2579,10 +2678,10 @@
         </div>
       </button>
       <button type="button" class="wa-drop-item" onclick="tutupHomeMenuCust(); bukaModalNelaCust();">
-        <span>💬</span>
+        <img src="https://nextlevel-asisten.vercel.app/nela.jpg" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela" style="width:22px; height:22px; border-radius:50%; object-fit:cover; border:1.5px solid #22c55e; flex-shrink:0;">
         <div>
-          Bantuan / Tanya Nela (AI)
-          <span class="wa-drop-sub">Tanya cara pesan, ongkir &amp; kirim screenshot</span>
+          Bantuan / Tanya Nela
+          <span class="wa-drop-sub">Tanya cara pesan, izin lokasi &amp; kirim screenshot</span>
         </div>
       </button>
       <button type="button" class="wa-drop-item" onclick="tutupHomeMenuCust(); bukaHalamanOpening();">
@@ -4094,10 +4193,9 @@
         </div>
 
         <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-left:4px solid #0284c7; border-radius:11px; padding:9px 10px; font-size:11.8px; line-height:1.45; color:#0f172a;">
-          <div style="font-weight:900; color:#1e3a8a; margin-bottom:3px;">🗺️ Mentok / Tetap Tidak Bisa? Pakai Cara Bagikan &amp; Tempel Link Maps:</div>
-          <div>1. Buka aplikasi <b>Google Maps</b> di HP Kakak, lalu arahkan/ketuk titik lokasi yang dimaksud.</div>
-          <div>2. Ketuk tombol <b>Bagikan</b> → pilih <b>Salin link</b>.</div>
-          <div>3. Kembali ke aplikasi NEXT LEVEL, lalu <b>tempel (paste) link</b> tersebut ke kolom link lokasi.</div>
+          <div style="font-weight:900; color:#1e3a8a; margin-bottom:3px;">🗺️ Cara Tercepat Lewat Aplikasi Google Maps (Pastikan Maps Ter-update di Play Store):</div>
+          <div>• <b>Lokasi Sekarang:</b> Buka aplikasi <b>Maps</b> → tunggu muncul <b>titik biru</b> → ketuk <b>ikon Bagikan</b> di kanan → ketuk <b>Salin</b> → tempel di chat.</div>
+          <div>• <b>Tandai Titik Sendiri (Jastip / Ojek / Ambil-Antar / Jasa Khusus):</b> Buka <b>Maps</b> → <b>arahkan peta ke lokasi yang diinginkan</b> → <b>perbesar wilayahnya pakai 2 jari</b> → <b>tekan &amp; tahan ±2 detik</b> sampai keluar <b>pin merah ("Pin dipasang")</b> → ketuk <b>Bagikan</b> → ketuk <b>Salin</b> → tempel di chat.</div>
         </div>
       </div>
     </div>
@@ -4325,10 +4423,34 @@ function normalizeKeyword(str) {
   return String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
+
+function renderNlInlineIconsV241(htmlStr) {
+  if (!htmlStr || htmlStr.indexOf('[ICO:') === -1) return htmlStr;
+  const NELA_IMG = 'https://nextlevel-asisten.vercel.app/nela.jpg';
+  const mapIcos = {
+    '[ICO:MAPS]': '<span class="nl-ico-badge" title="Aplikasi Google Maps"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 2C8.13 2 5 5.13 5 9c0 2.13.95 4.04 2.45 5.33L12 10.5V2z"/><path fill="#4285F4" d="M12 2v8.5l4.55 3.83C18.05 13.04 19 11.13 19 9c0-3.87-3.13-7-7-7z"/><path fill="#FBBC04" d="M7.45 14.33C8.82 16.22 10.67 18.67 12 22V10.5l-4.55 3.83z"/><path fill="#34A853" d="M12 10.5V22c1.33-3.33 3.18-5.78 4.55-7.67L12 10.5z"/><circle cx="12" cy="9" r="2.7" fill="#ffffff"/></svg></span>',
+    '[ICO:BLUEDOT]': '<span class="nl-ico-badge round" style="border-color:#93c5fd; background:#dbeafe;" title="Titik Biru Lokasi Saat Ini"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#93c5fd" opacity="0.55"/><circle cx="12" cy="12" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/></svg></span>',
+    '[ICO:REDPIN]': '<span class="nl-ico-badge" style="border-color:#fca5a5; background:#fef2f2;" title="Pin Merah (Pin dipasang)"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.8" fill="#7f1d1d"/></svg></span>',
+    '[ICO:SHARE]': '<span class="nl-ico-badge" title="Ikon Bagikan"><svg viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6" fill="#1e293b"/><circle cx="6" cy="12" r="2.6" fill="#1e293b"/><circle cx="18" cy="19" r="2.6" fill="#1e293b"/><line x1="8.3" y1="10.7" x2="15.7" y2="6.3"/><line x1="8.3" y1="13.3" x2="15.7" y2="17.7"/></svg></span>',
+    '[ICO:COPY]': '<span class="nl-ico-copy-pill" title="Tombol Salin"><svg viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Salin</span>',
+    '[ICO:CLIP]': '<span class="nl-ico-badge" title="Ikon Lampiran (Penjepit Kertas)"><svg viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></span>',
+    '[ICO:CAM]': '<span class="nl-ico-badge" title="Ikon Kamera"><svg viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>',
+    '[ICO:MENU3]': '<span class="nl-ico-badge" title="Titik Tiga Pojok Kanan Atas"><svg viewBox="0 0 24 24" fill="#0f172a"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></span>',
+    '[ICO:NELA]': '<span class="nl-ico-badge round" title="Tanya Nela"><img src="' + NELA_IMG + '" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela"></span>'
+  };
+  let out = htmlStr;
+  Object.keys(mapIcos).forEach(tok => {
+    out = out.split(tok).join(mapIcos[tok]);
+  });
+  return out;
+}
+
 function formatRichTextWithLinks(rawText) {
   let html = escapeHtml(rawText || '');
   html = html.replace(/\*([^*\n]+)\*/g, '<b>$1</b>');
+  html = html.replace(/(^|\s)_([^_\n]+)_(?=\s|[.,!?):]|$)/g, '$1<i>$2</i>');
   html = html.replace(/(https?:\/\/[^\s<]+)/gi, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  html = renderNlInlineIconsV241(html);
   html = html.replace(/\n/g, '<br>');
   return html;
 }
@@ -7522,7 +7644,8 @@ function renderChatMessagesCust() {
     if (m.mediaType === 'location' && m.lat && m.lng) mediaHtml += `<a class="bubble-loc-link" href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank" rel="noopener noreferrer">📍 <span>Buka Rute di Google Maps ➔</span></a>`;
     else if (m.mediaType === 'location' && m.mapsLink) mediaHtml += `<a class="bubble-loc-link" href="${escapeHtml(m.mapsLink)}" target="_blank" rel="noopener noreferrer">📍 <span>Buka Rute di Google Maps ➔</span></a>`;
     const checkHtml = isOut ? renderCheckCust(m.delivered !== false, !!m.read) : '';
-    const legCore = `<div class="bubble ${cls}">${senderTitle}${privateBillTag}${mediaHtml}${m.text ? `<div>${formatRichTextWithLinks(m.text)}</div>` : ''}<div class="bubble-meta"><button type="button" class="btn-del-msg-cust" onclick="hapusPesanBubbleCust('${m._key}')" title="Hapus di layar saya">🗑️</button><span>${escapeHtml(m.time || '')}</span>${checkHtml}</div></div>`;
+    const legShareBtn = (m.msgType === 'share_guest_link_offer' && activeOrderData && (activeOrderData.status === 'aktif' || activeOrderData.status === 'antrean')) ? buildGuestLinkWaInlineBtnV236(activeOrderId) : '';
+    const legCore = `<div class="bubble ${cls}">${senderTitle}${privateBillTag}${mediaHtml}${m.text ? `<div>${formatRichTextWithLinks(m.text)}</div>` : ''}${legShareBtn}<div class="bubble-meta"><button type="button" class="btn-del-msg-cust" onclick="hapusPesanBubbleCust('${m._key}')" title="Hapus di layar saya">🗑️</button><span>${escapeHtml(m.time || '')}</span>${checkHtml}</div></div>`;
     if (!isOut && isGroupLeg) {
       const avRole = isGuestMsg ? 'role-penerima' : (m.sender === 'admin' ? 'role-admin' : 'role-driver');
       const avInner = isGuestMsg ? escapeHtml((cleanGuestNm || 'P').slice(0, 2).toUpperCase()) : (m.sender === 'admin' ? 'NL' : `<img src="${escapeHtml(drvPhotoLeg)}" onerror="this.src=LOGO_NEXT_LEVEL" alt="Drv">`);
@@ -14258,33 +14381,8 @@ renderNcChatMessages = function() {
         <button type="button" class="nc-inline-btn green" onclick="ncKonfirmasiPakaiRumahUtama()"><span>${yesLbl}</span><span>➔</span></button>
         <button type="button" class="nc-inline-btn blue" onclick="ncPilihKirimLokasiLain()"><span>${otherLbl}</span><span>➔</span></button>
       </div>`;
-    } else if (m.kind === 'ask_current_gps') {
-      extraHtml += `<div class="nc-inline-actions">
-        <button type="button" class="nc-inline-btn green" onclick="ncKirimLokasiSaatIni()"><span>📍 Kirim Lokasi Saya Saat Ini (Otomatis)</span><span>➔</span></button>
-        <button type="button" class="nc-inline-btn soft" onclick="bukaMapPickerCust('nc_loc')"><span>🗺️ Kalau error / lokasi lain, Pilih di Peta</span><span>➔</span></button>
-      </div>`;
-    } else if (m.kind === 'ask_map_or_link') {
-      const slotHint = (m.meta && m.meta.slot) || ncOrderDraft.activeLocationSlot || 'delivery';
-      const isPickupSlot = (slotHint === 'pickup');
-      const mapBtnLbl = isPickupSlot
-        ? '🗺️ Pilih Titik Jemput / Ambil di Peta (Geser Pin)'
-        : '🗺️ Pilih Titik Antar / Tujuan di Peta (Geser Pin)';
-      extraHtml += `<div class="nc-inline-actions">
-        <button type="button" class="nc-inline-btn blue" onclick="ncSetSlotDanBukaPetaV239('${isPickupSlot ? 'pickup' : 'delivery'}')"><span>${mapBtnLbl}</span><span>➔</span></button>
-      </div>`;
-    } else if (m.kind === 'ask_location_3_options') {
-      const slotHint = (m.meta && m.meta.slot) || ncOrderDraft.activeLocationSlot || 'delivery';
-      const isPickupSlot = (slotHint === 'pickup');
-      const gpsLbl = isPickupSlot
-        ? '📍 Gunakan Lokasi Saya Saat Ini (Titik Jemput)'
-        : '📍 Gunakan Lokasi Saya Saat Ini (Titik Antar)';
-      const mapBtnLbl = isPickupSlot
-        ? '🗺️ Pilih Titik Jemput / Ambil di Peta (Geser Pin)'
-        : '🗺️ Pilih Titik Antar / Tujuan di Peta (Geser Pin)';
-      extraHtml += `<div class="nc-inline-actions">
-        <button type="button" class="nc-inline-btn green" onclick="ncSetSlotDanKirimGpsV239('${isPickupSlot ? 'pickup' : 'delivery'}')"><span>${gpsLbl}</span><span>➔</span></button>
-        <button type="button" class="nc-inline-btn blue" onclick="ncSetSlotDanBukaPetaV239('${isPickupSlot ? 'pickup' : 'delivery'}')"><span>${mapBtnLbl}</span><span>➔</span></button>
-      </div>`;
+    } else if (m.kind === 'ask_current_gps' || m.kind === 'ask_map_or_link' || m.kind === 'ask_location_3_options') {
+      // V24.1: Pure WhatsApp experience — tanpa tombol biru/hijau lokasi di dalam bubble chat!
     } else if (m.kind === 'ready_dispatch_preselected') {
       const dName = (m.meta && m.meta.driverName) || ncOrderDraft.preselectedDriverName || 'Driver';
       const dNrp = (m.meta && m.meta.driverNrp) || ncOrderDraft.preselectedDriverNrp || '';
@@ -15561,7 +15659,7 @@ sambungkanNcKeOrderLive = function(orderId) {
     const notifOk = isCustNotificationActiveV23();
     const needGuestLink = (typeof isOrderForThirdPartyV236 === 'function') ? isOrderForThirdPartyV236(val) : false;
     const guestNote = needGuestLink
-      ? `\n\n🔗 *Tips Komunikasi ke Penerima:* Kalau Kakak mau penerima/pembelinya bisa langsung chat & kirim patokan/shareloc ke *${dName}* tanpa tukar nomor WA, tinggal ketuk tombol hijau di bawah buat kirim link-nya ke WA penerima ya 👇`
+      ? `\n\n🔗 *Tips Komunikasi ke Penerima:* Kalau Kakak mau penerima/pembeli/penumpang ikut koordinasi & kirim patokan/shareloc langsung ke *${dName}* tanpa tukar nomor WA, tinggal ketuk tombol WhatsApp di bawah ya. Nanti begitu penerima membuka link tersebut, *halaman chat ini otomatis berubah menjadi Grup* bersama *${dName}* & penerima 👇`
       : '';
     const byeText = notifOk
       ? `🤖 Nela: Alhamdulillah pesanan Kakak sudah diterima oleh *${dName}*! 😊\n\nMohon Nela undur diri dulu ya Kak 🙏 Chat-nya langsung diambil alih sama *${dName}* sekarang. Santai aja Kak, notifikasi HP Kakak sudah aktif kok!${guestNote}`
@@ -15684,33 +15782,8 @@ renderNcChatMessages = function() {
         <button type="button" class="nc-inline-btn green" onclick="ncKonfirmasiPakaiRumahUtama()"><span>${yesLbl}</span><span>➔</span></button>
         <button type="button" class="nc-inline-btn blue" onclick="ncPilihKirimLokasiLain()"><span>${otherLbl}</span><span>➔</span></button>
       </div>`;
-    } else if (m.kind === 'ask_current_gps') {
-      extraHtml += `<div class="nc-inline-actions">
-        <button type="button" class="nc-inline-btn green" onclick="ncKirimLokasiSaatIni()"><span>📍 Kirim Lokasi Saya Saat Ini (Otomatis)</span><span>➔</span></button>
-        <button type="button" class="nc-inline-btn soft" onclick="bukaMapPickerCust('nc_loc')"><span>🗺️ Kalau error / lokasi lain, Pilih di Peta</span><span>➔</span></button>
-      </div>`;
-    } else if (m.kind === 'ask_map_or_link') {
-      const slotHint = (m.meta && m.meta.slot) || ncOrderDraft.activeLocationSlot || 'delivery';
-      const isPickupSlot = (slotHint === 'pickup');
-      const mapBtnLbl = isPickupSlot
-        ? '🗺️ Pilih Titik Jemput / Ambil di Peta (Geser Pin)'
-        : '🗺️ Pilih Titik Antar / Tujuan di Peta (Geser Pin)';
-      extraHtml += `<div class="nc-inline-actions">
-        <button type="button" class="nc-inline-btn blue" onclick="ncSetSlotDanBukaPetaV239('${isPickupSlot ? 'pickup' : 'delivery'}')"><span>${mapBtnLbl}</span><span>➔</span></button>
-      </div>`;
-    } else if (m.kind === 'ask_location_3_options') {
-      const slotHint = (m.meta && m.meta.slot) || ncOrderDraft.activeLocationSlot || 'delivery';
-      const isPickupSlot = (slotHint === 'pickup');
-      const gpsLbl = isPickupSlot
-        ? '📍 Gunakan Lokasi Saya Saat Ini (Titik Jemput)'
-        : '📍 Gunakan Lokasi Saya Saat Ini (Titik Antar)';
-      const mapBtnLbl = isPickupSlot
-        ? '🗺️ Pilih Titik Jemput / Ambil di Peta (Geser Pin)'
-        : '🗺️ Pilih Titik Antar / Tujuan di Peta (Geser Pin)';
-      extraHtml += `<div class="nc-inline-actions">
-        <button type="button" class="nc-inline-btn green" onclick="ncSetSlotDanKirimGpsV239('${isPickupSlot ? 'pickup' : 'delivery'}')"><span>${gpsLbl}</span><span>➔</span></button>
-        <button type="button" class="nc-inline-btn blue" onclick="ncSetSlotDanBukaPetaV239('${isPickupSlot ? 'pickup' : 'delivery'}')"><span>${mapBtnLbl}</span><span>➔</span></button>
-      </div>`;
+    } else if (m.kind === 'ask_current_gps' || m.kind === 'ask_map_or_link' || m.kind === 'ask_location_3_options') {
+      // V24.1: Pure WhatsApp experience — tanpa tombol biru/hijau lokasi di dalam bubble chat!
     } else if (m.kind === 'ready_dispatch_preselected') {
       const dName = (m.meta && m.meta.driverName) || ncOrderDraft.preselectedDriverName || 'Driver';
       const dNrp = (m.meta && m.meta.driverNrp) || ncOrderDraft.preselectedDriverNrp || '';
@@ -18925,6 +18998,175 @@ bootGuestOrderModeCust = async function(orderId, token) {
   });
 };
 
+
+/* ==================== REVISI V24.1 CUSTOMER: PURE WHATSAPP LOCATION FLOW (ALL 4 SERVICES: JASTIP, OJEK, AMBIL/ANTAR, CUSTOM), ICON TUTORIAL GOOGLE MAPS (TITIK BIRU & 2-JARI PIN MERAH) & GPS ERROR -> TANYA NELA ==================== */
+function buatTutorialLokasiWaMurniV241(isGpsError = false) {
+  const googleMapsSteps = [
+    '1. *Lewat aplikasi [ICO:MAPS] Google Maps* _(pastikan Google Maps sudah ter-update di Play Store ya)_:',
+    '   • *Untuk lokasi saat ini:* Buka [ICO:MAPS] *Maps* → tunggu muncul [ICO:BLUEDOT] *titik biru* → ketuk ikon [ICO:SHARE] *Bagikan* di sebelah kanan → ketuk [ICO:COPY] lalu tempel _(paste)_ link-nya di chat ini.',
+    '   • *Untuk tandai titik sendiri (lokasi sekarang / tujuan / warung / jemput):* Buka [ICO:MAPS] *Maps* → *perbesar peta pakai 2 jari* ke lokasinya → *tekan & tahan ±2 detik* sampai keluar [ICO:REDPIN] *pin merah ("Pin dipasang")* → ketuk [ICO:SHARE] *Bagikan* → ketuk [ICO:COPY] lalu tempel di chat ini.'
+  ];
+  if (isGpsError) {
+    return [
+      'Oh lokasi otomatisnya belum terbaca ya Kak — wajar banget kok kalau baru pertama kali buka lewat browser Chrome biasanya izin lokasinya belum diaktifkan 😊',
+      '',
+      'Kalau Kakak mau tahu cara mengizinkan lokasi di Chrome, tinggal ketuk ikon [ICO:MENU3] *titik tiga* di pojok kanan atas → pilih [ICO:NELA] *Tanya Nela (Bantuan / Screenshot)* ya Kak!',
+      '',
+      'Atau biar langsung jalan sekarang tanpa ribet, Kakak bisa pakai salah satu dari 2 cara ini:',
+      ...googleMapsSteps,
+      '2. *Langsung dari kolom chat di bawah:*',
+      '   • Ketuk ikon [ICO:CLIP] di sebelah kamera [ICO:CAM] → pilih *🗺️ Pilih Peta* lalu geser pin sendiri ke lokasi Kakak ya 😊'
+    ].join('\n');
+  }
+  return [
+    'Caranya gampang banget Kak (pilih salah satu):',
+    ...googleMapsSteps,
+    '2. *Langsung dari kolom chat di bawah:*',
+    '   • Ketuk ikon [ICO:CLIP] di sebelah kamera [ICO:CAM] → pilih *📍 Lokasi Saya* (jika di lokasi saat ini) atau *🗺️ Pilih Peta* (geser pin sendiri) ya 😊'
+  ].join('\n');
+}
+
+buatTeksMinta3OpsiLokasiV239 = function(slot, preDriverName = '') {
+  const isPickup = (slot === 'pickup');
+  const slotLbl = isPickup ? 'lokasi jemput / ambil' : 'lokasi antar / tujuan';
+  const areaHint = isPickup ? (ncOrderDraft.pickupPatokan || ncOrderDraft.pickupLabel || '') : (ncOrderDraft.deliveryPatokan || ncOrderDraft.deliveryLabel || '');
+  const areaTxt = areaHint ? ` (*${areaHint}*)` : '';
+  const prefix = preDriverName
+    ? `Siap Kak! Pilihan driver *${preDriverName}* sudah Nela kunci ya 🔒\n\nTinggal 1 langkah lagi: titik Google Maps untuk *${slotLbl}*${areaTxt} belum ada nih biar *${preDriverName}* tahu persis titiknya.`
+    : `Sebentar Kak 😊 titik Google Maps untuk *${slotLbl}*${areaTxt} belum ada nih biar driver nanti tahu persis titiknya.`;
+  return `${prefix}\n\n${buatTutorialLokasiWaMurniV241(false)}`;
+};
+
+// Override ncKirimLokasiSaatIni -> saat GPS error / belum diizinkan Chrome, arahkan murni gaya WA ke titik tiga (⋮) -> Tanya Nela + tutorial Google Maps ber-ikon!
+ncKirimLokasiSaatIni = function() {
+  if (ncActiveOrderId) {
+    showToast('📍 Mengambil lokasi Anda saat ini...');
+    ambilGpsDenganCadanganCust(
+      (pos) => {
+        const lat = Number(pos.coords.latitude.toFixed(6)), lng = Number(pos.coords.longitude.toFixed(6));
+        pushPesanCustomer({ text: '📍 Lokasi saya saat ini', mediaType: 'location', lat: String(lat), lng: String(lng), preview: '📍 Lokasi' });
+        showToast('✅ Lokasi terkirim ke driver!');
+      },
+      () => {
+        showToast('⚠️ Izin lokasi Chrome belum aktif — ketuk ⋮ di kanan atas → Tanya Nela, atau pilih Pilih Peta / salin dari Maps');
+        bukaModalGpsBigGuideCust(null, ncKirimLokasiSaatIni);
+      }
+    );
+    return;
+  }
+
+  showToast('📍 Mengambil lokasi Anda saat ini...');
+  ambilGpsDenganCadanganCust(
+    async (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6)), lng = Number(pos.coords.longitude.toFixed(6));
+      const lnk = buatLinkGoogleMapsTitik(lat, lng);
+      custLastGpsPos = { lat, lng, acc: Math.round(pos.coords.accuracy || 20) };
+      custRealGpsObj = { lat, lng, acc: custLastGpsPos.acc, method: 'gps', mapsLink: lnk };
+      const geo = await reverseGeocodeAreaCust(lat, lng);
+      await ncTerimaLokasiDariUser(lat, lng, lnk, geo.fullAddress, geo.kec);
+    },
+    () => {
+      ncAddNelaMsg(buatTutorialLokasiWaMurniV241(true), '');
+    }
+  );
+};
+
+
+/* ==================== REVISI V24.2 CUSTOMER: TOMBOL KREM LOGO WA HIJAU, JUDUL GRUP DINAMIS PER JASA & TUTORIAL PIN MERAH 2-JARI ==================== */
+const WA_SVG_PATH_V242 = 'M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.59 20.15 12.05 20.15C10.56 20.15 9.11 19.74 7.85 18.98L7.55 18.8L4.43 19.62L5.26 16.55L5.06 16.24C4.24 14.93 3.81 13.44 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.11 7.39 7.9 7.62C7.69 7.86 7.1 8.42 7.1 9.55C7.1 10.68 7.93 11.77 8.05 11.92C8.17 12.08 9.66 14.38 11.9 15.34C13.79 16.15 14.17 15.99 14.58 15.95C14.99 15.91 15.89 15.42 16.07 14.89C16.26 14.36 16.26 13.91 16.2 13.82C16.15 13.73 16 13.67 15.76 13.55C15.53 13.43 14.41 12.88 14.2 12.8C13.99 12.72 13.84 12.68 13.68 12.92C13.53 13.16 13.09 13.68 12.96 13.84C12.83 14 12.7 14.02 12.46 13.9C12.23 13.78 11.48 13.53 10.59 12.73C9.89 12.11 9.42 11.35 9.28 11.11C9.15 10.87 9.27 10.74 9.39 10.62C9.5 10.5 9.64 10.31 9.77 10.15C9.9 9.99 9.94 9.87 10.03 9.71C10.12 9.55 10.08 9.41 10.01 9.29C9.95 9.17 9.45 7.94 9.23 7.44C9.03 6.96 8.82 7.03 8.67 7.03C8.54 7.03 8.39 7.33 8.53 7.33Z';
+
+// 1. TOMBOL BAGIKAN LINK KE PENERIMA: BACKGROUND KREM/PUTIH + LOGO WHATSAPP HIJAU ASLI
+buildGuestLinkWaInlineBtnV236 = function(orderId) {
+  const safeOid = escapeHtml(orderId || ncActiveOrderId || activeOrderId || '');
+  return `<div class="nc-inline-actions">
+    <button type="button" class="wa-share-cream-btn" onclick="bukaModalBagikanLinkPenerimaCust('${safeOid}')">
+      <span class="wa-logo-green-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${WA_SVG_PATH_V242}"/></svg></span>
+      <span style="flex:1; min-width:0;">Klik di sini untuk membagikan link ke penerima</span>
+      <span style="color:#16a34a; font-weight:900;">➔</span>
+    </button>
+  </div>`;
+};
+
+// 2. JUDUL GRUP DINAMIS MENGIKUTI JENIS JASA & ITEM PESANAN (BERLAKU UNTUK SEMUA 4 JASA)
+function buatJudulGrupPengirimanV242(ord) {
+  if (!ord) return 'Grup Pesanan NEXT LEVEL';
+  const pl = ord.orderPayload || {};
+  const sk = String(pl.serviceKey || '').toLowerCase();
+  const svcRaw = String(ord.service || '').toLowerCase();
+  const itemRaw = String(pl.customDesc || '').split('•')[0].replace(/^(?:ambil|antar|kirim|jastip|ojek|pesanan|orderan)\s+/i, '').trim();
+  const shortItem = (itemRaw && itemRaw.length <= 26) ? itemRaw : (itemRaw ? itemRaw.slice(0, 24).trim() + '…' : '');
+  const dName = ord.driverName || ord.targetDriverName || 'Driver';
+
+  if (sk === 'ojek' || svcRaw.includes('ojek')) {
+    return shortItem ? `Grup Ojek • ${shortItem}` : `Grup Ojek • ${dName}`;
+  }
+  if (sk === 'jastip' || svcRaw.includes('jastip')) {
+    return shortItem ? `Grup Jastip ${shortItem}` : `Grup Jastip • ${dName}`;
+  }
+  if (sk === 'custom' || svcRaw.includes('custom') || svcRaw.includes('khusus')) {
+    return shortItem ? `Grup Order Khusus • ${shortItem}` : `Grup Order Khusus • ${dName}`;
+  }
+  if (sk === 'ambil' || svcRaw.includes('ambil') || svcRaw.includes('antar')) {
+    return shortItem ? `Grup Antar ${shortItem}` : `Grup Antar Pesanan`;
+  }
+  return shortItem ? `Grup Pesanan • ${shortItem}` : `Grup Pesanan • ${dName}`;
+}
+
+// 3. TERAPKAN JUDUL GRUP DINAMIS DI HEADER CUSTOMER (MODE CONCIERGE, MODE LEGACY & MODE PENERIMA)
+const _v242OrigPerbaruiHeaderNc = perbaruiHeaderDanBarNc;
+perbaruiHeaderDanBarNc = function() {
+  _v242OrigPerbaruiHeaderNc();
+  if (!ncActiveOrderId) return;
+  const ord = myOrdersMap[ncActiveOrderId] || activeOrderData || {};
+  if ((ord.status !== 'aktif' && ord.status !== 'selesai') || !(ord.guestAccess && ord.guestAccess.joined)) return;
+  const nm = document.getElementById('ncHeaderName');
+  if (nm) nm.innerText = buatJudulGrupPengirimanV242(ord);
+};
+
+const _v242OrigUpdateChatHdrCust = updateChatRoomHeaderCust;
+updateChatRoomHeaderCust = function() {
+  _v242OrigUpdateChatHdrCust();
+  if (!activeOrderData || !(activeOrderData.guestAccess && activeOrderData.guestAccess.joined)) return;
+  if (activeOrderData.status !== 'aktif' && activeOrderData.status !== 'selesai') return;
+  const nm = document.getElementById('chatHeaderName');
+  if (nm) nm.innerText = buatJudulGrupPengirimanV242(activeOrderData);
+};
+
+const _v242OrigUpdateGuestHdr = updateGuestGroupHeaderV2310;
+updateGuestGroupHeaderV2310 = function(v) {
+  _v242OrigUpdateGuestHdr(v);
+  if (!v) return;
+  const hdrName = document.getElementById('guestHdrName');
+  if (hdrName) hdrName.innerText = buatJudulGrupPengirimanV242(v);
+};
+
+// 4. SEMPURNAKAN REDAKSI TUTORIAL GOOGLE MAPS 2-JARI + TEKAN 2 DETIK PIN MERAH (SEMUA 4 JASA)
+buatTutorialLokasiWaMurniV241 = function(isGpsError = false) {
+  const googleMapsSteps = [
+    '1. *Lewat aplikasi [ICO:MAPS] Google Maps* _(pastikan Google Maps sudah ter-update di Play Store ya)_:',
+    '   • *Lokasi saat ini:* Buka [ICO:MAPS] *Maps* → tunggu muncul [ICO:BLUEDOT] *titik biru* → ketuk ikon [ICO:SHARE] *Bagikan* di kanan → ketuk [ICO:COPY] lalu tempel _(paste)_ di chat ini.',
+    '   • *Tandai titik sendiri (berlaku untuk Jastip, Ojek, Ambil/Antar & Jasa Khusus):* Buka [ICO:MAPS] *Maps* → *arahkan peta ke lokasi yang diinginkan* → *perbesar wilayahnya pakai 2 jari* → *tekan & tahan ±2 detik* sampai keluar [ICO:REDPIN] *pin merah ("Pin dipasang")* → ketuk ikon [ICO:SHARE] *Bagikan* → ketuk [ICO:COPY] lalu tempel di chat ini.'
+  ];
+  if (isGpsError) {
+    return [
+      'Oh lokasi otomatisnya belum terbaca ya Kak — wajar banget kok kalau baru pertama kali buka lewat browser Chrome biasanya izin lokasinya belum diaktifkan 😊',
+      '',
+      'Kalau Kakak mau tahu cara mengizinkan lokasi di Chrome, tinggal ketuk ikon [ICO:MENU3] *titik tiga* di pojok kanan atas → pilih [ICO:NELA] *Tanya Nela (Bantuan / Screenshot)* ya Kak!',
+      '',
+      'Atau biar langsung jalan sekarang tanpa ribet, Kakak bisa pakai salah satu dari 2 cara ini:',
+      ...googleMapsSteps,
+      '2. *Langsung dari kolom chat di bawah:*',
+      '   • Ketuk ikon [ICO:CLIP] di sebelah kamera [ICO:CAM] → pilih *🗺️ Pilih Peta* lalu geser pin sendiri ke lokasi Kakak ya 😊'
+    ].join('\n');
+  }
+  return [
+    'Caranya gampang banget Kak (pilih salah satu):',
+    ...googleMapsSteps,
+    '2. *Langsung dari kolom chat di bawah:*',
+    '   • Ketuk ikon [ICO:CLIP] di sebelah kamera [ICO:CAM] → pilih *📍 Lokasi Saya* (jika di lokasi saat ini) atau *🗺️ Pilih Peta* (geser pin sendiri) ya 😊'
+  ].join('\n');
+};
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
 else bootCustApp();
 </script>
@@ -19015,8 +19257,8 @@ else bootCustApp();
       </div>
       <button type="button" class="modal-close" onclick="tutupModalBagikanLinkPenerima()">✕</button>
     </div>
-    <div style="background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:11px; padding:9px 10px; font-size:11.5px; color:#0c4a6e; line-height:1.48; margin-bottom:10px;">
-      <b>Cara kerjanya:</b> Kirim link ini ke WA penerima/pembeli/penumpang. Penerima tinggal klik di Chrome — langsung bisa <b>chat driver, kirim foto patokan rumah, &amp; kirim shareloc</b> di ruang chat pesanan ini tanpa daftar, dan Kakak tetap bisa pantau semuanya! Begitu pesanan selesai, link otomatis terkunci.
+    <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:11px; padding:9px 10px; font-size:11.5px; color:#14532d; line-height:1.48; margin-bottom:10px;">
+      <b>Cara kerjanya:</b> Bagikan link ini ke WA penerima/pembeli/penumpang. <b>Begitu penerima membuka link tersebut, halaman chat ini otomatis berubah menjadi Grup</b> (di layar Anda, Driver, dan Penerima) sehingga kalian bertiga bisa langsung chat, kirim foto patokan, &amp; kirim shareloc tanpa bertukar nomor WA pribadi! Begitu pesanan selesai, link otomatis terkunci.
     </div>
     <div style="background:#f8fafc; border:1px dashed #94a3b8; border-radius:10px; padding:8px 10px; font-size:11px; color:#0f172a; word-break:break-all; font-family:monospace; margin-bottom:10px;" id="shareGuestLinkDisplay">Menyiapkan link...</div>
     <div style="display:flex; flex-direction:column; gap:7px;">

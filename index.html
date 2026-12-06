@@ -2414,7 +2414,7 @@
   z-index: 25;
 }
 .nc-det-action-bar, .nc-det-action-bar.open { display: none !important; }
-#ncChatInput.nc-template-expanded { max-height: 250px !important; font-size: 13px; line-height: 1.42; }
+#ncChatInput.nc-template-expanded { max-height: 290px !important; font-size: 12.8px; line-height: 1.4; }
 .nc-det-info {
   flex: 1;
   min-width: 0;
@@ -20541,23 +20541,40 @@ bootCustApp = function() {
 
 
 /* ==================== REVISI V26.0 CUSTOMER: FORMAT PESAN SIAP KIRIM (FULL TERBACA) & PILIH DRIVER LANGSUNG ==================== */
-const NC_DEFAULT_FORMAT_V26 = [
-  'Keperluan / Kebutuhan: ',
-  'Butuh Driver Stay:',
-  '- Kota/Kabupaten: ',
-  '- Kecamatan: ',
-  '- Desa/Kelurahan: ',
-  '- Nama Jalan: ',
-  '',
-  'Catatan: Kalau mau tanya-tanya aja, cukup tulis "Tanya-tanya dulu" di kolom Keperluan / Kebutuhan dan kosongkan bagian Butuh Driver Stay-nya ya.'
-].join('\n');
+function getNcDefaultFormatV261() {
+  const savedName = (customerProfile && customerProfile.name) ? String(customerProfile.name).trim() : '';
+  const hasSavedName = savedName.length >= 2;
+  const hasSavedWa = !!(customerProfile && customerProfile.waPhone && String(customerProfile.waPhone).replace(/\D/g, '').length >= 9);
+  const greetingLine = hasSavedName
+    ? `Halo Kak ${savedName} 😊 Silakan diisi dulu form di bawah ini lalu kirim ya 🙏`
+    : 'Halo Kak, Customer yang terhormat 😊 Silakan diisi dulu form di bawah ini lalu kirim ya 🙏';
+  const lines = [greetingLine, ''];
+  if (!hasSavedName) {
+    lines.push('Nama: ');
+  }
+  if (!hasSavedWa) {
+    lines.push('No. WhatsApp: ');
+  }
+  lines.push(
+    'Keperluan / Kebutuhan: ',
+    'Butuh Driver Stay:',
+    '- Kota/Kabupaten: ',
+    '- Kecamatan: ',
+    '- Desa/Kelurahan: ',
+    '- Nama Jalan: ',
+    '',
+    'Catatan: Kalau mau tanya-tanya aja, cukup tulis "Tanya-tanya dulu" di kolom Keperluan / Kebutuhan dan kosongkan bagian Butuh Driver Stay-nya ya.'
+  );
+  return lines.join('\n');
+}
 
 function isiFormatAwalKolomPesanV26(force = false) {
   const inp = document.getElementById('ncChatInput');
   if (!inp) return;
+  const tplNow = getNcDefaultFormatV261();
   if (ncActiveOrderId) {
     inp.classList.remove('nc-template-expanded');
-    if (inp.value === NC_DEFAULT_FORMAT_V26) {
+    if (inp.value.includes('Butuh Driver Stay:') && inp.value.includes('Catatan: Kalau mau tanya-tanya aja')) {
       inp.value = '';
       inp.style.height = 'auto';
       if (typeof perbaruiTombolPintarNc === 'function') perbaruiTombolPintarNc();
@@ -20565,12 +20582,64 @@ function isiFormatAwalKolomPesanV26(force = false) {
     return;
   }
   if (!force && inp.value.trim().length > 0) return;
-  inp.value = NC_DEFAULT_FORMAT_V26;
+  inp.value = tplNow;
   inp.classList.add('nc-template-expanded');
   inp.style.height = 'auto';
-  inp.style.height = Math.min(inp.scrollHeight + 4, 245) + 'px';
+  inp.style.height = Math.min(inp.scrollHeight + 4, 285) + 'px';
   if (typeof perbaruiTombolPintarNc === 'function') perbaruiTombolPintarNc();
 }
+
+// V26.2: Ekstrak Nama & No. WhatsApp dari pesan customer baru -> simpan & langsung cek Blacklist / Whitelist Amanah Admin!
+const _v261OrigNcKirimPesan = ncKirimPesan;
+ncKirimPesan = async function() {
+  const inp = document.getElementById('ncChatInput');
+  const rawTxt = (inp ? inp.value : '').trim();
+  if (!ncActiveOrderId && rawTxt) {
+    // 1. Ekstrak Nama jika diisi di format
+    const mNameLine = rawTxt.match(/^\s*Nama\s*:\s*([^\n]{2,50})/im);
+    if (mNameLine && mNameLine[1]) {
+      const cleanNm = mNameLine[1].trim();
+      if (cleanNm && !/^(nama|siapa|-)$/i.test(cleanNm)) {
+        customerProfile.name = cleanNm;
+        localStorage.setItem('nl_wa_nama', cleanNm);
+        if (customerProfile.nrp) {
+          db.ref('customers/' + toFbKey(customerProfile.nrp)).update({
+            name: cleanNm,
+            updatedAt: Date.now()
+          }).catch(() => {});
+        }
+        if (typeof renderProfileElements === 'function') renderProfileElements();
+      }
+    }
+    // 2. Ekstrak No. WhatsApp & cek Blacklist Penipu / Whitelist Amanah Admin
+    const mWaLine = rawTxt.match(/No\.\s*WhatsApp\s*:\s*([+\d\s-]{9,20})/i);
+    const mAnyWa = mWaLine || (!customerProfile.waPhone ? rawTxt.match(/(?:\+?62|0)8[\d\s-]{7,14}/) : null);
+    if (mAnyWa) {
+      const waDigits = String(mAnyWa[1] || mAnyWa[0] || '').replace(/\D/g, '');
+      if (waDigits.length >= 9 && waDigits.length <= 15) {
+        customerProfile.waPhone = waDigits;
+        localStorage.setItem('nl_cust_wa_phone', waDigits);
+        if (customerProfile.nrp) {
+          db.ref('customers/' + toFbKey(customerProfile.nrp)).update({
+            waPhone: waDigits,
+            updatedAt: Date.now()
+          }).catch(() => {});
+        }
+        if (typeof mulaiPantauBlacklistPhoneCust === 'function') {
+          mulaiPantauBlacklistPhoneCust(waDigits);
+        }
+        if (typeof cekStatusWaWhitelistDanBlacklistCust === 'function') {
+          const st = await cekStatusWaWhitelistDanBlacklistCust(waDigits);
+          if (st && st.blocked) {
+            if (inp) { inp.value = ''; inp.style.height = 'auto'; }
+            return;
+          }
+        }
+      }
+    }
+  }
+  return await _v261OrigNcKirimPesan();
+};
 
 // Perbarui perbaruiBarTombolPastiV25 agar bar oranye selalu mati & tidak muncul
 perbaruiBarTombolPastiV25 = function() {
@@ -20620,7 +20689,7 @@ sambungkanNcKeOrderLive = function(orderId) {
   const inp = document.getElementById('ncChatInput');
   if (inp) {
     inp.classList.remove('nc-template-expanded');
-    if (inp.value === NC_DEFAULT_FORMAT_V26) {
+    if (inp.value.includes('Butuh Driver Stay:') && inp.value.includes('Catatan: Kalau mau tanya-tanya aja')) {
       inp.value = '';
       inp.style.height = 'auto';
       if (typeof perbaruiTombolPintarNc === 'function') perbaruiTombolPintarNc();

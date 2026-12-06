@@ -16369,10 +16369,22 @@ function ncSimpanLokasiKeSlotAktifV234(lat, lng, link, fullAddr, kec = '') {
   const isTwoSlotSvc = (ncOrderDraft.serviceKey === 'ojek' || ncOrderDraft.serviceKey === 'ambil');
   let targetSlot = ncOrderDraft.activeLocationSlot || 'delivery';
   if (isTwoSlotSvc) {
-    // Jika slot pickup belum terisi dan slot tidak dipaksa ke delivery -> isi pickup dulu; kalau pickup sudah ada -> isi delivery!
-    if (targetSlot === 'pickup' || (!ncOrderDraft.pickupLink && targetSlot !== 'delivery')) {
-      targetSlot = 'pickup';
-    } else {
+    if (!ncOrderDraft.pickupLink && !ncOrderDraft.deliveryLink) {
+      // Titik pertama pada jasa 2-titik (Ojek/Ambil) default masuk pickup agar tidak bentrok dengan titik tujuan!
+      targetSlot = (ncOrderDraft.activeLocationSlot === 'delivery' && ncOrderDraft.confirmedHomeAddress) ? 'delivery' : 'pickup';
+    } else if (!ncOrderDraft.pickupLink && ncOrderDraft.deliveryLink) {
+      // Jika delivery sudah terisi duluan lalu titik ke-2 masuk, geser titik lama ke pickup & simpan titik baru ke delivery (atau isi pickup bila memang slot pickup)
+      if (targetSlot === 'pickup') {
+        targetSlot = 'pickup';
+      } else {
+        ncOrderDraft.pickupLink = ncOrderDraft.deliveryLink;
+        ncOrderDraft.pickupLat = ncOrderDraft.deliveryLat || null;
+        ncOrderDraft.pickupLng = ncOrderDraft.deliveryLng || null;
+        ncOrderDraft.pickupLabel = ncOrderDraft.deliveryLabel || ncOrderDraft.pickupLabel || '';
+        ncOrderDraft.pickupPatokan = ncOrderDraft.deliveryPatokan || ncOrderDraft.pickupPatokan || '';
+        targetSlot = 'delivery';
+      }
+    } else if (ncOrderDraft.pickupLink && !ncOrderDraft.deliveryLink) {
       targetSlot = 'delivery';
     }
   } else {
@@ -17940,10 +17952,53 @@ async function ncProsesKirimDenganAutoRetryV239(userMsgId, { audioMedia = null, 
   }
 
   if (uiAction === 'dispatch_preselected_driver' && ncOrderDraft.preselectedDriverNrp) {
+    // V24.5.1 FIX: Pulihkan otomatis link lokasi yang sudah pernah dikirim customer di chat (termasuk lewat swipe-reply!) agar tidak gagal dispatch diam-diam!
+    const pulihkanLokasiDariRiwayatNc = () => {
+      const svcNow = ncOrderDraft.serviceKey || '';
+      const isTwo = (svcNow === 'ojek' || svcNow === 'ambil');
+      const foundLinks = [];
+      (Array.isArray(ncMessages) ? ncMessages : []).forEach(m => {
+        if (!m || m.role !== 'user') return;
+        const rawTxt = String(m.text || '');
+        const lk = (m.replyTo && m.replyTo.mapsLink) || ekstrakLinkPertamaDariTeks(rawTxt);
+        if (lk && isLinkGoogleMapsValid(lk) && !foundLinks.some(x => x.link === lk)) {
+          const coords = ekstrakKoordinatDariLink(lk);
+          const lbl = rawTxt.replace(/https?:\/\/[^\s]+/gi, '').replace(/^📍\s*Lokasi[^:]*:\s*/i, '').trim();
+          foundLinks.push({ link: lk, lat: coords ? coords.lat : null, lng: coords ? coords.lng : null, label: lbl });
+        }
+      });
+      if (isTwo && foundLinks.length >= 2) {
+        if (!ncOrderDraft.pickupLink) {
+          const p0 = foundLinks[foundLinks.length - 2];
+          ncOrderDraft.pickupLink = p0.link; ncOrderDraft.pickupLat = p0.lat; ncOrderDraft.pickupLng = p0.lng;
+          if (!ncOrderDraft.pickupLabel && p0.label) ncOrderDraft.pickupLabel = p0.label;
+        }
+        if (!ncOrderDraft.deliveryLink) {
+          const p1 = foundLinks[foundLinks.length - 1];
+          ncOrderDraft.deliveryLink = p1.link; ncOrderDraft.deliveryLat = p1.lat; ncOrderDraft.deliveryLng = p1.lng;
+          if (!ncOrderDraft.deliveryLabel && p1.label) ncOrderDraft.deliveryLabel = p1.label;
+          ncOrderDraft.locLink = p1.link; ncOrderDraft.locLat = p1.lat; ncOrderDraft.locLng = p1.lng;
+        }
+      } else if (foundLinks.length >= 1) {
+        const lastP = foundLinks[foundLinks.length - 1];
+        if (isTwo && !ncOrderDraft.pickupLink && ncOrderDraft.deliveryLink && ncOrderDraft.deliveryLink !== lastP.link) {
+          ncOrderDraft.pickupLink = lastP.link; ncOrderDraft.pickupLat = lastP.lat; ncOrderDraft.pickupLng = lastP.lng;
+          if (!ncOrderDraft.pickupLabel && lastP.label) ncOrderDraft.pickupLabel = lastP.label;
+        } else if (!ncOrderDraft.deliveryLink && !ncOrderDraft.locLink) {
+          ncOrderDraft.deliveryLink = lastP.link; ncOrderDraft.deliveryLat = lastP.lat; ncOrderDraft.deliveryLng = lastP.lng;
+          ncOrderDraft.locLink = lastP.link; ncOrderDraft.locLat = lastP.lat; ncOrderDraft.locLng = lastP.lng;
+          if (!ncOrderDraft.deliveryLabel && lastP.label) ncOrderDraft.deliveryLabel = lastP.label;
+        }
+      }
+    };
+    pulihkanLokasiDariRiwayatNc();
+
     const stillMissing = getNcMissingOrderRequirementsV232();
     if (stillMissing.length === 0) {
       ncOrderDraft.summaryConfirmed = true;
       await ncPilihDriverDanSambungkan(ncOrderDraft.preselectedDriverNrp, true);
+    } else {
+      ncAddNelaMsg(`Mohon maaf Kak 🙏 sistem belum bisa meneruskan otomatis ke *${ncOrderDraft.preselectedDriverName || 'driver'}* karena data ini belum tercatat: *${stillMissing.join(', ')}*. Boleh dibantu lengkapi sebentar ya Kak 😊`);
     }
   }
 }

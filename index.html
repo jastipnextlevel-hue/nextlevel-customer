@@ -2116,6 +2116,104 @@
   border: 2px solid #16a34a;
 }
 
+
+/* ==================== REVISI V24.0 CUSTOMER: GRUP WA 3 PIHAK, AVATAR BUBBLE, FULL WA COMPOSER PENERIMA ==================== */
+.grp-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 94%;
+  align-self: flex-start;
+}
+.grp-msg-row .bubble {
+  max-width: calc(100% - 34px);
+}
+.grp-msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid #cbd5e1;
+  background: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: #ffffff;
+  overflow: hidden;
+  cursor: pointer;
+}
+.grp-msg-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.grp-msg-avatar.role-driver { border-color: #16a34a; background: #047857; }
+.grp-msg-avatar.role-pengirim { border-color: #2563eb; background: #1d4ed8; }
+.grp-msg-avatar.role-penerima { border-color: #ea580c; background: #ea580c; }
+.grp-msg-avatar.role-admin { border-color: #7c3aed; background: #6d28d9; }
+.grp-sender-driver { color: #047857 !important; }
+.grp-sender-pengirim { color: #1d4ed8 !important; }
+.grp-sender-penerima { color: #c2410c !important; }
+.grp-sender-admin { color: #6d28d9 !important; }
+.bill-private-pill {
+  display: inline-block;
+  margin-bottom: 5px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 9.8px;
+  font-weight: 900;
+}
+.guest-inline-name-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  align-items: center;
+}
+.guest-inline-name-row input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-size: 11.5px;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
+  outline: none;
+}
+.guest-inline-name-row input:focus { border-color: #16a34a; }
+.guest-inline-name-row button {
+  background: #16a34a;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.guest-browser-hint {
+  display: none;
+  margin: 0 8px 6px 8px;
+  background: #fffbeb;
+  border: 1.5px solid #f59e0b;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 11px;
+  color: #92400e;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.guest-browser-hint.open { display: block; }
+
 </style>
 </head>
 <body>
@@ -7403,9 +7501,17 @@ function renderChatMessagesCust() {
   box.innerHTML = msgs.map(m => {
     if (m.msgType === 'order_summary_card' && m.orderPayload) return renderKartuRingkasanCustChat(m.orderPayload, m.time);
     if (m.sender === 'system') return `<div class="bubble-sys">${formatRichTextWithLinks(m.text || '')}</div>`;
-    const isOut = m.sender === 'customer';
+    const isGuestMsg = !!(m.isGuestRecipient || (m.sender === 'customer' && /^🤝\s*Penerima/i.test(String(m.senderName || ''))));
+    const isOut = (m.sender === 'customer' && !isGuestMsg);
     const cls = isOut ? 'bubble-out' : (m.sender === 'admin' ? 'bubble-admin' : 'bubble-in');
-    const senderTitle = !isOut ? `<div class="bubble-sender"><img class="bubble-sender-mini-logo" src="${LOGO_NEXT_LEVEL}" alt="NL"><span>${m.sender === 'admin' ? 'Admin NEXT LEVEL' : escapeHtml(m.senderName || (activeOrderData && activeOrderData.driverName) || 'Driver NEXT LEVEL')}</span></div>` : '';
+    const drvNrpLeg = (activeOrderData && (activeOrderData.driverNrp || activeOrderData.targetDriverNrp)) || '';
+    const drvPhotoLeg = (typeof getDriverAvatarUrlCust === 'function' && drvNrpLeg) ? getDriverAvatarUrlCust(drvNrpLeg) : LOGO_NEXT_LEVEL;
+    const cleanGuestNm = String(m.senderName || '').replace(/^🤝\s*Penerima\s*\(?|\)$/gi, '').trim() || (activeOrderData && activeOrderData.guestAccess && activeOrderData.guestAccess.guestName) || 'Penerima';
+    const isGroupLeg = !!(activeOrderData && activeOrderData.guestAccess && activeOrderData.guestAccess.joined) || isGuestMsg;
+    const legSenderNm = isGuestMsg ? `${cleanGuestNm} (Penerima)` : (m.sender === 'admin' ? 'Admin NEXT LEVEL' : `${m.senderName || (activeOrderData && activeOrderData.driverName) || 'Driver'}${isGroupLeg ? ' (Driver)' : ''}`);
+    const legColorCls = isGuestMsg ? 'grp-sender-penerima' : (m.sender === 'admin' ? 'grp-sender-admin' : 'grp-sender-driver');
+    const senderTitle = !isOut ? `<div class="bubble-sender ${legColorCls}">${!isGroupLeg ? `<img class="bubble-sender-mini-logo" src="${drvPhotoLeg}" onerror="this.src=LOGO_NEXT_LEVEL" alt="NL">` : ''}<span>${escapeHtml(legSenderNm)}</span></div>` : '';
+    const privateBillTag = (m.isBillMessage && m.hideFromGuest) ? `<div class="bill-private-pill">🔒 Struk Privat (Hanya Anda &amp; Driver)</div>` : '';
     let mediaHtml = '';
     if (m.media) {
       if (m.mediaType === 'video') mediaHtml = `<div class="bubble-media-wrap"><video src="${m.media}" controls playsinline></video></div>`;
@@ -7414,8 +7520,15 @@ function renderChatMessagesCust() {
       else mediaHtml = `<div class="bubble-media-wrap"><img src="${m.media}" alt="Foto" style="cursor:pointer;" onclick="bukaFullImgCust(this.src)"></div>`;
     }
     if (m.mediaType === 'location' && m.lat && m.lng) mediaHtml += `<a class="bubble-loc-link" href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank" rel="noopener noreferrer">📍 <span>Buka Rute di Google Maps ➔</span></a>`;
+    else if (m.mediaType === 'location' && m.mapsLink) mediaHtml += `<a class="bubble-loc-link" href="${escapeHtml(m.mapsLink)}" target="_blank" rel="noopener noreferrer">📍 <span>Buka Rute di Google Maps ➔</span></a>`;
     const checkHtml = isOut ? renderCheckCust(m.delivered !== false, !!m.read) : '';
-    return `<div class="bubble ${cls}">${senderTitle}${mediaHtml}${m.text ? `<div>${formatRichTextWithLinks(m.text)}</div>` : ''}<div class="bubble-meta"><button type="button" class="btn-del-msg-cust" onclick="hapusPesanBubbleCust('${m._key}')" title="Hapus di layar saya">🗑️</button><span>${escapeHtml(m.time || '')}</span>${checkHtml}</div></div>`;
+    const legCore = `<div class="bubble ${cls}">${senderTitle}${privateBillTag}${mediaHtml}${m.text ? `<div>${formatRichTextWithLinks(m.text)}</div>` : ''}<div class="bubble-meta"><button type="button" class="btn-del-msg-cust" onclick="hapusPesanBubbleCust('${m._key}')" title="Hapus di layar saya">🗑️</button><span>${escapeHtml(m.time || '')}</span>${checkHtml}</div></div>`;
+    if (!isOut && isGroupLeg) {
+      const avRole = isGuestMsg ? 'role-penerima' : (m.sender === 'admin' ? 'role-admin' : 'role-driver');
+      const avInner = isGuestMsg ? escapeHtml((cleanGuestNm || 'P').slice(0, 2).toUpperCase()) : (m.sender === 'admin' ? 'NL' : `<img src="${escapeHtml(drvPhotoLeg)}" onerror="this.src=LOGO_NEXT_LEVEL" alt="Drv">`);
+      return `<div class="grp-msg-row"><div class="grp-msg-avatar ${avRole}">${avInner}</div>${legCore}</div>`;
+    }
+    return legCore;
   }).join('');
   box.scrollTop = box.scrollHeight;
 }
@@ -14234,10 +14347,28 @@ renderNcChatMessages = function() {
           return `<div class="bubble-sys">${formatRichTextWithLinks(m.text || '')}</div>`;
         }
         const isNelaSys = (m.sender === 'system' && String(m.text || '').startsWith('🤖 Nela:'));
-        const isOut = m.sender === 'customer';
+        const isGuestMsg = !!(m.isGuestRecipient || (m.sender === 'customer' && /^🤝\s*Penerima/i.test(String(m.senderName || ''))));
+        const isOut = (m.sender === 'customer' && !isGuestMsg);
         const cls = isOut ? 'bubble-out' : (m.sender === 'admin' ? 'bubble-admin' : 'bubble-in');
         const dispText = isNelaSys ? String(m.text || '').replace(/^🤖\s*Nela:\s*/i, '') : (m.text || '');
-        const sLabel = !isOut ? `<div class="bubble-sender"><img class="bubble-sender-mini-logo" src="${isNelaSys ? NELA_AVATAR_URL : LOGO_NEXT_LEVEL}" onerror="this.src=LOGO_NEXT_LEVEL" alt="NL"><span>${escapeHtml(isNelaSys ? 'Nela (Next Level Asisten)' : (m.senderName || (m.sender === 'admin' ? 'Admin NEXT LEVEL' : 'Driver NEXT LEVEL')))}</span></div>` : '';
+        const ordRefNow = myOrdersMap[ncActiveOrderId] || activeOrderData || {};
+        const drvNrpNow = ordRefNow.driverNrp || ordRefNow.targetDriverNrp || '';
+        const drvPhotoNow = (typeof getDriverAvatarUrlCust === 'function' && drvNrpNow) ? getDriverAvatarUrlCust(drvNrpNow) : LOGO_NEXT_LEVEL;
+        const cleanGuestNm = String(m.senderName || '').replace(/^🤝\s*Penerima\s*\(?|\)$/gi, '').trim() || (ordRefNow.guestAccess && ordRefNow.guestAccess.guestName) || 'Penerima';
+        const isGroupJoinedNow = !!(ordRefNow.guestAccess && ordRefNow.guestAccess.joined) || isGuestMsg;
+        let senderDispName = isNelaSys ? 'Nela (Next Level Asisten)' : (m.sender === 'admin' ? 'Admin NEXT LEVEL' : (m.senderName || ordRefNow.driverName || 'Driver NEXT LEVEL'));
+        let senderColorCls = '';
+        if (isGuestMsg) {
+          senderDispName = `${cleanGuestNm} (Penerima)`;
+          senderColorCls = 'grp-sender-penerima';
+        } else if (!isOut && !isNelaSys && m.sender === 'driver') {
+          senderDispName = isGroupJoinedNow ? `${m.senderName || ordRefNow.driverName || 'Driver'} (Driver)` : (m.senderName || ordRefNow.driverName || 'Driver NEXT LEVEL');
+          senderColorCls = 'grp-sender-driver';
+        } else if (m.sender === 'admin') {
+          senderColorCls = 'grp-sender-admin';
+        }
+        const sLabel = !isOut ? `<div class="bubble-sender ${senderColorCls}">${!isGroupJoinedNow ? `<img class="bubble-sender-mini-logo" src="${isNelaSys ? NELA_AVATAR_URL : drvPhotoNow}" onerror="this.src=LOGO_NEXT_LEVEL" alt="NL">` : ''}<span>${escapeHtml(senderDispName)}</span></div>` : '';
+        const privateBillTag = (m.isBillMessage && m.hideFromGuest) ? `<div class="bill-private-pill">🔒 Struk Privat (Hanya Anda &amp; Driver)</div>` : '';
         let mediaHtml = '';
         if (m.media) {
           if (m.mediaType === 'video') mediaHtml = `<div class="bubble-media-wrap"><video src="${m.media}" controls playsinline></video></div>`;
@@ -14247,6 +14378,8 @@ renderNcChatMessages = function() {
         }
         if (m.mediaType === 'location' && m.lat && m.lng) {
           mediaHtml += `<a class="bubble-loc-link" href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank">📍 <span>Buka Lokasi di Google Maps ➔</span></a>`;
+        } else if (m.mediaType === 'location' && m.mapsLink) {
+          mediaHtml += `<a class="bubble-loc-link" href="${escapeHtml(m.mapsLink)}" target="_blank">📍 <span>Buka Lokasi di Google Maps ➔</span></a>`;
         }
         const chk = isOut ? renderCheckCust(m.delivered !== false, !!m.read) : '';
         const textHtml = (m.mediaType === 'audio') ? '' : (dispText ? `<div>${formatRichTextWithLinks(dispText)}</div>` : '');
@@ -15695,7 +15828,15 @@ renderNcChatMessages = function() {
         }
         const chk = isOut ? renderCheckCust(m.delivered !== false, !!m.read) : '';
         const textHtml = (m.mediaType === 'audio') ? '' : (dispText ? `<div>${formatRichTextWithLinks(dispText)}</div>` : '');
-        return `<div class="bubble ${cls}">${sLabel}${mediaHtml}${textHtml}${extraByeHtml}<div class="bubble-meta"><span>${escapeHtml(m.time || '')}</span>${chk}</div></div>`;
+        const bubbleCore = `<div class="bubble ${cls}">${sLabel}${privateBillTag}${mediaHtml}${textHtml}${extraByeHtml}<div class="bubble-meta"><span>${escapeHtml(m.time || '')}</span>${chk}</div></div>`;
+        if (!isOut && isGroupJoinedNow && !isNelaSys) {
+          const avRole = isGuestMsg ? 'role-penerima' : (m.sender === 'admin' ? 'role-admin' : 'role-driver');
+          const avInner = isGuestMsg
+            ? escapeHtml((cleanGuestNm || 'P').slice(0, 2).toUpperCase())
+            : (m.sender === 'admin' ? 'NL' : `<img src="${escapeHtml(drvPhotoNow)}" onerror="this.src=LOGO_NEXT_LEVEL" alt="Drv">`);
+          return `<div class="grp-msg-row"><div class="grp-msg-avatar ${avRole}">${avInner}</div>${bubbleCore}</div>`;
+        }
+        return bubbleCore;
       }).join('');
     }
 
@@ -17740,7 +17881,8 @@ renderChatMessagesCust = function() {
   const msgs = Object.values(activeMessagesMap).filter(m => m && !hiddenMap[m._key] && (m.timestamp || 0) > clearedTs).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
   const children = box.children;
   msgs.forEach((m, idx) => {
-    const el = children[idx];
+    let el = children[idx];
+    if (el && el.classList.contains('grp-msg-row')) el = el.querySelector('.bubble');
     if (!el || !el.classList.contains('bubble')) return;
     const mk = m._key || '';
     el.setAttribute('data-msg-id', mk);
@@ -18117,6 +18259,672 @@ terapkanHasilLokasiCust = function(lat, lng, src, label) {
   _v2310OrigTerapkanLoc(lat, lng, src, label);
 };
 
+
+/* ==================== REVISI V24.0 CUSTOMER: AUTO-GRUP 3 PIHAK, LIVE TYPING 3 PIHAK, FULL WA COMPOSER PENERIMA, PRIVASI BILL & NOTIF HALUS ==================== */
+let ncDriverTypingV24 = false;
+let ncGuestTypingNameV24 = '';
+let ncTypingDriverRefV24 = null;
+let ncTypingGuestRefV24 = null;
+let legGuestTypingNameV24 = '';
+let legTypingGuestRefV24 = null;
+
+// 1. AUTO-TRANSFORM HEADER CUSTOMER KE GRUP PENGIRIMAN BEGITU PENERIMA BUKA LINK + LIVE TYPING 3 PIHAK
+const _v24OrigPerbaruiHeaderNc = perbaruiHeaderDanBarNc;
+perbaruiHeaderDanBarNc = function() {
+  _v24OrigPerbaruiHeaderNc();
+  if (!ncActiveOrderId) return;
+  const ord = myOrdersMap[ncActiveOrderId] || activeOrderData || {};
+  const ordSt = ord.status || 'antrean';
+  if (ordSt !== 'aktif' && ordSt !== 'selesai') return;
+
+  const drvName = ord.driverName || ord.targetDriverName || 'Driver';
+  const gAcc = ord.guestAccess || {};
+  const isGroup = !!gAcc.joined;
+  const gName = String(gAcc.guestName || 'Penerima').trim();
+
+  const nm = document.getElementById('ncHeaderName');
+  const st = document.getElementById('ncHeaderStatus');
+  const stripTxt = document.getElementById('ncOrderStatusText');
+
+  if (isGroup) {
+    if (nm) nm.innerText = `Grup Pengiriman • ${drvName}`;
+    if (st) {
+      if (ncDriverTypingV24) {
+        st.innerText = `${drvName} sedang mengetik...`;
+        st.style.color = '#16a34a';
+      } else if (ncGuestTypingNameV24) {
+        st.innerText = `${ncGuestTypingNameV24} sedang mengetik...`;
+        st.style.color = '#ea580c';
+      } else {
+        st.innerText = `Anda, ${drvName} (Driver), ${gName} (Penerima)`;
+        st.style.color = '#047857';
+      }
+    }
+    if (stripTxt && ordSt === 'aktif') {
+      stripTxt.innerText = `👥 Grup 3 Pihak Aktif • ${drvName} & ${gName}`;
+    }
+  } else if (ordSt === 'aktif' && st && ncDriverTypingV24) {
+    st.innerText = `${drvName} sedang mengetik...`;
+    st.style.color = '#16a34a';
+  }
+};
+
+const _v24OrigUpdateChatHdrCust = updateChatRoomHeaderCust;
+updateChatRoomHeaderCust = function() {
+  _v24OrigUpdateChatHdrCust();
+  if (!activeOrderData) return;
+  const gAcc = activeOrderData.guestAccess || {};
+  const isGroup = !!gAcc.joined;
+  const drvName = activeOrderData.driverName || activeOrderData.targetDriverName || 'Driver';
+  const gName = String(gAcc.guestName || 'Penerima').trim();
+  const nm = document.getElementById('chatHeaderName');
+  const st = document.getElementById('chatHeaderStatus');
+
+  if (isGroup && activeOrderData.status === 'aktif') {
+    if (nm) nm.innerText = `Grup Pengiriman • ${drvName}`;
+    if (st) {
+      if (isDriverTypingNow) st.innerHTML = `<span style="color:#1daa61; font-weight:700;">${escapeHtml(drvName)} sedang mengetik...</span>`;
+      else if (legGuestTypingNameV24) st.innerHTML = `<span style="color:#ea580c; font-weight:700;">${escapeHtml(legGuestTypingNameV24)} sedang mengetik...</span>`;
+      else st.innerText = `Anda, ${drvName} (Driver), ${gName} (Penerima)`;
+    }
+  }
+};
+
+const _v24OrigHentikanNcLive = hentikanListenerOrderDiNc;
+hentikanListenerOrderDiNc = function() {
+  if (ncTypingDriverRefV24) { ncTypingDriverRefV24.off(); ncTypingDriverRefV24 = null; }
+  if (ncTypingGuestRefV24) { ncTypingGuestRefV24.off(); ncTypingGuestRefV24 = null; }
+  ncDriverTypingV24 = false;
+  ncGuestTypingNameV24 = '';
+  return _v24OrigHentikanNcLive();
+};
+
+const _v24OrigSambungkanNcLive = sambungkanNcKeOrderLive;
+sambungkanNcKeOrderLive = function(orderId) {
+  _v24OrigSambungkanNcLive(orderId);
+  if (!orderId) return;
+  ncTypingDriverRefV24 = db.ref(`${ORDERS_NODE}/${orderId}/typing/driver`);
+  ncTypingDriverRefV24.on('value', (s) => {
+    ncDriverTypingV24 = !!s.val();
+    perbaruiHeaderDanBarNc();
+  });
+  ncTypingGuestRefV24 = db.ref(`${ORDERS_NODE}/${orderId}/typing/guest`);
+  ncTypingGuestRefV24.on('value', (s) => {
+    const v = s.val();
+    ncGuestTypingNameV24 = v ? (typeof v === 'string' ? v : 'Penerima') : '';
+    perbaruiHeaderDanBarNc();
+  });
+};
+
+const _v24OrigBersihkanRoomCust = bersihkanListenerRuangChatCust;
+bersihkanListenerRuangChatCust = function() {
+  if (legTypingGuestRefV24) { legTypingGuestRefV24.off(); legTypingGuestRefV24 = null; }
+  legGuestTypingNameV24 = '';
+  return _v24OrigBersihkanRoomCust();
+};
+
+const _v24OrigBukaRuangCust = bukaRuangChatCust;
+bukaRuangChatCust = function(orderId) {
+  _v24OrigBukaRuangCust(orderId);
+  if (!orderId) return;
+  legTypingGuestRefV24 = db.ref(`${ORDERS_NODE}/${orderId}/typing/guest`);
+  legTypingGuestRefV24.on('value', (s) => {
+    const v = s.val();
+    legGuestTypingNameV24 = v ? (typeof v === 'string' ? v : 'Penerima') : '';
+    updateChatRoomHeaderCust();
+  });
+};
+
+// 2. FULL WHATSAPP COMPOSER & 3-PARTY GROUP EXPERIENCE FOR GUEST RECIPIENT (PENERIMA)
+let guestReplyTargetV24 = null;
+let guestTypingTimerV24 = null;
+let guestDriverTypingV24 = false;
+let guestSenderTypingV24 = false;
+let guestInitialSyncDoneV24 = false;
+let guestVnRecorderV24 = null, guestVnStreamV24 = null, guestVnChunksV24 = [];
+let guestVnTimerIntV24 = null, guestVnSecsV24 = 0, guestVnCancelledV24 = false, guestVnPausedV24 = false;
+let guestVnAudioCtxV24 = null, guestVnAnalyserV24 = null, guestVnWaveRafV24 = null, guestVnWaveBarsV24 = [];
+
+function showGuestBrowserHintV24(msg) {
+  const el = document.getElementById('guestBrowserHintBar');
+  if (!el) return;
+  el.innerHTML = msg + ' <button type="button" onclick="this.parentElement.classList.remove(\'open\')" style="float:right; background:none; border:none; color:#92400e; font-weight:900; cursor:pointer;">✕</button>';
+  el.classList.add('open');
+}
+
+function tutupPanelBawahGuestV24() {
+  document.getElementById('guestAttachMenu')?.classList.remove('open');
+  document.getElementById('guestEmojiDrawer')?.classList.remove('open');
+}
+
+function toggleGuestAttachMenuV24() {
+  document.getElementById('guestEmojiDrawer')?.classList.remove('open');
+  document.getElementById('guestAttachMenu')?.classList.toggle('open');
+}
+
+function toggleGuestEmojiDrawerV24() {
+  document.getElementById('guestAttachMenu')?.classList.remove('open');
+  const dr = document.getElementById('guestEmojiDrawer');
+  if (!dr) return;
+  const willOpen = !dr.classList.contains('open');
+  dr.classList.toggle('open', willOpen);
+  if (willOpen) {
+    const grid = document.getElementById('guestEmojiGrid');
+    if (grid && !grid.innerHTML) guestRenderEmojiTabV24('ekspresi');
+  }
+}
+
+function guestRenderEmojiTabV24(catKey, tabBtn) {
+  if (tabBtn) {
+    document.querySelectorAll('#guestEmojiTabs .emoji-tab-btn').forEach(b => b.classList.remove('active'));
+    tabBtn.classList.add('active');
+  }
+  const grid = document.getElementById('guestEmojiGrid');
+  if (!grid) return;
+  grid.innerHTML = (EMOJI_CATALOG[catKey] || EMOJI_CATALOG.ekspresi)
+    .map(em => `<button type="button" class="emoji-cell" onclick="guestSisipkanEmojiV24('${em}')">${em}</button>`)
+    .join('');
+}
+
+function guestSisipkanEmojiV24(emoji) {
+  const inp = document.getElementById('guestChatInput');
+  if (!inp) return;
+  const start = inp.selectionStart ?? inp.value.length;
+  const end = inp.selectionEnd ?? inp.value.length;
+  inp.value = inp.value.slice(0, start) + emoji + inp.value.slice(end);
+  try { inp.setSelectionRange(start + emoji.length, start + emoji.length); } catch (e) {}
+  guestOnInputChangeV24(inp);
+}
+
+function guestPerbaruiTombolPintarV24() {
+  const inp = document.getElementById('guestChatInput');
+  const btn = document.getElementById('guestBtnSmartSend');
+  const cam = document.getElementById('guestBtnCamInline');
+  const hasText = !!(inp && inp.value.trim().length > 0);
+  if (cam) cam.classList.toggle('hidden', hasText);
+  if (btn) {
+    btn.innerHTML = hasText ? SEND_ICON_SVG : MIC_ICON_SVG;
+    btn.title = hasText ? 'Kirim Pesan' : 'Rekam Voice Note';
+  }
+}
+
+function guestOnInputChangeV24(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+  guestPerbaruiTombolPintarV24();
+  if (!guestActiveOrderId) return;
+  const gNm = guestDisplayName || 'Penerima';
+  db.ref(`${ORDERS_NODE}/${guestActiveOrderId}/typing/guest`).set(gNm).catch(() => {});
+  if (guestTypingTimerV24) clearTimeout(guestTypingTimerV24);
+  guestTypingTimerV24 = setTimeout(() => {
+    if (guestActiveOrderId) db.ref(`${ORDERS_NODE}/${guestActiveOrderId}/typing/guest`).set(false).catch(() => {});
+  }, 2000);
+}
+
+function guestAksiTombolUtamaV24() {
+  const inp = document.getElementById('guestChatInput');
+  if (inp && inp.value.trim().length > 0) guestKirimPesanTeks();
+  else guestMulaiRekamVnV24();
+}
+
+function guestSetReplyTargetV24(msgKey) {
+  const m = guestMsgsMap && guestMsgsMap[msgKey];
+  if (!m) return;
+  const ord = guestOrderObj || {};
+  const dName = ord.driverName || ord.targetDriverName || 'Driver';
+  const pName = getGuestSenderCleanNameV2310(ord);
+  const sName = m.isGuestRecipient ? 'Anda' : (m.sender === 'driver' ? `${m.senderName || dName} (Driver)` : (m.sender === 'admin' ? 'Admin NEXT LEVEL' : `${pName} (Pengirim)`));
+  let txt = String(m.text || '').trim();
+  if (!txt) {
+    if (m.mediaType === 'image') txt = '📷 Foto';
+    else if (m.mediaType === 'audio') txt = '🎙️ Voice Note';
+    else if (m.mediaType === 'location') txt = '📍 Lokasi Google Maps';
+    else txt = 'Pesan';
+  }
+  guestReplyTargetV24 = { id: msgKey, senderName: sName, text: txt.slice(0, 220), mapsLink: m.mapsLink || '' };
+  const bar = document.getElementById('guestReplyPreviewBar');
+  const sEl = document.getElementById('guestReplyPreviewSender');
+  const tEl = document.getElementById('guestReplyPreviewText');
+  if (bar && sEl && tEl) {
+    sEl.innerText = sName;
+    tEl.innerText = txt.replace(/\s+/g, ' ').slice(0, 110);
+    bar.classList.add('open');
+    document.getElementById('guestChatInput')?.focus();
+  }
+}
+
+function guestBatalReplyV24() {
+  guestReplyTargetV24 = null;
+  document.getElementById('guestReplyPreviewBar')?.classList.remove('open');
+}
+
+function guestStopVnWaveV24() {
+  if (guestVnWaveRafV24) { cancelAnimationFrame(guestVnWaveRafV24); guestVnWaveRafV24 = null; }
+  if (guestVnAudioCtxV24) { try { guestVnAudioCtxV24.close(); } catch (e) {} guestVnAudioCtxV24 = null; }
+  guestVnAnalyserV24 = null;
+}
+
+function guestDrawVnWaveV24() {
+  const canvas = document.getElementById('guestVnWaveCanvas');
+  if (!canvas || !guestVnAnalyserV24) return;
+  const ctx = canvas.getContext('2d');
+  const arr = new Uint8Array(guestVnAnalyserV24.frequencyBinCount);
+  const draw = () => {
+    guestVnWaveRafV24 = requestAnimationFrame(draw);
+    if (guestVnPausedV24) return;
+    guestVnAnalyserV24.getByteTimeDomainData(arr);
+    let peak = 0;
+    for (let i = 0; i < arr.length; i++) {
+      const v = Math.abs(arr[i] - 128) / 128;
+      if (v > peak) peak = v;
+    }
+    guestVnWaveBarsV24.push(Math.max(0.12, Math.min(1, peak * 3.4)));
+    if (guestVnWaveBarsV24.length > 42) guestVnWaveBarsV24.shift();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const bw = 3.2, gap = 2;
+    guestVnWaveBarsV24.forEach((h, idx) => {
+      const barH = Math.max(4, h * (canvas.height - 6));
+      const x = idx * (bw + gap) + 4;
+      const y = (canvas.height - barH) / 2;
+      ctx.fillStyle = '#16a34a';
+      ctx.fillRect(x, y, bw, barH);
+    });
+  };
+  draw();
+}
+
+async function guestMulaiRekamVnV24() {
+  tutupPanelBawahGuestV24();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    showGuestBrowserHintV24('🎙️ Browser WA tidak mendukung mikrofon langsung. Ketuk <b>titik tiga (⋮)</b> di kanan atas → pilih <b>Buka di Chrome</b> untuk Voice Note, atau cukup ketik pesan / tempel link Maps di sini ya Kak 😊');
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    guestVnStreamV24 = stream;
+    guestVnChunksV24 = [];
+    guestVnCancelledV24 = false;
+    guestVnPausedV24 = false;
+    guestVnSecsV24 = 0;
+    guestVnWaveBarsV24 = [];
+    const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+    guestVnRecorderV24 = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    guestVnRecorderV24.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) guestVnChunksV24.push(ev.data); };
+    guestVnRecorderV24.onstop = () => {
+      try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+      clearInterval(guestVnTimerIntV24);
+      guestStopVnWaveV24();
+      document.getElementById('guestVnBar')?.classList.remove('active');
+      document.getElementById('guestWaBottomBar')?.classList.remove('hidden');
+      if (guestVnCancelledV24 || guestVnChunksV24.length === 0) return;
+
+      const finalMime = guestVnRecorderV24.mimeType || 'audio/webm';
+      const blob = new Blob(guestVnChunksV24, { type: finalMime });
+      if (blob.size > MAX_MEDIA_BYTES) { alert('⚠️ Voice Note terlalu panjang (maks 3 MB).'); return; }
+      const mm = Math.floor(guestVnSecsV24 / 60), ss = String(guestVnSecsV24 % 60).padStart(2, '0');
+      const durStr = `${mm}:${ss}`;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        await guestPushMessageV2310({ text: `🎙️ Voice Note (${durStr})`, media: ev.target.result, mediaType: 'audio', preview: `🎙️ Voice Note (${durStr})` });
+        showToast('✅ Voice Note terkirim!');
+      };
+      reader.readAsDataURL(blob);
+    };
+
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        guestVnAudioCtxV24 = new AC();
+        const src = guestVnAudioCtxV24.createMediaStreamSource(stream);
+        guestVnAnalyserV24 = guestVnAudioCtxV24.createAnalyser();
+        guestVnAnalyserV24.fftSize = 256;
+        src.connect(guestVnAnalyserV24);
+        guestDrawVnWaveV24();
+      }
+    } catch (e) {}
+
+    guestVnRecorderV24.start();
+    document.getElementById('guestWaBottomBar')?.classList.add('hidden');
+    document.getElementById('guestVnBar')?.classList.add('active');
+    document.getElementById('guestVnTimer').innerText = '0:00';
+    document.getElementById('guestVnRecDot')?.classList.remove('paused');
+    document.getElementById('btnGuestVnPause').innerText = '⏸️ Jeda';
+
+    guestVnTimerIntV24 = setInterval(() => {
+      if (guestVnPausedV24) return;
+      guestVnSecsV24++;
+      const mm = Math.floor(guestVnSecsV24 / 60), ss = String(guestVnSecsV24 % 60).padStart(2, '0');
+      document.getElementById('guestVnTimer').innerText = `${mm}:${ss}`;
+      if (guestVnSecsV24 >= MAX_VN_SECONDS) guestKirimRekamanVnV24();
+    }, 1000);
+  } catch (err) {
+    showGuestBrowserHintV24('🎙️ Mikrofon diblokir browser bawaan WA. Ketuk <b>titik tiga (⋮)</b> di kanan atas → pilih <b>Buka di Chrome</b> kalau mau pakai Voice Note, atau cukup ketik pesan di bawah ya Kak 😊');
+  }
+}
+
+function guestTogglePauseVnV24() {
+  if (!guestVnRecorderV24) return;
+  if (!guestVnPausedV24 && guestVnRecorderV24.state === 'recording' && typeof guestVnRecorderV24.pause === 'function') {
+    guestVnRecorderV24.pause();
+    guestVnPausedV24 = true;
+    document.getElementById('guestVnRecDot')?.classList.add('paused');
+    document.getElementById('btnGuestVnPause').innerText = '▶️ Lanjut';
+  } else if (guestVnPausedV24 && guestVnRecorderV24.state === 'paused' && typeof guestVnRecorderV24.resume === 'function') {
+    guestVnRecorderV24.resume();
+    guestVnPausedV24 = false;
+    document.getElementById('guestVnRecDot')?.classList.remove('paused');
+    document.getElementById('btnGuestVnPause').innerText = '⏸️ Jeda';
+  }
+}
+
+function guestBatalRekamVnV24() {
+  guestVnCancelledV24 = true;
+  if (guestVnRecorderV24 && guestVnRecorderV24.state !== 'inactive') guestVnRecorderV24.stop();
+  else {
+    document.getElementById('guestVnBar')?.classList.remove('active');
+    document.getElementById('guestWaBottomBar')?.classList.remove('hidden');
+  }
+}
+
+function guestKirimRekamanVnV24() {
+  guestVnCancelledV24 = false;
+  if (guestVnRecorderV24 && guestVnRecorderV24.state !== 'inactive') guestVnRecorderV24.stop();
+}
+
+// Inline Name Save inside Guest Welcome Card -> syncs to Firebase guestAccess.guestName!
+function guestSimpanNamaInlineV24() {
+  const inp = document.getElementById('guestInlineNameInp');
+  const val = (inp ? inp.value : '').trim().slice(0, 30);
+  if (!val) { showToast('Tulis nama panggilan Kakak dulu ya 😊'); return; }
+  guestDisplayName = val;
+  localStorage.setItem('nl_guest_recipient_name', guestDisplayName);
+  if (guestActiveOrderId) {
+    db.ref(`${ORDERS_NODE}/${guestActiveOrderId}/guestAccess`).update({ guestName: guestDisplayName }).catch(() => {});
+  }
+  if (guestOrderObj) {
+    if (!guestOrderObj.guestAccess) guestOrderObj.guestAccess = {};
+    guestOrderObj.guestAccess.guestName = guestDisplayName;
+    updateGuestGroupHeaderV2310(guestOrderObj);
+    renderGuestMessagesV234();
+  }
+  showToast(`✅ Nama disimpan: ${guestDisplayName}`);
+}
+
+const _v24OrigUbahNamaTamu = ubahNamaTamuPenerima;
+ubahNamaTamuPenerima = function() {
+  _v24OrigUbahNamaTamu();
+  if (guestActiveOrderId && guestDisplayName) {
+    db.ref(`${ORDERS_NODE}/${guestActiveOrderId}/guestAccess`).update({ guestName: guestDisplayName }).catch(() => {});
+  }
+  if (guestOrderObj) {
+    if (!guestOrderObj.guestAccess) guestOrderObj.guestAccess = {};
+    guestOrderObj.guestAccess.guestName = guestDisplayName;
+    updateGuestGroupHeaderV2310(guestOrderObj);
+    renderGuestMessagesV234();
+  }
+};
+
+// Upgrade guestUploadFotoPatokan to also support video & clear attach sheet
+guestUploadFotoPatokan = async function(e) {
+  const file = e.target.files ? e.target.files[0] : null;
+  e.target.value = '';
+  tutupPanelBawahGuestV24();
+  if (!file) return;
+  if (file.type.startsWith('image/')) {
+    showToast('⏳ Mengirim foto patokan...');
+    const comp = await kompresGambar(file, 900, 0.70, false);
+    await guestPushMessageV2310({ text: '📷 Foto patokan penerima', media: comp, mediaType: 'image', preview: '📷 Foto Patokan' });
+    showToast('✅ Foto terkirim!');
+  } else if (file.type.startsWith('video/')) {
+    if (file.size > MAX_MEDIA_BYTES) { alert('⚠️ Ukuran video maks 3 MB ya Kak.'); return; }
+    showToast('⏳ Mengirim video...');
+    const r = new FileReader();
+    r.onload = async (ev) => {
+      await guestPushMessageV2310({ text: '🎥 Video penerima', media: ev.target.result, mediaType: 'video', preview: '🎥 Video' });
+      showToast('✅ Video terkirim!');
+    };
+    r.readAsDataURL(file);
+  }
+};
+
+// Upgrade guestKirimPesanTeks so textarea height resets & button returns to Mic icon!
+const _v24OrigGuestKirimTeks = guestKirimPesanTeks;
+guestKirimPesanTeks = async function() {
+  const inp = document.getElementById('guestChatInput');
+  const txt = (inp ? inp.value : '').trim();
+  if (!txt) return;
+  tutupPanelBawahGuestV24();
+  await _v24OrigGuestKirimTeks();
+  if (inp) { inp.value = ''; inp.style.height = 'auto'; }
+  guestPerbaruiTombolPintarV24();
+};
+
+// Upgrade guestPushMessageV2310: replyTo, clear typing, increment unreadCustomer, push FCM to BOTH Driver & Customer!
+guestPushMessageV2310 = async function(payload) {
+  if (!guestActiveOrderId || !guestOrderObj) return;
+  if (guestOrderObj.status === 'selesai' || guestOrderObj.status === 'dibatalkan') {
+    alert('Pesanan ini sudah selesai.');
+    return;
+  }
+  const nowTs = Date.now(), jam = getJam();
+  const sName = `🤝 Penerima (${guestDisplayName})`;
+  const entry = {
+    sender: 'customer',
+    senderName: sName,
+    isGuestRecipient: true,
+    text: payload.text || '',
+    time: jam,
+    timestamp: nowTs,
+    delivered: true,
+    read: false
+  };
+  if (guestReplyTargetV24 && guestReplyTargetV24.text) {
+    entry.replyTo = { ...guestReplyTargetV24 };
+    guestBatalReplyV24();
+  }
+  if (payload.media) { entry.media = payload.media; entry.mediaType = payload.mediaType || 'image'; }
+  if (payload.mediaType === 'location') {
+    entry.mediaType = 'location';
+    if (payload.lat && payload.lng) {
+      entry.lat = String(payload.lat);
+      entry.lng = String(payload.lng);
+    }
+    if (payload.mapsLink) entry.mapsLink = payload.mapsLink;
+  }
+  await db.ref(`${MESSAGES_NODE}/${guestActiveOrderId}`).push(entry);
+  await db.ref(`${ORDERS_NODE}/${guestActiveOrderId}`).update({
+    lastMessage: `${sName}: ${payload.preview || payload.text || 'Media'}`,
+    lastSender: 'customer',
+    lastTimestamp: nowTs,
+    time: jam
+  });
+  db.ref(`${ORDERS_NODE}/${guestActiveOrderId}/typing/guest`).set(false).catch(() => {});
+  db.ref(`${ORDERS_NODE}/${guestActiveOrderId}/unreadDriver`).transaction(c => (c || 0) + 1);
+  db.ref(`${ORDERS_NODE}/${guestActiveOrderId}/unreadCustomer`).transaction(c => (c || 0) + 1);
+
+  const previewNotif = payload.preview || payload.text || 'Pesan baru';
+  const drvTarget = guestOrderObj.driverNrp || guestOrderObj.targetDriverNrp || '';
+  if (drvTarget && typeof kirimFcmPushDariCustomer === 'function') {
+    kirimFcmPushDariCustomer('driver', String(drvTarget), `👥 ${guestDisplayName} (Penerima)`, previewNotif, `https://nextlevel-driver.vercel.app/?page=chat-room&orderId=${encodeURIComponent(guestActiveOrderId)}`);
+  }
+  if (guestOrderObj.customerNrp && typeof kirimFcmPushDariCustomer === 'function') {
+    kirimFcmPushDariCustomer('customer', String(guestOrderObj.customerNrp), `👥 ${guestDisplayName} (Penerima)`, previewNotif, 'https://nextlevel-customer.vercel.app/');
+  }
+};
+
+// Upgrade updateGuestGroupHeaderV2310 to show live 3-party typing!
+const _v24OrigUpdateGuestHdr = updateGuestGroupHeaderV2310;
+updateGuestGroupHeaderV2310 = function(v) {
+  _v24OrigUpdateGuestHdr(v);
+  if (!v) return;
+  const dName = v.driverName || v.targetDriverName || 'Driver';
+  const pName = getGuestSenderCleanNameV2310(v);
+  const hdrSub = document.getElementById('guestHdrSub');
+  if (!hdrSub) return;
+  if (guestDriverTypingV24) {
+    hdrSub.innerText = `${dName} (Driver) sedang mengetik...`;
+    hdrSub.style.color = '#fde047';
+  } else if (guestSenderTypingV24) {
+    hdrSub.innerText = `${pName} (Pengirim) sedang mengetik...`;
+    hdrSub.style.color = '#fde047';
+  } else {
+    hdrSub.style.color = '#d1fae5';
+  }
+};
+
+// Upgrade renderGuestMessagesV234 -> Group Avatars, Bill Privacy Filter, Hide Driver Link-Prompt Msg, Swipe-to-Reply, Checkmarks, Inline Name Input & Re-entry Tip!
+renderGuestMessagesV234 = function() {
+  const box = document.getElementById('guestChatMessagesBox');
+  if (!box) return;
+  const ord = guestOrderObj || {};
+  const dName = ord.driverName || ord.targetDriverName || 'Driver NEXT LEVEL';
+  const pName = getGuestSenderCleanNameV2310(ord);
+  const itemLbl = getGuestItemSummaryV2310(ord);
+  const acceptedTs = parseInt(ord.acceptedAt || 0, 10) || 0;
+  const drvPhoto = guestDriverPhotoUrlV2310 || LOGO_NEXT_LEVEL;
+  const senderPhoto = ord.customerPhoto || '';
+  const hasCustomName = !!(guestDisplayName && guestDisplayName !== 'Penerima');
+
+  const inlineNameHtml = !hasCustomName
+    ? `<div class="guest-inline-name-row">
+         <input type="text" id="guestInlineNameInp" placeholder="Tulis nama panggilan Kakak (opsional)..." onkeydown="if(event.key==='Enter'){event.preventDefault(); guestSimpanNamaInlineV24();}">
+         <button type="button" onclick="guestSimpanNamaInlineV24()">Simpan</button>
+       </div>`
+    : `<div style="margin-top:5px; font-size:10.5px; color:#047857; font-weight:800;">✅ Masuk sebagai: <b>${escapeHtml(guestDisplayName)}</b></div>`;
+
+  const welcomeHtml = `<div class="guest-welcome-card">
+    <div style="font-weight:900; color:#065f46; font-size:12.5px; margin-bottom:4px;">🤝 Grup Pengiriman NEXT LEVEL</div>
+    <div>Halo Kak! Kakak terhubung langsung dengan <b>${escapeHtml(dName)} (Driver)</b> dan <b>${escapeHtml(pName)} (Pengirim)</b> untuk pengiriman <b>${escapeHtml(itemLbl)}</b>.</div>
+    <div style="margin-top:5px; color:#78350f; font-weight:700;">Ketuk tombol hijau <b>📍 Kirim Lokasi</b> (tempel link Google Maps / pilih di peta), kirim foto patokan, VN, atau langsung chat di bawah ya 😊</div>
+    ${inlineNameHtml}
+    <div style="margin-top:6px; font-size:10px; color:#64748b;">💡 Jika halaman ini tidak sengaja tertutup, tinggal ketuk ulang link dari WhatsApp tadi untuk masuk lagi.</div>
+  </div>`;
+
+  const allMsgs = Object.values(guestMsgsMap || {}).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+  const visibleMsgs = allMsgs.filter((m) => {
+    if (!m) return false;
+    if (m.msgType === 'order_summary_card') return false;
+    if (m.msgType === 'nela_handover_bye' || m._key === '_nela_handover_bye') return false;
+    if (m.msgType === 'share_guest_link_offer') return false;
+    if (m._key === '_guest_joined_notice') return true;
+    if (m.sender === 'system') return false;
+    const rawTxt = String(m.text || '');
+    if (/^🤖\s*Nela:/i.test(rawTxt)) return false;
+    if (acceptedTs > 0 && !m.isGuestRecipient && (parseInt(m.timestamp || 0, 10) || 0) < (acceptedTs - 5000)) return false;
+    if (m.sender === 'driver' && /referensi-customer\.vercel\.app/i.test(rawTxt) && /Brangkali kakak pengen tau/i.test(rawTxt)) return false;
+    if (m.sender === 'driver' && /(mohon\s+kirim\s+link|kirim\s+link\s+di\s+bawah|link\s+chat\s+penerima|tanpa\s+bertukar\s+nomor\s+wa)/i.test(rawTxt)) return false;
+    if (m.isBillMessage && m.hideFromGuest !== false) return false;
+    if (!m.showToGuest && /TOTAL\s*BAYAR/i.test(rawTxt) && /(NO\.?\s*REK|NL\.\d{6}|ADMIN\s*:|STRUK\s*RESMI|NEXT\s*LEVEL)/i.test(rawTxt)) return false;
+    return true;
+  });
+
+  const bubblesHtml = visibleMsgs.map((m) => {
+    if (m._key === '_guest_joined_notice') {
+      return `<div class="bubble-sys">${escapeHtml(m.text || '')}</div>`;
+    }
+    const isOut = !!m.isGuestRecipient;
+    const cls = isOut ? 'bubble-out' : (m.sender === 'admin' ? 'bubble-admin' : 'bubble-in');
+    const mk = escapeHtml(m._key || '');
+    let senderLabelText = '', senderCls = '', avRole = 'role-driver', avHtml = '';
+    if (!isOut) {
+      if (m.sender === 'driver') {
+        senderLabelText = `${m.senderName || dName} (Driver)`;
+        senderCls = 'grp-sender-driver';
+        avRole = 'role-driver';
+        avHtml = `<img src="${escapeHtml(drvPhoto)}" onerror="this.src=LOGO_NEXT_LEVEL" alt="Drv">`;
+      } else if (m.sender === 'admin') {
+        senderLabelText = 'Admin NEXT LEVEL';
+        senderCls = 'grp-sender-admin';
+        avRole = 'role-admin';
+        avHtml = 'NL';
+      } else {
+        senderLabelText = `${pName} (Pengirim)`;
+        senderCls = 'grp-sender-pengirim';
+        avRole = 'role-pengirim';
+        avHtml = senderPhoto ? `<img src="${escapeHtml(senderPhoto)}" alt="Pengirim">` : escapeHtml(pName.slice(0, 2).toUpperCase());
+      }
+    }
+    const senderLbl = isOut ? '' : `<div class="bubble-sender ${senderCls}"><span>${escapeHtml(senderLabelText)}</span></div>`;
+    const quoteHtml = (m.replyTo && m.replyTo.text) ? buildQuotedBoxHtmlV239(m.replyTo) : '';
+
+    let mediaHtml = '';
+    if (m.media) {
+      if (m.mediaType === 'image') mediaHtml = `<div class="bubble-media-wrap"><img src="${m.media}" alt="Foto" onclick="bukaFullImgCust(this.src)" style="cursor:pointer;"></div>`;
+      else if (m.mediaType === 'video') mediaHtml = `<div class="bubble-media-wrap"><video src="${m.media}" controls playsinline></video></div>`;
+      else if (m.mediaType === 'audio') mediaHtml = buildWaAudioBubbleCust(m._key, m.media, m.text);
+    }
+    if (m.mediaType === 'location' && m.lat && m.lng) {
+      mediaHtml += `<a class="bubble-loc-link" href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank">📍 <span>Buka Lokasi di Google Maps ➔</span></a>`;
+    } else if (m.mediaType === 'location' && m.mapsLink) {
+      mediaHtml += `<a class="bubble-loc-link" href="${escapeHtml(m.mapsLink)}" target="_blank">📍 <span>Buka Lokasi di Google Maps ➔</span></a>`;
+    }
+    const dispTxt = m.mediaType === 'audio' ? '' : (m.text || '');
+    const chk = isOut ? renderCheckCust(m.delivered !== false, !!m.read) : '';
+    const bCore = `<div class="bubble ${cls}" data-msg-id="${mk}">${senderLbl}${quoteHtml}${mediaHtml}${dispTxt ? `<div>${formatRichTextWithLinks(dispTxt)}</div>` : ''}<div class="bubble-meta"><button type="button" class="bubble-reply-btn" onclick="guestSetReplyTargetV24('${mk}')" title="Balas / Kutip pesan ini">↩️</button><span>${escapeHtml(m.time || '')}</span>${chk}</div></div>`;
+    if (!isOut) {
+      return `<div class="grp-msg-row"><div class="grp-msg-avatar ${avRole}">${avHtml}</div>${bCore}</div>`;
+    }
+    return bCore;
+  }).join('');
+
+  box.innerHTML = welcomeHtml + bubblesHtml;
+  box.scrollTop = box.scrollHeight;
+  pasangSwipeToReplyContainerCust('guestChatMessagesBox', guestSetReplyTargetV24);
+};
+
+// Upgrade bootGuestOrderModeCust -> mark guestAccess.joined = true, 1-time join notice, 3-party typing, soft ding on incoming!
+const _v24OrigBootGuest = bootGuestOrderModeCust;
+bootGuestOrderModeCust = async function(orderId, token) {
+  guestInitialSyncDoneV24 = false;
+  await _v24OrigBootGuest(orderId, token);
+  if (!orderId) return;
+  guestPerbaruiTombolPintarV24();
+
+  try {
+    const snapGa = await db.ref(`${ORDERS_NODE}/${orderId}/guestAccess`).once('value');
+    const ga = snapGa.val();
+    if (ga && ga.token === token) {
+      const wasJoined = !!ga.joined;
+      await db.ref(`${ORDERS_NODE}/${orderId}/guestAccess`).update({
+        joined: true,
+        joinedAt: ga.joinedAt || Date.now(),
+        lastSeenAt: Date.now(),
+        guestName: (guestDisplayName && guestDisplayName !== 'Penerima') ? guestDisplayName : (ga.guestName || 'Penerima')
+      });
+      if (!wasJoined) {
+        const gLabel = (guestDisplayName && guestDisplayName !== 'Penerima') ? `${guestDisplayName} (Penerima)` : 'Penerima';
+        await db.ref(`${MESSAGES_NODE}/${orderId}/_guest_joined_notice`).set({
+          sender: 'system',
+          senderName: 'Sistem NEXT LEVEL',
+          text: `🤝 ${gLabel} telah bergabung ke grup pengiriman`,
+          time: getJam(),
+          timestamp: Date.now(),
+          delivered: true,
+          read: true
+        });
+      }
+    }
+  } catch (e) {}
+
+  db.ref(`${ORDERS_NODE}/${orderId}/typing/driver`).on('value', (s) => {
+    guestDriverTypingV24 = !!s.val();
+    if (guestOrderObj) updateGuestGroupHeaderV2310(guestOrderObj);
+  });
+  db.ref(`${ORDERS_NODE}/${orderId}/typing/customer`).on('value', (s) => {
+    guestSenderTypingV24 = !!s.val();
+    if (guestOrderObj) updateGuestGroupHeaderV2310(guestOrderObj);
+  });
+
+  setTimeout(() => { guestInitialSyncDoneV24 = true; }, 1800);
+  db.ref(`${MESSAGES_NODE}/${orderId}`).limitToLast(1).on('child_added', (s) => {
+    const v = s.val();
+    if (!v || !guestInitialSyncDoneV24) return;
+    if (!v.isGuestRecipient && v.sender !== 'system') {
+      bunyiNotifPesanMasukCust();
+    }
+  });
+};
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
 else bootCustApp();
 </script>
@@ -18241,16 +19049,79 @@ else bootCustApp();
     <div id="guestClosedTxt" style="font-size:12px; font-weight:800; color:#334155; margin-bottom:9px;">✅ Pesanan ini sudah selesai. Link grup pengiriman telah ditutup otomatis.</div>
     <a href="https://nextlevel-customer.vercel.app/" style="display:inline-block; background:#16a34a; color:#ffffff; text-decoration:none; border-radius:10px; padding:10px 16px; font-size:12px; font-weight:900;">✨ Coba Pesan Jasa NEXT LEVEL Sendiri</a>
   </div>
-  <footer id="guestComposerBar" style="background:#f0f2f5; padding:7px 8px 10px 8px; border-top:1px solid #cbd5e1;">
-    <input type="file" id="guestPhotoInput" accept="image/*" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="guestUploadFotoPatokan(event)">
-    <div style="display:flex; gap:6px; margin-bottom:6px; overflow-x:auto;">
-      <button type="button" onclick="bukaModalLokasiTamuV2310()" style="background:#16a34a; color:#fff; border:none; border-radius:999px; padding:6px 12px; font-size:11.2px; font-weight:800; cursor:pointer; white-space:nowrap; box-shadow:0 2px 6px rgba(22,163,74,0.28);">📍 Kirim Lokasi</button>
-      <label for="guestPhotoInput" style="background:#2563eb; color:#fff; border-radius:999px; padding:6px 12px; font-size:11.2px; font-weight:800; cursor:pointer; white-space:nowrap;">📷 Kirim Foto Patokan</label>
+  <footer id="guestComposerBar" class="composer-wrap" style="background:transparent;">
+    <input type="file" id="guestPhotoInput" accept="image/*,video/*" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="guestUploadFotoPatokan(event)">
+    <input type="file" id="guestCamInput" accept="image/*" capture="environment" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="guestUploadFotoPatokan(event)">
+
+    <div id="guestBrowserHintBar" class="guest-browser-hint"></div>
+
+    <div style="display:flex; gap:6px; padding:4px 10px 2px 10px; overflow-x:auto;">
+      <button type="button" onclick="tutupPanelBawahGuestV24(); bukaModalLokasiTamuV2310();" style="background:#16a34a; color:#fff; border:none; border-radius:999px; padding:6px 12px; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap; box-shadow:0 2px 6px rgba(22,163,74,0.28);">📍 Kirim Lokasi (Link Maps / Peta)</button>
+      <label for="guestPhotoInput" style="background:#2563eb; color:#fff; border-radius:999px; padding:6px 11px; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap;">📷 Foto Patokan</label>
     </div>
-    <div style="display:flex; align-items:flex-end; gap:6px;">
-      <textarea id="guestChatInput" class="wa-textarea" rows="1" placeholder="Ketik pesan atau tempel link Google Maps..." style="background:#ffffff; border-radius:22px; padding:9px 13px; border:1px solid #cbd5e1;" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); guestKirimPesanTeks();}"></textarea>
-      <button type="button" onclick="guestKirimPesanTeks()" class="wa-send-circle" title="Kirim">
-        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+
+    <div id="guestAttachMenu" class="attach-sheet">
+      <button type="button" class="attach-btn" onclick="tutupPanelBawahGuestV24(); bukaModalLokasiTamuV2310();">
+        <span class="attach-circle" style="background:#10b981;">📍</span>
+        <span>Lokasi</span>
+      </button>
+      <label for="guestPhotoInput" class="attach-btn">
+        <span class="attach-circle" style="background:#7c3aed;">🖼️</span>
+        <span>Galeri</span>
+      </label>
+      <label for="guestCamInput" class="attach-btn">
+        <span class="attach-circle" style="background:#ec4899;">📷</span>
+        <span>Kamera</span>
+      </label>
+      <button type="button" class="attach-btn" onclick="tutupPanelBawahGuestV24(); ubahNamaTamuPenerima();">
+        <span class="attach-circle" style="background:#f59e0b;">✏️</span>
+        <span>Ubah Nama</span>
+      </button>
+    </div>
+
+    <div id="guestVnBar" class="nc-vn-bar">
+      <div class="wa-vn-top-row">
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <span id="guestVnRecDot" class="wa-vn-dot"></span>
+          <b id="guestVnTimer" style="font-family:monospace; font-size:14px; color:#0f172a;">0:00</b>
+        </div>
+        <canvas id="guestVnWaveCanvas" width="220" height="32" class="wa-vn-canvas"></canvas>
+      </div>
+      <div class="wa-vn-ctrl-row">
+        <button type="button" class="wa-vn-btn-del" onclick="guestBatalRekamVnV24()" title="Hapus rekaman">🗑️</button>
+        <button type="button" id="btnGuestVnPause" class="wa-vn-btn-pause" onclick="guestTogglePauseVnV24()" title="Jeda / Lanjut">⏸️ Jeda</button>
+        <button type="button" class="wa-vn-btn-send" onclick="guestKirimRekamanVnV24()" title="Kirim Voice Note">➤ Kirim</button>
+      </div>
+    </div>
+
+    <div id="guestEmojiDrawer" class="emoji-drawer">
+      <div class="emoji-tabs" id="guestEmojiTabs">
+        <button type="button" class="emoji-tab-btn active" onclick="guestRenderEmojiTabV24('ekspresi', this)">😀</button>
+        <button type="button" class="emoji-tab-btn" onclick="guestRenderEmojiTabV24('tangan', this)">🙏</button>
+        <button type="button" class="emoji-tab-btn" onclick="guestRenderEmojiTabV24('makanan', this)">🍔</button>
+        <button type="button" class="emoji-tab-btn" onclick="guestRenderEmojiTabV24('antar', this)">🛵</button>
+        <button type="button" class="emoji-tab-btn" onclick="guestRenderEmojiTabV24('simbol', this)">❤️</button>
+      </div>
+      <div class="emoji-grid" id="guestEmojiGrid"></div>
+    </div>
+
+    <div id="guestReplyPreviewBar" class="reply-preview-bar">
+      <div class="reply-preview-body">
+        <div id="guestReplyPreviewSender" class="reply-preview-sender">Membalas pesan</div>
+        <div id="guestReplyPreviewText" class="reply-preview-text">-</div>
+      </div>
+      <button type="button" class="reply-preview-close" onclick="guestBatalReplyV24()" aria-label="Batal kutip">✕</button>
+    </div>
+
+    <div class="wa-bottom-bar" id="guestWaBottomBar">
+      <div class="wa-input-pill">
+        <button type="button" id="guestBtnEmoji" class="wa-icon-btn" onclick="toggleGuestEmojiDrawerV24()" title="Emotikon">😊</button>
+        <textarea id="guestChatInput" class="wa-textarea" rows="1" placeholder="Ketik pesan atau tempel link Maps..." onfocus="tutupPanelBawahGuestV24()" oninput="guestOnInputChangeV24(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); guestKirimPesanTeks();}"></textarea>
+        <button type="button" class="wa-icon-btn" onclick="toggleGuestAttachMenuV24()" title="Lampirkan">📎</button>
+        <label for="guestCamInput" id="guestBtnCamInline" class="wa-icon-btn" title="Kamera">📷</label>
+      </div>
+      <button type="button" id="guestBtnSmartSend" class="wa-send-circle" onclick="guestAksiTombolUtamaV24()" title="Rekam Voice Note">
+        <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
       </button>
     </div>
   </footer>

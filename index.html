@@ -2930,7 +2930,7 @@
       <div id="ncClosedInfo" style="font-size:12px; font-weight:800; color:#475569; margin-bottom:8px;">Pesanan ini telah selesai.</div>
       <div style="display:flex; gap:8px;">
         <button type="button" id="ncBtnBeriUlasan" class="btn-primary-yellow-wa hidden" style="padding:10px; font-size:11.5px;" onclick="bukaKuesionerUntukOrderAktif()">⭐ Beri Penilaian</button>
-        <button type="button" class="btn-primary-green" style="padding:10px; font-size:12px;" onclick="bukaHalamanPilihanNelaV27()">➕ Orderan Baru</button>
+        <button type="button" class="btn-primary-green" style="padding:10px; font-size:12px;" onclick="mulaiChatOrderBaruLangsungV28()">➕ Orderan Baru</button>
       </div>
     </div>
 
@@ -3225,7 +3225,7 @@
     <button type="button" onclick="bukaModalNelaCust()" style="position:absolute; left:14px; bottom:22px; background:#0f172a; color:#fde047; border:1.5px solid #facc15; border-radius:16px; padding:12px 14px; font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:6px; box-shadow:0 6px 18px rgba(15,23,42,0.38); cursor:pointer; z-index:30;">
       <span>💬</span> Tanya Nela
     </button>
-    <button type="button" class="fab-new-order" onclick="bukaHalamanPilihanNelaV27()">
+    <button type="button" class="fab-new-order" onclick="mulaiChatOrderBaruLangsungV28()">
       <span style="font-size:20px; font-weight:900; line-height:1; color:#ffffff;">+</span> Orderan Baru
     </button>
   </section>
@@ -3843,7 +3843,7 @@
       <div id="chatClosedInfo" style="font-size:12px; font-weight:800; color:#475569; margin-bottom:8px;">Pesanan ini telah selesai.</div>
       <div style="display:flex; gap:8px;">
         <button type="button" id="btnBeriUlasanFromChat" class="btn-primary-yellow-wa hidden" style="padding:10px; font-size:11.5px;" onclick="bukaKuesionerUntukOrderAktif()">⭐ Beri Penilaian</button>
-        <button type="button" class="btn-primary-green" style="padding:10px; font-size:12px;" onclick="bukaHalamanPilihanNelaV27()">➕ Orderan Baru</button>
+        <button type="button" class="btn-primary-green" style="padding:10px; font-size:12px;" onclick="mulaiChatOrderBaruLangsungV28()">➕ Orderan Baru</button>
       </div>
     </div>
 
@@ -5127,6 +5127,7 @@ function initHistoryBackHandlerCust() {
   window.addEventListener('popstate', () => {
     /* 1. Tutup modal yang sedang terbuka */
     const modalHandlers = [
+      { id: 'modalV28PickDriverVerify', fn: () => tutupModalVerifyPilihDriverV28() },
       { id: 'modalV27FormatGuide', fn: () => tutupModalFormatGuideV27() },
       { id: 'modalWaMsgActionCust', fn: () => tutupWaMsgActionSheetCustV245() },
       { id: 'modalGuestReviewPromo', fn: () => tutupModalGuestReviewV245() },
@@ -14422,9 +14423,9 @@ ncPilihDriverDanSambungkan = async function(driverNrp) {
       msgOffset += 5;
       const isCust = tm.role === 'user';
       const entry = {
-        sender: isCust ? 'customer' : 'system',
-        senderName: isCust ? getCustomerDisplayLabel() : 'Nela (Admin Pertama)',
-        text: isCust ? (tm.text || '') : `🤖 Nela: ${tm.text || ''}`,
+        sender: isCust ? 'customer' : 'nela',
+        senderName: isCust ? getCustomerDisplayLabel() : 'Nela (Next Level Asisten)',
+        text: tm.text || '',
         time: tm.time || jam,
         timestamp: nowTs - 120000 + msgOffset,
         delivered: true,
@@ -14436,17 +14437,7 @@ ncPilihDriverDanSambungkan = async function(driverNrp) {
     }
 
     // Kirim Kartu Ringkasan Pesanan resmi untuk Auto-Fill Form Bill di HP Driver!
-    await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
-      sender: 'customer',
-      senderName: getCustomerDisplayLabel(),
-      msgType: 'order_summary_card',
-      orderPayload: pl,
-      text: `📋 Ringkasan Pesanan (${svcTitle}): ${previewTxt}`,
-      time: jam,
-      timestamp: nowTs + 6,
-      delivered: true,
-      read: false
-    });
+    // V28.1: Kartu Ringkasan Pesanan tidak dikirim lagi ke room chat agar percakapan bersih natural.
 
     if (pl.pickupLat && pl.pickupLng) {
       await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
@@ -14899,7 +14890,7 @@ renderNcChatMessages = function() {
     if (m.kind === 'driver_cards_v23') {
       const area = (m.meta && m.meta.areaName) || ncOrderDraft.requestedArea || ncOrderDraft.searchArea || '';
       const excl = (m.meta && m.meta.excludeNrps) || [];
-      extraHtml += buildRichDriverCardsHtmlV23(area, excl, 'grp_' + idxKey);
+      extraHtml += buildRichDriverCardsHtmlV23(area, excl, 'grp_' + idxKey, m.meta || {});
     } else if (m.kind === 'confirm_home_address') {
       const h = customerProfile.savedLocations && customerProfile.savedLocations.rumah1;
       const hLink = (h && h.mapsLink) || '';
@@ -16085,9 +16076,9 @@ ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
       msgOffset += 5;
       const isCust = tm.role === 'user';
       const entry = {
-        sender: isCust ? 'customer' : 'system',
-        senderName: isCust ? getCustomerDisplayLabel() : 'Nela (Admin Pertama)',
-        text: isCust ? (tm.text || '') : `🤖 Nela: ${tm.text || ''}`,
+        sender: isCust ? 'customer' : 'nela',
+        senderName: isCust ? getCustomerDisplayLabel() : 'Nela (Next Level Asisten)',
+        text: tm.text || '',
         time: tm.time || jam,
         timestamp: nowTs - 120000 + msgOffset,
         delivered: true,
@@ -16098,17 +16089,7 @@ ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
       await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push(entry);
     }
 
-    await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
-      sender: 'customer',
-      senderName: getCustomerDisplayLabel(),
-      msgType: 'order_summary_card',
-      orderPayload: pl,
-      text: `📋 Ringkasan Pesanan (${svcTitle}): ${previewTxt}`,
-      time: jam,
-      timestamp: nowTs + 6,
-      delivered: true,
-      read: false
-    });
+    // V28.2: Kartu Ringkasan Pesanan tidak dikirim lagi ke room chat agar percakapan bersih natural.
 
     if (pl.pickupLat && pl.pickupLng) {
       await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
@@ -16304,7 +16285,7 @@ renderNcChatMessages = function() {
     if (m.kind === 'driver_cards_v23') {
       const area = (m.meta && m.meta.areaName) || ncOrderDraft.requestedArea || ncOrderDraft.searchArea || '';
       const excl = (m.meta && m.meta.excludeNrps) || [];
-      extraHtml += buildRichDriverCardsHtmlV23(area, excl, 'grp_' + idxKey);
+      extraHtml += buildRichDriverCardsHtmlV23(area, excl, 'grp_' + idxKey, m.meta || {});
     } else if (m.kind === 'confirm_home_address') {
       const h = customerProfile.savedLocations && customerProfile.savedLocations.rumah1;
       const hLink = (h && h.mapsLink) || '';
@@ -16508,11 +16489,8 @@ renderNcChatMessages = function() {
     return;
   }
 
-  // MODE A: PURE NELA GEMINI CONCIERGE CHAT
-  const isAskFirstNowV27 = (typeof ncSessionModeV27 !== 'undefined' && ncSessionModeV27 === 'ask_first');
-  let html = isAskFirstNowV27
-    ? `<div class="nc-empty-banner">🔒 <b>Anda terhubung di room obrolan WhatsApp resmi NEXT LEVEL.</b><br>Silakan langsung tanya-tanya dulu ke Nela ya 😊</div>`
-    : `<div class="nc-empty-banner">🔒 <b>Anda terhubung di room obrolan WhatsApp resmi NEXT LEVEL.</b><br>Silakan isi format yang sudah tersedia di kolom pesan di bawah ini lalu kirim 😊</div>`;
+  // MODE A: PURE NELA GEMINI CONCIERGE CHAT (V28.0 — LANGSUNG CHAT NATURAL TANPA FORM / TOMBOL)
+  let html = `<div class="nc-empty-banner">🔒 <b>Anda terhubung di room obrolan WhatsApp resmi NEXT LEVEL.</b><br>Silakan langsung sapa Nela atau tulis kebutuhan &amp; daerah Kakak di bawah ini ya 😊</div>`;
 
   html += ncMessages.map((m, idx) => {
     const isOut = m.role === 'user';
@@ -17025,7 +17003,7 @@ ncPanggilGeminiConciergeV23 = async function({ audioMedia = null, justReceivedLo
     lastMeta = { areaName: driverArea };
   } else if (uiAction === 'show_driver_cards') {
     lastKind = 'driver_cards_v23';
-    lastMeta = { areaName: driverArea, excludeNrps: [], allowOtherArea: !!ncOrderDraft.allowOtherArea, areaKeywords: ncOrderDraft.areaKeywords || [] };
+    lastMeta = { areaName: driverArea, excludeNrps: [], allowOtherArea: !!(data.showNearbyFallback || ncOrderDraft.allowOtherArea), showNearbyFallback: !!data.showNearbyFallback, areaKeywords: ncOrderDraft.areaKeywords || [] };
   } else if (uiAction === 'confirm_home_address') {
     lastKind = 'confirm_home_address';
   } else if (uiAction === 'ask_current_gps') {
@@ -17210,9 +17188,9 @@ ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
       msgOffset += 5;
       const isCust = tm.role === 'user';
       const entry = {
-        sender: isCust ? 'customer' : 'system',
-        senderName: isCust ? getCustomerDisplayLabel() : 'Nela (Admin Pertama)',
-        text: isCust ? (tm.text || '') : `🤖 Nela: ${tm.text || ''}`,
+        sender: isCust ? 'customer' : 'nela',
+        senderName: isCust ? getCustomerDisplayLabel() : 'Nela (Next Level Asisten)',
+        text: tm.text || '',
         time: tm.time || jam,
         timestamp: nowTs - 120000 + msgOffset,
         delivered: true,
@@ -17223,17 +17201,7 @@ ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
       await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push(entry);
     }
 
-    await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
-      sender: 'customer',
-      senderName: getCustomerDisplayLabel(),
-      msgType: 'order_summary_card',
-      orderPayload: pl,
-      text: `📋 Ringkasan Pesanan (${svcTitle}): ${previewTxt}`,
-      time: jam,
-      timestamp: nowTs + 6,
-      delivered: true,
-      read: false
-    });
+    // V28.2: Kartu Ringkasan Pesanan tidak dikirim lagi ke room chat agar percakapan bersih natural.
 
     if (pl.pickupLat && pl.pickupLng) {
       await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
@@ -17265,10 +17233,10 @@ ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
     }
 
     await db.ref(`${MESSAGES_NODE}/${newOrderId}`).push({
-      sender: 'system',
+      sender: 'nela',
       senderName: 'Nela (Next Level Asisten)',
       msgType: 'nela_waiting_driver',
-      text: `🤖 Nela: Baik Kak, Nela hubungi dulu ke *${drv.driverName}* ya! Tunggu di sini dulu jangan ke mana-mana, nanti drivernya langsung menghubungi Kakak di sini. Mohon tunggu sebentar 🙏`,
+      text: `Baik Kak, Nela hubungi dulu ke *${drv.driverName}* ya! Tunggu di sini dulu jangan ke mana-mana, nanti drivernya langsung menghubungi Kakak di sini. Mohon tunggu sebentar 🙏`,
       time: jam,
       timestamp: nowTs + 15,
       delivered: true,
@@ -18368,12 +18336,12 @@ async function ncProsesKirimDenganAutoRetryV239(userMsgId, { audioMedia = null, 
   if (uiAction === 'show_high_value_wa') {
     lastKind = 'high_value_wa';
   } else if (uiAction === 'ask_nearby_driver_consent') {
-    lastKind = 'nearby_driver_consent';
-    lastMeta = { areaName: driverArea };
+    lastKind = 'driver_cards_v23';
+    lastMeta = { areaName: driverArea, excludeNrps: [], allowOtherArea: true, showNearbyFallback: true, areaKeywords: ncOrderDraft.areaKeywords || [] };
   } else if (uiAction === 'ask_first_followup') { lastKind = 'ask_first_followup_v27'; }
   else if (uiAction === 'show_driver_cards') {
     lastKind = 'driver_cards_v23';
-    lastMeta = { areaName: driverArea, excludeNrps: [], allowOtherArea: !!ncOrderDraft.allowOtherArea, areaKeywords: ncOrderDraft.areaKeywords || [] };
+    lastMeta = { areaName: driverArea, excludeNrps: [], allowOtherArea: !!(data.showNearbyFallback || ncOrderDraft.allowOtherArea), showNearbyFallback: !!data.showNearbyFallback, areaKeywords: ncOrderDraft.areaKeywords || [] };
   } else if (uiAction === 'confirm_home_address') {
     lastKind = 'confirm_home_address';
   } else if (uiAction === 'ask_current_gps') {
@@ -20058,8 +20026,8 @@ bootCustApp = function() {
       const val = snap.val();
       if (!val) {
         localStorage.removeItem(NC_ACTIVE_ORDER_KEY_V245);
-        if (typeof isCustomerOnboardedV27 === 'function') {
-          if (isCustomerOnboardedV27()) bukaHalamanBerandaInbox(); else bukaHalamanOnboardingV27();
+        if (typeof bukaHalamanNelaConcierge === 'function') {
+          bukaHalamanNelaConcierge();
         }
         return;
       }
@@ -20070,8 +20038,8 @@ bootCustApp = function() {
       } else {
         akhiriOrderDiNcTanpaHapusHistoriV245(myOrdersMap[savedActiveOid]);
         localStorage.removeItem(NC_ACTIVE_ORDER_KEY_V245);
-        if (typeof isCustomerOnboardedV27 === 'function') {
-          if (isCustomerOnboardedV27()) bukaHalamanBerandaInbox(); else bukaHalamanOnboardingV27();
+        if (typeof bukaHalamanNelaConcierge === 'function') {
+          bukaHalamanNelaConcierge();
         } else {
           renderNcChatMessages();
         }
@@ -21279,7 +21247,7 @@ function masukRoomCariDriverDenganFormatV27(keepExistingChat = false) {
   ncSessionModeV27 = 'find_driver';
   if (!keepExistingChat) {
     if (ncActiveOrderId) {
-      if (typeof bersihkanListenerLiveNc === 'function') bersihkanListenerLiveNc();
+      if (typeof hentikanListenerOrderDiNc === 'function') hentikanListenerOrderDiNc();
       ncActiveOrderId = '';
       try { localStorage.removeItem(NC_ACTIVE_ORDER_KEY_V245); } catch (e) {}
     }
@@ -21299,7 +21267,7 @@ function masukRoomCariDriverDenganFormatV27(keepExistingChat = false) {
 function klikTombolTanyaDuluV27() {
   ncSessionModeV27 = 'ask_first';
   if (ncActiveOrderId) {
-    if (typeof bersihkanListenerLiveNc === 'function') bersihkanListenerLiveNc();
+    if (typeof hentikanListenerOrderDiNc === 'function') hentikanListenerOrderDiNc();
     ncActiveOrderId = '';
     try { localStorage.removeItem(NC_ACTIVE_ORDER_KEY_V245); } catch (e) {}
   }
@@ -21330,7 +21298,7 @@ function ncSelesaiTanyaNantiSajaV27() {
 
 function kembaliKeBerandaDariNcV27() {
   if (ncActiveOrderId) {
-    if (typeof bersihkanListenerLiveNc === 'function') bersihkanListenerLiveNc();
+    if (typeof hentikanListenerOrderDiNc === 'function') hentikanListenerOrderDiNc();
     ncActiveOrderId = '';
   }
   bukaHalamanBerandaInbox();
@@ -21513,6 +21481,777 @@ bootCustApp = function() {
   } else {
     bukaHalamanBerandaInbox();
   }
+};
+
+
+/* ==================== REVISI V28.0 CUSTOMER: LANGSUNG CHAT NELA + UNIVERSAL KEYWORD MATCHER + VERIFIKASI 1X (NO.WA -> VIDEO 3 DTK) SAAT PILIH DRIVER + FILTER ANTI-NO.WA ==================== */
+let v28PendingDispatchDriverNrp = '';
+let v28PendingDispatchDriverName = '';
+let v28VerPendingName = '';
+let v28VerPendingWa = '';
+let v28VerVideoData = '';
+let v28VerVideoMime = 'video/webm';
+let v28VerCamStream = null;
+let v28VerMediaRec = null;
+let v28VerChunks = [];
+let v28VerCountTimer = null;
+
+// 1. DIRECT-TO-CHAT: Mulai chat baru yang bersih & polos (tanpa tombol hub, tanpa format otomatis!)
+function mulaiChatOrderBaruLangsungV28() {
+  if (ncActiveOrderId) {
+    if (typeof hentikanListenerOrderDiNc === 'function') hentikanListenerOrderDiNc();
+    ncActiveOrderId = '';
+    try { localStorage.removeItem(NC_ACTIVE_ORDER_KEY_V245); } catch (e) {}
+  }
+  ncMessages = [];
+  ncLiveAlerts = [];
+  ncOrderDraft = {};
+  if (typeof simpanNcMessages === 'function') simpanNcMessages();
+  bukaHalamanNelaConcierge();
+  setTimeout(() => {
+    const inp = document.getElementById('ncChatInput');
+    if (inp) {
+      inp.value = '';
+      inp.classList.remove('nc-template-expanded');
+      inp.style.height = 'auto';
+      if (typeof perbaruiTombolPintarNc === 'function') perbaruiTombolPintarNc();
+    }
+  }, 60);
+}
+
+// Matikan auto-isi format V26/V27 agar kolom ketik selalu bersih & bebas untuk ngobrol natural
+isiFormatAwalKolomPesanV26 = function() {
+  const inp = document.getElementById('ncChatInput');
+  if (!inp) return;
+  inp.classList.remove('nc-template-expanded');
+  if (inp.value.includes('Halo Nela, tolong carikan driver daerah') || inp.value.includes('Butuh Driver Stay:')) {
+    inp.value = '';
+    inp.style.height = 'auto';
+    if (typeof perbaruiTombolPintarNc === 'function') perbaruiTombolPintarNc();
+  }
+};
+
+// 2. UNIVERSAL FLEXIBLE KEYWORD MATCHER: Cocokkan kata kunci APAPUN dari customer (Kota/Kab, Kecamatan, Desa/Kel seperti Pangauban, atau Nama Jalan) ke lokasi stay driver!
+const _v28OrigGetAllDrivers = getAllDriversByAreaV234;
+getAllDriversByAreaV234 = function(areaQuery = '', excludeNrps = [], areaKeywords = []) {
+  const kwRawList = [];
+  if (areaQuery) {
+    String(areaQuery).split(/[,/|\-]+/).forEach(p => { const c = p.trim(); if (c) kwRawList.push(c); });
+    kwRawList.push(String(areaQuery).trim());
+  }
+  if (Array.isArray(areaKeywords)) {
+    areaKeywords.forEach(k => { const c = String(k || '').trim(); if (c) kwRawList.push(c); });
+  }
+  const cleanLocPrefix = (str) => String(str || '')
+    .replace(/\b(kecamatan|kec\.?|desa|kelurahan|kel\.?|jalan|jl\.?|jln\.?|komplek|komp\.?|kabupaten|kab\.?|kota|daerah|wilayah|area)\b/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const rawLowerKws = kwRawList.map(k => String(k || '').toLowerCase().trim()).filter(Boolean);
+  const normKeywords = Array.from(new Set(
+    kwRawList
+      .map(k => normalizeKeyword(cleanLocPrefix(k)))
+      .filter(k => k.length >= 3)
+  ));
+  const hasFilter = normKeywords.length > 0;
+  const exclSet = new Set((excludeNrps || []).map(x => String(x)));
+  const mergedKeys = new Set([
+    ...Object.keys(onlineDriversMap || {}),
+    ...Object.keys(allRegisteredDriversMapCust || {})
+  ]);
+  const res = { free: [], busy: [], off: [] };
+
+  mergedKeys.forEach((nrp) => {
+    if (exclSet.has(String(nrp))) return;
+    const sb = (onlineDriversMap && onlineDriversMap[nrp]) || {};
+    const dr = (allRegisteredDriversMapCust && allRegisteredDriversMapCust[nrp]) || {};
+    if (dr.archived) return;
+    const name = String(sb.driverName || dr.driver || (dr.ktpData && dr.ktpData.nama) || '').trim();
+    if (!name) return;
+
+    const locsRaw = sb.locations ? Object.values(sb.locations).filter(Boolean)
+      : (Array.isArray(dr.standbyLocations) ? dr.standbyLocations.filter(Boolean) : []);
+
+    let matchScore = hasFilter ? 0 : 1;
+    let matchTag = '';
+
+    if (hasFilter) {
+      const checkField = (rawVal, baseScore, labelTxt) => {
+        const rawLow = String(rawVal || '').toLowerCase().trim();
+        const nf = normalizeKeyword(cleanLocPrefix(rawVal));
+        const nfFull = normalizeKeyword(rawVal);
+        if ((!nf || nf.length < 3) && (!nfFull || nfFull.length < 3)) return;
+        for (let ki = 0; ki < normKeywords.length; ki++) {
+          const kw = normKeywords[ki];
+          const exactHit = (nf === kw || nfFull === kw);
+          const partialHit = (nf && nf.includes(kw)) || (nfFull && nfFull.includes(kw)) || (nf && nf.length >= 4 && kw.includes(nf));
+          if (exactHit || partialHit) {
+            let sc = baseScore + (exactHit ? 2 : 0);
+            // Jika customer khusus mencari "kota bandung" atau "bandung" dan field driver "Kota Bandung", naikkan prioritas sedikit di atas "Bandung Barat"
+            if (rawLowerKws.some(r => r === 'bandung' || r.includes('kota bandung')) && /kota\s+bandung/i.test(rawLow)) {
+              sc += 1.5;
+            }
+            if (sc > matchScore) { matchScore = sc; matchTag = labelTxt; }
+            return;
+          }
+        }
+      };
+
+      locsRaw.forEach(l => {
+        if (!l) return;
+        checkField(l.jalan || l.normJalan, 5, 'Cocok Nama Jalan');
+        checkField(l.desa || l.normDesa, 4, 'Cocok Desa/Kel.');
+        checkField(l.kecamatan || l.normKecamatan, 3, 'Cocok Kecamatan');
+        checkField(l.kota || l.normKota, 2, 'Cocok Kota/Kab.');
+        checkField(l.label, 2, 'Cocok Lokasi Stay');
+      });
+      if (matchScore === 0) {
+        checkField(dr.currentArea, 2, 'Cocok Area');
+        if (dr.ktpData) {
+          checkField(dr.ktpData.kelDesa, 3, 'Cocok Desa/Kel.');
+          checkField(dr.ktpData.kecamatan, 2, 'Cocok Kecamatan');
+          checkField(dr.ktpData.kabKota, 1, 'Cocok Kota/Kab.');
+        }
+      }
+    }
+    if (hasFilter && matchScore === 0) return;
+
+    const isOnline = (sb.isOnline === true) || (sb.isOnline === undefined && dr.isOnline === true);
+    const isBusy = isOnline && (sb.availabilityStatus === 'busy' || dr.availabilityStatus === 'busy');
+    const photoUrl = (typeof getDriverAvatarUrlCust === 'function') ? getDriverAvatarUrlCust(nrp) : (dr.profilePhoto || LOGO_NEXT_LEVEL);
+    const primaryStandbyLabel = (locsRaw.length > 0)
+      ? Array.from(new Set(locsRaw.map(l => [l.desa, l.kecamatan].filter(Boolean).join(', ') || l.kecamatan || l.kota).filter(Boolean))).slice(0, 2).join(' • ')
+      : (dr.currentArea || (dr.ktpData && dr.ktpData.kecamatan) || 'Batujajar');
+
+    const item = {
+      nrp: String(nrp),
+      driverName: name,
+      motor: sb.motor || dr.motor || 'Motor',
+      photo: photoUrl,
+      availabilityStatus: isBusy ? 'busy' : 'free',
+      busySinceTime: sb.busySinceTime || dr.busySinceTime || '',
+      activeQueueCount: parseInt(sb.activeQueueCount || 0, 10) || 0,
+      ratingAvg: Number(sb.ratingAvg !== undefined ? sb.ratingAvg : 5.0),
+      ratingCount: parseInt(sb.ratingCount || 0, 10) || 0,
+      locations: locsRaw,
+      standbyShort: primaryStandbyLabel || 'Batujajar',
+      areaFallback: dr.currentArea || (dr.ktpData && dr.ktpData.kecamatan) || 'Batujajar',
+      matchScore,
+      matchTag
+    };
+
+    if (!isOnline) res.off.push(item);
+    else if (isBusy) res.busy.push(item);
+    else res.free.push(item);
+  });
+
+  const sorter = (a, b) => (b.matchScore - a.matchScore) || ((b.ratingAvg || 5) - (a.ratingAvg || 5));
+  res.free.sort(sorter);
+  res.busy.sort((a, b) => (b.matchScore - a.matchScore) || ((a.activeQueueCount || 0) - (b.activeQueueCount || 0)));
+  return res;
+};
+
+// Upgrade buildRichDriverCardsHtmlV23: Jika daerah yang dicari 0 driver online -> LANGSUNG tampilkan driver online terdekat (tanpa perlu klik tombol persetujuan dulu!)
+const _v28OrigBuildCards = buildRichDriverCardsHtmlV23;
+buildRichDriverCardsHtmlV23 = function(areaName, excludeNrps = [], cardGroupPrefix = 'drv', opts = {}) {
+  const kwList = (opts && Array.isArray(opts.areaKeywords)) ? opts.areaKeywords : (ncOrderDraft.areaKeywords || []);
+  const wantFallback = !!(opts && (opts.showNearbyFallback || opts.allowOtherArea));
+  const exactStats = getAllDriversByAreaV234(wantFallback ? '' : areaName, excludeNrps, wantFallback ? [] : kwList);
+  const exactOnline = [...exactStats.free, ...exactStats.busy];
+
+  if (exactOnline.length > 0 && !wantFallback) {
+    return _v28OrigBuildCards(areaName, excludeNrps, cardGroupPrefix, { ...opts, allowOtherArea: false });
+  }
+
+  // Area kosong atau mode fallback -> langsung cek seluruh driver yang sedang ONLINE sekarang!
+  const allAnywhere = getAllDriversByAreaV234('', excludeNrps, []);
+  const allOnline = [...allAnywhere.free, ...allAnywhere.busy];
+
+  if (allOnline.length === 0) {
+    return `<div style="margin-top:8px; padding:9px 10px; background:#fffbeb; border:1.5px solid #f59e0b; border-radius:10px; font-size:11.5px; color:#92400e; line-height:1.45;">
+      ℹ️ Saat ini belum ada driver yang sedang online. Hubungi Admin Resmi agar segera dibantu ya Kak 😊
+    </div>
+    <div class="nc-inline-actions">
+      <a class="nc-inline-btn wa" href="https://wa.me/62881023696881?text=${encodeURIComponent('Halo Admin NEXT LEVEL, saat ini belum ada driver online di daerah ' + (areaName || '') + ', mohon bantuannya 🙏')}" target="_blank">💬 Hubungi Admin Resmi (0881-0236-96881)</a>
+    </div>`;
+  }
+
+  const onlineAreas = getOnlineAreasSummaryTextV234();
+  const areasStr = onlineAreas.length > 0 ? onlineAreas.join(', ') : 'area terdekat';
+  const noteStrip = areaName
+    ? `<div style="margin-top:8px; padding:8px 10px; background:#fffbeb; border:1.5px solid #f59e0b; border-radius:10px; font-size:11.2px; color:#92400e; line-height:1.45;">
+         ℹ️ Di daerah <b>${escapeHtml(areaName)}</b> saat ini belum ada driver yang standby/online. Berikut <b>driver online terdekat</b> dari area <b>${escapeHtml(areasStr)}</b> yang bisa langsung Kakak pilih (ongkir menyesuaikan jarak):
+       </div>`
+    : '';
+  const cardsHtml = _v28OrigBuildCards('', excludeNrps, cardGroupPrefix, { ...opts, allowOtherArea: true });
+  return noteStrip + cardsHtml;
+};
+
+// 3. VERIFIKASI 1X PELANGGAN BARU SAAT KLIK "PILIH DRIVER" (NO. WA -> CEK AMANAH/BLACKLIST -> VIDEO WAJAH 3 DETIK)
+function isCustomerVerifiedForDispatchV28() {
+  const waOk = !!(customerProfile && customerProfile.waPhone && String(customerProfile.waPhone).replace(/\D/g, '').length >= 9);
+  const hasNrp = !!(customerProfile && customerProfile.nrp && String(customerProfile.nrp).trim().length >= 5);
+  if (customerProfile && customerProfile.isTrustedWa) return true;
+  if (waOk && custSecVerifiedOnce) return true;
+  if (hasNrp && waOk) return true;
+  return false;
+}
+
+function hentikanKameraV28() {
+  if (v28VerCountTimer) { clearInterval(v28VerCountTimer); v28VerCountTimer = null; }
+  if (v28VerCamStream) {
+    try { v28VerCamStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    v28VerCamStream = null;
+  }
+  document.getElementById('v28VerCamWrap')?.classList.add('hidden');
+}
+
+function tutupModalVerifyPilihDriverV28() {
+  hentikanKameraV28();
+  document.getElementById('modalV28PickDriverVerify')?.classList.remove('open');
+}
+
+function kembaliKeStep1VerifyV28() {
+  hentikanKameraV28();
+  document.getElementById('v28VerStep2')?.classList.add('hidden');
+  document.getElementById('v28VerStep1')?.classList.remove('hidden');
+}
+
+function bukaModalVerifyPilihDriverV28(driverNrp, driverName) {
+  hentikanKameraV28();
+  v28PendingDispatchDriverNrp = String(driverNrp || '');
+  v28PendingDispatchDriverName = String(driverName || 'Driver');
+  v28VerVideoData = '';
+
+  const titleEl = document.getElementById('v28VerTitle');
+  const subEl = document.getElementById('v28VerSub');
+  const submitBtn = document.getElementById('btnV28SubmitFaceAndDispatch');
+  if (titleEl) titleEl.innerText = `🛡️ Verifikasi Singkat (Pilih ${v28PendingDispatchDriverName})`;
+  if (subEl) subEl.innerText = 'Hanya 1 kali saja sebelum tersambung ke driver';
+  if (submitBtn) submitBtn.innerText = `✅ Kirim & Sambungkan ke ${v28PendingDispatchDriverName} ➔`;
+
+  const nInp = document.getElementById('v28VerNameInp');
+  const wInp = document.getElementById('v28VerWaInp');
+  if (nInp) nInp.value = (customerProfile && customerProfile.name) ? customerProfile.name : '';
+  if (wInp) wInp.value = (customerProfile && customerProfile.waPhone) ? customerProfile.waPhone : '';
+
+  document.getElementById('v28VerStep1')?.classList.remove('hidden');
+  document.getElementById('v28VerStep2')?.classList.add('hidden');
+  document.getElementById('v28VerVidPreviewBox')?.classList.add('hidden');
+  document.getElementById('modalV28PickDriverVerify')?.classList.add('open');
+  dorongStateHistoryCust('modal-v28-verify');
+}
+
+async function cekWaSebelumSambungDriverV28() {
+  const nm = (document.getElementById('v28VerNameInp')?.value || '').trim();
+  const waRaw = (document.getElementById('v28VerWaInp')?.value || '').trim();
+  const waDigits = waRaw.replace(/\D/g, '');
+
+  if (nm.length < 2) {
+    alert('⚠️ Mohon isi Nama Panggilan Kakak terlebih dahulu ya 😊');
+    document.getElementById('v28VerNameInp')?.focus();
+    return;
+  }
+  if (waDigits.length < 9 || waDigits.length > 15) {
+    alert('⚠️ Mohon isi Nomor WhatsApp aktif yang valid (contoh: 081234567890).');
+    document.getElementById('v28VerWaInp')?.focus();
+    return;
+  }
+
+  v28VerPendingName = nm;
+  v28VerPendingWa = waDigits;
+
+  setLoader(true, 'Memeriksa Nomor WhatsApp...', 'Mencocokkan dengan daftar Pelanggan Amanah NEXT LEVEL');
+  try {
+    let isTrusted = false;
+    // 1. Cek Blacklist Penipu (penipu/tipu/fiktif/scam/blokir) & Whitelist Kontak WA Admin
+    if (typeof cekStatusWaWhitelistDanBlacklistCust === 'function') {
+      const st = await cekStatusWaWhitelistDanBlacklistCust(waDigits);
+      if (st && st.blocked) {
+        setLoader(false);
+        tutupModalVerifyPilihDriverV28();
+        return;
+      }
+      if (st && st.trusted) isTrusted = true;
+    }
+
+    // 2. Cek juga apakah nomor WA ini sudah pernah menyelesaikan transaksi di aplikasi sebelumnya
+    if (!isTrusted) {
+      try {
+        const pkNorm = (typeof normalizeWaPhoneKeyCust === 'function') ? normalizeWaPhoneKeyCust(waDigits) : waDigits;
+        const altZero = pkNorm.startsWith('62') ? ('0' + pkNorm.slice(2)) : waDigits;
+        const [s1, s2] = await Promise.all([
+          db.ref('customers').orderByChild('waPhone').equalTo(waDigits).limitToFirst(1).once('value'),
+          altZero !== waDigits ? db.ref('customers').orderByChild('waPhone').equalTo(altZero).limitToFirst(1).once('value') : Promise.resolve(null)
+        ]);
+        const foundRec = (s1 && s1.val() && Object.values(s1.val())[0]) || (s2 && s2.val() && Object.values(s2.val())[0]) || null;
+        if (foundRec && (foundRec.isTrustedWa || parseInt(foundRec.completedOrders || 0, 10) >= 1)) {
+          isTrusted = true;
+          customerProfile.isTrustedWa = true;
+          localStorage.setItem('nl_cust_is_trusted_wa', 'true');
+        }
+      } catch (e) {}
+    }
+
+    if (isTrusted) {
+      // LOLOS LANGSUNG TANPA VERIFIKASI WAJAH -> OTOMATIS SAMBUNG KE DRIVER!
+      customerProfile.name = nm;
+      customerProfile.waPhone = waDigits;
+      custSecVerifiedOnce = true;
+      localStorage.setItem('nl_wa_nama', nm);
+      localStorage.setItem('nl_cust_wa_phone', waDigits);
+      localStorage.setItem('nl_cust_sec_verified_once', 'true');
+      const nrp = await pastikanCustomerNrpTersedia();
+      await db.ref('customers/' + toFbKey(nrp)).update({
+        name: nm,
+        waPhone: waDigits,
+        isTrustedWa: true,
+        secVerifiedOnce: true,
+        updatedAt: Date.now()
+      }).catch(() => {});
+      if (typeof mulaiPantauBlacklistPhoneCust === 'function') mulaiPantauBlacklistPhoneCust(waDigits);
+      if (typeof sinkronKeamananCustomerKeFirebase === 'function') sinkronKeamananCustomerKeFirebase();
+      renderProfileElements();
+      setLoader(false);
+      tutupModalVerifyPilihDriverV28();
+      showToast('⭐ Nomor terdaftar Pelanggan Amanah — langsung menyambungkan ke driver!');
+      const targetDrv = v28PendingDispatchDriverNrp;
+      v28PendingDispatchDriverNrp = '';
+      if (targetDrv) await ncPilihDriverDanSambungkan(targetDrv, true);
+      return;
+    }
+
+    // Nomor Baru -> Lanjut Step 2: Rekam Video Wajah 3 Detik (Kedip 2x)
+    setLoader(false);
+    document.getElementById('v28VerStep1')?.classList.add('hidden');
+    document.getElementById('v28VerStep2')?.classList.remove('hidden');
+  } catch (err) {
+    setLoader(false);
+    document.getElementById('v28VerStep1')?.classList.add('hidden');
+    document.getElementById('v28VerStep2')?.classList.remove('hidden');
+  }
+}
+
+async function mulaiRekamWajah3DetikV28() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert('⚠️ Kamera langsung di browser tidak didukung di HP ini. Gunakan tombol cadangan "Rekam Lewat Kamera HP (3 Detik)" di bawah ya Kak.');
+    return;
+  }
+  const btn = document.getElementById('btnV28StartRec3s');
+  const camWrap = document.getElementById('v28VerCamWrap');
+  const liveVid = document.getElementById('v28VerLiveVideo');
+  const cdLbl = document.getElementById('v28VerCountdown');
+  try {
+    if (btn) btn.disabled = true;
+    hentikanKameraV28();
+    v28VerCamStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } },
+      audio: false
+    });
+    if (liveVid) liveVid.srcObject = v28VerCamStream;
+    if (camWrap) camWrap.classList.remove('hidden');
+
+    const mimeOpts = ['video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+    const chosenMime = mimeOpts.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+    v28VerVideoMime = chosenMime || 'video/webm';
+    v28VerChunks = [];
+
+    const recOpts = chosenMime
+      ? { mimeType: chosenMime, videoBitsPerSecond: 250000 }
+      : { videoBitsPerSecond: 250000 };
+    v28VerMediaRec = new MediaRecorder(v28VerCamStream, recOpts);
+    v28VerMediaRec.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) v28VerChunks.push(ev.data);
+    };
+    v28VerMediaRec.onstop = () => {
+      hentikanKameraV28();
+      if (btn) btn.disabled = false;
+      const blob = new Blob(v28VerChunks, { type: v28VerVideoMime });
+      if (blob.size > 3 * 1024 * 1024) {
+        alert('⚠️ Ukuran video terlalu besar. Mohon ulangi rekaman singkat 3 detik ya Kak.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        v28VerVideoData = reader.result || '';
+        const pl = document.getElementById('v28VerVidPlayer');
+        if (pl) pl.src = v28VerVideoData;
+        document.getElementById('v28VerVidPreviewBox')?.classList.remove('hidden');
+        showToast('✅ Video 3 detik selesai direkam!');
+      };
+      reader.readAsDataURL(blob);
+    };
+
+    v28VerMediaRec.start();
+    let rem = 3;
+    if (cdLbl) cdLbl.innerText = '🔴 Merekam... Kedipkan mata 2x (3 dtk)';
+    v28VerCountTimer = setInterval(() => {
+      rem--;
+      if (rem > 0) {
+        if (cdLbl) cdLbl.innerText = `🔴 Merekam... Kedipkan mata 2x (${rem} dtk)`;
+      } else {
+        clearInterval(v28VerCountTimer);
+        v28VerCountTimer = null;
+        if (cdLbl) cdLbl.innerText = '✅ Selesai! Memproses video...';
+        try {
+          if (v28VerMediaRec && v28VerMediaRec.state !== 'inactive') v28VerMediaRec.stop();
+        } catch (e) {}
+      }
+    }, 1050);
+  } catch (err) {
+    hentikanKameraV28();
+    if (btn) btn.disabled = false;
+    alert('⚠️ Izin kamera belum aktif / gagal membuka kamera browser. Silakan izinkan kamera atau gunakan tombol cadangan "Rekam Lewat Kamera HP (3 Detik)" di bawah ya Kak.');
+  }
+}
+
+function handleFallbackVideoV28(inputEl) {
+  const file = inputEl && inputEl.files ? inputEl.files[0] : null;
+  if (!file) return;
+  if (file.size > 3 * 1024 * 1024) {
+    alert('⚠️ Video terlalu besar (maksimal 3 MB). Rekam singkat 3 detik saja ya Kak.');
+    inputEl.value = '';
+    return;
+  }
+  v28VerVideoMime = file.type || 'video/mp4';
+  const reader = new FileReader();
+  reader.onloadend = () => {
+    v28VerVideoData = reader.result || '';
+    const pl = document.getElementById('v28VerVidPlayer');
+    if (pl) pl.src = v28VerVideoData;
+    document.getElementById('v28VerVidPreviewBox')?.classList.remove('hidden');
+    showToast('✅ Video 3 detik siap dikirim!');
+  };
+  reader.readAsDataURL(file);
+  inputEl.value = '';
+}
+
+async function simpanFaceVideoDanSambungDriverV28() {
+  if (!v28VerVideoData) {
+    alert('⚠️ Mohon rekam video wajah 3 detik terlebih dahulu ya Kak.');
+    return;
+  }
+  const nm = v28VerPendingName || (document.getElementById('v28VerNameInp')?.value || '').trim();
+  const waDigits = v28VerPendingWa || (document.getElementById('v28VerWaInp')?.value || '').replace(/\D/g, '');
+  if (!nm || waDigits.length < 9) {
+    kembaliKeStep1VerifyV28();
+    return;
+  }
+
+  setLoader(true, 'Menyimpan Verifikasi 1x...', 'Menyambungkan Kakak ke driver pilihan');
+  try {
+    customerProfile.name = nm;
+    customerProfile.waPhone = waDigits;
+    custSecVerifiedOnce = true;
+    localStorage.setItem('nl_wa_nama', nm);
+    localStorage.setItem('nl_cust_wa_phone', waDigits);
+    localStorage.setItem('nl_cust_sec_verified_once', 'true');
+
+    const nrp = await pastikanCustomerNrpTersedia();
+    const nrpKey = toFbKey(nrp);
+    const nowTs = Date.now();
+
+    // 1. Simpan di profil customer (onboardingFaceVideo untuk tinjauan awal pop-up Driver, No. WA khusus Admin)
+    await db.ref('customers/' + nrpKey).update({
+      name: nm,
+      waPhone: waDigits,
+      secVerifiedOnce: true,
+      onboardingFaceVideo: v28VerVideoData,
+      onboardingFaceVideoMime: v28VerVideoMime || 'video/webm',
+      onboardingFaceVideoAt: nowTs,
+      deviceId: typeof CUST_DEVICE_ID !== 'undefined' ? CUST_DEVICE_ID : '',
+      deviceInfo: typeof CUST_DEVICE_INFO !== 'undefined' ? CUST_DEVICE_INFO : '',
+      updatedAt: nowTs
+    });
+
+    // 2. Simpan juga ke Tab Keamanan -> Preventif Aplikasi Admin (order_preventif_media)
+    const verifKey = 'onboard_' + nowTs;
+    await db.ref(`${PREVENTIF_MEDIA_NODE}/onboarding_${nrpKey}/${verifKey}`).set({
+      orderId: 'onboarding_' + nrpKey,
+      reqId: verifKey,
+      submitType: 'face_video',
+      mediaData: v28VerVideoData,
+      mediaMime: v28VerVideoMime || 'video/webm',
+      dpAmount: 0,
+      customerNrp: nrp,
+      customerName: nm,
+      customerWaPhone: waDigits,
+      customerDeviceId: typeof CUST_DEVICE_ID !== 'undefined' ? CUST_DEVICE_ID : '',
+      customerDeviceInfo: typeof CUST_DEVICE_INFO !== 'undefined' ? CUST_DEVICE_INFO : '',
+      driverNrp: v28PendingDispatchDriverNrp || 'ADMIN',
+      driverName: v28PendingDispatchDriverName || 'Verifikasi Pelanggan Baru (3 Detik)',
+      reasonLabel: 'Verifikasi Pelanggan Baru 1x (Video 3 Detik)',
+      submittedAt: nowTs
+    }).catch(() => {});
+
+    if (typeof mulaiPantauBlacklistPhoneCust === 'function') mulaiPantauBlacklistPhoneCust(waDigits);
+    if (typeof sinkronKeamananCustomerKeFirebase === 'function') sinkronKeamananCustomerKeFirebase();
+    renderProfileElements();
+    v28VerVideoData = '';
+
+    setLoader(false);
+    tutupModalVerifyPilihDriverV28();
+    showToast('✅ Verifikasi 1x berhasil! Menghubungkan ke driver...');
+
+    const targetDrv = v28PendingDispatchDriverNrp;
+    v28PendingDispatchDriverNrp = '';
+    if (targetDrv) {
+      await ncPilihDriverDanSambungkan(targetDrv, true);
+    }
+  } catch (err) {
+    setLoader(false);
+    alert('❌ Gagal menyimpan verifikasi karena kendala jaringan. Coba lagi ya Kak.');
+  }
+}
+
+// Hook ncPilihDriverDanSambungkan: Jika pelanggan baru (belum verifikasi 1x) -> buka pop-up verifikasi dulu, setelah lolos langsung sambung!
+const _v28OrigPilihDriver = ncPilihDriverDanSambungkan;
+ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
+  if (isCustBlacklisted) return;
+  if (!isCustomerVerifiedForDispatchV28()) {
+    const allStats = getAllDriversByAreaV234('', [], []);
+    const drv = [...allStats.free, ...allStats.busy].find(x => x.nrp === String(driverNrp));
+    bukaModalVerifyPilihDriverV28(driverNrp, drv ? drv.driverName : 'Driver');
+    return;
+  }
+  return await _v28OrigPilihDriver(driverNrp, true);
+};
+
+// 4. FILTER ANTI-BERBAGI NO. WA DI CHAT CUSTOMER & PENERIMA (ANTI-AKAL-AKALAN + ANTI-CICIL + PENGECUALIAN E-WALLET + LOG ADMIN)
+const OFFICIAL_NL_PHONES_CUST_V28 = ['0881023696881', '62881023696881', '088971320461', '6288971320461', '0881022186539', '62881022186539'];
+
+function normalizeObfuscatedPhoneTextCustV28(rawText) {
+  let s = String(rawText || '');
+  s = s.replace(/https?:\/\/(?!(?:api\.|chat\.)?whatsapp\.com|wa\.me)[^\s]+/gi, ' ');
+  const wordPairs = [
+    [/\b(?:kosong|kosng|ksg|nol|noll)\b/gi, '0'],
+    [/\b(?:satu|stuu|siji)\b/gi, '1'],
+    [/\b(?:dua|dwa|loro)\b/gi, '2'],
+    [/\b(?:tiga|tga|telu)\b/gi, '3'],
+    [/\b(?:empat|mpat|pat)\b/gi, '4'],
+    [/\b(?:lima|lma|limo)\b/gi, '5'],
+    [/\b(?:enam|nam|enem)\b/gi, '6'],
+    [/\b(?:tujuh|tuju|pitu)\b/gi, '7'],
+    [/\b(?:delapan|lapan|dlapan|wolu)\b/gi, '8'],
+    [/\b(?:sembilan|mbilan|smbln|sanga)\b/gi, '9']
+  ];
+  let hadWordDigits = false;
+  wordPairs.forEach(([rgx, dig]) => {
+    if (rgx.test(s)) { hadWordDigits = true; s = s.replace(rgx, dig); }
+  });
+
+  const leetMap = { o:'0', O:'0', i:'1', I:'1', l:'1', L:'1', '!':'1', '|':'1', z:'2', Z:'2', e:'3', E:'3', a:'4', A:'4', s:'5', S:'5', '$':'5', g:'6', G:'6', t:'7', T:'7', '?':'7', b:'8', B:'8', q:'9' };
+  let hadLeetDigits = false;
+  const tokens = s.split(/\s+/);
+  const mappedTokens = tokens.map((tok) => {
+    const cleaned = tok.replace(/[.,\-_/*~`()\[\]{}+:]/g, '');
+    if (!cleaned) return '';
+    const hasDigit = /\d/.test(cleaned);
+    const looksPrefix08 = /^[oO0][8bB]/.test(cleaned) || /^62[8bB]/.test(cleaned);
+    if (hasDigit || looksPrefix08 || (cleaned.length <= 2 && /^[oOiIlL!?bB]$/.test(cleaned))) {
+      let conv = '';
+      for (let i = 0; i < cleaned.length; i++) {
+        const ch = cleaned[i];
+        if (/\d/.test(ch)) conv += ch;
+        else if (leetMap[ch]) { conv += leetMap[ch]; hadLeetDigits = true; }
+        else conv += ch;
+      }
+      return conv;
+    }
+    return cleaned;
+  });
+
+  const digitRuns = [];
+  let curRun = '';
+  mappedTokens.forEach((tk) => {
+    if (!tk) return;
+    const onlyDig = tk.replace(/\D/g, '');
+    if (onlyDig.length > 0 && (onlyDig.length === tk.length || (onlyDig.length / tk.length) >= 0.7)) {
+      curRun += onlyDig;
+    } else {
+      if (curRun) { digitRuns.push(curRun); curRun = ''; }
+    }
+  });
+  if (curRun) digitRuns.push(curRun);
+
+  return { digitRuns, hadWordDigits, hadLeetDigits };
+}
+
+function cekFilterAntiWaCustV28(rawText, myRecentMsgs = []) {
+  const txt = String(rawText || '').trim();
+  if (!txt) return { blocked: false };
+
+  if (/(?:wa\.me\/|api\.whatsapp\.com|chat\.whatsapp\.com)/i.test(txt)) {
+    return { blocked: true, reason: 'wa_link' };
+  }
+
+  const waSolicitRgx = /(?:save\s*(?:no|nomor|wa)|chat\s*(?:ke\s*)?wa|wa\s*pribadi|minta\s*(?:no|nomor)\s*(?:wa|hp)|no\.?\s*wa\s*(?:saya|aku|ku|kak|driver)|nomor\s*(?:wa|hp)\s*(?:saya|aku|ku)|hubungi\s*(?:ke\s*)?wa|pindah\s*(?:ke\s*)?wa|lanjut\s*(?:di\s*)?wa)/i;
+  const hasWaSolicit = waSolicitRgx.test(txt);
+
+  const parsed = normalizeObfuscatedPhoneTextCustV28(txt);
+  const isPhoneMatch = (digits) => {
+    if (!digits) return false;
+    if (OFFICIAL_NL_PHONES_CUST_V28.some(p => digits.includes(p))) return false;
+    return /(?:08\d{7,12}|628\d{7,12})/.test(digits);
+  };
+
+  const matchedRun = parsed.digitRuns.find(isPhoneMatch);
+  const directDigitsAll = txt.replace(/https?:\/\/[^\s]+/gi, '').replace(/[^\d]/g, '');
+  const hasCleanDirectPhone = isPhoneMatch(directDigitsAll);
+
+  const hasEwalletName = /\b(?:dana|ovo|gopay|go-pay|shopeepay|shopee\s*pay|spay|linkaja|link\s*aja)\b/i.test(txt);
+  const hasAnyContactWord = /\b(?:wa|whatsapp|watsap|whatsap|save|sv|kontak|telepon|telpon|tlp|telfon|hp)\b/i.test(txt);
+
+  if (matchedRun) {
+    const isObfuscated = parsed.hadWordDigits || parsed.hadLeetDigits || !hasCleanDirectPhone;
+    if (hasEwalletName && !isObfuscated && !hasWaSolicit && !hasAnyContactWord) {
+      return { blocked: false, ewalletExempt: true, detectedDigits: matchedRun };
+    }
+    return { blocked: true, reason: isObfuscated ? 'obfuscated_phone' : 'direct_phone' };
+  }
+
+  if (hasWaSolicit) {
+    return { blocked: true, reason: 'wa_solicitation' };
+  }
+
+  // Anti-cicil (pecah nomor dalam 3 menit terakhir)
+  const myCurPart = parsed.digitRuns.join('');
+  if (myCurPart.length >= 2 && myCurPart.length <= 8 && Array.isArray(myRecentMsgs) && myRecentMsgs.length > 0) {
+    const nowMs = Date.now();
+    const recentPieces = myRecentMsgs
+      .filter(m => m && !m.deletedForAll && (nowMs - (m.timestamp || 0)) <= 180000)
+      .slice(-3);
+    let combined = '';
+    const pieceKeys = [];
+    recentPieces.forEach(pm => {
+      const pRes = normalizeObfuscatedPhoneTextCustV28(pm.text || '');
+      const d = pRes.digitRuns.join('');
+      if (d.length >= 2 && d.length <= 8) {
+        combined += d;
+        if (pm._key) pieceKeys.push(pm._key);
+      }
+    });
+    const fullCombined = combined + myCurPart;
+    if (pieceKeys.length > 0 && isPhoneMatch(fullCombined)) {
+      return { blocked: true, reason: 'split_phone_messages', splitKeysToDelete: pieceKeys };
+    }
+  }
+
+  return { blocked: false };
+}
+
+function logPelanggaranKontakKeAdminCustV28(orderId, roleLabel, senderName, senderNrp, checkRes, rawText) {
+  if (!orderId) return;
+  try {
+    db.ref(`security_contact_logs/${orderId}`).push({
+      orderId: String(orderId),
+      senderRole: roleLabel || 'customer',
+      senderNrp: String(senderNrp || ''),
+      senderName: String(senderName || 'Pelanggan'),
+      type: checkRes.ewalletExempt ? 'ewallet_exempt' : (checkRes.reason || 'blocked_contact'),
+      blocked: !!checkRes.blocked,
+      originalText: String(rawText || '').slice(0, 350),
+      time: getJam(),
+      timestamp: Date.now()
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+function tampilkanPeringatanAntiWaCustV28() {
+  if (typeof showNelaCoachCust === 'function') {
+    showNelaCoachCust({
+      id: 'cust_anti_wa_' + Date.now(),
+      force: true,
+      severity: 'danger',
+      position: 'top',
+      autoHideMs: 6500,
+      title: '🛡️ Pesan Otomatis Dicegah Sistem',
+      msg: 'Mohon maaf Kak 🙏 demi keamanan transaksi bersama, <b>berbagi nomor WhatsApp atau mengajak chat di luar aplikasi NEXT LEVEL tidak diperbolehkan</b>. Untuk pembayaran e-wallet (DANA/OVO/GoPay/ShopeePay), tulis nama e-wallet bersama nomornya secara normal dalam 1 pesan ya 😊',
+      actions: [{ label: '✅ Oke, Paham', cls: 'ghost' }]
+    });
+  } else {
+    showToast('🚫 Dilarang berbagi nomor WA di ruang chat!');
+  }
+}
+
+// Pasang filter di pushPesanCustomer (Customer <-> Driver di room Nela live & room riwayat)
+const _v28OrigPushPesanCust = pushPesanCustomer;
+pushPesanCustomer = function(payload) {
+  if (payload && payload.text && activeOrderId) {
+    const liveMap = (ncActiveOrderId === activeOrderId && ncOrderLiveMsgs) ? ncOrderLiveMsgs : (activeMessagesMap || {});
+    const myRecent = Object.values(liveMap)
+      .filter(m => m && m.sender === 'customer' && !m.isGuestRecipient)
+      .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+    const chk = cekFilterAntiWaCustV28(payload.text, myRecent);
+    if (chk.blocked) {
+      logPelanggaranKontakKeAdminCustV28(activeOrderId, 'customer', getCustomerDisplayLabel(), customerProfile.nrp || '', chk, payload.text);
+      if (Array.isArray(chk.splitKeysToDelete) && chk.splitKeysToDelete.length > 0) {
+        chk.splitKeysToDelete.forEach((mk) => {
+          db.ref(`${MESSAGES_NODE}/${activeOrderId}/${mk}`).update({
+            deletedForAll: true,
+            text: '🚫 Pesan dihapus otomatis oleh sistem keamanan NEXT LEVEL (dilarang berbagi nomor WA)'
+          }).catch(() => {});
+        });
+      }
+      tampilkanPeringatanAntiWaCustV28();
+      return;
+    }
+    if (chk.ewalletExempt) {
+      logPelanggaranKontakKeAdminCustV28(activeOrderId, 'customer', getCustomerDisplayLabel(), customerProfile.nrp || '', chk, payload.text);
+    }
+  }
+  return _v28OrigPushPesanCust(payload);
+};
+
+// Pasang filter juga di guestPushMessageV234 (Penerima di Grup 3 Pihak!)
+const _v28OrigGuestPush = guestPushMessageV234;
+guestPushMessageV234 = async function(payload) {
+  if (payload && payload.text && guestActiveOrderId) {
+    const myRecent = Object.values(guestMsgsMap || {})
+      .filter(m => m && m.isGuestRecipient)
+      .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+    const chk = cekFilterAntiWaCustV28(payload.text, myRecent);
+    if (chk.blocked) {
+      logPelanggaranKontakKeAdminCustV28(guestActiveOrderId, 'penerima', guestDisplayName || 'Penerima', '', chk, payload.text);
+      if (Array.isArray(chk.splitKeysToDelete) && chk.splitKeysToDelete.length > 0) {
+        chk.splitKeysToDelete.forEach((mk) => {
+          db.ref(`${MESSAGES_NODE}/${guestActiveOrderId}/${mk}`).update({
+            deletedForAll: true,
+            text: '🚫 Pesan dihapus otomatis oleh sistem keamanan NEXT LEVEL (dilarang berbagi nomor WA)'
+          }).catch(() => {});
+        });
+      }
+      showToast('🚫 Dilarang berbagi nomor WA di ruang chat! (Untuk e-wallet tulis DANA/OVO bersama nomornya)');
+      return;
+    }
+    if (chk.ewalletExempt) {
+      logPelanggaranKontakKeAdminCustV28(guestActiveOrderId, 'penerima', guestDisplayName || 'Penerima', '', chk, payload.text);
+    }
+  }
+  return await _v28OrigGuestPush(payload);
+};
+
+// 5. BOOT ROUTING V28.0: SEMUA CUSTOMER (LAMA & BARU) LANGSUNG MASUK KE ROOM CHAT NELA (POLOS, TANPA TOMBOL & TANPA TEMBOK DAFTAR DI AWAL!)
+const _v28OrigBootCust = bootCustApp;
+bootCustApp = function() {
+  _v28OrigBootCust();
+  const params = new URLSearchParams(window.location.search || '');
+  if (params.get('guestOrder') && params.get('gt')) return;
+  const savedActiveOid = localStorage.getItem(NC_ACTIVE_ORDER_KEY_V245);
+  if (savedActiveOid) return;
+
+  bukaHalamanNelaConcierge();
+  setTimeout(() => {
+    const inp = document.getElementById('ncChatInput');
+    if (inp) {
+      inp.classList.remove('nc-template-expanded');
+      if (inp.value.includes('Halo Nela, tolong carikan driver daerah') || inp.value.includes('Butuh Driver Stay:')) {
+        inp.value = '';
+        inp.style.height = 'auto';
+        if (typeof perbaruiTombolPintarNc === 'function') perbaruiTombolPintarNc();
+      }
+    }
+  }, 150);
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
@@ -21874,6 +22613,78 @@ Kebutuhan/keperluan: Antar pesanan</div>
       <button type="button" class="btn-secondary-outline" style="padding:10px; font-size:11.8px;" onclick="konfirmasiModalFormatGuideV27(true)">
         ✅ Oke, Saya Paham (Jangan Tampilkan Lagi)
       </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== V28.0 MODAL VERIFIKASI 1X SAAT KLIK PILIH DRIVER (NO. WA -> VIDEO WAJAH 3 DETIK) ==================== -->
+<div class="custom-modal" id="modalV28PickDriverVerify" style="z-index:9975;">
+  <div class="modal-box" style="border:2.5px solid #16a34a; max-height:92vh; overflow-y:auto;">
+    <div class="modal-head" style="margin-bottom:8px;">
+      <div>
+        <div class="modal-title" style="color:#065f46;" id="v28VerTitle">🛡️ Verifikasi Singkat Pelanggan Baru</div>
+        <div style="font-size:10.5px; color:#64748b; font-weight:700;" id="v28VerSub">Hanya berlaku 1 kali saja sebelum tersambung ke driver</div>
+      </div>
+      <button type="button" class="modal-close" onclick="tutupModalVerifyPilihDriverV28()">✕</button>
+    </div>
+
+    <!-- STEP 1: NAMA & NO. WHATSAPP DULU (CEK DAFTAR AMANAH ADMIN / BLACKLIST) -->
+    <div id="v28VerStep1" style="display:flex; flex-direction:column; gap:10px;">
+      <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:10px 11px; font-size:11.8px; color:#14532d; line-height:1.48;">
+        😊 <b>Baik Kak, kalau sudah cocok dengan drivernya</b>, silakan masukkan dulu Nama &amp; Nomor WhatsApp aktif Kakak ya.<br>
+        <span style="display:inline-block; margin-top:4px; font-size:11px;">⭐ Jika nomor WA Kakak sudah pernah pesan lewat WA Admin NEXT LEVEL sebelumnya, <b>otomatis langsung lolos &amp; tersambung ke driver</b> tanpa verifikasi wajah! Nomor WA Kakak juga <b>khusus tercatat aman di Admin</b> (TIDAK ditampilkan ke Driver).</span>
+      </div>
+
+      <div class="field-white" style="margin-top:0;">
+        <label>1. Nama Panggilan Kakak *</label>
+        <input type="text" id="v28VerNameInp" placeholder="Contoh: Silvi / Bu Siti / Andi">
+      </div>
+      <div class="field-white" style="margin-top:0;">
+        <label>2. Nomor WhatsApp Aktif * (Khusus Admin)</label>
+        <input type="tel" inputmode="numeric" id="v28VerWaInp" placeholder="Contoh: 081234567890">
+      </div>
+
+      <button type="button" id="btnV28VerStep1Next" class="btn-primary-green" style="padding:12px; font-size:13px;" onclick="cekWaSebelumSambungDriverV28()">
+        Lanjutkan ➔
+      </button>
+
+      <div class="link-restore-nrp" onclick="tutupModalVerifyPilihDriverV28(); bukaModalRestoreNrp();">
+        🔑 Pernah punya NRP Pelanggan lama di HP lain? Pulihkan di sini
+      </div>
+    </div>
+
+    <!-- STEP 2: VIDEO WAJAH 3 DETIK KEDIP 2X (KHUSUS NOMOR BARU) -->
+    <div id="v28VerStep2" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+      <div style="background:#fffbeb; border:1.5px solid #fcd34d; border-radius:12px; padding:10px 11px; font-size:11.6px; color:#78350f; line-height:1.5;">
+        🙏 <b>Mohon maaf ya Kak, jangan tersinggung 😊</b><br>
+        Dikarenakan Kakak adalah pelanggan baru, kami mewajibkan <b>verifikasi wajah singkat hanya 3 detik saja</b> sambil <b>berkedip 2 kali</b> (berlaku <b>1 kali saja</b>, pesanan selanjutnya tidak akan diminta lagi).<br>
+        <span style="display:inline-block; margin-top:4px;">Dikarenakan sekarang marak orderan fiktif, ini demi kenyamanan bersama antara Driver dan Kakak, biar driver juga tidak waswas dan tetap nyaman melayani Kakak dengan senang hati &amp; yakin. Video ini hanya untuk tinjauan awal Admin &amp; Driver (<b>tidak pernah muncul di room chat</b>).</span>
+      </div>
+
+      <div id="v28VerCamWrap" class="hidden" style="background:#0f172a; border-radius:12px; padding:8px; text-align:center;">
+        <video id="v28VerLiveVideo" autoplay muted playsinline style="width:100%; max-height:220px; border-radius:8px; object-fit:cover; transform:scaleX(-1);"></video>
+        <div id="v28VerCountdown" style="color:#fde047; font-size:13px; font-weight:900; margin-top:6px;">🔴 Merekam... Kedipkan mata 2x (3 dtk)</div>
+      </div>
+
+      <button type="button" id="btnV28StartRec3s" class="btn-primary-green" style="background:linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); padding:12px; font-size:12.5px;" onclick="mulaiRekamWajah3DetikV28()">
+        🎥 Rekam Wajah 3 Detik (Kedip 2x)
+      </button>
+
+      <label style="display:block; text-align:center; background:#f1f5f9; color:#334155; border:1.5px dashed #94a3b8; border-radius:10px; padding:9px; font-size:11px; font-weight:800; cursor:pointer;">
+        📁 Kamera Browser Bermasalah? Rekam Lewat Kamera HP (3 Detik)
+        <input type="file" id="v28VerFallbackFile" accept="video/*" capture="user" class="hidden" onchange="handleFallbackVideoV28(this)">
+      </label>
+
+      <div id="v28VerVidPreviewBox" class="hidden" style="background:#ecfdf5; border:1.5px solid #16a34a; border-radius:11px; padding:9px;">
+        <div style="font-size:11.5px; font-weight:900; color:#065f46; margin-bottom:6px;">✅ Video Wajah 3 Detik Siap Dikirim!</div>
+        <video id="v28VerVidPlayer" controls playsinline style="width:100%; max-height:190px; border-radius:8px; background:#000;"></video>
+        <button type="button" id="btnV28SubmitFaceAndDispatch" class="btn-primary-green" style="margin-top:9px; padding:12px; font-size:12.8px;" onclick="simpanFaceVideoDanSambungDriverV28()">
+          ✅ Kirim &amp; Sambungkan ke Driver ➔
+        </button>
+      </div>
+
+      <button type="button" class="btn-secondary-outline" style="padding:8px; font-size:11px;" onclick="kembaliKeStep1VerifyV28()">← Ubah Nama / Nomor WA</button>
     </div>
   </div>
 </div>

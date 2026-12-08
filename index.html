@@ -13456,7 +13456,7 @@ function perbaruiHeaderDanBarNc() {
       const isRej = ord.requestStatus === 'rejected';
       if (stripTxt) stripTxt.innerText = isRej
         ? `❌ ${ord.lastRejectedByName || drvName} menolak (${ord.lastRejectedReason || 'berhalangan'}). Pilih driver lain:`
-        : `⏳ Menunggu ${drvName} menerima pesanan... (tetap di layar ini atau chat di bawah)`;
+        : `⏳ Menunggu ${drvName} menerima... Tetap di room chat ini ya (otomatis terhubung di sini)`;
       if (stripBtns) stripBtns.innerHTML = `<button type="button" onclick="ncTampilkanPilihanDriverUlang()" style="background:#0284c7; color:#fff; border:none; border-radius:7px; padding:4px 8px; font-size:10px; font-weight:800; cursor:pointer;">🔄 Ganti Driver</button><button type="button" onclick="ncBatalkanOrderAktif()" style="background:#dc2626; color:#fff; border:none; border-radius:7px; padding:4px 8px; font-size:10px; font-weight:800; cursor:pointer;">❌ Batal</button>`;
     }
     if (closedBar) closedBar.classList.add('hidden');
@@ -16159,7 +16159,7 @@ sambungkanNcKeOrderLive = function(orderId) {
     ncLiveAlerts.push({
       id: 'al_wait_' + Date.now(),
       role: 'nela',
-      text: `Baik Kak, Nela hubungi dulu ke *${initDrvName}* ya! Tunggu di sini dulu jangan ke mana-mana, nanti drivernya langsung menghubungi Kakak di sini. Mohon tunggu sebentar 🙏`,
+      text: buildNelaWaitingDriverTextV307(initDrvName, activeOrderData.requestStatus !== 'queued', 1),
       time: getJam()
     });
     ncStartUnresponsiveTimer(orderId);
@@ -16644,9 +16644,10 @@ ncGantiPilihDriverLangsung = async function(newDriverNrp) {
     });
 
     await db.ref(`${MESSAGES_NODE}/${ordId}`).push({
-      sender: 'system',
+      sender: 'nela',
       senderName: 'Nela (Next Level Asisten)',
-      text: `🤖 Nela: Oke Kak, Nela kabarin dulu ke *${drv.driverName}* ya! Tunggu di sini dulu jangan ke mana-mana, nanti drivernya langsung menghubungi Kakak di sini. Mohon tunggu sebentar 🙏`,
+      msgType: 'nela_waiting_driver',
+      text: buildNelaWaitingDriverTextV307(drv.driverName, isFree, nextQ),
       time: jam,
       timestamp: nowTs + 10,
       delivered: true,
@@ -16938,7 +16939,7 @@ ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
       sender: 'nela',
       senderName: 'Nela (Next Level Asisten)',
       msgType: 'nela_waiting_driver',
-      text: `Baik Kak, Nela hubungi dulu ke *${drv.driverName}* ya! Tunggu di sini dulu jangan ke mana-mana, nanti drivernya langsung menghubungi Kakak di sini. Mohon tunggu sebentar 🙏`,
+      text: buildNelaWaitingDriverTextV307(drv.driverName, isFree, nextQNum),
       time: jam,
       timestamp: nowTs + 15,
       delivered: true,
@@ -18066,7 +18067,7 @@ ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
       sender: 'nela',
       senderName: 'Nela (Next Level Asisten)',
       msgType: 'nela_waiting_driver',
-      text: `Baik Kak, Nela hubungi dulu ke *${drv.driverName}* ya! Tunggu di sini dulu jangan ke mana-mana, nanti drivernya langsung menghubungi Kakak di sini. Mohon tunggu sebentar 🙏`,
+      text: buildNelaWaitingDriverTextV307(drv.driverName, isFree, nextQNum),
       time: jam,
       timestamp: nowTs + 15,
       delivered: true,
@@ -24417,6 +24418,29 @@ renderProfileElements = function() {
     }
   }
 };
+
+
+/* ==================== REVISI V30.7 CUSTOMER: PESAN NELA SAAT PILIH DRIVER (TETAP DI ROOM CHAT INI & FOTO PROFIL OTOMATIS BERGANTI) ==================== */
+function buildNelaWaitingDriverTextV307(driverName, isFree = true, nextQNum = 1) {
+  const drvName = String(driverName || 'Driver pilihan Kakak').trim();
+  const custInfo = (typeof getNamaSapaanCustomerV306 === 'function')
+    ? getNamaSapaanCustomerV306()
+    : { isReturning: false, display: 'Kak' };
+  const sapaan = custInfo.isReturning ? custInfo.display : 'Kak';
+  const qNum = parseInt(nextQNum || 1, 10) || 1;
+
+  const pembuka = isFree
+    ? `Oke ${sapaan}, pesanan sudah Nela teruskan ke *${drvName}* ya! 😊`
+    : `Oke ${sapaan}, pesanan sudah Nela masukkan ke *Antrean #${qNum}* milik *${drvName}* ya! 😊`;
+
+  const bagianInti = isFree
+    ? `Mohon *jangan ke mana-mana dulu, tetap standby di room chat ini* ya Kak. Nanti begitu diterima, *foto profil & nama Nela di atas akan otomatis berganti menjadi ${drvName}*, dan drivernya langsung terhubung serta menyapa Kakak *di room chat ini* — jadi pesanannya di-handle penuh *di sini ya Kak, bukan di aplikasi WhatsApp yang lain*.`
+    : `Mohon *tetap standby di room chat ini* ya Kak. Nanti begitu *${drvName}* selesai dan menerima pesanan Kakak, *foto profil & nama Nela di atas akan otomatis berganti menjadi ${drvName}*, lalu drivernya langsung terhubung *di room chat ini* — jadi pesanannya di-handle penuh *di sini ya Kak, bukan di aplikasi WhatsApp yang lain*.`;
+
+  const penutup = `Kalaupun Kakak perlu keluar sebentar dari layar ini, mohon *cek kembali room chat ini secara berkala* ya — takutnya *${drvName}* sudah membalas atau menghubungi Kakak di sini 🙏`;
+
+  return `${pembuka}\n\n${bagianInti}\n\n${penutup}`;
+}
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
 else bootCustApp();

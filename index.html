@@ -3101,6 +3101,44 @@
   -webkit-touch-callout: none;
 }
 
+
+/* ==================== REVISI V30.6 CUSTOMER: SAMBUTAN AWAL NELA OTOMATIS (BARU & PELANGGAN LAMA) ==================== */
+#screen-nela-concierge .nc-empty-banner {
+  margin: 6px auto 8px auto;
+  padding: 8px 12px;
+  font-size: 11px;
+  line-height: 1.42;
+}
+.nc-welcome-bubble-v306 {
+  align-self: flex-start;
+  max-width: 89%;
+  background: #ffffff;
+  color: #111b21;
+  border-radius: 10px 10px 10px 0px;
+  padding: 8px 11px 7px 11px;
+  font-size: 13.4px;
+  line-height: 1.45;
+  word-break: break-word;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.14);
+  margin-bottom: 2px;
+}
+.nc-welcome-bubble-v306 .bubble-sender {
+  margin-bottom: 4px;
+}
+.nc-welcome-svc-list-v306 {
+  margin: 7px 0 8px 0;
+  padding: 7px 10px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.6px;
+  color: #064e3b;
+  line-height: 1.38;
+}
+
 </style>
 </head>
 <body>
@@ -17278,8 +17316,11 @@ renderNcChatMessages = function() {
     return;
   }
 
-  // MODE A: PURE NELA GEMINI CONCIERGE CHAT (V28.0 — LANGSUNG CHAT NATURAL TANPA FORM / TOMBOL)
-  let html = `<div class="nc-empty-banner">🔒 <b>Anda terhubung di room obrolan WhatsApp resmi NEXT LEVEL.</b><br>Silakan langsung sapa Nela atau tulis kebutuhan &amp; daerah Kakak di bawah ini ya 😊</div>`;
+  // MODE A: PURE NELA GEMINI CONCIERGE CHAT (V30.6 — SAMBUTAN AWAL OTOMATIS NELA UNTUK CUSTOMER BARU & LAMA)
+  let html = `<div class="nc-empty-banner">🔒 <b>Terhubung di room obrolan resmi WhatsApp NEXT LEVEL.</b><br>Pesan &amp; privasi Kakak terjaga aman di sistem resmi kami.</div>`;
+  if (typeof buildNcWelcomeBubbleHtmlV306 === 'function') {
+    html += buildNcWelcomeBubbleHtmlV306();
+  }
 
   html += ncMessages.map((m, idx) => {
     const isOut = m.role === 'user';
@@ -24290,6 +24331,91 @@ const _v30OrigSwitchScreen = switchScreen;
 switchScreen = function(id) {
   if (id === 'screen-opening') id = 'screen-nela-concierge';
   return _v30OrigSwitchScreen(id);
+};
+
+
+/* ==================== REVISI V30.6 CUSTOMER: SAMBUTAN AWAL OTOMATIS NELA (PELANGGAN BARU & PELANGGAN LAMA) ==================== */
+let ncWelcomeTimeV306 = '';
+
+function getSalamWaktuV306() {
+  const h = new Date().getHours();
+  if (h >= 4 && h < 11) return 'pagi';
+  if (h >= 11 && h < 15) return 'siang';
+  if (h >= 15 && h < 18) return 'sore';
+  return 'malam';
+}
+
+function getNamaSapaanCustomerV306() {
+  const raw = String((customerProfile && customerProfile.name) || localStorage.getItem('nl_wa_nama') || '').trim();
+  if (!raw || raw.length < 2) return { isReturning: false, display: 'Kakak' };
+  if (/^\d+(?:[.\-_]\d+)*$/.test(raw)) return { isReturning: false, display: 'Kakak' };
+  if (/^(pelanggan|customer|guest|kakak|kak|user|-)$/i.test(raw)) return { isReturning: false, display: 'Kakak' };
+  const hasTitle = /^(?:kak|kakak|bu|ibu|pak|bapak|teh|teteh|kang|akang|mas|mba|mbak|bang|abang|om|tante|neng|aa)\b/i.test(raw);
+  return {
+    isReturning: true,
+    display: hasTitle ? raw : ('Kak ' + raw)
+  };
+}
+
+function buildNcWelcomeBubbleHtmlV306() {
+  if (!ncWelcomeTimeV306) ncWelcomeTimeV306 = getJam();
+  const waktu = getSalamWaktuV306();
+  const custInfo = getNamaSapaanCustomerV306();
+  const safeName = escapeHtml(custInfo.display);
+
+  const openingLine = custInfo.isReturning
+    ? `Halo <b>${safeName}</b>, selamat ${waktu} 😊<br>Senang bisa bantu lagi di <b>NEXT LEVEL</b>! Saya <b>Nela</b>, siap bantu keperluan <b>${safeName}</b> hari ini.`
+    : `Halo <b>Kakak</b>, selamat ${waktu} 😊<br>Selamat datang di <b>NEXT LEVEL</b>! Saya <b>Nela</b>, asisten resmi yang siap bantu keperluan Kakak hari ini.`;
+
+  const closingLine = custInfo.isReturning
+    ? `Langsung sebutkan aja kebutuhan &amp; <b>nama daerahnya</b> (kecamatan, desa, atau nama jalan) di bawah ini ya — nanti Nela langsung carikan driver yang siap di daerah <b>${safeName}</b> 😊👇`
+    : `Langsung sebutkan aja kebutuhan &amp; <b>nama daerahnya</b> (kecamatan, desa, atau nama jalan) di bawah ini ya — nanti Nela langsung carikan driver yang siap sesuai daerah Kakak 😊👇`;
+
+  return `
+    <div class="nc-welcome-bubble-v306" id="ncWelcomeGreetingV306">
+      <div class="bubble-sender">
+        <img class="bubble-sender-mini-logo" src="${NELA_AVATAR_URL}" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela">
+        <span>Nela (Next Level Asisten)</span>
+      </div>
+      <div>
+        ${openingLine}
+        <div style="margin-top:7px;">Mau pesan jasa apa nih${custInfo.isReturning ? '' : ' Kak'}?</div>
+        <div class="nc-welcome-svc-list-v306">
+          <div>🛍️ <b>Jastip / Belanja Apapun</b></div>
+          <div>📦 <b>Ambil / Antar Pesanan atau Jualan</b></div>
+          <div>🏍️ <b>Ojek Panggilan</b></div>
+          <div>⭐ <b>Orderan Khusus / Custom Lainnya</b></div>
+        </div>
+        <div>${closingLine}</div>
+      </div>
+      <div class="bubble-meta"><span>${escapeHtml(ncWelcomeTimeV306)}</span></div>
+    </div>
+  `;
+}
+
+// Perbarui jam sambutan saat mulai chat baru / bersihkan chat
+const _v306OrigMulaiOrderBaru = mulaiChatOrderBaruLangsungV28;
+mulaiChatOrderBaruLangsungV28 = function() {
+  ncWelcomeTimeV306 = getJam();
+  return _v306OrigMulaiOrderBaru();
+};
+
+const _v306OrigMulaiSesiBaru = mulaiSesiChatBaruNela;
+mulaiSesiChatBaruNela = function() {
+  ncWelcomeTimeV306 = getJam();
+  return _v306OrigMulaiSesiBaru();
+};
+
+// Jika nama customer baru selesai dimuat dari Firebase atau habis diubah di Profil, perbarui bubble sambutan Nela di tempat (tanpa me-reset scroll / kartu driver / audio di chat!)
+const _v306OrigRenderProfile = renderProfileElements;
+renderProfileElements = function() {
+  _v306OrigRenderProfile();
+  if (!ncActiveOrderId) {
+    const welcomeEl = document.getElementById('ncWelcomeGreetingV306');
+    if (welcomeEl) {
+      welcomeEl.outerHTML = buildNcWelcomeBubbleHtmlV306();
+    }
+  }
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);

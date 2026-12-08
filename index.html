@@ -2643,6 +2643,464 @@
 }
 .v27-followup-later-btn:active { background: #e2e8f0; }
 
+
+/* ==================== REVISI V29.0 CUSTOMER: BERANDA ALA WHATSAPP ASLI (HEADER WA+NEXT LEVEL, SEARCH TANYA NELA, PIL FILTER, FAB STACK, BOTTOM NAV 4 TAB & SHEET SAYA) ==================== */
+#screen-home-inbox .wa-home-header {
+  padding: calc(10px + var(--safe-top)) 10px 8px 16px;
+  border-bottom: none;
+}
+.wa-brand-lockup-v29 {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  cursor: pointer;
+}
+.wa-brand-main-green-v29 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #1daa61;
+  line-height: 1.05;
+}
+.wa-brand-sub-black-v29 {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0b141a;
+  letter-spacing: -0.1px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.wa-refresh-btn-v29 {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+.wa-refresh-btn-v29:active {
+  background: #1d4ed8;
+  transform: scale(0.96);
+}
+#screen-home-inbox .wa-search-bar-wrap {
+  padding: 2px 14px 8px 14px;
+}
+#screen-home-inbox .wa-search-pill {
+  background: #f0f2f5;
+  border-radius: 999px;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.wa-search-clear-v29 {
+  background: #cbd5e1;
+  color: #0f172a;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.wa-search-ask-nela-bar-v29 {
+  margin: 0 14px 8px 14px;
+  padding: 8px 12px;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.wa-search-ask-nela-bar-v29:active {
+  background: #dcfce7;
+}
+.wa-search-ask-nela-bar-v29 img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #22c55e;
+  flex-shrink: 0;
+}
+.wa-filter-chips-v29 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px 9px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+.wa-filter-chips-v29::-webkit-scrollbar { display: none; }
+.wa-filter-pill-v29 {
+  border: 1px solid #d1d7db;
+  background: #ffffff;
+  color: #54656f;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.2;
+}
+.wa-filter-pill-v29:active {
+  background: #f0f2f5;
+}
+.wa-filter-pill-v29.active {
+  background: #d8fdd2;
+  border-color: #b6f2ad;
+  color: #0b5c34;
+  font-weight: 700;
+}
+.wa-filter-pill-cnt-v29 {
+  font-size: 11.5px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+#screen-home-inbox .inbox-scroll {
+  padding-bottom: 148px;
+}
+.wa-fab-stack-v29 {
+  position: absolute;
+  right: 14px;
+  bottom: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 11px;
+  z-index: 35;
+  pointer-events: none;
+}
+.wa-fab-stack-v29 > button {
+  pointer-events: auto;
+}
+.wa-fab-nela-v29 {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(11, 20, 26, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+.wa-fab-nela-v29:active {
+  transform: scale(0.95);
+}
+.wa-fab-nela-v29 img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #22c55e;
+  display: block;
+}
+.wa-fab-new-order-v29 {
+  background: #1daa61;
+  color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  padding: 13px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 5px 15px rgba(29, 170, 97, 0.38);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.wa-fab-new-order-v29:active {
+  transform: scale(0.96);
+  background: #179654;
+}
+.wa-fab-plus-box-v29 {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+.wa-bottom-nav-v29 {
+  background: #ffffff;
+  border-top: 1px solid #e9edef;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 6px 4px calc(7px + env(safe-area-inset-bottom, 0px)) 4px;
+  flex-shrink: 0;
+  z-index: 40;
+}
+.wa-nav-tab-v29 {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  color: #0b141a;
+  padding: 2px 0;
+}
+.wa-nav-tab-v29:active .wa-nav-pill-v29 {
+  background: #f0f2f5;
+}
+.wa-nav-pill-v29 {
+  position: relative;
+  width: 58px;
+  height: 31px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+.wa-nav-tab-v29.active .wa-nav-pill-v29 {
+  background: #d8fdd2;
+}
+.wa-nav-pill-v29 svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  color: #111b21;
+}
+.wa-nav-tab-v29.active .wa-nav-pill-v29 svg {
+  color: #0b5c34;
+}
+.wa-nav-badge-v29 {
+  position: absolute;
+  top: 0;
+  right: 7px;
+  background: #1daa61;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+}
+.wa-nav-lbl-v29 {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #3b4a54;
+  line-height: 1.1;
+}
+.wa-nav-tab-v29.active .wa-nav-lbl-v29 {
+  font-weight: 800;
+  color: #0b141a;
+}
+/* Bottom Sheet 2 Pilihan di Tab Saya */
+.wa-saya-sheet-backdrop-v29 {
+  position: fixed;
+  inset: 0;
+  z-index: 10070;
+  background: rgba(15, 23, 42, 0.52);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 10px;
+}
+.wa-saya-sheet-backdrop-v29.open {
+  display: flex;
+}
+.wa-saya-sheet-card-v29 {
+  width: 100%;
+  max-width: 450px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 15px 14px 14px 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  border: 1.5px solid #e2e8f0;
+  margin-bottom: 4px;
+}
+.wa-saya-choice-btn-v29 {
+  width: 100%;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 12px 13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 9px;
+}
+.wa-saya-choice-btn-v29.opt-green {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+.wa-saya-choice-btn-v29.opt-blue {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+.wa-saya-choice-btn-v29:active {
+  transform: scale(0.985);
+}
+.wa-saya-choice-ico-v29 {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+
+/* ==================== REVISI V30.0 CUSTOMER: KALKULATOR ESTIMASI MANDIRI ALA DRIVER + STRUK GAMBAR ANTI-SALIN ==================== */
+#screen-simulasi-estimasi {
+  background: #f4f6f9;
+}
+.sim-menu-card-v30 {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+  transition: transform 0.12s ease;
+}
+.sim-menu-card-v30:active { transform: scale(0.985); }
+.sim-sec-card-v30 {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 15px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.sim-sub-box-v30 {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 8px;
+}
+.sim-prod-row-v30 {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px;
+  margin-top: 7px;
+}
+.sim-extra-card-v30 {
+  background: #faf5ff;
+  border: 1.5px dashed #a855f7;
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 8px;
+}
+.sim-pp-grid-v30 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 6px;
+}
+.sim-pp-btn-v30 {
+  padding: 9px 6px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+.sim-pp-btn-v30.active {
+  background: #fef08a;
+  border-color: #ca8a04;
+  color: #713f12;
+  font-weight: 900;
+}
+.sim-km-badge-v30 {
+  display: inline-block;
+  font-size: 8.5px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.sim-km-badge-v30.auto { background: #16a34a; color: #ffffff; }
+.sim-km-badge-v30.manual { background: #dc2626; color: #ffffff; }
+.sim-live-preview-v30 {
+  background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+  border: 2px solid #34d399;
+  border-radius: 14px;
+  padding: 11px 12px;
+  color: #ecfdf5;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.sim-receipt-canvas-stage-v30 {
+  width: 100%;
+  background: #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 8px;
+  max-height: 62vh;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#simReceiptCanvasV30 {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+  display: block;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 </style>
 </head>
 <body>
@@ -2801,7 +3259,7 @@
   </section>
 
   <!-- ================= 0. BERANDA UTAMA FULL-CHAT WHATSAPP NEXT LEVEL (NELA -> DRIVER 1 ROOM) ================= -->
-  <section id="screen-nela-concierge" class="screen">
+  <section id="screen-nela-concierge" class="screen active">
     <header class="nc-header">
       <button type="button" id="ncBtnBackInboxV27" class="wa-back-btn" style="padding:4px 4px 4px 0;" onclick="kembaliKeBerandaDariNcV27()" title="Kembali ke Beranda Chat">←</button>
       <div class="nc-avatar-wrap" onclick="bukaZoomFotoProfilCust(document.getElementById('ncHeaderAvatar').src, document.getElementById('ncHeaderName').innerText, event)">
@@ -2866,18 +3324,11 @@
           <span class="wa-drop-sub" id="ncDropProfileSub">Kelola Rumah 1, Kantor, dll.</span>
         </div>
       </button>
-      <button type="button" class="wa-drop-item" onclick="tutupNelaConciergeMenu(); bukaCekKetersediaanDriverDulu();">
-        <span>🛵</span>
-        <div>
-          Cek Driver Online &amp; Ulasan
-          <span class="wa-drop-sub">Lihat driver Free / Handle di area Anda</span>
-        </div>
-      </button>
-      <button type="button" class="wa-drop-item" onclick="tutupNelaConciergeMenu(); masukKePilihLayananDariGerbang(false);">
+      <button type="button" class="wa-drop-item" onclick="tutupNelaConciergeMenu(); bukaSimulasiEstimasiV30('nela');">
         <span>🧮</span>
         <div>
-          Hitung Estimasi Ongkir &amp; Form
-          <span class="wa-drop-sub">Cek totalan sebelum kirim ke driver</span>
+          Hitung Estimasi Ongkir &amp; Fee
+          <span class="wa-drop-sub">Cek simulasi totalan pesanan mandiri</span>
         </div>
       </button>
       <button type="button" class="wa-drop-item" onclick="tutupNelaConciergeMenu(); bukaHalamanUlasanCustomer();">
@@ -3026,7 +3477,7 @@
   </section>
 
   <!-- ================= 1. HALAMAN PEMBUKA ================= -->
-  <section id="screen-opening" class="screen active">
+  <section id="screen-opening" class="screen hidden" style="display:none !important;">
     <div style="display:flex; justify-content:flex-end; padding:6px 12px 0 12px;">
       <button type="button" class="btn-refresh-blue-cust" onclick="refreshAplikasiCust()">Refresh</button>
     </div>
@@ -3109,17 +3560,12 @@
   <!-- ================= 2. BERANDA CHAT ALA WHATSAPP ================= -->
   <section id="screen-home-inbox" class="screen">
     <header class="wa-home-header">
-      <div class="wa-brand-wrap">
-        <img class="nl-brand-avatar-sm" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="NEXT LEVEL">
-        <span class="wa-brand-text">Next Level</span>
-        <span class="wa-brand-x">×</span>
-        <span class="wa-brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.59 20.15 12.05 20.15C10.56 20.15 9.11 19.74 7.85 18.98L7.55 18.8L4.43 19.62L5.26 16.55L5.06 16.24C4.24 14.93 3.81 13.44 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.11 7.39 7.9 7.62C7.69 7.86 7.1 8.42 7.1 9.55C7.1 10.68 7.93 11.77 8.05 11.92C8.17 12.08 9.66 14.38 11.9 15.34C13.79 16.15 14.17 15.99 14.58 15.95C14.99 15.91 15.89 15.42 16.07 14.89C16.26 14.36 16.26 13.91 16.2 13.82C16.15 13.73 16 13.67 15.76 13.55C15.53 13.43 14.41 12.88 14.2 12.8C13.99 12.72 13.84 12.68 13.68 12.92C13.53 13.16 13.09 13.68 12.96 13.84C12.83 14 12.7 14.02 12.46 13.9C12.23 13.78 11.48 13.53 10.59 12.73C9.89 12.11 9.42 11.35 9.28 11.11C9.15 10.87 9.27 10.74 9.39 10.62C9.5 10.5 9.64 10.31 9.77 10.15C9.9 9.99 9.94 9.87 10.03 9.71C10.12 9.55 10.08 9.41 10.01 9.29C9.95 9.17 9.45 7.94 9.23 7.44C9.03 6.96 8.82 7.03 8.67 7.03C8.54 7.03 8.39 7.33 8.53 7.33Z"/></svg>
-        </span>
+      <div class="wa-brand-lockup-v29" onclick="pilihFilterInboxV29('all')">
+        <span class="wa-brand-main-green-v29">WhatsApp</span>
+        <span class="wa-brand-sub-black-v29">Next Level</span>
       </div>
-      <div class="wa-header-actions">
-        <button type="button" class="wa-header-icon-btn" onclick="bukaHalamanUlasanCustomer()" title="Penilaian & Masukan Saya">⭐</button>
-        <button type="button" class="btn-refresh-blue-cust" onclick="refreshAplikasiCust()">Refresh</button>
+      <div class="wa-header-actions" style="gap:4px;">
+        <button type="button" class="wa-refresh-btn-v29" onclick="refreshAplikasiCust()">Refresh</button>
         <button type="button" class="wa-header-icon-btn" onclick="toggleHomeMenuCust()" aria-label="Menu">⋮</button>
       </div>
     </header>
@@ -3162,9 +3608,12 @@
           <span class="wa-drop-sub">Tanya cara pesan, izin lokasi &amp; kirim screenshot</span>
         </div>
       </button>
-      <button type="button" class="wa-drop-item" onclick="tutupHomeMenuCust(); bukaHalamanOpening();">
-        <span>🏠</span>
-        <span>Info Layanan Next Level</span>
+      <button type="button" class="wa-drop-item" onclick="tutupHomeMenuCust(); bukaSimulasiEstimasiV30('inbox');">
+        <span>🧮</span>
+        <div>
+          Hitung Estimasi Ongkir &amp; Fee
+          <span class="wa-drop-sub">Simulasi biaya &amp; totalan mandiri</span>
+        </div>
       </button>
       <a class="wa-drop-item" href="https://wa.me/62881022186539?text=Halo%20Tim%20Khusus%20NEXT%20LEVEL,%20saya%20mau%20order%20khusus%20beli/jual%20emas,%20tarik%20tunai%20uang%20besar,%20atau%20barang%20berharga" target="_blank" onclick="tutupHomeMenuCust();">
         <span>💰</span>
@@ -3202,9 +3651,27 @@
 
     <div class="wa-search-bar-wrap">
       <div class="wa-search-pill">
-        <span style="color:#667781; font-size:15px;">🔍</span>
-        <input type="text" id="custInboxSearchInput" placeholder="Cari pesanan, driver, atau area..." oninput="renderCustomerInboxList()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#54656f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="custInboxSearchInput" placeholder="Tanya Nela atau cari di sini" oninput="onSearchInboxInputV29()" onkeydown="if(event.key==='Enter'){event.preventDefault(); tanyakanSearchKeNelaV29();}">
+        <button type="button" id="btnClearInboxSearchV29" class="wa-search-clear-v29 hidden" onclick="bersihkanSearchInboxV29()" aria-label="Hapus pencarian">✕</button>
       </div>
+    </div>
+
+    <div id="waSearchAskNelaBarV29" class="wa-search-ask-nela-bar-v29 hidden" onclick="tanyakanSearchKeNelaV29()">
+      <img src="https://nextlevel-asisten.vercel.app/nela.jpg" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela">
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:11.5px; font-weight:800; color:#065f46; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="waSearchAskNelaTxtV29">Tanyakan ke Nela...</div>
+        <div style="font-size:10px; color:#047857; font-weight:600;">Ketuk atau tekan Enter untuk langsung tanya Nela</div>
+      </div>
+      <span style="font-size:14px; font-weight:900; color:#16a34a; flex-shrink:0;">➔</span>
+    </div>
+
+    <div class="wa-filter-chips-v29" id="waFilterChipsV29">
+      <button type="button" class="wa-filter-pill-v29 active" id="waChip_all" onclick="pilihFilterInboxV29('all')">Semua</button>
+      <button type="button" class="wa-filter-pill-v29" id="waChip_unread" onclick="pilihFilterInboxV29('unread')">Belum dibaca <span id="waChipCnt_unread" class="wa-filter-pill-cnt-v29 hidden">0</span></button>
+      <button type="button" class="wa-filter-pill-v29" id="waChip_active" onclick="pilihFilterInboxV29('active')">Berjalan <span id="waChipCnt_active" class="wa-filter-pill-cnt-v29 hidden">0</span></button>
+      <button type="button" class="wa-filter-pill-v29" id="waChip_done" onclick="pilihFilterInboxV29('done')">Selesai</button>
+      <button type="button" class="wa-filter-pill-v29" id="waChip_group" onclick="pilihFilterInboxV29('group')">Grup <span id="waChipCnt_group" class="wa-filter-pill-cnt-v29 hidden">0</span></button>
     </div>
 
     <div id="custFcmBanner" style="margin:0 14px 8px 14px; background:linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border:1.5px solid #34d399; border-radius:12px; padding:9px 11px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0;">
@@ -3220,14 +3687,51 @@
         <button type="button" onclick="tesKirimFcmCustomer()" style="background:#2563eb; color:#fff; border:none; border-radius:8px; padding:6px 8px; font-size:10.5px; font-weight:800; cursor:pointer;">Tes</button>
       </div>
     </div>
+
     <div class="inbox-scroll" id="custOrderListContainer"></div>
 
-    <button type="button" onclick="bukaModalNelaCust()" style="position:absolute; left:14px; bottom:22px; background:#0f172a; color:#fde047; border:1.5px solid #facc15; border-radius:16px; padding:12px 14px; font-size:12.5px; font-weight:800; display:flex; align-items:center; gap:6px; box-shadow:0 6px 18px rgba(15,23,42,0.38); cursor:pointer; z-index:30;">
-      <span>💬</span> Tanya Nela
-    </button>
-    <button type="button" class="fab-new-order" onclick="mulaiChatOrderBaruLangsungV28()">
-      <span style="font-size:20px; font-weight:900; line-height:1; color:#ffffff;">+</span> Orderan Baru
-    </button>
+    <!-- FAB STACK KANAN BAWAH ALA WHATSAPP (ATAS: FOTO NELA, BAWAH: + TAMBAH PESANAN BARU) -->
+    <div class="wa-fab-stack-v29">
+      <button type="button" class="wa-fab-nela-v29" onclick="bukaHalamanNelaConcierge()" title="Tanya Nela (Asisten NEXT LEVEL)" aria-label="Tanya Nela">
+        <img src="https://nextlevel-asisten.vercel.app/nela.jpg" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela">
+      </button>
+      <button type="button" class="wa-fab-new-order-v29" onclick="mulaiChatOrderBaruLangsungV28()">
+        <span class="wa-fab-plus-box-v29">+</span>
+        <span>Tambah Pesanan Baru</span>
+      </button>
+    </div>
+
+    <!-- NAVIGASI BAWAH 4 TAB ALA WHATSAPP: CHAT | KATALOG | ULASAN | SAYA -->
+    <nav class="wa-bottom-nav-v29" aria-label="Menu Bawah">
+      <button type="button" class="wa-nav-tab-v29 active" id="waNavTabChatV29" onclick="pilihFilterInboxV29('all')">
+        <span class="wa-nav-pill-v29">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 9H7V9h10v2zm-4 3H7v-2h6v2zm4-6H7V6h10v2z"/></svg>
+          <span id="waNavChatBadgeV29" class="wa-nav-badge-v29 hidden">0</span>
+        </span>
+        <span class="wa-nav-lbl-v29">Chat</span>
+      </button>
+
+      <button type="button" class="wa-nav-tab-v29" id="waNavTabKatalogV29" onclick="bukaModalKatalogMenuCust()">
+        <span class="wa-nav-pill-v29">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M9 20v-5h6v5"/></svg>
+        </span>
+        <span class="wa-nav-lbl-v29">Katalog</span>
+      </button>
+
+      <button type="button" class="wa-nav-tab-v29" id="waNavTabUlasanV29" onclick="bukaHalamanUlasanCustomer()">
+        <span class="wa-nav-pill-v29">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </span>
+        <span class="wa-nav-lbl-v29">Ulasan</span>
+      </button>
+
+      <button type="button" class="wa-nav-tab-v29" id="waNavTabSayaV29" onclick="bukaSheetSayaHubV29()">
+        <span class="wa-nav-pill-v29">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        <span class="wa-nav-lbl-v29">Saya</span>
+      </button>
+    </nav>
   </section>
   <!-- ================= 3. MENU PILIH LAYANAN & FORM 4 JASA KETAT (TAHAP 2) ================= -->
   <section id="screen-order-form" class="screen">
@@ -3921,6 +4425,258 @@
         </button>
       </div>
     </footer>
+  </section>
+
+
+  <!-- ================= V30.0 KALKULATOR SIMULASI ESTIMASI MANDIRI (ALA APLIKASI DRIVER) ================= -->
+  <section id="screen-simulasi-estimasi" class="screen">
+    <header class="form-top-bar" style="justify-content:space-between;">
+      <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+        <button type="button" class="wa-back-btn" onclick="kembaliDariSimulasiEstimasiV30()" title="Kembali">←</button>
+        <img class="nl-brand-avatar-sm" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="NEXT LEVEL" style="width:30px; height:30px;">
+        <div style="min-width:0;">
+          <div id="simTopTitleV30" style="font-size:14px; font-weight:900; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Hitung Estimasi Ongkir &amp; Fee</div>
+          <div id="simTopSubV30" style="font-size:10.5px; color:#16a34a; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Rumus sama persis dengan Aplikasi Driver</div>
+        </div>
+      </div>
+      <button type="button" class="btn-refresh-blue-cust" onclick="refreshAplikasiCust()">Refresh</button>
+    </header>
+
+    <div class="form-scroll-body">
+      <!-- STEP 1: PILIH 4 MENU LAYANAN ALA APLIKASI DRIVER -->
+      <div id="simStepSelectV30" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="hub-hero-banner" style="background:linear-gradient(135deg, #065f46 0%, #15803d 60%, #16a34a 100%);">
+          <img class="hub-hero-logo" src="https://i.postimg.cc/Dyr12NNx/1794292182201.jpg" alt="NEXT LEVEL">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:10px; font-weight:900; letter-spacing:0.5px; color:#fef08a;">SIMULASI MANDIRI CUSTOMER</div>
+            <div style="font-size:15px; font-weight:900; line-height:1.25; margin-top:2px;">Cek Sendiri Ongkir, Fee &amp; Totalan!</div>
+            <div style="font-size:11px; opacity:0.95; margin-top:3px; line-height:1.38;">
+              Pilih layanan di bawah untuk mengira-ngira biaya persis seperti hitungan di aplikasi driver.
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="sim-menu-card-v30" onclick="bukaFormSimulasiV30('jastip')">
+          <div class="hub-ico-box" style="background:linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%); font-size:28px;">🛍️</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:14.5px; font-weight:900; color:#0f172a;">Jasa Titip (Jastip)</div>
+            <div style="font-size:11.3px; color:#475569; margin-top:2px;">Beli makanan, minuman, pasar, minimarket, pakaian, obat, dll. Multi-toko &amp; fee otomatis!</div>
+          </div>
+          <span style="font-size:18px; color:#94a3b8; font-weight:900;">›</span>
+        </button>
+
+        <button type="button" class="sim-menu-card-v30" onclick="bukaFormSimulasiV30('ojek')">
+          <div class="hub-ico-box" style="background:linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); font-size:28px;">🏍️</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:14.5px; font-weight:900; color:#0f172a;">Ojek Panggilan</div>
+            <div style="font-size:11.3px; color:#475569; margin-top:2px;">Hitung tarif ojek berdasarkan jarak KM otomatis/manual (bisa Sekali Jalan / PP 2x).</div>
+          </div>
+          <span style="font-size:18px; color:#94a3b8; font-weight:900;">›</span>
+        </button>
+
+        <button type="button" class="sim-menu-card-v30" onclick="bukaFormSimulasiV30('ambil')">
+          <div class="hub-ico-box" style="background:linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); font-size:28px;">📦</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:14px; font-weight:900; color:#0f172a; line-height:1.3;">Ambil Pesanan / Jualan (Sudah Dibayar)</div>
+            <div style="font-size:11.3px; color:#475569; margin-top:2px;">Ambil pesanan di toko atau antar jualan ke pembeli. Bisa tambah banyak lokasi (Fee Rp 2.000/titik).</div>
+          </div>
+          <span style="font-size:18px; color:#94a3b8; font-weight:900;">›</span>
+        </button>
+
+        <button type="button" class="sim-menu-card-v30" onclick="bukaFormSimulasiV30('custom')">
+          <div class="hub-ico-box" style="background:linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); font-size:28px;">⭐</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:14.5px; font-weight:900; color:#0f172a;">Orderan Khusus / Custom</div>
+            <div style="font-size:11.3px; color:#475569; margin-top:2px;">Antre RS, gedor kos, antar hewan, atau request bebas dengan perkiraan fee kesepakatan.</div>
+          </div>
+          <span style="font-size:18px; color:#94a3b8; font-weight:900;">›</span>
+        </button>
+      </div>
+
+      <!-- STEP 2: FORM KALKULATOR ALA DRIVER -->
+      <div id="simStepFormV30" class="hidden" style="display:flex; flex-direction:column; gap:11px;">
+        <div id="simSvcBannerV30" class="svc-banner-strip theme-jastip">
+          <div>
+            <div id="simBannerTitleV30" style="font-size:15px; font-weight:900;">🛍️ Jasa Titip (Jastip)</div>
+            <div id="simBannerSubV30" style="font-size:11px; opacity:0.95; margin-top:2px;">Simulasi ongkos, fee produk &amp; totalan mandiri</div>
+          </div>
+          <button type="button" onclick="kembaliKePilihJasaSimulasiV30()" style="background:rgba(255,255,255,0.22); color:#ffffff; border:1px solid #ffffff; border-radius:9px; padding:6px 10px; font-size:10.5px; font-weight:900; cursor:pointer; flex-shrink:0;">Ganti Jasa</button>
+        </div>
+
+        <!-- 1. LOKASI CUSTOMER / TITIK JEMPUT (OPSIONAL UNTUK HITUNG KM OTOMATIS) -->
+        <div class="sim-sec-card-v30">
+          <div class="sec-title-white">
+            <span id="simUtamaTitleV30">🏠 1. Lokasi Anda / Tujuan Antar (Opsional utk KM Otomatis)</span>
+          </div>
+          <div style="font-size:10.5px; color:#64748b; margin-top:3px;">
+            Isi lewat GPS / Peta / Link Maps agar jarak KM terhitung otomatis, atau langsung ketik perkiraan KM manual di bawah.
+          </div>
+
+          <div class="saved-loc-chip-row">
+            <button type="button" class="saved-loc-chip" onclick="pakaiSavedLocKeSimulasiV30('rumah1')">🏠 Rumah 1</button>
+            <button type="button" class="saved-loc-chip" onclick="pakaiSavedLocKeSimulasiV30('kantor')">🏢 Kantor</button>
+            <button type="button" class="saved-loc-chip" onclick="pakaiSavedLocKeSimulasiV30('rumah2')">🏡 Rumah 2</button>
+          </div>
+
+          <div class="cust-loc-box">
+            <div class="loc-btn-row" style="margin-top:0;">
+              <button type="button" class="btn-loc-gps-cust" onclick="ambilGpsUtamaSimulasiV30()">📍 Lokasi Saat Ini</button>
+              <button type="button" class="btn-loc-map-cust" onclick="bukaMapPickerCust('sim_utama')">🗺️ Pilih di Peta</button>
+            </div>
+            <div class="field-white">
+              <label>Link Google Maps Lokasi Anda</label>
+              <div class="link-paste-row">
+                <input type="url" id="simInpLinkUtamaV30" placeholder="Tempel link Google Maps (opsional)..." oninput="onPasteLinkSimulasiV30('utama', this.value)">
+                <button type="button" class="btn-paste-clip" onclick="tempelLinkKeInputCust('simInpLinkUtamaV30', (v)=>onPasteLinkSimulasiV30('utama', v))">📋 Tempel</button>
+                <button type="button" onclick="hapusTitikSimulasiV30('utama')" title="Hapus Link" style="background:#dc2626; color:#fff; border:none; border-radius:9px; padding:8px 9px; font-size:11px; font-weight:900; cursor:pointer; flex-shrink:0;">✕</button>
+              </div>
+            </div>
+            <div class="loc-pill-cust" id="simPillUtamaV30">
+              <span id="simTxtUtamaV30">Opsional — bisa isi link/peta atau ketik KM manual</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2A. JASTIP: MULTI-TOKO & MULTI-PRODUK AUTO-FEE -->
+        <div id="simSecJastipV30" class="sim-sec-card-v30 hidden">
+          <div class="sec-title-white">
+            <span>🛍️ 2. Daftar Warung / Toko &amp; Produk</span>
+          </div>
+          <div style="font-size:10.5px; color:#64748b; margin-top:2px;">Fee per produk dihitung otomatis persis rumus Aplikasi Driver (Grup A–D, NEW1, NEW2 per toko).</div>
+          <div id="simJastipTokoListV30"></div>
+          <button type="button" class="btn-add-loc-bottom" onclick="tambahTokoSimulasiV30()">+ Tambah Lokasi Toko / Warung Lainnya</button>
+        </div>
+
+        <!-- 2B. OJEK PANGGILAN -->
+        <div id="simSecOjekV30" class="sim-sec-card-v30 hidden">
+          <div class="sec-title-white">
+            <span>🏁 2. Lokasi Tujuan Ojek</span>
+          </div>
+          <div class="cust-loc-box" style="background:#eff6ff; border-color:#93c5fd;">
+            <div class="loc-btn-row" style="margin-top:0;">
+              <button type="button" class="btn-loc-map-cust" onclick="bukaMapPickerCust('sim_tujuan')">🗺️ Pilih Tujuan di Peta</button>
+            </div>
+            <div class="field-white">
+              <label>Link Google Maps Tujuan (Opsional)</label>
+              <div class="link-paste-row">
+                <input type="url" id="simInpLinkTujuanOjekV30" placeholder="Tempel link Google Maps tujuan..." oninput="onPasteLinkSimulasiV30('tujuan', this.value)">
+                <button type="button" class="btn-paste-clip" onclick="tempelLinkKeInputCust('simInpLinkTujuanOjekV30', (v)=>onPasteLinkSimulasiV30('tujuan', v))">📋 Tempel</button>
+                <button type="button" onclick="hapusTitikSimulasiV30('tujuan')" style="background:#dc2626; color:#fff; border:none; border-radius:9px; padding:8px 9px; font-size:11px; font-weight:900; cursor:pointer; flex-shrink:0;">✕</button>
+              </div>
+            </div>
+            <div class="loc-pill-cust" id="simPillTujuanOjekV30">
+              <span id="simTxtTujuanOjekV30">Opsional — bisa pilih peta atau ketik KM manual</span>
+            </div>
+          </div>
+          <div class="field-white">
+            <label>Nama / Patokan Tujuan (Opsional)</label>
+            <input type="text" id="simOjekTujuanNamaV30" placeholder="Contoh: Stasiun Padalarang / Pasar Batujajar">
+          </div>
+        </div>
+
+        <!-- 2C. AMBIL PESANAN / JUALAN (SUDAH DIBAYAR) -->
+        <div id="simSecAmbilV30" class="sim-sec-card-v30 hidden">
+          <div class="sec-title-white">
+            <span>📦 2. Daftar Lokasi Ambil / Antar Pesanan</span>
+          </div>
+          <div style="font-size:10.5px; color:#64748b; margin-top:2px;">Fee pengambilan otomatis <b>Rp 2.000 per lokasi/titik</b>.</div>
+          <div id="simAmbilLokasiListV30"></div>
+          <button type="button" class="btn-add-loc-bottom blue" onclick="tambahAmbilSimulasiV30()">+ Tambah Lokasi Ambil / Antar Lainnya</button>
+        </div>
+
+        <!-- 2D. ORDERAN KHUSUS / CUSTOM -->
+        <div id="simSecCustomV30" class="sim-sec-card-v30 hidden">
+          <div class="sec-title-white">
+            <span>⭐ 2. Lokasi Tujuan &amp; Tugas Khusus</span>
+          </div>
+          <div class="cust-loc-box" style="background:#f5f3ff; border-color:#c4b5fd;">
+            <div class="loc-btn-row" style="margin-top:0;">
+              <button type="button" class="btn-loc-map-cust" onclick="bukaMapPickerCust('sim_tujuan')">🗺️ Pilih Lokasi Tugas di Peta</button>
+            </div>
+            <div class="field-white">
+              <label>Link Google Maps Tujuan (Opsional)</label>
+              <div class="link-paste-row">
+                <input type="url" id="simInpLinkTujuanCustomV30" placeholder="Tempel link Google Maps tujuan..." oninput="onPasteLinkSimulasiV30('tujuan', this.value)">
+                <button type="button" class="btn-paste-clip" onclick="tempelLinkKeInputCust('simInpLinkTujuanCustomV30', (v)=>onPasteLinkSimulasiV30('tujuan', v))">📋 Tempel</button>
+                <button type="button" onclick="hapusTitikSimulasiV30('tujuan')" style="background:#dc2626; color:#fff; border:none; border-radius:9px; padding:8px 9px; font-size:11px; font-weight:900; cursor:pointer; flex-shrink:0;">✕</button>
+              </div>
+            </div>
+            <div class="loc-pill-cust" id="simPillTujuanCustomV30">
+              <span id="simTxtTujuanCustomV30">Opsional — bisa pilih peta atau ketik KM manual</span>
+            </div>
+          </div>
+          <div class="field-white">
+            <label>Deskripsi Tugas Khusus (Opsional)</label>
+            <input type="text" id="simCustomDescV30" placeholder="Contoh: Antre obat di RS / gedor kos / antar hewan">
+          </div>
+        </div>
+
+        <!-- TIPE PERJALANAN PP (2X) — UNTUK OJEK, AMBIL, CUSTOM (PERSIS DRIVER) -->
+        <div id="simPpBoxV30" class="sim-sec-card-v30 hidden" style="background:#fffbeb; border-color:#facc15;">
+          <div style="font-size:11px; font-weight:900; color:#92400e;">🔁 TIPE PERJALANAN:</div>
+          <div class="sim-pp-grid-v30">
+            <button type="button" id="simBtnPp1xV30" class="sim-pp-btn-v30 active" onclick="setSimModePpV30(false)">➡️ Sekali Jalan (1x)</button>
+            <button type="button" id="simBtnPp2xV30" class="sim-pp-btn-v30" onclick="setSimModePpV30(true)">🔁 Pulang-Pergi / PP (2x)</button>
+          </div>
+        </div>
+
+        <!-- 3. TAMBAH JASA DALAM 1 SIMULASI (PERSIS DRIVER) -->
+        <div class="sim-sec-card-v30" style="border-color:#c4b5fd; background:#fdfcff;">
+          <div class="sec-title-white" style="margin-bottom:8px;">
+            <span style="color:#5b21b6;">💼 3. TAMBAH JASA (1 SIMULASI)</span>
+            <span style="font-size:10px; color:#6d28d9; font-weight:800;">Opsional</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-bottom:6px;">
+            <button type="button" onclick="tambahJasaEkstraSimulasiV30('jastip')" style="padding:9px 7px; border-radius:10px; border:1.5px solid #fdba74; background:#fff7ed; color:#9a3412; font-weight:900; font-size:11px; cursor:pointer;">🛍️ + Jastip</button>
+            <button type="button" onclick="tambahJasaEkstraSimulasiV30('ambil')" style="padding:9px 7px; border-radius:10px; border:1.5px solid #93c5fd; background:#eff6ff; color:#1e40af; font-weight:900; font-size:11px; cursor:pointer;">📦 + Ambil Pesanan</button>
+            <button type="button" onclick="tambahJasaEkstraSimulasiV30('ojek')" style="padding:9px 7px; border-radius:10px; border:1.5px solid #86efac; background:#f0fdf4; color:#166534; font-weight:900; font-size:11px; cursor:pointer;">🏍️ + Ojek Panggilan</button>
+            <button type="button" onclick="tambahJasaEkstraSimulasiV30('custom')" style="padding:9px 7px; border-radius:10px; border:1.5px solid #d8b4fe; background:#faf5ff; color:#6d28d9; font-weight:900; font-size:11px; cursor:pointer;">⭐ + Orderan Khusus</button>
+          </div>
+          <div id="simExtraListV30"></div>
+        </div>
+
+        <!-- 4. JARAK KM, UANG TUNGGU, PARKIR, FEE KESEPAKATAN & PREVIEW TOTAL -->
+        <div class="sim-sec-card-v30">
+          <div class="sec-title-white" style="margin-bottom:6px;">
+            <span>🧮 4. Jarak &amp; Komponen Biaya Lainnya</span>
+          </div>
+
+          <div id="simRouteInfoBoxV30" class="est-box-white" style="margin-bottom:8px; font-size:11px;">
+            🧭 Isi link/pin lokasi untuk hitung jarak otomatis, <b>atau langsung ketik perkiraan Jarak (KM)</b> di kolom bawah ini.
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;">
+            <div class="field-white" style="margin-top:0;">
+              <label>Jarak (KM) <span id="simKmBadgeV30" class="sim-km-badge-v30 manual">MANUAL</span></label>
+              <input type="text" inputmode="decimal" id="simJarakKmV30" value="1" oninput="onSimManualKmInputV30()">
+            </div>
+            <div class="field-white" style="margin-top:0;">
+              <label>Uang Tunggu (Menit)</label>
+              <input type="text" inputmode="numeric" id="simTungguMenitV30" value="0" oninput="recalcSimulasiV30()">
+            </div>
+            <div class="field-white" style="margin-top:0;">
+              <label>Biaya Parkir (Rp)</label>
+              <input type="text" inputmode="numeric" id="simParkirRpV30" value="0" oninput="recalcSimulasiV30()">
+            </div>
+            <div class="field-white" style="margin-top:0;">
+              <label>Fee Kesepakatan (Rp)</label>
+              <input type="text" inputmode="numeric" id="simSepakatRpV30" value="0" oninput="recalcSimulasiV30()">
+            </div>
+          </div>
+          <div style="font-size:10px; color:#64748b; margin-top:5px; line-height:1.38;">
+            ℹ️ Ongkir ≤ 3,3 km = <b>Rp 10.000</b> (&gt; 3,3 km = Rp 3.000/km) • Tunggu &lt; 30 menit = <b>Gratis</b> (≥ 30 mnt = Rp 5.000/30 mnt) • Admin = <b>Rp 1.000</b>.
+          </div>
+
+          <div id="simLivePreviewV30" class="sim-live-preview-v30" style="margin-top:10px;">
+            🧾 <b>Estimasi Total Bayar:</b> Rp 11.000
+          </div>
+
+          <button type="button" class="btn-primary-green" style="margin-top:11px; padding:13px; font-size:13px;" onclick="tampilkanStrukGambarSimulasiV30()">
+            🧾 LIHAT TAMPILAN STRUK ESTIMASI
+          </button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ================= 7. MENU PENILAIAN & MASUKAN + BALAS 3 ARAH (TAHAP 5) ================= -->
@@ -4892,7 +5648,7 @@ let custVnSeconds = 0;
 let custVnCancelled = false;
 let wasCustDisconnected = false;
 let isFirebaseConnectedCust = true;
-let currentActiveScreenId = 'screen-opening';
+let currentActiveScreenId = 'screen-nela-concierge';
 
 /* ==================== HELPER UMUM ==================== */
 function toFbKey(nrp) { return String(nrp || '').trim().replace(/\./g, '_').replace(/[#$[\]/]/g, '_'); }
@@ -5127,6 +5883,10 @@ function initHistoryBackHandlerCust() {
   window.addEventListener('popstate', () => {
     /* 1. Tutup modal yang sedang terbuka */
     const modalHandlers = [
+      { id: 'modalSimulasiStrukV30', fn: () => tutupModalStrukSimulasiV30() },
+      { id: 'modalWaSayaHubV29', fn: () => tutupSheetSayaHubV29() },
+      { id: 'modalMenuDetailCust', fn: () => tutupModalMenuDetailCust() },
+      { id: 'modalKatalogMenuCust', fn: () => tutupModalKatalogMenuCust() },
       { id: 'modalV28PickDriverVerify', fn: () => tutupModalVerifyPilihDriverV28() },
       { id: 'modalV27FormatGuide', fn: () => tutupModalFormatGuideV27() },
       { id: 'modalWaMsgActionCust', fn: () => tutupWaMsgActionSheetCustV245() },
@@ -5181,9 +5941,20 @@ function initHistoryBackHandlerCust() {
       dorongStateHistoryCust('back-radar');
       return;
     }
+    if (currentActiveScreenId === 'screen-driver-results') {
+      if (typeof kembaliKeInputDaerahDriver === 'function') kembaliKeInputDaerahDriver();
+      else bukaHalamanNelaConcierge();
+      dorongStateHistoryCust('back-driver-results');
+      return;
+    }
     if (currentActiveScreenId === 'screen-choose-driver') {
       kembaliDariPilihDriver();
       dorongStateHistoryCust('back-choose-driver');
+      return;
+    }
+    if (currentActiveScreenId === 'screen-simulasi-estimasi') {
+      kembaliDariSimulasiEstimasiV30();
+      dorongStateHistoryCust('back-simulasi-v30');
       return;
     }
     if (currentActiveScreenId === 'screen-order-form') {
@@ -5202,8 +5973,10 @@ function initHistoryBackHandlerCust() {
       return;
     }
     if (currentActiveScreenId === 'screen-nela-concierge') {
-      if (typeof isCustomerOnboardedV27 === 'function' && isCustomerOnboardedV27() && typeof kembaliKeBerandaDariNcV27 === 'function') {
+      if (typeof kembaliKeBerandaDariNcV27 === 'function') {
         kembaliKeBerandaDariNcV27();
+      } else {
+        bukaHalamanBerandaInbox();
       }
       dorongStateHistoryCust('back-v27-nc');
       return;
@@ -5824,7 +6597,7 @@ function kembaliDariFormPesanan() {
     bukaFormPesananBaru(false);
     return;
   }
-  if (customerProfile.nrp) bukaHalamanBerandaInbox(); else bukaHalamanOpening();
+  bukaHalamanNelaConcierge();
 }
 
 function masukKeFormLayanan(svcKey) {
@@ -6061,6 +6834,19 @@ function hapusPreOrderPhoto() {
 
 /* ==================== PETA PICKER FULLSCREEN (GESER PIN UNTUK TUJUAN/TOKO/AMBIL & CHAT) ==================== */
 function getKoordinatAwalUntukSlotCust(slotKey) {
+  if (typeof simStateV30 === 'object' && slotKey && slotKey.startsWith('sim_')) {
+    if (slotKey === 'sim_utama' && simStateV30.utamaCoord) return simStateV30.utamaCoord;
+    if (slotKey === 'sim_tujuan' && simStateV30.tujuanCoord) return simStateV30.tujuanCoord;
+    if (slotKey.startsWith('sim_toko_')) {
+      const b = document.getElementById('simToko_' + slotKey.replace('sim_toko_', ''));
+      if (b && b.dataset.lat && b.dataset.lng) return { lat: parseFloat(b.dataset.lat), lng: parseFloat(b.dataset.lng) };
+    }
+    if (slotKey.startsWith('sim_ambil_')) {
+      const b = document.getElementById('simAmbil_' + slotKey.replace('sim_ambil_', ''));
+      if (b && b.dataset.lat && b.dataset.lng) return { lat: parseFloat(b.dataset.lat), lng: parseFloat(b.dataset.lng) };
+    }
+    if (simStateV30.utamaCoord) return simStateV30.utamaCoord;
+  }
   if (slotKey === 'tujuan' && custSlotCoords.tujuan && !isNaN(custSlotCoords.tujuan.lat)) return custSlotCoords.tujuan;
   if (slotKey.startsWith('toko_')) {
     const b = document.getElementById('custToko_' + slotKey.replace('toko_', ''));
@@ -6140,14 +6926,16 @@ function bukaMapPickerCust(slotKey = 'tujuan') {
   custMapTargetSlot = slotKey;
   if (typeof L === 'undefined') { alert("⚠️ Peta gagal dimuat. Anda bisa menempel link Google Maps secara manual."); return; }
   const isChat = (slotKey === 'chat');
-  /* TAHAP 2: HAPUS tombol GPS otomatis untuk Tujuan/Toko/Ambil; hanya tampil untuk Shareloc Chat */
+  const allowGpsCenter = isChat || slotKey === 'sim_utama';
+  /* TAHAP 2: HAPUS tombol GPS otomatis untuk Tujuan/Toko/Ambil; tampil untuk Shareloc Chat & pusat peta Simulasi Lokasi Anda */
   document.getElementById('btnMapPickerGpsRow').classList.toggle('hidden', !isChat);
-  document.getElementById('btnMapGpsCenterCust').classList.toggle('hidden', !isChat);
+  document.getElementById('btnMapGpsCenterCust').classList.toggle('hidden', !allowGpsCenter);
 
   let titleTxt = 'Pilih titik tujuan di peta';
   if (isChat) titleTxt = 'Kirim lokasi';
-  else if (slotKey.startsWith('toko_')) titleTxt = 'Pilih lokasi warung / toko';
-  else if (slotKey.startsWith('ambil_')) titleTxt = 'Pilih lokasi pengambilan';
+  else if (slotKey === 'sim_utama') titleTxt = 'Pilih lokasi Anda di peta';
+  else if (slotKey.startsWith('toko_') || slotKey.startsWith('sim_toko_')) titleTxt = 'Pilih lokasi warung / toko';
+  else if (slotKey.startsWith('ambil_') || slotKey.startsWith('sim_ambil_')) titleTxt = 'Pilih lokasi pengambilan / antar';
 
   document.getElementById('custLocPickerTitle').innerText = titleTxt;
   document.getElementById('lblBtnPinPetaCust').innerText = isChat ? 'Kirim titik yang dipilih di peta' : 'Simpan titik yang dipilih di peta';
@@ -6553,7 +7341,7 @@ function kembaliDariPilihDriver() {
   }
   if (browseDriverFirstMode) {
     browseDriverFirstMode = false;
-    if (customerProfile.nrp) bukaHalamanBerandaInbox(); else bukaHalamanOpening();
+    bukaHalamanNelaConcierge();
     return;
   }
   switchScreen('screen-order-form');
@@ -7538,6 +8326,7 @@ function tutupHomeMenuCust() {
 
 function switchScreen(id) {
   tutupHomeMenuCust();
+  if (typeof tutupSheetSayaHubV29 === 'function') tutupSheetSayaHubV29();
   tutupPanelChatBawahCust();
   if (id !== 'screen-searching-driver') hentikanRadarPencarian();
   currentActiveScreenId = id;
@@ -7559,7 +8348,7 @@ function mulaiPesanDariOpening() {
   if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(perbaruiBannerIzinNotifCust).catch(() => {});
   masukKePilihLayananDariGerbang(false);
 }
-function bukaHalamanOpening() { renderProfileElements(); switchScreen('screen-opening'); }
+function bukaHalamanOpening() { renderProfileElements(); bukaHalamanNelaConcierge(); }
 function bukaHalamanBerandaInbox() { renderProfileElements(); perbaruiBarInstallCust(); perbaruiBannerIzinNotifCust(); renderCustomerInboxList(); switchScreen('screen-home-inbox'); }
 
 function renderEmojiKategoriCust(catKey, tabBtn) {
@@ -8526,7 +9315,7 @@ function bootCustApp() {
     mulaiDengarkanProfilDanOrderCustomer();
     bukaHalamanBerandaInbox();
   } else {
-    switchScreen('screen-opening');
+    bukaHalamanNelaConcierge();
   }
 }
 
@@ -21280,6 +22069,7 @@ function klikTombolTanyaDuluV27() {
     const inp = document.getElementById('ncChatInput');
     if (inp) {
       inp.value = '';
+      inp.placeholder = 'Ketik pesan...';
       inp.classList.remove('nc-template-expanded');
       inp.style.height = 'auto';
       if (typeof perbaruiTombolPintarNc === 'function') perbaruiTombolPintarNc();
@@ -22254,6 +23044,1254 @@ bootCustApp = function() {
   }, 150);
 };
 
+
+/* ==================== REVISI V29.0 CUSTOMER: BERANDA ALA WHATSAPP ASLI (FILTER PIL, SEARCH TANYA NELA, FCM AUTO-HIDE & SHEET 2 PILIHAN SAYA) ==================== */
+let custInboxFilterV29 = 'all'; // 'all' | 'unread' | 'active' | 'done' | 'group'
+
+function pilihFilterInboxV29(filterKey) {
+  custInboxFilterV29 = filterKey || 'all';
+  ['all', 'unread', 'active', 'done', 'group'].forEach((k) => {
+    const el = document.getElementById('waChip_' + k);
+    if (el) el.classList.toggle('active', k === custInboxFilterV29);
+  });
+  renderCustomerInboxList();
+}
+
+function onSearchInboxInputV29() {
+  const inp = document.getElementById('custInboxSearchInput');
+  const raw = (inp ? inp.value : '').trim();
+  const clearBtn = document.getElementById('btnClearInboxSearchV29');
+  const askBar = document.getElementById('waSearchAskNelaBarV29');
+  const askTxt = document.getElementById('waSearchAskNelaTxtV29');
+  if (clearBtn) clearBtn.classList.toggle('hidden', raw.length === 0);
+  if (askBar) askBar.classList.toggle('hidden', raw.length < 2);
+  if (askTxt && raw.length >= 2) {
+    askTxt.innerText = 'Tanya Nela: "' + raw + '"';
+  }
+  renderCustomerInboxList();
+}
+
+function bersihkanSearchInboxV29() {
+  const inp = document.getElementById('custInboxSearchInput');
+  if (inp) inp.value = '';
+  onSearchInboxInputV29();
+}
+
+function tanyakanSearchKeNelaV29() {
+  const inp = document.getElementById('custInboxSearchInput');
+  const q = (inp ? inp.value : '').trim();
+  if (!q) {
+    bukaHalamanNelaConcierge();
+    return;
+  }
+  bersihkanSearchInboxV29();
+  mulaiChatOrderBaruLangsungV28();
+  setTimeout(() => {
+    if (typeof ncKirimCepat === 'function') {
+      ncKirimCepat(q);
+    } else {
+      const ncInp = document.getElementById('ncChatInput');
+      if (ncInp) {
+        ncInp.value = q;
+        if (typeof ncKirimPesan === 'function') ncKirimPesan();
+      }
+    }
+  }, 160);
+}
+
+function bukaSheetSayaHubV29() {
+  const modal = document.getElementById('modalWaSayaHubV29');
+  if (!modal) return;
+  const profSub = document.getElementById('waSayaProfSubV29');
+  if (profSub) {
+    const nm = (customerProfile && customerProfile.name) ? customerProfile.name : 'Atur nama panggilan';
+    const nrp = (customerProfile && customerProfile.nrp) ? ('ID ' + customerProfile.nrp) : 'Pelanggan Baru';
+    profSub.innerText = nm + ' • ' + nrp + ' • Rumah 1, Kantor, Rumah 2';
+  }
+  modal.classList.add('open');
+  dorongStateHistoryCust('modal-saya-hub-v29');
+}
+
+function tutupSheetSayaHubV29() {
+  document.getElementById('modalWaSayaHubV29')?.classList.remove('open');
+}
+
+function mulaiCariDriverOnViaNelaV29() {
+  tutupSheetSayaHubV29();
+  mulaiChatOrderBaruLangsungV28();
+  setTimeout(() => {
+    const ncInp = document.getElementById('ncChatInput');
+    if (ncInp) {
+      ncInp.placeholder = 'Ketik daerah Anda (misal: driver daerah Batujajar)...';
+      ncInp.focus();
+    }
+    showToast('🛵 Tulis daerah Kakak, Nela langsung carikan driver ON!');
+  }, 150);
+}
+
+// Auto-sembunyikan banner Notifikasi Real-Time di Beranda jika sudah AKTIF agar bersih persis WhatsApp
+const _v29OrigPerbaruiFcmCust = perbaruiUIFcmCustomer;
+perbaruiUIFcmCustomer = function(active, descTxt = '') {
+  _v29OrigPerbaruiFcmCust(active, descTxt);
+  const banner = document.getElementById('custFcmBanner');
+  if (banner) {
+    banner.style.display = active ? 'none' : 'flex';
+  }
+};
+
+// Upgrade renderCustomerInboxList agar mendukung 5 pil filter + angka badge Chat/Chip real-time + tombol Tanya Nela saat hasil kosong
+renderCustomerInboxList = function() {
+  const container = document.getElementById('custOrderListContainer');
+  if (!container) return;
+
+  const hiddenCount = Object.keys(custHiddenOrders || {}).length;
+  const btnRestore = document.getElementById('btnRestoreHiddenCust');
+  const cntHidden = document.getElementById('countHiddenCust');
+  if (btnRestore && cntHidden) {
+    cntHidden.innerText = hiddenCount;
+    btnRestore.classList.toggle('hidden', hiddenCount === 0);
+  }
+
+  const allVisible = Object.values(myOrdersMap || {})
+    .filter(o => o && !custHiddenOrders[o.id])
+    .sort((a, b) => (b.lastTimestamp || b.createdAt || 0) - (a.lastTimestamp || a.createdAt || 0));
+
+  // Hitung badge untuk chip & tab bawah Chat
+  const unreadOrdersCount = allVisible.filter(o => parseInt(o.unreadCustomer || 0, 10) > 0).length;
+  const totalUnreadMsgs = allVisible.reduce((acc, o) => acc + (parseInt(o.unreadCustomer || 0, 10) || 0), 0);
+  const activeOrdersCount = allVisible.filter(o => o.status === 'aktif' || o.status === 'antrean').length;
+  const groupOrdersCount = allVisible.filter(o => !!(o.guestAccess && o.guestAccess.joined)).length;
+
+  const setChipCnt = (id, val) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerText = String(val);
+    el.classList.toggle('hidden', val <= 0);
+  };
+  setChipCnt('waChipCnt_unread', unreadOrdersCount);
+  setChipCnt('waChipCnt_active', activeOrdersCount);
+  setChipCnt('waChipCnt_group', groupOrdersCount);
+
+  const navBadge = document.getElementById('waNavChatBadgeV29');
+  if (navBadge) {
+    navBadge.innerText = totalUnreadMsgs > 99 ? '99+' : String(totalUnreadMsgs);
+    navBadge.classList.toggle('hidden', totalUnreadMsgs <= 0);
+  }
+
+  const rawQuery = (document.getElementById('custInboxSearchInput')?.value || '').trim();
+  const query = rawQuery.toLowerCase();
+
+  let list = allVisible.filter((o) => {
+    if (custInboxFilterV29 === 'unread') return parseInt(o.unreadCustomer || 0, 10) > 0;
+    if (custInboxFilterV29 === 'active') return (o.status === 'aktif' || o.status === 'antrean');
+    if (custInboxFilterV29 === 'done') return o.status === 'selesai';
+    if (custInboxFilterV29 === 'group') return !!(o.guestAccess && o.guestAccess.joined);
+    return true;
+  });
+
+  if (query) {
+    list = list.filter((o) => `${o.service || ''} ${o.driverName || ''} ${o.targetDriverName || ''} ${o.pickupArea || ''} ${o.lastMessage || ''}`.toLowerCase().includes(query));
+  }
+
+  if (list.length === 0) {
+    if (rawQuery) {
+      container.innerHTML = `<div style="text-align:center; padding:42px 22px; color:#667781;">
+        <img src="https://nextlevel-asisten.vercel.app/nela.jpg" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela" style="width:62px; height:62px; border-radius:50%; object-fit:cover; border:2.5px solid #22c55e; margin-bottom:10px;">
+        <div style="font-size:14.5px; font-weight:800; color:#111b21; margin-bottom:5px;">Tidak ada chat yang cocok</div>
+        <div style="font-size:12px; margin-bottom:13px;">Mau tanyakan <b>"${escapeHtml(rawQuery)}"</b> langsung ke Nela?</div>
+        <button type="button" class="btn-primary-green" style="max-width:260px; margin:0 auto; padding:10px 14px; font-size:12.5px;" onclick="tanyakanSearchKeNelaV29()">✨ Tanya Nela Sekarang ➔</button>
+      </div>`;
+      return;
+    }
+    const emptyMap = {
+      unread: 'Semua pesan sudah terbaca 👍',
+      active: 'Tidak ada pesanan yang sedang berjalan saat ini.',
+      done: 'Belum ada pesanan yang selesai.',
+      group: 'Belum ada chat grup pengiriman bersama penerima.',
+      all: 'Ketuk tombol <b>+ Tambah Pesanan Baru</b> di kanan bawah untuk mulai pesan cepat lewat Nela.'
+    };
+    container.innerHTML = `<div style="text-align:center; padding:52px 24px; color:#667781;">
+      <img src="${LOGO_NEXT_LEVEL}" alt="NEXT LEVEL" style="width:64px; height:64px; border-radius:50%; object-fit:cover; border:2.5px solid #facc15; margin-bottom:10px;">
+      <div style="font-size:15px; font-weight:800; color:#111b21; margin-bottom:6px;">${custInboxFilterV29 === 'all' ? 'Belum Ada Riwayat Chat' : 'Daftar Kosong'}</div>
+      <div style="font-size:12.5px; line-height:1.45;">${emptyMap[custInboxFilterV29] || emptyMap.all}</div>
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = list.map((ord) => {
+    const isWait = ord.status === 'antrean', isActive = ord.status === 'aktif', isDone = ord.status === 'selesai', isCancel = ord.status === 'dibatalkan';
+    const unread = parseInt(ord.unreadCustomer || 0, 10);
+    const isGroup = !!(ord.guestAccess && ord.guestAccess.joined);
+    const rawDrvName = ord.driverName || ord.targetDriverName || 'Menunggu Driver';
+    const drvName = escapeHtml(isGroup ? ('Grup • ' + rawDrvName) : rawDrvName);
+    const svcName = escapeHtml(ord.service || 'Pesanan NEXT LEVEL');
+    const svcColor = getServiceColorForInboxCust(ord.service);
+
+    let statusPill = isWait
+      ? (ord.requestStatus === 'rejected' ? `<span class="pill-cancel">❌ Ditolak — Pilih Driver Lain</span>` : `<span class="pill-wait">⏳ Menunggu Konfirmasi</span>`)
+      : (isActive ? getLiveProgressInfoCust(ord).pillHtml : (isDone ? `<span class="pill-done">✅ Selesai</span>` : `<span class="pill-cancel">❌ Dibatalkan</span>`));
+
+    const lastCheckPrefix = (ord.lastSender === 'customer') ? renderCheckCust(ord.lastDelivered !== false, !!ord.lastRead) + ' ' : '';
+    const lastPreviewTxt = String(ord.lastMessage || '').replace(/\s+/g, ' ').trim() || 'Ketuk untuk membuka chat';
+    const actionBtn = isWait ? `<button type="button" class="btn-cancel-inbox-cust" onclick="batalkanOrderDariInboxCust('${ord.id}', event)">❌ Batal</button>`
+      : ((isDone || isCancel) ? `<button type="button" class="btn-del-inbox-cust" onclick="hapusOrderDariInboxCust('${ord.id}', event)" title="Hapus">🗑️</button>` : '');
+
+    return `<div class="inbox-row" onclick="bukaPesananDariInboxCust('${ord.id}')">
+      <div class="wa-driver-avatar" style="width:48px; height:48px; cursor:pointer;" onclick="bukaZoomFotoProfilCust(this.querySelector('img').src, '${escapeHtml(rawDrvName).replace(/'/g, "\'")}', event)" title="Ketuk untuk perbesar foto profil"><img src="${getDriverAvatarUrlCust(ord.driverNrp || ord.targetDriverNrp)}" alt="Driver" onerror="this.src=LOGO_NEXT_LEVEL"></div>
+      <div class="inbox-row-main">
+        <div class="inbox-row-top">
+          <div class="inbox-row-title" style="color:#111b21;">${drvName}</div>
+          <div class="inbox-row-time" style="color:${unread > 0 ? '#1daa61' : '#667781'};">${escapeHtml(ord.time || '')}</div>
+        </div>
+        <div class="inbox-svc-tag" style="color:${svcColor};">${svcName}</div>
+        <div class="inbox-row-msg ${unread > 0 ? 'unread-bold' : ''}">${lastCheckPrefix}${escapeHtml(lastPreviewTxt)}</div>
+        <div class="inbox-row-bottom"><div>${statusPill}</div><div style="display:flex; align-items:center; gap:5px;">${unread > 0 ? `<span class="unread-badge">${unread}</span>` : ''}${actionBtn}</div></div>
+      </div>
+    </div>`;
+  }).join('');
+};
+
+
+/* ==================== REVISI V30.0 CUSTOMER: KALKULATOR SIMULASI ESTIMASI MANDIRI (100% RUMUS DRIVER + GAMBAR STRUK ANTI-SALIN) ==================== */
+let simReturnTargetV30 = 'nela'; // 'nela' | 'inbox'
+let simServiceKeyV30 = 'jastip';
+let simTokoSeqV30 = 0;
+let simAmbilSeqV30 = 0;
+let simExtraSeqV30 = 0;
+let simStateV30 = {
+  utamaCoord: null,
+  utamaLink: '',
+  utamaLabel: '',
+  tujuanCoord: null,
+  tujuanLink: '',
+  isPP: false,
+  manualKm: true,
+  lastRouteMeta: null
+};
+
+// 100% IDENTIK DENGAN RUMUS APLIKASI DRIVER (nextlevel-driver/index.html)
+function simParseRpV30(val) {
+  return parseInt(String(val ?? '0').replace(/\D/g, '') || '0', 10) || 0;
+}
+function simParseKmV30(val) {
+  const clean = String(val ?? '0').replace(',', '.').replace(/[^0-9.]/g, '');
+  return parseFloat(clean) || 0;
+}
+function simGetOngkirV30(km) {
+  const k = simParseKmV30(km);
+  if (k <= 3.3) return 10000;
+  return Math.round(k * 3000);
+}
+function simGetTungguV30(menit) {
+  const m = simParseRpV30(menit);
+  if (m < 30) return 0;
+  return Math.floor((m * 5000 / 30) / 100) * 100;
+}
+function simGetGrupHargaV30(h) {
+  h = simParseRpV30(h);
+  if (h < 3000) return 'A';
+  if (h <= 4999) return 'B';
+  if (h <= 9999) return 'C';
+  if (h <= 49999) return 'D';
+  if (h <= 99999) return 'NEW1';
+  return 'NEW2';
+}
+function simHitungFeeGrupV30(grup, totalHarga, totalQty) {
+  if (grup === 'A') {
+    if (totalHarga < 5000) return totalQty * 500;
+    if (totalHarga >= 5000 && totalHarga <= 9999) return 2000;
+    return totalQty * 200;
+  }
+  if (grup === 'B') {
+    if (totalQty === 1 && totalHarga < 5000) return 1000;
+    if (totalHarga >= 5000 && totalHarga <= 9999) return 2000;
+    if (totalHarga >= 10000) return totalQty * 500;
+    return totalQty * 1000;
+  }
+  if (grup === 'C') { if (totalQty === 1) return 2000; return totalQty * 1000; }
+  if (grup === 'D') { if (totalQty <= 10) return totalQty * 2000; return totalQty * 1000; }
+  if (grup === 'NEW1') return totalQty * 4000;
+  return totalQty * 8000;
+}
+function simGetFeeTierNew2V30(h, q) {
+  h = simParseRpV30(h);
+  q = simParseRpV30(q) || 1;
+  let per = 8000;
+  if (h >= 200000 && h < 300000) per = 16000;
+  else if (h >= 300000) per = Math.floor(h / 100000) * 8000;
+  return per * q;
+}
+function simFormatFeeKV30(val) {
+  val = parseInt(val || 0, 10) || 0;
+  if (val <= 0) return '0K';
+  if (val >= 1000) {
+    const k = val / 1000;
+    return (k % 1 === 0 ? k : k.toFixed(1)) + 'K';
+  }
+  return String(val);
+}
+
+function simHitungProdukListDenganRumusDriverV30(rowNodes) {
+  const prods = [];
+  rowNodes.forEach((r) => {
+    const q = simParseRpV30(r.querySelector('.simProdJml')?.value || '0');
+    const h = simParseRpV30(r.querySelector('.simProdHarga')?.value || '0');
+    const feeLbl = r.querySelector('.simProdFeeLbl');
+    if (q > 0 && h > 0) {
+      prods.push({ q, h, row: r, feeLbl, feeVal: 0 });
+    } else if (feeLbl) {
+      feeLbl.dataset.fee = '0';
+      feeLbl.innerText = '-';
+    }
+  });
+  const grups = {};
+  prods.forEach((p) => {
+    const g = simGetGrupHargaV30(p.h);
+    if (!grups[g]) grups[g] = { totalHarga: 0, totalQty: 0, list: [] };
+    grups[g].totalHarga += (p.h * p.q);
+    grups[g].totalQty += p.q;
+    grups[g].list.push(p);
+  });
+  let sumBarang = 0, sumFee = 0;
+  Object.keys(grups).forEach((g) => {
+    const gd = grups[g];
+    if (g === 'NEW2') {
+      gd.list.forEach((it) => {
+        const f = simGetFeeTierNew2V30(it.h, it.q);
+        it.feeVal = f;
+        sumBarang += (it.h * it.q);
+        sumFee += f;
+        if (it.feeLbl) { it.feeLbl.dataset.fee = String(f); it.feeLbl.innerText = simFormatFeeKV30(f); }
+      });
+    } else {
+      const fg = simHitungFeeGrupV30(g, gd.totalHarga, gd.totalQty);
+      let rem = fg;
+      gd.list.forEach((it, idx) => {
+        const porsi = (idx === gd.list.length - 1) ? Math.max(0, rem) : Math.round((fg * it.q) / gd.totalQty);
+        rem -= porsi;
+        it.feeVal = porsi;
+        sumBarang += (it.h * it.q);
+        sumFee += porsi;
+        if (it.feeLbl) { it.feeLbl.dataset.fee = String(porsi); it.feeLbl.innerText = simFormatFeeKV30(porsi); }
+      });
+    }
+  });
+  return { sumBarang, sumFee, prods };
+}
+
+function bukaSimulasiEstimasiV30(fromSource = 'nela') {
+  simReturnTargetV30 = (fromSource === 'inbox') ? 'inbox' : 'nela';
+  document.getElementById('simStepSelectV30')?.classList.remove('hidden');
+  document.getElementById('simStepFormV30')?.classList.add('hidden');
+  const t = document.getElementById('simTopTitleV30');
+  const s = document.getElementById('simTopSubV30');
+  if (t) t.innerText = 'Hitung Estimasi Ongkir & Fee';
+  if (s) s.innerText = 'Pilih 1 dari 4 layanan di bawah';
+  switchScreen('screen-simulasi-estimasi');
+}
+
+function kembaliKePilihJasaSimulasiV30() {
+  document.getElementById('simStepSelectV30')?.classList.remove('hidden');
+  document.getElementById('simStepFormV30')?.classList.add('hidden');
+  const t = document.getElementById('simTopTitleV30');
+  const s = document.getElementById('simTopSubV30');
+  if (t) t.innerText = 'Hitung Estimasi Ongkir & Fee';
+  if (s) s.innerText = 'Pilih 1 dari 4 layanan di bawah';
+}
+
+function kembaliDariSimulasiEstimasiV30() {
+  const stepForm = document.getElementById('simStepFormV30');
+  if (stepForm && !stepForm.classList.contains('hidden')) {
+    kembaliKePilihJasaSimulasiV30();
+    return;
+  }
+  if (simReturnTargetV30 === 'inbox') bukaHalamanBerandaInbox();
+  else bukaHalamanNelaConcierge();
+}
+
+function bukaFormSimulasiV30(svcKey) {
+  simServiceKeyV30 = svcKey || 'jastip';
+  simTokoSeqV30 = 0;
+  simAmbilSeqV30 = 0;
+  simExtraSeqV30 = 0;
+  simStateV30 = {
+    utamaCoord: null,
+    utamaLink: '',
+    utamaLabel: '',
+    tujuanCoord: null,
+    tujuanLink: '',
+    isPP: false,
+    manualKm: true,
+    lastRouteMeta: null
+  };
+
+  const cfg = {
+    jastip: { title: '🛍️ Jasa Titip (Jastip)', sub: 'Multi-toko & fee produk otomatis persis Driver', theme: 'theme-jastip', utama: '🏠 1. Lokasi Pengantaran (Tempat Anda)', sepakat: '0' },
+    ojek:   { title: '🏍️ Ojek Panggilan', sub: 'Hitung tarif ojek (bisa Sekali Jalan / PP 2x)', theme: 'theme-ojek', utama: '📍 1. Titik Jemput Anda', sepakat: '0' },
+    ambil:  { title: '📦 Ambil Pesanan / Jualan (Lunas)', sub: 'Multi-lokasi ambil/antar • Fee Rp 2.000/titik', theme: 'theme-ambil', utama: '🏠 1. Lokasi Anda (Tujuan / Titik Awal)', sepakat: '0' },
+    custom: { title: '⭐ Orderan Khusus / Custom', sub: 'Simulasi ongkir + fee kesepakatan & tambahan', theme: 'theme-custom', utama: '📍 1. Lokasi Awal / Tempat Anda', sepakat: '15000' }
+  }[simServiceKeyV30];
+
+  const banner = document.getElementById('simSvcBannerV30');
+  if (banner) banner.className = 'svc-banner-strip ' + cfg.theme;
+  if (document.getElementById('simBannerTitleV30')) document.getElementById('simBannerTitleV30').innerText = cfg.title;
+  if (document.getElementById('simBannerSubV30')) document.getElementById('simBannerSubV30').innerText = cfg.sub;
+  if (document.getElementById('simTopTitleV30')) document.getElementById('simTopTitleV30').innerText = cfg.title;
+  if (document.getElementById('simTopSubV30')) document.getElementById('simTopSubV30').innerText = 'Simulasi mandiri • rumus persis Driver';
+  if (document.getElementById('simUtamaTitleV30')) document.getElementById('simUtamaTitleV30').innerText = cfg.utama;
+
+  document.getElementById('simSecJastipV30')?.classList.toggle('hidden', simServiceKeyV30 !== 'jastip');
+  document.getElementById('simSecOjekV30')?.classList.toggle('hidden', simServiceKeyV30 !== 'ojek');
+  document.getElementById('simSecAmbilV30')?.classList.toggle('hidden', simServiceKeyV30 !== 'ambil');
+  document.getElementById('simSecCustomV30')?.classList.toggle('hidden', simServiceKeyV30 !== 'custom');
+  document.getElementById('simPpBoxV30')?.classList.toggle('hidden', simServiceKeyV30 === 'jastip');
+
+  ['simInpLinkUtamaV30', 'simInpLinkTujuanOjekV30', 'simOjekTujuanNamaV30', 'simInpLinkTujuanCustomV30', 'simCustomDescV30'].forEach((id) => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  if (document.getElementById('simJarakKmV30')) document.getElementById('simJarakKmV30').value = '1';
+  if (document.getElementById('simTungguMenitV30')) document.getElementById('simTungguMenitV30').value = '0';
+  if (document.getElementById('simParkirRpV30')) document.getElementById('simParkirRpV30').value = '0';
+  if (document.getElementById('simSepakatRpV30')) document.getElementById('simSepakatRpV30').value = cfg.sepakat;
+  if (document.getElementById('simJastipTokoListV30')) document.getElementById('simJastipTokoListV30').innerHTML = '';
+  if (document.getElementById('simAmbilLokasiListV30')) document.getElementById('simAmbilLokasiListV30').innerHTML = '';
+  if (document.getElementById('simExtraListV30')) document.getElementById('simExtraListV30').innerHTML = '';
+
+  setSimModePpV30(false, true);
+  if (simServiceKeyV30 === 'jastip') tambahTokoSimulasiV30();
+  if (simServiceKeyV30 === 'ambil') tambahAmbilSimulasiV30();
+
+  renderSimLocPillsV30();
+  recalcSimulasiV30();
+
+  document.getElementById('simStepSelectV30')?.classList.add('hidden');
+  document.getElementById('simStepFormV30')?.classList.remove('hidden');
+  dorongStateHistoryCust('sim-form-' + simServiceKeyV30);
+}
+
+function tambahTokoSimulasiV30() {
+  simTokoSeqV30++;
+  const tid = simTokoSeqV30;
+  const list = document.getElementById('simJastipTokoListV30');
+  if (!list) return;
+  const div = document.createElement('div');
+  div.className = 'sim-sub-box-v30';
+  div.id = 'simToko_' + tid;
+  div.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <b style="font-size:11.5px; color:#ea580c;">🏪 LOKASI TOKO / WARUNG ${tid}</b>
+      ${tid > 1 ? `<button type="button" onclick="document.getElementById('simToko_${tid}').remove(); hitungRuteSimulasiV30(); recalcSimulasiV30();" style="background:none; border:none; color:#dc2626; font-size:11px; font-weight:800; cursor:pointer;">✕ Hapus</button>` : ''}
+    </div>
+    <div class="field-white" style="margin-top:0;">
+      <label>Nama Warung / Toko</label>
+      <input type="text" class="simTokoNama" placeholder="Contoh: Seblak Teh Ani / Indomaret" oninput="recalcSimulasiV30()">
+    </div>
+    <div class="loc-btn-row">
+      <button type="button" class="btn-loc-map-cust" style="padding:7px 6px; font-size:10.5px;" onclick="bukaMapPickerCust('sim_toko_${tid}')">🗺️ Pilih Toko di Peta (Opsional)</button>
+    </div>
+    <div class="field-white">
+      <label>Link Google Maps Toko (Opsional)</label>
+      <div class="link-paste-row">
+        <input type="url" id="simInpLinkToko_${tid}" placeholder="Tempel link Maps toko..." oninput="onPasteLinkSimulasiV30('toko_${tid}', this.value)">
+        <button type="button" class="btn-paste-clip" onclick="tempelLinkKeInputCust('simInpLinkToko_${tid}', (v)=>onPasteLinkSimulasiV30('toko_${tid}', v))">📋 Tempel</button>
+        <button type="button" onclick="hapusTitikSimulasiV30('toko_${tid}')" style="background:#dc2626; color:#fff; border:none; border-radius:9px; padding:8px 9px; font-size:11px; font-weight:900; cursor:pointer; flex-shrink:0;">✕</button>
+      </div>
+    </div>
+    <div class="loc-pill-cust" id="simPillToko_${tid}"><span id="simTxtToko_${tid}">Opsional — untuk hitung KM otomatis</span></div>
+    <div id="simTokoProds_${tid}"></div>
+    <button type="button" onclick="tambahProdukSimulasiV30(${tid})" style="margin-top:8px; background:#fff7ed; color:#c2410c; border:1px solid #fdba74; border-radius:8px; padding:7px 10px; font-size:11px; font-weight:800; cursor:pointer; width:100%;">+ Tambah Produk di Toko Ini</button>
+  `;
+  list.appendChild(div);
+  tambahProdukSimulasiV30(tid);
+}
+
+function tambahProdukSimulasiV30(tid) {
+  const box = document.getElementById('simTokoProds_' + tid);
+  if (!box) return;
+  const row = document.createElement('div');
+  row.className = 'sim-prod-row-v30';
+  row.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:10px; font-weight:800; color:#475569;">NAMA PRODUK / MENU</span>
+      <button type="button" onclick="this.closest('.sim-prod-row-v30').remove(); recalcSimulasiV30();" style="background:none; border:none; color:#94a3b8; font-size:11px; font-weight:800; cursor:pointer;">✕</button>
+    </div>
+    <input type="text" class="simProdNama" placeholder="Contoh: Seblak komplit / Es Teh" oninput="recalcSimulasiV30()" style="width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:7px 9px; font-size:12.5px; margin-top:4px; outline:none;">
+    <div style="display:flex; gap:6px; margin-top:6px; align-items:flex-end;">
+      <div style="flex:0.55;">
+        <div style="font-size:9.5px; font-weight:800; color:#64748b;">JUMLAH</div>
+        <input type="text" inputmode="numeric" class="simProdJml" value="1" oninput="recalcSimulasiV30()" style="width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:6px 8px; font-size:12.5px; outline:none;">
+      </div>
+      <div style="flex:1.1;">
+        <div style="font-size:9.5px; font-weight:800; color:#64748b;">HARGA SATUAN (RP)</div>
+        <input type="text" inputmode="numeric" class="simProdHarga" placeholder="Misal: 15000" oninput="recalcSimulasiV30()" style="width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:6px 8px; font-size:12.5px; outline:none;">
+      </div>
+      <div style="flex:0.75; background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:5px 4px; text-align:center;">
+        <div style="font-size:8.5px; font-weight:800; color:#15803d;">FEE</div>
+        <div class="simProdFeeLbl" data-fee="0" style="font-size:11px; font-weight:900; color:#065f46;">-</div>
+      </div>
+    </div>
+  `;
+  box.appendChild(row);
+}
+
+function tambahAmbilSimulasiV30() {
+  simAmbilSeqV30++;
+  const aid = simAmbilSeqV30;
+  const list = document.getElementById('simAmbilLokasiListV30');
+  if (!list) return;
+  const div = document.createElement('div');
+  div.className = 'sim-sub-box-v30';
+  div.id = 'simAmbil_' + aid;
+  div.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <b style="font-size:11.5px; color:#1d4ed8;">📦 LOKASI ${aid} <span style="background:#dcfce7; color:#065f46; padding:1px 6px; border-radius:999px; font-size:9.5px;">Fee Rp 2.000</span></b>
+      ${aid > 1 ? `<button type="button" onclick="document.getElementById('simAmbil_${aid}').remove(); hitungRuteSimulasiV30(); recalcSimulasiV30();" style="background:none; border:none; color:#dc2626; font-size:11px; font-weight:800; cursor:pointer;">✕ Hapus</button>` : ''}
+    </div>
+    <div class="field-white" style="margin-top:0;">
+      <label>Nama Tempat / Keterangan Barang</label>
+      <input type="text" class="simAmbilNama" placeholder="Contoh: Laundry Bersih / Pembeli 1" oninput="recalcSimulasiV30()">
+    </div>
+    <div class="loc-btn-row">
+      <button type="button" class="btn-loc-map-cust" style="padding:7px 6px; font-size:10.5px;" onclick="bukaMapPickerCust('sim_ambil_${aid}')">🗺️ Pilih Lokasi di Peta (Opsional)</button>
+    </div>
+    <div class="field-white">
+      <label>Link Google Maps Lokasi (Opsional)</label>
+      <div class="link-paste-row">
+        <input type="url" id="simInpLinkAmbil_${aid}" placeholder="Tempel link Maps..." oninput="onPasteLinkSimulasiV30('ambil_${aid}', this.value)">
+        <button type="button" class="btn-paste-clip" onclick="tempelLinkKeInputCust('simInpLinkAmbil_${aid}', (v)=>onPasteLinkSimulasiV30('ambil_${aid}', v))">📋 Tempel</button>
+        <button type="button" onclick="hapusTitikSimulasiV30('ambil_${aid}')" style="background:#dc2626; color:#fff; border:none; border-radius:9px; padding:8px 9px; font-size:11px; font-weight:900; cursor:pointer; flex-shrink:0;">✕</button>
+      </div>
+    </div>
+    <div class="loc-pill-cust" id="simPillAmbil_${aid}"><span id="simTxtAmbil_${aid}">Opsional — untuk hitung KM otomatis</span></div>
+  `;
+  list.appendChild(div);
+  recalcSimulasiV30();
+}
+
+function tambahJasaEkstraSimulasiV30(jenis) {
+  simExtraSeqV30++;
+  const eid = simExtraSeqV30;
+  const box = document.getElementById('simExtraListV30');
+  if (!box) return;
+  const div = document.createElement('div');
+  div.className = 'sim-extra-card-v30';
+  div.id = 'simExtra_' + eid;
+  div.dataset.type = jenis;
+
+  if (jenis === 'jastip') {
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <b style="font-size:11px; color:#9a3412;">🛍️ + JASTIP TAMBAHAN (AUTO-FEE)</b>
+        <button type="button" onclick="document.getElementById('simExtra_${eid}').remove(); recalcSimulasiV30();" style="background:none; border:none; color:#dc2626; font-size:11px; font-weight:800; cursor:pointer;">✕ Hapus</button>
+      </div>
+      <input type="text" class="simExJastipNama" placeholder="Nama Toko Tambahan (misal: Indomaret)" oninput="recalcSimulasiV30()" style="width:100%; border:1px solid #fdba74; border-radius:8px; padding:7px 9px; font-size:12px; background:#fff; outline:none;">
+      <div id="simExJastipProds_${eid}"></div>
+      <button type="button" onclick="tambahProdExtraJastipSimV30(${eid})" style="margin-top:6px; width:100%; background:#fff7ed; color:#c2410c; border:1px solid #fdba74; border-radius:7px; padding:6px; font-size:10.5px; font-weight:800; cursor:pointer;">+ Tambah Produk Jastip Tambahan</button>
+    `;
+    box.appendChild(div);
+    tambahProdExtraJastipSimV30(eid);
+  } else if (jenis === 'ambil') {
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <b style="font-size:11px; color:#1e40af;">📦 + AMBIL PESANAN TAMBAHAN</b>
+        <button type="button" onclick="document.getElementById('simExtra_${eid}').remove(); recalcSimulasiV30();" style="background:none; border:none; color:#dc2626; font-size:11px; font-weight:800; cursor:pointer;">✕ Hapus</button>
+      </div>
+      <input type="text" class="simExAmbilNama" placeholder="Keterangan barang/tempat ambil" oninput="recalcSimulasiV30()" style="width:100%; border:1px solid #93c5fd; border-radius:8px; padding:7px 9px; font-size:12px; background:#fff; outline:none; margin-bottom:6px;">
+      <div class="field-white" style="margin-top:0;">
+        <label>Fee Ambil Tambahan (Rp — Default Rp 2.000/titik)</label>
+        <input type="text" inputmode="numeric" class="simExAmbilFee" value="2000" oninput="recalcSimulasiV30()">
+      </div>
+    `;
+    box.appendChild(div);
+  } else if (jenis === 'ojek') {
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <b style="font-size:11px; color:#166534;">🏍️ + OJEK PANGGILAN TAMBAHAN</b>
+        <button type="button" onclick="document.getElementById('simExtra_${eid}').remove(); recalcSimulasiV30();" style="background:none; border:none; color:#dc2626; font-size:11px; font-weight:800; cursor:pointer;">✕ Hapus</button>
+      </div>
+      <input type="text" class="simExOjekRute" placeholder="Rute ojek tambahan" oninput="recalcSimulasiV30()" style="width:100%; border:1px solid #86efac; border-radius:8px; padding:7px 9px; font-size:12px; background:#fff; outline:none; margin-bottom:6px;">
+      <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:6px;">
+        <div class="field-white" style="margin-top:0;">
+          <label>Jarak (KM)</label>
+          <input type="text" inputmode="decimal" class="simExOjekKm" value="1" oninput="const p=this.closest('.sim-extra-card-v30'); const o=p.querySelector('.simExOjekOngkir'); if(o) o.value=String(simGetOngkirV30(this.value)); recalcSimulasiV30();">
+        </div>
+        <div class="field-white" style="margin-top:0;">
+          <label>Tarif Ojek (Rp)</label>
+          <input type="text" inputmode="numeric" class="simExOjekOngkir" value="10000" oninput="recalcSimulasiV30()">
+        </div>
+      </div>
+    `;
+    box.appendChild(div);
+  } else {
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <b style="font-size:11px; color:#6d28d9;">⭐ + ORDERAN KHUSUS TAMBAHAN</b>
+        <button type="button" onclick="document.getElementById('simExtra_${eid}').remove(); recalcSimulasiV30();" style="background:none; border:none; color:#dc2626; font-size:11px; font-weight:800; cursor:pointer;">✕ Hapus</button>
+      </div>
+      <input type="text" class="simExCustomDesc" placeholder="Deskripsi tugas khusus tambahan" oninput="recalcSimulasiV30()" style="width:100%; border:1px solid #d8b4fe; border-radius:8px; padding:7px 9px; font-size:12px; background:#fff; outline:none; margin-bottom:6px;">
+      <div class="field-white" style="margin-top:0;">
+        <label>Perkiraan Fee Kesepakatan (Rp)</label>
+        <input type="text" inputmode="numeric" class="simExCustomFee" value="15000" oninput="recalcSimulasiV30()">
+      </div>
+    `;
+    box.appendChild(div);
+  }
+  recalcSimulasiV30();
+  showToast('✅ Jasa tambahan ditambahkan ke simulasi!');
+}
+
+function tambahProdExtraJastipSimV30(eid) {
+  const wrap = document.getElementById('simExJastipProds_' + eid);
+  if (!wrap) return;
+  const r = document.createElement('div');
+  r.className = 'sim-prod-row-v30';
+  r.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:9.5px; font-weight:800; color:#475569;">PRODUK TAMBAHAN</span>
+      <button type="button" onclick="this.closest('.sim-prod-row-v30').remove(); recalcSimulasiV30();" style="background:none; border:none; color:#94a3b8; font-size:11px; font-weight:800; cursor:pointer;">✕</button>
+    </div>
+    <input type="text" class="simProdNama" placeholder="Nama barang/minuman" oninput="recalcSimulasiV30()" style="width:100%; border:1px solid #cbd5e1; border-radius:7px; padding:6px 8px; font-size:12px; margin-top:3px; outline:none;">
+    <div style="display:flex; gap:5px; margin-top:5px; align-items:flex-end;">
+      <div style="flex:0.55;"><div style="font-size:9px; font-weight:800; color:#64748b;">JML</div><input type="text" inputmode="numeric" class="simProdJml" value="1" oninput="recalcSimulasiV30()" style="width:100%; border:1px solid #cbd5e1; border-radius:7px; padding:5px 7px; font-size:12px;"></div>
+      <div style="flex:1.1;"><div style="font-size:9px; font-weight:800; color:#64748b;">HARGA (RP)</div><input type="text" inputmode="numeric" class="simProdHarga" placeholder="10000" oninput="recalcSimulasiV30()" style="width:100%; border:1px solid #cbd5e1; border-radius:7px; padding:5px 7px; font-size:12px;"></div>
+      <div style="flex:0.7; background:#f0fdf4; border:1px solid #86efac; border-radius:7px; padding:4px 3px; text-align:center;"><div style="font-size:8px; font-weight:800; color:#15803d;">FEE</div><div class="simProdFeeLbl" data-fee="0" style="font-size:10.5px; font-weight:900; color:#065f46;">-</div></div>
+    </div>
+  `;
+  wrap.appendChild(r);
+}
+
+function pakaiSavedLocKeSimulasiV30(locKey) {
+  const item = customerProfile.savedLocations && customerProfile.savedLocations[locKey];
+  if (!item || (!item.mapsLink && !item.lat)) {
+    showToast('⚠️ Alamat tersimpan ini belum diatur — bisa atur di menu Profil Saya');
+    return;
+  }
+  const labelMap = { rumah1: 'Rumah 1', kantor: 'Kantor', rumah2: 'Rumah 2' };
+  simStateV30.utamaLabel = labelMap[locKey] || 'Tersimpan';
+  simStateV30.utamaLink = item.mapsLink || (item.lat && item.lng ? buatLinkGoogleMapsTitik(item.lat, item.lng) : '');
+  const coords = (item.lat && item.lng) ? { lat: parseFloat(item.lat), lng: parseFloat(item.lng) } : ekstrakKoordinatDariLink(simStateV30.utamaLink);
+  simStateV30.utamaCoord = coords ? { lat: coords.lat, lng: coords.lng } : null;
+  const inp = document.getElementById('simInpLinkUtamaV30');
+  if (inp) inp.value = simStateV30.utamaLink;
+  renderSimLocPillsV30();
+  if (!coords && isShortGoogleMapsLink(simStateV30.utamaLink)) {
+    uraiShortLinkGoogleMapsCust(simStateV30.utamaLink).then((res) => {
+      if (res) { simStateV30.utamaCoord = res; renderSimLocPillsV30(); hitungRuteSimulasiV30(); }
+    });
+  } else {
+    hitungRuteSimulasiV30();
+  }
+  showToast('✅ Lokasi ' + simStateV30.utamaLabel + ' dipakai ke simulasi!');
+}
+
+function ambilGpsUtamaSimulasiV30() {
+  showToast('📍 Mengambil lokasi GPS saat ini...');
+  ambilGpsDenganCadanganCust(
+    (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const lnk = buatLinkGoogleMapsTitik(lat, lng);
+      simStateV30.utamaCoord = { lat, lng };
+      simStateV30.utamaLink = lnk;
+      simStateV30.utamaLabel = 'GPS';
+      const inp = document.getElementById('simInpLinkUtamaV30');
+      if (inp) inp.value = lnk;
+      renderSimLocPillsV30();
+      hitungRuteSimulasiV30();
+      showToast('✅ Lokasi GPS terisi!');
+    },
+    () => showToast('⚠️ GPS belum aktif — pilih di peta atau ketik KM manual')
+  );
+}
+
+async function onPasteLinkSimulasiV30(slotKey, rawVal) {
+  const clean = ekstrakLinkPertamaDariTeks(rawVal);
+  const coords = ekstrakKoordinatDariLink(rawVal);
+  if (slotKey === 'utama') {
+    simStateV30.utamaLink = clean;
+    simStateV30.utamaCoord = coords;
+    simStateV30.utamaLabel = 'Link Maps';
+  } else if (slotKey === 'tujuan') {
+    simStateV30.tujuanLink = clean;
+    simStateV30.tujuanCoord = coords;
+  } else if (slotKey.startsWith('toko_')) {
+    const tid = slotKey.replace('toko_', '');
+    const b = document.getElementById('simToko_' + tid);
+    if (b) {
+      b.dataset.link = clean;
+      if (coords) { b.dataset.lat = String(coords.lat); b.dataset.lng = String(coords.lng); }
+      else { delete b.dataset.lat; delete b.dataset.lng; }
+    }
+  } else if (slotKey.startsWith('ambil_')) {
+    const aid = slotKey.replace('ambil_', '');
+    const b = document.getElementById('simAmbil_' + aid);
+    if (b) {
+      b.dataset.link = clean;
+      if (coords) { b.dataset.lat = String(coords.lat); b.dataset.lng = String(coords.lng); }
+      else { delete b.dataset.lat; delete b.dataset.lng; }
+    }
+  }
+  renderSimLocPillsV30();
+  if (coords) {
+    hitungRuteSimulasiV30();
+  } else if (isShortGoogleMapsLink(clean)) {
+    const resolved = await uraiShortLinkGoogleMapsCust(clean);
+    if (resolved) {
+      if (slotKey === 'utama' && simStateV30.utamaLink === clean) simStateV30.utamaCoord = resolved;
+      else if (slotKey === 'tujuan' && simStateV30.tujuanLink === clean) simStateV30.tujuanCoord = resolved;
+      else if (slotKey.startsWith('toko_')) {
+        const b = document.getElementById('simToko_' + slotKey.replace('toko_', ''));
+        if (b && b.dataset.link === clean) { b.dataset.lat = String(resolved.lat); b.dataset.lng = String(resolved.lng); }
+      } else if (slotKey.startsWith('ambil_')) {
+        const b = document.getElementById('simAmbil_' + slotKey.replace('ambil_', ''));
+        if (b && b.dataset.link === clean) { b.dataset.lat = String(resolved.lat); b.dataset.lng = String(resolved.lng); }
+      }
+      renderSimLocPillsV30();
+      hitungRuteSimulasiV30();
+    }
+  }
+}
+
+function hapusTitikSimulasiV30(slotKey) {
+  if (slotKey === 'utama') {
+    simStateV30.utamaCoord = null; simStateV30.utamaLink = ''; simStateV30.utamaLabel = '';
+    const inp = document.getElementById('simInpLinkUtamaV30'); if (inp) inp.value = '';
+  } else if (slotKey === 'tujuan') {
+    simStateV30.tujuanCoord = null; simStateV30.tujuanLink = '';
+    ['simInpLinkTujuanOjekV30', 'simInpLinkTujuanCustomV30'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = ''; });
+  } else if (slotKey.startsWith('toko_')) {
+    const tid = slotKey.replace('toko_', '');
+    const b = document.getElementById('simToko_' + tid);
+    if (b) { delete b.dataset.lat; delete b.dataset.lng; delete b.dataset.link; }
+    const inp = document.getElementById('simInpLinkToko_' + tid); if (inp) inp.value = '';
+  } else if (slotKey.startsWith('ambil_')) {
+    const aid = slotKey.replace('ambil_', '');
+    const b = document.getElementById('simAmbil_' + aid);
+    if (b) { delete b.dataset.lat; delete b.dataset.lng; delete b.dataset.link; }
+    const inp = document.getElementById('simInpLinkAmbil_' + aid); if (inp) inp.value = '';
+  }
+  simStateV30.lastRouteMeta = null;
+  renderSimLocPillsV30();
+  hitungRuteSimulasiV30();
+}
+
+function renderSimLocPillsV30() {
+  const pu = document.getElementById('simPillUtamaV30'), tu = document.getElementById('simTxtUtamaV30');
+  if (pu && tu) {
+    if (simStateV30.utamaCoord) {
+      pu.classList.add('locked');
+      tu.innerText = `✅ [${simStateV30.utamaLabel || 'PETA'}] ${simStateV30.utamaCoord.lat.toFixed(5)}, ${simStateV30.utamaCoord.lng.toFixed(5)}`;
+    } else if (isLinkGoogleMapsValid(simStateV30.utamaLink)) {
+      pu.classList.add('locked');
+      tu.innerText = '✅ Link Maps tersimpan';
+    } else {
+      pu.classList.remove('locked');
+      tu.innerText = 'Opsional — bisa isi link/peta atau ketik KM manual';
+    }
+  }
+  [['simPillTujuanOjekV30', 'simTxtTujuanOjekV30'], ['simPillTujuanCustomV30', 'simTxtTujuanCustomV30']].forEach(([pid, tid]) => {
+    const p = document.getElementById(pid), t = document.getElementById(tid);
+    if (!p || !t) return;
+    if (simStateV30.tujuanCoord) {
+      p.classList.add('locked');
+      t.innerText = `✅ [PETA] ${simStateV30.tujuanCoord.lat.toFixed(5)}, ${simStateV30.tujuanCoord.lng.toFixed(5)}`;
+    } else if (isLinkGoogleMapsValid(simStateV30.tujuanLink)) {
+      p.classList.add('locked');
+      t.innerText = '✅ Link Maps tujuan tersimpan';
+    } else {
+      p.classList.remove('locked');
+      t.innerText = 'Opsional — bisa pilih peta atau ketik KM manual';
+    }
+  });
+  document.querySelectorAll('#simJastipTokoListV30 .sim-sub-box-v30').forEach((b) => {
+    const id = b.id.replace('simToko_', '');
+    const p = document.getElementById('simPillToko_' + id), t = document.getElementById('simTxtToko_' + id);
+    if (!p || !t) return;
+    if (b.dataset.lat && b.dataset.lng) { p.classList.add('locked'); t.innerText = `✅ ${Number(b.dataset.lat).toFixed(5)}, ${Number(b.dataset.lng).toFixed(5)}`; }
+    else if (isLinkGoogleMapsValid(b.dataset.link)) { p.classList.add('locked'); t.innerText = '✅ Link Maps toko tersimpan'; }
+    else { p.classList.remove('locked'); t.innerText = 'Opsional — untuk hitung KM otomatis'; }
+  });
+  document.querySelectorAll('#simAmbilLokasiListV30 .sim-sub-box-v30').forEach((b) => {
+    const id = b.id.replace('simAmbil_', '');
+    const p = document.getElementById('simPillAmbil_' + id), t = document.getElementById('simTxtAmbil_' + id);
+    if (!p || !t) return;
+    if (b.dataset.lat && b.dataset.lng) { p.classList.add('locked'); t.innerText = `✅ ${Number(b.dataset.lat).toFixed(5)}, ${Number(b.dataset.lng).toFixed(5)}`; }
+    else if (isLinkGoogleMapsValid(b.dataset.link)) { p.classList.add('locked'); t.innerText = '✅ Link Maps lokasi tersimpan'; }
+    else { p.classList.remove('locked'); t.innerText = 'Opsional — untuk hitung KM otomatis'; }
+  });
+}
+
+function setSimModePpV30(isPP, silent = false) {
+  const nextPP = !!isPP;
+  const changed = (simStateV30.isPP !== nextPP);
+  simStateV30.isPP = nextPP;
+  document.getElementById('simBtnPp1xV30')?.classList.toggle('active', !nextPP);
+  document.getElementById('simBtnPp2xV30')?.classList.toggle('active', nextPP);
+  const inp = document.getElementById('simJarakKmV30');
+  if (!simStateV30.manualKm && simStateV30.lastRouteMeta && simStateV30.lastRouteMeta.totalKm) {
+    const k = nextPP ? Math.round(simStateV30.lastRouteMeta.totalKm * 2 * 10) / 10 : simStateV30.lastRouteMeta.totalKm;
+    if (inp) inp.value = String(k);
+  } else if (changed && inp) {
+    const cur = simParseKmV30(inp.value);
+    if (cur > 0) {
+      inp.value = String(nextPP ? Math.round(cur * 2 * 10) / 10 : Math.max(0.1, Math.round((cur / 2) * 10) / 10));
+    }
+  }
+  recalcSimulasiV30();
+  if (!silent) showToast(nextPP ? '🔁 Mode Pulang-Pergi (PP 2x) aktif!' : '➡️ Mode Sekali Jalan (1x)');
+}
+
+function kembalikanKmOtomatisSimulasiV30() {
+  if (!simStateV30.lastRouteMeta || !simStateV30.lastRouteMeta.totalKm) return;
+  simStateV30.manualKm = false;
+  const effKm = simStateV30.isPP ? Math.round(simStateV30.lastRouteMeta.totalKm * 2 * 10) / 10 : simStateV30.lastRouteMeta.totalKm;
+  const inp = document.getElementById('simJarakKmV30');
+  if (inp) inp.value = String(effKm);
+  const infoBox = document.getElementById('simRouteInfoBoxV30');
+  if (infoBox) {
+    infoBox.innerHTML = `🧭 <b>Rute Peta Otomatis:</b> <b style="color:#15803d;">${simStateV30.lastRouteMeta.totalKm} km</b>${simStateV30.isPP ? ' × 2 (PP = ' + effKm + ' km)' : ''} • Est. Ongkir: <b>Rp ${simGetOngkirV30(effKm).toLocaleString('id-ID')}</b>`;
+  }
+  recalcSimulasiV30();
+  showToast('🧭 Jarak dikembalikan ke hitungan peta otomatis!');
+}
+
+function onSimManualKmInputV30() {
+  simStateV30.manualKm = true;
+  const infoBox = document.getElementById('simRouteInfoBoxV30');
+  if (infoBox && simStateV30.lastRouteMeta && simStateV30.lastRouteMeta.totalKm) {
+    const autoKm = simStateV30.isPP ? Math.round(simStateV30.lastRouteMeta.totalKm * 2 * 10) / 10 : simStateV30.lastRouteMeta.totalKm;
+    infoBox.innerHTML = `✏️ <b>Mode Jarak Manual aktif.</b> <button type="button" onclick="kembalikanKmOtomatisSimulasiV30()" style="margin-top:5px; display:block; width:100%; background:#eff6ff; color:#1d4ed8; border:1px solid #93c5fd; border-radius:8px; padding:6px 8px; font-size:10.8px; font-weight:800; cursor:pointer;">↩️ Pakai Jarak Peta Otomatis (${autoKm} km)</button>`;
+  }
+  recalcSimulasiV30();
+}
+
+async function hitungRuteSimulasiV30() {
+  const wps = [];
+  if (simServiceKeyV30 === 'jastip' || simServiceKeyV30 === 'ambil') {
+    const sel = simServiceKeyV30 === 'jastip' ? '#simJastipTokoListV30 .sim-sub-box-v30' : '#simAmbilLokasiListV30 .sim-sub-box-v30';
+    const stops = [];
+    document.querySelectorAll(sel).forEach((b) => {
+      const lat = parseFloat(b.dataset.lat), lng = parseFloat(b.dataset.lng);
+      if (!isNaN(lat) && !isNaN(lng)) stops.push({ lat, lng });
+    });
+    if (simStateV30.utamaCoord && stops.length > 0) {
+      if (stops.length >= 2) {
+        stops.sort((a, b) =>
+          hitungHaversineKmCust(b.lat, b.lng, simStateV30.utamaCoord.lat, simStateV30.utamaCoord.lng) -
+          hitungHaversineKmCust(a.lat, a.lng, simStateV30.utamaCoord.lat, simStateV30.utamaCoord.lng)
+        );
+      }
+      stops.forEach(s => wps.push(s));
+      wps.push(simStateV30.utamaCoord);
+    }
+  } else {
+    if (simStateV30.utamaCoord) wps.push(simStateV30.utamaCoord);
+    if (simStateV30.tujuanCoord) wps.push(simStateV30.tujuanCoord);
+  }
+
+  const infoBox = document.getElementById('simRouteInfoBoxV30');
+  if (wps.length < 2) {
+    simStateV30.lastRouteMeta = null;
+    if (infoBox) infoBox.innerHTML = '🧭 Isi link/pin lokasi untuk hitung jarak otomatis, <b>atau langsung ketik perkiraan Jarak (KM)</b> di kolom bawah ini.';
+    recalcSimulasiV30();
+    return;
+  }
+
+  if (infoBox) infoBox.innerHTML = '⏳ Menghitung jarak rute jalan raya otomatis...';
+  const res = await hitungJarakOsrmCust(wps);
+  simStateV30.lastRouteMeta = res;
+  if (res && res.totalKm) {
+    simStateV30.manualKm = false;
+    const effKm = simStateV30.isPP ? Math.round(res.totalKm * 2 * 10) / 10 : res.totalKm;
+    const inp = document.getElementById('simJarakKmV30');
+    if (inp) inp.value = String(effKm);
+    if (infoBox) {
+      infoBox.innerHTML = `🧭 <b>Rute Peta Otomatis:</b> <b style="color:#15803d;">${res.totalKm} km</b>${simStateV30.isPP ? ' × 2 (PP = ' + effKm + ' km)' : ''} • Est. Ongkir: <b>Rp ${simGetOngkirV30(effKm).toLocaleString('id-ID')}</b>${res.isDetour ? '<div class="est-detour-note">🛣️ Rute peta terlihat memutar (garis lurus ±' + res.straightKm + ' km). Bisa ketik KM manual jika tahu jalan pintas motor.</div>' : ''}`;
+    }
+  }
+  recalcSimulasiV30();
+}
+
+function kumpulkanDataSimulasiV30() {
+  const svc = simServiceKeyV30;
+  const jarak = simParseKmV30(document.getElementById('simJarakKmV30')?.value || '1') || 1;
+  const ongkir = simGetOngkirV30(jarak);
+  const tungguMenit = simParseRpV30(document.getElementById('simTungguMenitV30')?.value || '0');
+  const uangTunggu = simGetTungguV30(tungguMenit);
+  const parkir = simParseRpV30(document.getElementById('simParkirRpV30')?.value || '0');
+  const sepakat = simParseRpV30(document.getElementById('simSepakatRpV30')?.value || '0');
+  const adminFee = 1000;
+
+  let subtotalBarang = 0, totalFeeProduk = 0, feeAmbil = 0, jumlahTitikAmbil = 0;
+  const detailLines = [];
+
+  if (svc === 'jastip') {
+    const boxes = document.querySelectorAll('#simJastipTokoListV30 .sim-sub-box-v30');
+    boxes.forEach((b, idx) => {
+      const namaToko = (b.querySelector('.simTokoNama')?.value || '').trim() || ('Toko / Warung ' + (idx + 1));
+      const calc = simHitungProdukListDenganRumusDriverV30(b.querySelectorAll('.sim-prod-row-v30'));
+      subtotalBarang += calc.sumBarang;
+      totalFeeProduk += calc.sumFee;
+      detailLines.push({ kind: 'head', text: `LOKASI ${idx + 1}: ${namaToko.toUpperCase()}` });
+      if (calc.prods.length === 0) {
+        detailLines.push({ kind: 'sub', text: '  (Belum ada produk & harga diisi)' });
+      } else {
+        calc.prods.forEach((p) => {
+          const pn = (p.row.querySelector('.simProdNama')?.value || '').trim() || 'Produk Jastip';
+          detailLines.push({ kind: 'item', left: `- ${pn} (${p.q}x)`, right: `Rp ${(p.h * p.q).toLocaleString('id-ID')}` });
+          detailLines.push({ kind: 'sub', text: `  (Fee Produk: ${simFormatFeeKV30(p.feeVal)} / Rp ${p.feeVal.toLocaleString('id-ID')})` });
+        });
+      }
+    });
+  } else if (svc === 'ojek') {
+    const tNm = (document.getElementById('simOjekTujuanNamaV30')?.value || '').trim();
+    detailLines.push({ kind: 'head', text: `LAYANAN OJEK PANGGILAN${simStateV30.isPP ? ' (PP 2x)' : ''}` });
+    if (tNm) detailLines.push({ kind: 'sub', text: `- Tujuan: ${tNm}` });
+    detailLines.push({ kind: 'item', left: `- Jarak (${jarak} km${simStateV30.isPP ? ' PP' : ''})`, right: `Rp ${ongkir.toLocaleString('id-ID')}` });
+  } else if (svc === 'ambil') {
+    const boxes = document.querySelectorAll('#simAmbilLokasiListV30 .sim-sub-box-v30');
+    jumlahTitikAmbil = boxes.length || 1;
+    feeAmbil = jumlahTitikAmbil * 2000;
+    detailLines.push({ kind: 'head', text: `AMBIL PESANAN / JUALAN${simStateV30.isPP ? ' (PP 2x)' : ''}` });
+    boxes.forEach((b, idx) => {
+      const ket = (b.querySelector('.simAmbilNama')?.value || '').trim() || ('Lokasi ' + (idx + 1));
+      detailLines.push({ kind: 'item', left: `- Titik ${idx + 1}: ${ket}`, right: 'Fee Rp 2.000' });
+    });
+  } else {
+    const desc = (document.getElementById('simCustomDescV30')?.value || '').trim() || 'Orderan Khusus / Custom';
+    detailLines.push({ kind: 'head', text: `ORDERAN KHUSUS / CUSTOM${simStateV30.isPP ? ' (PP 2x)' : ''}` });
+    detailLines.push({ kind: 'sub', text: `- Tugas: ${desc}` });
+  }
+
+  // Hitung Jasa Tambahan (persis rumus Driver!)
+  let extraTotal = 0;
+  const extraLines = [];
+  document.querySelectorAll('#simExtraListV30 .sim-extra-card-v30').forEach((card, idx) => {
+    const tp = card.dataset.type;
+    if (tp === 'jastip') {
+      const nm = (card.querySelector('.simExJastipNama')?.value || '').trim() || ('Toko Tambahan ' + (idx + 1));
+      const calc = simHitungProdukListDenganRumusDriverV30(card.querySelectorAll('.sim-prod-row-v30'));
+      const tot = calc.sumBarang + calc.sumFee;
+      extraTotal += tot;
+      extraLines.push({ kind: 'head', text: `[+ JASTIP TAMBAHAN: ${nm}]` });
+      calc.prods.forEach((p) => {
+        const pn = (p.row.querySelector('.simProdNama')?.value || '').trim() || 'Produk';
+        extraLines.push({ kind: 'item', left: `  • ${pn} (${p.q}x)`, right: `Rp ${(p.h * p.q).toLocaleString('id-ID')}` });
+        extraLines.push({ kind: 'sub', text: `    (Fee: ${simFormatFeeKV30(p.feeVal)})` });
+      });
+      if (tot > 0) extraLines.push({ kind: 'item', left: '  Subtotal + Fee Tambahan', right: `Rp ${tot.toLocaleString('id-ID')}` });
+    } else if (tp === 'ambil') {
+      const nm = (card.querySelector('.simExAmbilNama')?.value || '').trim() || 'Ambil Tambahan';
+      const fee = simParseRpV30(card.querySelector('.simExAmbilFee')?.value || '2000');
+      extraTotal += fee;
+      extraLines.push({ kind: 'item', left: `[+ AMBIL] ${nm}`, right: `Rp ${fee.toLocaleString('id-ID')}` });
+    } else if (tp === 'ojek') {
+      const rute = (card.querySelector('.simExOjekRute')?.value || '').trim() || 'Ojek Tambahan';
+      const kmEx = simParseKmV30(card.querySelector('.simExOjekKm')?.value || '1');
+      const ongEx = simParseRpV30(card.querySelector('.simExOjekOngkir')?.value || '10000');
+      extraTotal += ongEx;
+      extraLines.push({ kind: 'item', left: `[+ OJEK ${kmEx}km] ${rute}`, right: `Rp ${ongEx.toLocaleString('id-ID')}` });
+    } else {
+      const desc = (card.querySelector('.simExCustomDesc')?.value || '').trim() || 'Tugas Khusus Tambahan';
+      const fee = simParseRpV30(card.querySelector('.simExCustomFee')?.value || '0');
+      extraTotal += fee;
+      extraLines.push({ kind: 'item', left: `[+ KHUSUS] ${desc}`, right: `Rp ${fee.toLocaleString('id-ID')}` });
+    }
+  });
+
+  const grandTotal = subtotalBarang + totalFeeProduk + feeAmbil + ongkir + uangTunggu + parkir + sepakat + extraTotal + adminFee;
+  return {
+    svc, jarak, ongkir, tungguMenit, uangTunggu, parkir, sepakat, adminFee,
+    subtotalBarang, totalFeeProduk, feeAmbil, jumlahTitikAmbil,
+    extraTotal, grandTotal, detailLines, extraLines,
+    isPP: !!simStateV30.isPP, isManualKm: !!simStateV30.manualKm
+  };
+}
+
+function recalcSimulasiV30() {
+  const badge = document.getElementById('simKmBadgeV30');
+  if (badge) {
+    badge.innerText = simStateV30.manualKm ? 'MANUAL' : 'AUTO';
+    badge.className = 'sim-km-badge-v30 ' + (simStateV30.manualKm ? 'manual' : 'auto');
+  }
+  const d = kumpulkanDataSimulasiV30();
+  const box = document.getElementById('simLivePreviewV30');
+  if (!box) return;
+  const parts = [`Ongkir Rp ${d.ongkir.toLocaleString('id-ID')} (${d.jarak} km${d.isPP ? ' PP' : ''})`];
+  if (d.subtotalBarang > 0) parts.push(`Barang Rp ${d.subtotalBarang.toLocaleString('id-ID')}`);
+  if (d.totalFeeProduk > 0) parts.push(`Fee Produk Rp ${d.totalFeeProduk.toLocaleString('id-ID')}`);
+  if (d.feeAmbil > 0) parts.push(`Fee Ambil Rp ${d.feeAmbil.toLocaleString('id-ID')}`);
+  if (d.uangTunggu > 0) parts.push(`Tunggu (${d.tungguMenit}m) Rp ${d.uangTunggu.toLocaleString('id-ID')}`);
+  else if (d.tungguMenit > 0) parts.push(`Tunggu (${d.tungguMenit}m) Gratis`);
+  if (d.parkir > 0) parts.push(`Parkir Rp ${d.parkir.toLocaleString('id-ID')}`);
+  if (d.sepakat > 0) parts.push(`Kesepakatan Rp ${d.sepakat.toLocaleString('id-ID')}`);
+  if (d.extraTotal > 0) parts.push(`Jasa Tambahan Rp ${d.extraTotal.toLocaleString('id-ID')}`);
+  parts.push('Admin Rp 1.000');
+
+  box.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+      <span style="font-size:11px; color:#a7f3d0; font-weight:800;">🧾 ESTIMASI TOTAL BAYAR:</span>
+      <b style="font-size:16px; color:#fde047;">Rp ${d.grandTotal.toLocaleString('id-ID')}</b>
+    </div>
+    <div style="font-size:10px; color:#d1fae5; margin-top:4px; line-height:1.45;">${parts.join(' + ')}</div>
+  `;
+}
+
+// RENDER STRUK ESTIMASI KE CANVAS GAMBAR RESOLUSI TINGGI (ANTI-SALIN, HANYA TAMPILAN VISUAL!)
+function tampilkanStrukGambarSimulasiV30() {
+  const d = kumpulkanDataSimulasiV30();
+  const canvas = document.getElementById('simReceiptCanvasV30');
+  if (!canvas) return;
+
+  const svcTitleMap = {
+    jastip: 'JASA TITIP / BELANJA',
+    ojek: d.isPP ? 'OJEK PANGGILAN (PP 2x)' : 'OJEK PANGGILAN',
+    ambil: d.isPP ? 'AMBIL PESANAN / JUALAN (PP 2x)' : 'AMBIL PESANAN / JUALAN (LUNAS)',
+    custom: d.isPP ? 'ORDERAN KHUSUS / CUSTOM (PP 2x)' : 'ORDERAN KHUSUS / CUSTOM'
+  };
+  const nowStr = new Date().toLocaleString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+  // Susun baris struk visual
+  const rows = [];
+  rows.push({ type: 'banner', title: 'SIMULASI ESTIMASI NEXT LEVEL', sub: 'BUKAN STRUK RESMI — HANYA PERKIRAAN BIAYA' });
+  rows.push({ type: 'meta', left: 'Layanan', right: svcTitleMap[d.svc] || 'NEXT LEVEL' });
+  rows.push({ type: 'meta', left: 'Waktu Cek', right: nowStr });
+  rows.push({ type: 'meta', left: 'Mode Jarak', right: (d.isManualKm ? 'Manual' : 'Otomatis Peta') + (d.isPP ? ' • PP 2x' : '') });
+  rows.push({ type: 'sep' });
+
+  d.detailLines.forEach((ln) => {
+    if (ln.kind === 'head') rows.push({ type: 'sec', text: ln.text });
+    else if (ln.kind === 'item') rows.push({ type: 'lr', left: ln.left, right: ln.right });
+    else rows.push({ type: 'note', text: ln.text });
+  });
+
+  if (d.extraLines.length > 0) {
+    rows.push({ type: 'sep' });
+    rows.push({ type: 'sec', text: 'JASA TAMBAHAN (1 SIMULASI):' });
+    d.extraLines.forEach((ln) => {
+      if (ln.kind === 'head') rows.push({ type: 'sec', text: ln.text });
+      else if (ln.kind === 'item') rows.push({ type: 'lr', left: ln.left, right: ln.right });
+      else rows.push({ type: 'note', text: ln.text });
+    });
+  }
+
+  rows.push({ type: 'sep' });
+  rows.push({ type: 'sec', text: 'RINCIAN BIAYA:' });
+  if (d.svc === 'jastip') {
+    rows.push({ type: 'lr', left: 'Subtotal Belanja Barang', right: 'Rp ' + d.subtotalBarang.toLocaleString('id-ID') });
+    rows.push({ type: 'lr', left: `Total Fee Produk (${simFormatFeeKV30(d.totalFeeProduk)})`, right: 'Rp ' + d.totalFeeProduk.toLocaleString('id-ID') });
+  }
+  if (d.svc === 'ambil') {
+    rows.push({ type: 'lr', left: `Fee Ambil (${d.jumlahTitikAmbil} Titik)`, right: 'Rp ' + d.feeAmbil.toLocaleString('id-ID') });
+  }
+  const ongkirLabel = d.svc === 'ojek' ? `Tarif Ojek (${d.jarak} km${d.isPP ? ' PP' : ''})` : `Ongkos Kirim (${d.jarak} km${d.isPP ? ' PP' : ''})`;
+  rows.push({ type: 'lr', left: ongkirLabel, right: 'Rp ' + d.ongkir.toLocaleString('id-ID') });
+  if (d.parkir > 0) rows.push({ type: 'lr', left: 'Biaya Parkir', right: 'Rp ' + d.parkir.toLocaleString('id-ID') });
+  if (d.tungguMenit > 0) rows.push({ type: 'lr', left: `Uang Tunggu (${d.tungguMenit} Menit)`, right: d.uangTunggu > 0 ? ('Rp ' + d.uangTunggu.toLocaleString('id-ID')) : 'Gratis (<30m)' });
+  if (d.sepakat > 0) rows.push({ type: 'lr', left: 'Fee Kesepakatan', right: 'Rp ' + d.sepakat.toLocaleString('id-ID') });
+  if (d.extraTotal > 0) rows.push({ type: 'lr', left: 'Total Jasa Tambahan', right: 'Rp ' + d.extraTotal.toLocaleString('id-ID') });
+  rows.push({ type: 'lr', left: 'Biaya Admin Aplikasi', right: 'Rp 1.000' });
+
+  rows.push({ type: 'total', totalStr: 'Rp ' + d.grandTotal.toLocaleString('id-ID') });
+  rows.push({ type: 'footer', lines: [
+    '*Ini hanya simulasi perkiraan biaya mandiri.',
+    'Total akhir mengikuti nota asli toko & rute riil driver.',
+    'Struk resmi lengkap dengan LOT dikeluarkan oleh Driver.'
+  ]});
+
+  const W = 400;
+  const padX = 18;
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 2, 2);
+
+  // Hitung tinggi dinamis
+  let totalH = 18;
+  rows.forEach((r) => {
+    if (r.type === 'banner') totalH += 68;
+    else if (r.type === 'sep') totalH += 16;
+    else if (r.type === 'sec') totalH += 22;
+    else if (r.type === 'total') totalH += 56;
+    else if (r.type === 'footer') totalH += 14 + (r.lines.length * 16) + 12;
+    else if (r.type === 'note') totalH += 18;
+    else totalH += 20;
+  });
+
+  canvas.width = W * dpr;
+  canvas.height = totalH * dpr;
+  ctx.scale(dpr, dpr);
+
+  // Kertas putih bersih + border putus-putus
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, totalH);
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 4]);
+  ctx.strokeRect(4, 4, W - 8, totalH - 8);
+  ctx.setLineDash([]);
+
+  // Watermark diagonal tipis "SIMULASI ESTIMASI"
+  ctx.save();
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.055)';
+  ctx.font = '900 22px sans-serif';
+  ctx.textAlign = 'center';
+  for (let wy = 110; wy < totalH; wy += 125) {
+    ctx.save();
+    ctx.translate(W / 2, wy);
+    ctx.rotate(-0.32);
+    ctx.fillText('SIMULASI ESTIMASI', 0, 0);
+    ctx.restore();
+  }
+  ctx.restore();
+
+  const trunc = (str, maxPx, fontSpec) => {
+    ctx.font = fontSpec;
+    let s = String(str || '');
+    if (ctx.measureText(s).width <= maxPx) return s;
+    while (s.length > 3 && ctx.measureText(s + '...').width > maxPx) s = s.slice(0, -1);
+    return s + '...';
+  };
+
+  let y = 14;
+  rows.forEach((r) => {
+    if (r.type === 'banner') {
+      ctx.fillStyle = '#065f46';
+      ctx.fillRect(14, y, W - 28, 54);
+      ctx.fillStyle = '#fde047';
+      ctx.font = '900 14.5px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(r.title, W / 2, y + 23);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 9.8px sans-serif';
+      ctx.fillText(r.sub, W / 2, y + 41);
+      y += 68;
+    } else if (r.type === 'meta') {
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#475569';
+      ctx.font = '700 11.5px monospace';
+      ctx.fillText(r.left, padX, y + 13);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 11.5px monospace';
+      ctx.fillText(trunc(r.right, W - 125, '800 11.5px monospace'), W - padX, y + 13);
+      y += 20;
+    } else if (r.type === 'sep') {
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(padX, y + 7);
+      ctx.lineTo(W - padX, y + 7);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      y += 16;
+    } else if (r.type === 'sec') {
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#065f46';
+      ctx.font = '900 11.5px monospace';
+      ctx.fillText(trunc(r.text, W - padX * 2, '900 11.5px monospace'), padX, y + 15);
+      y += 22;
+    } else if (r.type === 'lr') {
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 11.8px monospace';
+      const rw = ctx.measureText(r.right).width;
+      ctx.fillText(r.right, W - padX, y + 14);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#1e293b';
+      ctx.font = '700 11.5px monospace';
+      ctx.fillText(trunc(r.left, W - padX * 2 - rw - 10, '700 11.5px monospace'), padX, y + 14);
+      y += 20;
+    } else if (r.type === 'note') {
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 10.5px monospace';
+      ctx.fillText(trunc(r.text, W - padX * 2, '600 10.5px monospace'), padX, y + 12);
+      y += 18;
+    } else if (r.type === 'total') {
+      y += 6;
+      ctx.fillStyle = '#ecfdf5';
+      ctx.fillRect(14, y, W - 28, 42);
+      ctx.strokeStyle = '#16a34a';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(14, y, W - 28, 42);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#065f46';
+      ctx.font = '900 12.5px sans-serif';
+      ctx.fillText('ESTIMASI TOTAL BAYAR', 24, y + 26);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#15803d';
+      ctx.font = '900 16px monospace';
+      ctx.fillText(r.totalStr, W - 24, y + 27);
+      y += 50;
+    } else if (r.type === 'footer') {
+      y += 8;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 10px sans-serif';
+      r.lines.forEach((fl) => {
+        ctx.fillText(fl, W / 2, y + 11);
+        y += 16;
+      });
+    }
+  });
+
+  document.getElementById('modalSimulasiStrukV30')?.classList.add('open');
+  dorongStateHistoryCust('modal-sim-struk-v30');
+}
+
+function tutupModalStrukSimulasiV30() {
+  document.getElementById('modalSimulasiStrukV30')?.classList.remove('open');
+}
+
+function lanjutPesanKeNelaDariSimulasiV30() {
+  tutupModalStrukSimulasiV30();
+  bukaHalamanNelaConcierge();
+  showToast('💬 Silakan ketik daerah & pesanan Kakak ke Nela!');
+}
+
+// Hook terapkanHasilLokasiCust untuk menangani pin peta dari kalkulator simulasi ('sim_...')
+const _v30OrigTerapkanLoc = terapkanHasilLokasiCust;
+terapkanHasilLokasiCust = function(lat, lng, src, label) {
+  const target = custMapTargetSlot || '';
+  if (target.startsWith('sim_')) {
+    const lnk = buatLinkGoogleMapsTitik(lat, lng);
+    const pt = { lat: Number(Number(lat).toFixed(6)), lng: Number(Number(lng).toFixed(6)) };
+    if (target === 'sim_utama') {
+      simStateV30.utamaCoord = pt;
+      simStateV30.utamaLink = lnk;
+      simStateV30.utamaLabel = label || 'Pin Peta';
+      const inp = document.getElementById('simInpLinkUtamaV30'); if (inp) inp.value = lnk;
+    } else if (target === 'sim_tujuan') {
+      simStateV30.tujuanCoord = pt;
+      simStateV30.tujuanLink = lnk;
+      ['simInpLinkTujuanOjekV30', 'simInpLinkTujuanCustomV30'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = lnk; });
+    } else if (target.startsWith('sim_toko_')) {
+      const tid = target.replace('sim_toko_', '');
+      const b = document.getElementById('simToko_' + tid);
+      if (b) { b.dataset.lat = String(pt.lat); b.dataset.lng = String(pt.lng); b.dataset.link = lnk; }
+      const inp = document.getElementById('simInpLinkToko_' + tid); if (inp) inp.value = lnk;
+    } else if (target.startsWith('sim_ambil_')) {
+      const aid = target.replace('sim_ambil_', '');
+      const b = document.getElementById('simAmbil_' + aid);
+      if (b) { b.dataset.lat = String(pt.lat); b.dataset.lng = String(pt.lng); b.dataset.link = lnk; }
+      const inp = document.getElementById('simInpLinkAmbil_' + aid); if (inp) inp.value = lnk;
+    }
+    tutupMapPickerCust();
+    renderSimLocPillsV30();
+    hitungRuteSimulasiV30();
+    showToast('✅ Titik peta dimasukkan ke simulasi!');
+    return;
+  }
+  return _v30OrigTerapkanLoc(lat, lng, src, label);
+};
+
+// Pastikan tidak ada satu pun alur yang melempar kembali ke layar merah screen-opening!
+const _v30OrigSwitchScreen = switchScreen;
+switchScreen = function(id) {
+  if (id === 'screen-opening') id = 'screen-nela-concierge';
+  return _v30OrigSwitchScreen(id);
+};
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
 else bootCustApp();
 </script>
@@ -22685,6 +24723,65 @@ Kebutuhan/keperluan: Antar pesanan</div>
       </div>
 
       <button type="button" class="btn-secondary-outline" style="padding:8px; font-size:11px;" onclick="kembaliKeStep1VerifyV28()">← Ubah Nama / Nomor WA</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== V29.0 BOTTOM SHEET TAB SAYA: 2 PILIHAN (CARI DRIVER ON SEKITAR VIA NELA / PROFIL & ALAMAT) ==================== -->
+<div id="modalWaSayaHubV29" class="wa-saya-sheet-backdrop-v29" onclick="if(event.target.id==='modalWaSayaHubV29') tutupSheetSayaHubV29()">
+  <div class="wa-saya-sheet-card-v29">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+      <div>
+        <div style="font-size:15px; font-weight:900; color:#0b141a;">Pilih Menu</div>
+        <div style="font-size:11px; color:#667781; font-weight:600;">Mau cari driver ON di daerah Anda atau atur profil?</div>
+      </div>
+      <button type="button" onclick="tutupSheetSayaHubV29()" style="background:#f0f2f5; border:none; border-radius:50%; width:32px; height:32px; font-size:16px; font-weight:900; color:#54656f; cursor:pointer;">✕</button>
+    </div>
+
+    <button type="button" class="wa-saya-choice-btn-v29 opt-green" onclick="mulaiCariDriverOnViaNelaV29()">
+      <span class="wa-saya-choice-ico-v29" style="background:#dcfce7; border:2px solid #22c55e;">
+        <img src="https://nextlevel-asisten.vercel.app/nela.jpg" onerror="this.src=LOGO_NEXT_LEVEL" alt="Nela" style="width:100%; height:100%; object-fit:cover; display:block;">
+      </span>
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:13.5px; font-weight:900; color:#065f46;">Cari Driver ON di Daerah Anda</div>
+        <div style="font-size:11px; color:#047857; margin-top:2px; line-height:1.35;">Tanya ke Nela sesuai alamat / kota / kecamatan yang Kakak mau</div>
+      </div>
+      <span style="font-size:16px; font-weight:900; color:#16a34a;">➔</span>
+    </button>
+
+    <button type="button" class="wa-saya-choice-btn-v29 opt-blue" onclick="tutupSheetSayaHubV29(); bukaModalProfilCustomer(true);">
+      <span class="wa-saya-choice-ico-v29" style="background:#dbeafe; border:2px solid #60a5fa;">🏠</span>
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:13.5px; font-weight:900; color:#1e3a8a;">Profil &amp; Alamat Tersimpan</div>
+        <div id="waSayaProfSubV29" style="font-size:11px; color:#1d4ed8; margin-top:2px; line-height:1.35;">Atur Nama, Foto Profil, No. WA, Rumah 1, Kantor &amp; Rumah 2</div>
+      </div>
+      <span style="font-size:16px; font-weight:900; color:#2563eb;">➔</span>
+    </button>
+
+    <button type="button" onclick="tutupSheetSayaHubV29()" style="width:100%; background:#f1f5f9; color:#475569; border:none; border-radius:12px; padding:10px; font-size:12.5px; font-weight:800; cursor:pointer; margin-top:2px;">Batal</button>
+  </div>
+</div>
+
+
+<!-- ==================== V30.0 MODAL PRATINJAU GAMBAR STRUK ESTIMASI (ANTI-SALIN, HANYA TAMPILAN) ==================== -->
+<div class="custom-modal" id="modalSimulasiStrukV30" style="z-index:10065;" onclick="if(event.target.id==='modalSimulasiStrukV30') tutupModalStrukSimulasiV30()" oncontextmenu="return false;">
+  <div class="modal-box" style="border:2.5px solid #16a34a; padding:14px; max-height:94vh; display:flex; flex-direction:column;">
+    <div class="modal-head" style="margin-bottom:8px;">
+      <div>
+        <div class="modal-title" style="color:#065f46;">🧾 Pratinjau Struk Estimasi</div>
+        <div style="font-size:10.5px; color:#b45309; font-weight:800;">Hanya tampilan simulasi (tidak dapat disalin • bukan struk resmi)</div>
+      </div>
+      <button type="button" class="modal-close" onclick="tutupModalStrukSimulasiV30()">✕</button>
+    </div>
+
+    <div class="sim-receipt-canvas-stage-v30" oncontextmenu="return false;">
+      <canvas id="simReceiptCanvasV30"></canvas>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-top:11px;">
+      <button type="button" class="btn-secondary-outline" style="flex:0.9; padding:11px 8px; font-size:12px;" onclick="tutupModalStrukSimulasiV30()">✏️ Ubah Hitungan</button>
+      <button type="button" class="btn-primary-green" style="flex:1.1; padding:11px 10px; font-size:12px;" onclick="lanjutPesanKeNelaDariSimulasiV30()">💬 Lanjut Pesan ke Nela ➔</button>
     </div>
   </div>
 </div>

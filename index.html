@@ -5457,7 +5457,7 @@
         </div>
         <div style="display:flex; align-items:flex-start; gap:9px; background:#f0fdf4; border:1.5px solid #86efac; border-left:4px solid #16a34a; border-radius:11px; padding:9px 10px; font-size:12px; line-height:1.45; color:#0f172a;">
           <span style="width:24px; height:24px; border-radius:50%; background:#16a34a; color:#fff; font-weight:900; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">6</span>
-          <div><b>Izinkan Situs NEXT LEVEL:</b> Ketuk alamat <b>https://nextlevel-customer.vercel.app</b> di daftar situs → pada pop-up <i>Preferensi situs</i> pilih <b>Izinkan</b> sampai pindah ke bagian <b>Diizinkan</b>. Lalu kembali ke sini &amp; tekan <b>Coba Ambil Lokasi Lagi</b>!</div>
+          <div><b>Izinkan Situs NEXT LEVEL:</b> Ketuk alamat <b>https://pesan.nextleveldriver.my.id</b> di daftar situs → pada pop-up <i>Preferensi situs</i> pilih <b>Izinkan</b> sampai pindah ke bagian <b>Diizinkan</b>. Lalu kembali ke sini &amp; tekan <b>Coba Ambil Lokasi Lagi</b>!</div>
         </div>
         <div style="display:flex; align-items:flex-start; gap:9px; background:#f8fafc; border:1.5px solid #cbd5e1; border-left:4px solid #7c3aed; border-radius:11px; padding:9px 10px; font-size:12px; line-height:1.45; color:#0f172a;">
           <span style="width:24px; height:24px; border-radius:50%; background:#7c3aed; color:#fff; font-weight:900; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">7</span>
@@ -5563,7 +5563,7 @@ const EMOJI_CATALOG = {
 
 let systemConfig = {
   ntfyGroupTopic: "nextlevel-app-2026",
-  driverAppUrl: "https://nextlevel-driver.vercel.app/"
+  driverAppUrl: "https://nextleveldriver.my.id/"
 };
 
 let customerProfile = {
@@ -7722,7 +7722,7 @@ async function pilihAtauAntreDriver(driverNrp) {
     const jam = getJam();
     const firstLoc = (drv.locations && Object.values(drv.locations)[0]) || {};
     const areaDisp = firstLoc.kecamatan || 'Batujajar';
-    const baseUrl = (systemConfig.driverAppUrl || "https://nextlevel-driver.vercel.app/").replace(/\/$/, '');
+    const baseUrl = (systemConfig.driverAppUrl || "https://nextleveldriver.my.id/").replace(/\/$/, '');
 
     /* KASUS A: PINDAH DRIVER UNTUK ORDER YANG SUDAH ADA (TANPA ISI FORM ULANG) */
     if (switchingDriverForOrderId) {
@@ -8583,7 +8583,7 @@ db.ref(".info/connected").on("value", (snap) => {
 });
 db.ref("system_config").on("value", (snap) => {
   const val = snap.val();
-  if (val) { if (val.ntfyGroupTopic) systemConfig.ntfyGroupTopic = val.ntfyGroupTopic; if (val.driverAppUrl) systemConfig.driverAppUrl = val.driverAppUrl; }
+  if (val) { if (val.ntfyGroupTopic) systemConfig.ntfyGroupTopic = val.ntfyGroupTopic; if (val.driverAppUrl) systemConfig.driverAppUrl = String(val.driverAppUrl).replace(/https?:\/\/nextlevel-driver(?:-rzsb)?\.vercel\.app/gi, 'https://nextleveldriver.my.id'); }
 });
 
 function getCustomerAvatarContent(photo, name, nrp) {
@@ -9034,7 +9034,7 @@ function pushPesanCustomer(payload) {
   db.ref(`${ORDERS_NODE}/${targetOrderId}/typing/customer`).set(false);
   const drvTarget = activeOrderData.driverNrp || activeOrderData.targetDriverNrp;
   if (drvTarget) {
-    const baseUrl = (systemConfig.driverAppUrl || "https://nextlevel-driver.vercel.app/").replace(/\/$/, '');
+    const baseUrl = (systemConfig.driverAppUrl || "https://nextleveldriver.my.id/").replace(/\/$/, '');
     kirimNotifNtfy(`nextlevel-drv-${drvTarget}`, `Chat dari ${getCustomerDisplayLabel()}`, payload.preview || payload.text || 'Pesan baru', `${baseUrl}/?page=chat-room&orderId=${encodeURIComponent(targetOrderId)}`, "high");
   }
 }
@@ -9169,7 +9169,7 @@ async function mulaiPanggilanSuaraCust() {
     const offer = await custRtcPc.createOffer(); await custRtcPc.setLocalDescription(offer);
     await db.ref(`${ORDERS_NODE}/${custCallOrderId}/call`).set({ from: 'customer', callerName: getCustomerDisplayLabel(), status: 'ringing', offer: { type: offer.type, sdp: offer.sdp }, createdAt: Date.now() });
     if (activeOrderData.driverNrp) {
-      const baseUrl = (systemConfig.driverAppUrl || "https://nextlevel-driver.vercel.app/").replace(/\/$/, '');
+      const baseUrl = (systemConfig.driverAppUrl || "https://nextleveldriver.my.id/").replace(/\/$/, '');
       kirimNotifNtfy(`nextlevel-drv-${activeOrderData.driverNrp}`, `PANGGILAN SUARA: ${getCustomerDisplayLabel()}`, 'Customer sedang menelepon Anda!', `${baseUrl}/?page=chat-room&orderId=${encodeURIComponent(custCallOrderId)}`, "urgent");
     }
     pasangWatcherStatusCallCust(custCallOrderId);
@@ -10567,7 +10567,7 @@ async function aktifkanFcmCustomer(userTriggered = false) {
   }
 }
 
-async function kirimFcmPushDariCustomer(targetType, targetId, title, body, url = 'https://nextlevel-driver.vercel.app/', orderId = '') {
+async function kirimFcmPushDariCustomer(targetType, targetId, title, body, url = 'https://nextleveldriver.my.id/', orderId = '') {
   if (!targetType || !targetId) return;
   if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
   try {
@@ -10633,7 +10633,7 @@ kirimNotifNtfy = function(topic, title, bodyText, clickUrl, priority = "high") {
       m[1],
       title || 'ORDER BARU NEXT LEVEL',
       bodyText || 'Ada pesanan / pesan baru',
-      'https://nextlevel-driver.vercel.app/?page=pesanan-menu'
+      'https://nextleveldriver.my.id/?page=pesanan-menu'
     );
   }
 };
@@ -10652,7 +10652,7 @@ pushPesanCustomer = function(payload) {
         drvNrp,
         `💬 Chat Customer: ${custLbl}`,
         preview,
-        'https://nextlevel-driver.vercel.app/?page=chat-inbox',
+        'https://nextleveldriver.my.id/?page=chat-inbox',
         activeOrderId || ''
       );
     }
@@ -10672,7 +10672,7 @@ kirimUlasanLayananSelesai = async function() {
   const bodyTxt = `${custNm} memberi ★${starsSnap} untuk ${drvNm}${cDrv ? ': "' + cDrv.slice(0, 70) + '"' : ''}${cNL ? ' | Masukan NL: "' + cNL.slice(0, 60) + '"' : ''}`;
   kirimFcmPushDariCustomer('admin', 'main', `⭐ Ulasan Baru (★${starsSnap})`, bodyTxt, 'https://nextlevel-admin-gamma.vercel.app/');
   if (ordSnap.driverNrp) {
-    kirimFcmPushDariCustomer('driver', ordSnap.driverNrp, `⭐ Anda Mendapat Bintang ${starsSnap}!`, `${custNm}: ${cDrv || 'Terima kasih atas pelayanannya!'}`, 'https://nextlevel-driver.vercel.app/?page=rating-history');
+    kirimFcmPushDariCustomer('driver', ordSnap.driverNrp, `⭐ Anda Mendapat Bintang ${starsSnap}!`, `${custNm}: ${cDrv || 'Terima kasih atas pelayanannya!'}`, 'https://nextleveldriver.my.id/?page=rating-history');
   }
 };
 
@@ -11495,7 +11495,7 @@ function bukaModalFcmBigGuideCust(reasonType, detailErr = '') {
     steps = [
       'Pastikan aplikasi dibuka lewat <b>Google Chrome resmi</b> (bukan browser bawaan HP, WA, Facebook, Opera, atau mode Penyamaran).',
       'Matikan sementara <b>VPN</b> atau <b>DNS Pribadi</b> di <i>Pengaturan HP → Jaringan → DNS Pribadi</i> (ubah ke Otomatis/Mati).',
-      'Ketuk <b>titik tiga (⋮)</b> di pojok kanan atas Chrome → <b>Setelan</b> → <b>Lanjutan</b> → <b>Setelan situs</b> → <b>Semua situs</b> → cari <b>nextlevel-customer.vercel.app</b> → pilih <b>Hapus &amp; reset</b> (NRP &amp; riwayat tetap aman di server).',
+      'Ketuk <b>titik tiga (⋮)</b> di pojok kanan atas Chrome → <b>Setelan</b> → <b>Lanjutan</b> → <b>Setelan situs</b> → <b>Semua situs</b> → cari <b>pesan.nextleveldriver.my.id</b> → pilih <b>Hapus &amp; reset</b> (NRP &amp; riwayat tetap aman di server).',
       'Pastikan jam HP disetel <b>Otomatis</b> di Pengaturan Tanggal & Waktu, lalu tekan tombol hijau <b>Coba Aktifkan Lagi</b> di bawah.'
     ];
   } else if (reasonType === 'ios') {
@@ -11511,7 +11511,7 @@ function bukaModalFcmBigGuideCust(reasonType, detailErr = '') {
     title = '🌐 Buka di Google Chrome Utama';
     sub = 'Browser dalam WhatsApp/FB/TikTok tidak mendukung notifikasi';
     steps = [
-      'Salin link aplikasi ini (<code>https://nextlevel-customer.vercel.app</code>).',
+      'Salin link aplikasi ini (<code>https://pesan.nextleveldriver.my.id</code>).',
       'Buka aplikasi <b>Google Chrome</b> di HP Anda lalu tempel link tersebut.',
       'Setelah terbuka di Chrome, ketuk tombol hijau <b>Aktifkan</b> lalu pilih <b>Izinkan</b>.'
     ];
@@ -12277,7 +12277,7 @@ async function kirimVerifikasiPreventifCust(submitType) {
     // Notify Driver & Admin via FCM Push
     const drvNrpTarget = ord.driverNrp || req.requestedByNrp;
     if (drvNrpTarget && typeof kirimFcmPushDariCust === 'function') {
-      kirimFcmPushDariCust('driver', drvNrpTarget, '✅ Verifikasi Keamanan Customer Masuk!', isFace ? `${getCustomerDisplayLabel()} sudah mengirim Video Wajah Kedip 2x. Ketuk untuk lihat langsung!` : `${getCustomerDisplayLabel()} sudah mengirim Bukti Transfer DP Rp ${dpAmount.toLocaleString('id-ID')}.`, `https://nextlevel-driver.vercel.app/?page=chat-room&orderId=${encodeURIComponent(oid)}`);
+      kirimFcmPushDariCust('driver', drvNrpTarget, '✅ Verifikasi Keamanan Customer Masuk!', isFace ? `${getCustomerDisplayLabel()} sudah mengirim Video Wajah Kedip 2x. Ketuk untuk lihat langsung!` : `${getCustomerDisplayLabel()} sudah mengirim Bukti Transfer DP Rp ${dpAmount.toLocaleString('id-ID')}.`, `https://nextleveldriver.my.id/?page=chat-room&orderId=${encodeURIComponent(oid)}`);
     }
     if (typeof kirimFcmPushDariCust === 'function') {
       kirimFcmPushDariCust('admin', 'main', '🛡️ Verifikasi Preventif Customer Masuk', `${getCustomerDisplayLabel()} mengirim ${isFace ? 'Video Wajah Kedip 2x' : 'Bukti DP Rp ' + dpAmount.toLocaleString('id-ID')} untuk order bersama ${ord.driverName || 'Driver'}.`, 'https://nextlevel-admin-gamma.vercel.app/');
@@ -12505,18 +12505,18 @@ bukaModalFcmBigGuideCust = function(reasonType, detailErr = '') {
     steps = [
       '<b>[Termudah 1] Tutup Balon / Overlay Jika Muncul Peringatan:</b> Tutup sementara bola bantuan, sidebar samping, gelembung chat mengambang, atau filter layar dari aplikasi lain.',
       '<b>[Termudah 2] Buka Setelan Situs lewat Titik Tiga (⋮) Chrome:</b> Ketuk <b>titik tiga (⋮)</b> di pojok kanan atas Google Chrome → pilih <b>Setelan</b> → gulir ke <b>Lanjutan</b> → ketuk <b>Setelan situs</b> → ketuk <b>Notifikasi</b>.',
-      '<b>[Termudah 3] Aktifkan &amp; Izinkan Situs NEXT LEVEL:</b> Pilih <b>Situs dapat meminta izin mengirimkan notifikasi</b> dan <b>Luaskan semua permintaan</b>. Jika <b>https://nextlevel-customer.vercel.app</b> ada di daftar <b>Tidak Diizinkan</b>, ketuk lalu ubah menjadi <b>Izinkan</b>.',
+      '<b>[Termudah 3] Aktifkan &amp; Izinkan Situs NEXT LEVEL:</b> Pilih <b>Situs dapat meminta izin mengirimkan notifikasi</b> dan <b>Luaskan semua permintaan</b>. Jika <b>https://pesan.nextleveldriver.my.id</b> ada di daftar <b>Tidak Diizinkan</b>, ketuk lalu ubah menjadi <b>Izinkan</b>.',
       '<b>[Menengah] Cek Suara &amp; Notifikasi Chrome di Pengaturan HP:</b> Buka <b>Pengaturan HP → Aplikasi → Google Chrome → Notifikasi</b> → pastikan saklar <b>Hidup</b> &amp; <b>Izinkan titik notifikasi</b> menyala, lalu pada bagian <b>Situs</b> pilih <b>Jadikan bersuara</b> (pastikan HP tidak sedang mode senyap / Jangan Ganggu).',
-      '<b>[Lanjutan] Jika Masih Gagal di Tipe HP Tertentu:</b> Pastikan dibuka lewat <b>Google Chrome resmi</b> (bukan browser dalam WA/FB/TikTok), matikan sementara <b>VPN / DNS Pribadi</b>, ubah <b>Baterai Chrome → Tidak dibatasi</b>, lalu bersihkan data situs di <i>titik tiga (⋮) Chrome → Setelan → Setelan situs → Semua situs → nextlevel-customer.vercel.app → Hapus &amp; reset</i>.',
+      '<b>[Lanjutan] Jika Masih Gagal di Tipe HP Tertentu:</b> Pastikan dibuka lewat <b>Google Chrome resmi</b> (bukan browser dalam WA/FB/TikTok), matikan sementara <b>VPN / DNS Pribadi</b>, ubah <b>Baterai Chrome → Tidak dibatasi</b>, lalu bersihkan data situs di <i>titik tiga (⋮) Chrome → Setelan → Setelan situs → Semua situs → pesan.nextleveldriver.my.id → Hapus &amp; reset</i>.',
       '<b>[Jika Mentok / Bawaan HP Memang Tidak Bisa]:</b> Tenang Kak, <b>layanan tetap bisa dipesan 100% normal!</b> Cukup <b>cek aplikasi NEXT LEVEL secara berkala</b> saat sedang memesan supaya tidak ketinggalan balasan dari driver, kabar barang sudah dibeli/OTW/dikirim, atau struk bill.'
     ];
   } else if (reasonType === 'push_error') {
     title = '⚠️ Jalur Notifikasi Tertahan di HP Ini';
     sub = detailErr ? `Info HP: ${detailErr}` : 'Ikuti langkah dari termudah sampai cadangan jika mentok';
     steps = [
-      '<b>[Termudah] Buka di Google Chrome Resmi:</b> Pastikan link <b>https://nextlevel-customer.vercel.app</b> dibuka lewat <b>Google Chrome</b> (bukan browser bawaan WA/FB/TikTok, Opera, atau mode Samaran).',
+      '<b>[Termudah] Buka di Google Chrome Resmi:</b> Pastikan link <b>https://pesan.nextleveldriver.my.id</b> dibuka lewat <b>Google Chrome</b> (bukan browser bawaan WA/FB/TikTok, Opera, atau mode Samaran).',
       '<b>[Menengah] Cek VPN, DNS &amp; Baterai Chrome:</b> Matikan sementara <b>VPN / DNS Pribadi</b> di Pengaturan HP, dan atur <b>Pengaturan HP → Aplikasi → Chrome → Baterai → Tidak dibatasi</b> agar notifikasi tetap masuk.',
-      '<b>[Lanjutan] Reset Data Situs di Chrome:</b> Ketuk <b>titik tiga (⋮)</b> pojok kanan atas Chrome → <b>Setelan</b> → <b>Lanjutan</b> → <b>Setelan situs</b> → <b>Semua situs</b> → cari <b>nextlevel-customer.vercel.app</b> → ketuk <b>Hapus &amp; reset</b>, lalu tekan <b>Coba Aktifkan Lagi</b> di bawah.',
+      '<b>[Lanjutan] Reset Data Situs di Chrome:</b> Ketuk <b>titik tiga (⋮)</b> pojok kanan atas Chrome → <b>Setelan</b> → <b>Lanjutan</b> → <b>Setelan situs</b> → <b>Semua situs</b> → cari <b>pesan.nextleveldriver.my.id</b> → ketuk <b>Hapus &amp; reset</b>, lalu tekan <b>Coba Aktifkan Lagi</b> di bawah.',
       '<b>[Jika Mentok / Bawaan HP Memang Tidak Mendukung]:</b> Tenang Kak, Kakak tetap bisa pesan seperti biasa! Cukup <b>cek aplikasi NEXT LEVEL secara berkala</b> saat sedang memesan agar tidak ketinggalan balasan atau update pengiriman dari driver. Bisa juga ketuk <b>💬 Tanya Nela</b> &amp; kirim screenshot layar HP Kakak.'
     ];
   } else if (reasonType === 'ios') {
@@ -12532,7 +12532,7 @@ bukaModalFcmBigGuideCust = function(reasonType, detailErr = '') {
     title = '🌐 Buka di Google Chrome Utama';
     sub = 'Browser dalam WhatsApp/FB/TikTok tidak mendukung notifikasi';
     steps = [
-      'Salin link aplikasi ini: <b>https://nextlevel-customer.vercel.app</b>',
+      'Salin link aplikasi ini: <b>https://pesan.nextleveldriver.my.id</b>',
       'Buka aplikasi <b>Google Chrome</b> di HP Kakak lalu tempel link tersebut.',
       'Setelah terbuka di Chrome, ketuk tombol hijau <b>Aktifkan</b> lalu pilih <b>Izinkan</b>. Jika bawaan HP tetap tidak mendukung, cukup cek aplikasi secara berkala saat sedang memesan.'
     ];
@@ -12853,7 +12853,7 @@ kirimVerifikasiPreventifCust = async function(submitType) {
 
     const drvNrpTarget = ord.driverNrp || req.requestedByNrp;
     if (drvNrpTarget && typeof kirimFcmPushDariCust === 'function') {
-      kirimFcmPushDariCust('driver', drvNrpTarget, '🧾 Bukti Struk Bill WA Masuk!', `${getCustomerDisplayLabel()} mengirim ${prevCustStrukImgs.length} foto struk bill lama. Ketuk untuk cek LOT & rekening!`, `https://nextlevel-driver.vercel.app/?page=chat-room&orderId=${encodeURIComponent(oid)}`);
+      kirimFcmPushDariCust('driver', drvNrpTarget, '🧾 Bukti Struk Bill WA Masuk!', `${getCustomerDisplayLabel()} mengirim ${prevCustStrukImgs.length} foto struk bill lama. Ketuk untuk cek LOT & rekening!`, `https://nextleveldriver.my.id/?page=chat-room&orderId=${encodeURIComponent(oid)}`);
     }
     if (typeof kirimFcmPushDariCust === 'function') {
       kirimFcmPushDariCust('admin', 'main', '🧾 Bukti Struk Bill WA Customer Masuk', `${getCustomerDisplayLabel()} mengirim bukti struk bill lama untuk order bersama ${ord.driverName || 'Driver'}.`, 'https://nextlevel-admin-gamma.vercel.app/');
@@ -14169,7 +14169,7 @@ async function ncPilihDriverDanSambungkan(driverNrp) {
         String(driverNrp),
         isFree ? `🛵 ORDER MASUK: ${svcTitle}` : `🟠 ANTREAN #${nextQNum}: ${svcTitle}`,
         `Dari ${getCustomerDisplayLabel()}: ${previewTxt}`,
-        `https://nextlevel-driver.vercel.app/?page=pesanan-menu`
+        `https://nextleveldriver.my.id/?page=pesanan-menu`
       );
     }
 
@@ -15302,7 +15302,7 @@ ncPilihDriverDanSambungkan = async function(driverNrp) {
         String(driverNrp),
         isFree ? `🛵 ORDER MASUK: ${svcTitle}` : `🟠 ANTREAN #${nextQNum}: ${svcTitle}`,
         `Dari ${getCustomerDisplayLabel()}: ${previewTxt}`,
-        `https://nextlevel-driver.vercel.app/?page=pesanan-menu`
+        `https://nextleveldriver.my.id/?page=pesanan-menu`
       );
     }
 
@@ -15690,7 +15690,7 @@ async function ncGantiPilihDriverLangsung(newDriverNrp) {
         String(newDriverNrp),
         isFree ? `🛵 ORDER MASUK: ${oldOrd.service || 'NEXT LEVEL'}` : `🟠 ANTREAN #${nextQ}: ${oldOrd.service || 'NEXT LEVEL'}`,
         `Dari ${getCustomerDisplayLabel()}: ${oldOrd.lastMessage || ''}`,
-        `https://nextlevel-driver.vercel.app/?page=pesanan-menu`
+        `https://nextleveldriver.my.id/?page=pesanan-menu`
       );
     }
 
@@ -16382,7 +16382,7 @@ ncPilihDriverDanSambungkan = async function(driverNrp) {
         String(driverNrp),
         isFree ? `🛵 ORDER MASUK: ${svcTitle}` : `🟠 ANTREAN #${nextQNum}: ${svcTitle}`,
         `Dari ${getCustomerDisplayLabel()}: ${previewTxt}`,
-        `https://nextlevel-driver.vercel.app/?page=pesanan-menu`
+        `https://nextleveldriver.my.id/?page=pesanan-menu`
       );
     }
 
@@ -16660,7 +16660,7 @@ ncGantiPilihDriverLangsung = async function(newDriverNrp) {
         String(newDriverNrp),
         isFree ? `🛵 ORDER MASUK: ${oldOrd.service || 'NEXT LEVEL'}` : `🟠 ANTREAN #${nextQ}: ${oldOrd.service || 'NEXT LEVEL'}`,
         `Dari ${getCustomerDisplayLabel()}: ${oldOrd.lastMessage || ''}`,
-        `https://nextlevel-driver.vercel.app/?page=pesanan-menu`
+        `https://nextleveldriver.my.id/?page=pesanan-menu`
       );
     }
     if (typeof kirimNotifGrupWaFonnteCust === 'function') {
@@ -16955,7 +16955,7 @@ ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
         String(driverNrp),
         isFree ? `🛵 ORDER MASUK: ${svcTitle}` : `🟠 ANTREAN #${nextQNum}: ${svcTitle}`,
         `Dari ${getCustomerDisplayLabel()}: ${previewTxt}`,
-        `https://nextlevel-driver.vercel.app/?page=pesanan-menu`
+        `https://nextleveldriver.my.id/?page=pesanan-menu`
       );
     }
     if (typeof kirimNotifGrupWaFonnteCust === 'function') {
@@ -18083,7 +18083,7 @@ ncPilihDriverDanSambungkan = async function(driverNrp, forceDispatch = false) {
         String(driverNrp),
         isFree ? `🛵 ORDER MASUK: ${svcTitle}` : `🟠 ANTREAN #${nextQNum}: ${svcTitle}`,
         `Dari ${getCustomerDisplayLabel()}: ${previewTxt}`,
-        `https://nextlevel-driver.vercel.app/?page=pesanan-menu`
+        `https://nextleveldriver.my.id/?page=pesanan-menu`
       );
     }
     if (typeof kirimNotifGrupWaFonnteCust === 'function') {
@@ -18809,7 +18809,7 @@ pushPesanCustomer = function(payload) {
 
   const drvTarget = activeOrderData.driverNrp || activeOrderData.targetDriverNrp;
   if (drvTarget && typeof kirimFcmPushDariCustomer === 'function') {
-    kirimFcmPushDariCustomer('driver', String(drvTarget), `💬 ${getCustomerDisplayLabel()}`, payload.preview || payload.text || 'Pesan baru', `https://nextlevel-driver.vercel.app/?page=chat-room&orderId=${encodeURIComponent(targetOrderId)}`);
+    kirimFcmPushDariCustomer('driver', String(drvTarget), `💬 ${getCustomerDisplayLabel()}`, payload.preview || payload.text || 'Pesan baru', `https://nextleveldriver.my.id/?page=chat-room&orderId=${encodeURIComponent(targetOrderId)}`);
   }
 };
 
@@ -20337,10 +20337,10 @@ guestPushMessageV2310 = async function(payload) {
   const previewNotif = payload.preview || payload.text || 'Pesan baru';
   const drvTarget = guestOrderObj.driverNrp || guestOrderObj.targetDriverNrp || '';
   if (drvTarget && typeof kirimFcmPushDariCustomer === 'function') {
-    kirimFcmPushDariCustomer('driver', String(drvTarget), `👥 ${guestDisplayName} (Penerima)`, previewNotif, `https://nextlevel-driver.vercel.app/?page=chat-room&orderId=${encodeURIComponent(guestActiveOrderId)}`);
+    kirimFcmPushDariCustomer('driver', String(drvTarget), `👥 ${guestDisplayName} (Penerima)`, previewNotif, `https://nextleveldriver.my.id/?page=chat-room&orderId=${encodeURIComponent(guestActiveOrderId)}`);
   }
   if (guestOrderObj.customerNrp && typeof kirimFcmPushDariCustomer === 'function') {
-    kirimFcmPushDariCustomer('customer', String(guestOrderObj.customerNrp), `👥 ${guestDisplayName} (Penerima)`, previewNotif, 'https://nextlevel-customer.vercel.app/');
+    kirimFcmPushDariCustomer('customer', String(guestOrderObj.customerNrp), `👥 ${guestDisplayName} (Penerima)`, previewNotif, 'https://pesan.nextleveldriver.my.id/');
   }
 };
 
@@ -24564,7 +24564,7 @@ else bootCustApp();
   <main class="chat-messages" id="guestChatMessagesBox" style="flex:1; background-image:radial-gradient(#d6cfc7 1px, transparent 1px); background-size:20px 20px;"></main>
   <div id="guestClosedBar" class="hidden" style="background:#ffffff; border-top:1.5px solid #e2e8f0; padding:13px; text-align:center;">
     <div id="guestClosedTxt" style="font-size:12px; font-weight:800; color:#334155; margin-bottom:9px;">✅ Pesanan ini sudah selesai. Link grup pengiriman telah ditutup otomatis.</div>
-    <a href="https://nextlevel-customer.vercel.app/" style="display:inline-block; background:#16a34a; color:#ffffff; text-decoration:none; border-radius:10px; padding:10px 16px; font-size:12px; font-weight:900;">✨ Coba Pesan Jasa NEXT LEVEL Sendiri</a>
+    <a href="https://pesan.nextleveldriver.my.id/" style="display:inline-block; background:#16a34a; color:#ffffff; text-decoration:none; border-radius:10px; padding:10px 16px; font-size:12px; font-weight:900;">✨ Coba Pesan Jasa NEXT LEVEL Sendiri</a>
   </div>
   <footer id="guestComposerBar" class="composer-wrap" style="background:transparent;">
     <input type="file" id="guestPhotoInput" accept="image/jpeg,image/png,image/webp,image/heic" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="guestUploadFotoPatokan(event)">
@@ -24766,11 +24766,11 @@ else bootCustApp();
       <div style="font-size:11.2px; color:#334155; line-height:1.48; margin-bottom:9px;">
         Ke depannya kalau Kakak butuh <b>Jastip makanan, minuman, obat, pakaian, belanja pasar/minimarket, Ojek Panggilan, Ambil/Antar barang, sampai Jasa Khusus (beli/jual emas, tarik tunai, dll.)</b> — langsung buka &amp; pasang aplikasi NEXT LEVEL lewat link resmi ini ya Kak 👇
       </div>
-      <a href="https://nextlevel-customer.vercel.app/" target="_blank" class="btn-primary-green" style="padding:10px 12px; font-size:12px; text-decoration:none;">
+      <a href="https://pesan.nextleveldriver.my.id/" target="_blank" class="btn-primary-green" style="padding:10px 12px; font-size:12px; text-decoration:none;">
         📲 Buka &amp; Pasang Aplikasi NEXT LEVEL ➔
       </a>
-      <button type="button" onclick="salinTeksCust('https://nextlevel-customer.vercel.app/', '✅ Link Aplikasi NEXT LEVEL disalin!')" class="wa-copy-link-subtle" style="margin-top:6px;">
-        📋 Salin Link (https://nextlevel-customer.vercel.app/)
+      <button type="button" onclick="salinTeksCust('https://pesan.nextleveldriver.my.id/', '✅ Link Aplikasi NEXT LEVEL disalin!')" class="wa-copy-link-subtle" style="margin-top:6px;">
+        📋 Salin Link (https://pesan.nextleveldriver.my.id/)
       </button>
     </div>
   </div>

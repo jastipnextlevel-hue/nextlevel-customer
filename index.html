@@ -2057,22 +2057,97 @@
   0% { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.65); }
   100% { box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.14); }
 }
+.retry-fail-box-v3122 {
+  margin-top: 7px;
+  background: #fef2f2;
+  border: 1.5px solid #fca5a5;
+  border-radius: 10px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.retry-fail-note-v3122 {
+  font-size: 11px;
+  font-weight: 700;
+  color: #991b1b;
+  line-height: 1.35;
+}
 .btn-retry-single-tick {
-  margin-top: 5px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 4px;
-  background: #fffbeb;
-  color: #b45309;
-  border: 1px solid #fcd34d;
-  border-radius: 999px;
-  padding: 3px 9px;
-  font-size: 10.2px;
-  font-weight: 800;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, #ea580c 0%, #dc2626 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 900;
   cursor: pointer;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.28);
 }
 .btn-retry-single-tick:active {
+  transform: scale(0.98);
+  opacity: 0.92;
+}
+.wa-status-chip-v31.st-my-order {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+}
+.wa-status-chip-v31.st-wait {
   background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+.drv-contacts-full-v3122 {
+  position: fixed;
+  inset: 0;
+  z-index: 840;
+  background: #ffffff;
+  color: #111b21;
+  display: none;
+  flex-direction: column;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.drv-contacts-full-v3122.open {
+  display: flex;
+}
+.drv-contacts-hdr-v3122 {
+  background: #ffffff;
+  padding: calc(10px + var(--safe-top)) 12px 10px 8px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.drv-contacts-search-v3122 {
+  padding: 8px 14px;
+  background: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+  flex-shrink: 0;
+}
+.drv-contacts-list-v3122 {
+  flex: 1;
+  overflow-y: auto;
+  background: #ffffff;
+  padding-bottom: 24px;
+}
+.drv-contact-row-v3122 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 15px;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+}
+.drv-contact-row-v3122:active {
+  background: #f5f6f6;
 }
 .check-single-pending {
   color: #94a3b8;
@@ -3508,6 +3583,10 @@
           <span class="attach-circle" style="background:#ec4899;">📷</span>
           <span>Kamera</span>
         </label>
+        <button type="button" class="attach-btn" onclick="tutupPanelBawahNc(); bukaKatalogMenuDariChatV3122();">
+          <span class="attach-circle" style="background:#ea580c;">🍽️</span>
+          <span>Katalog Menu</span>
+        </button>
       </div>
 
       <div id="ncVnBar" class="nc-vn-bar">
@@ -3982,9 +4061,9 @@
 
     <!-- FAB KANAN BAWAH ALA WHATSAPP (+ PESAN & CARI DRIVER) -->
     <div class="wa-fab-stack-v29">
-      <button type="button" class="wa-fab-new-order-v29" onclick="mulaiChatOrderBaruLangsungV28()">
+      <button type="button" class="wa-fab-new-order-v29" onclick="bukaDaftarKontakDriverV3122()">
         <span class="wa-fab-plus-box-v29">+</span>
-        <span>Pesan &amp; Cari Driver</span>
+        <span>Kontak Driver</span>
       </button>
     </div>
 
@@ -4624,6 +4703,9 @@
       <button type="button" class="wa-drop-item" style="color:#1d4ed8; font-weight:800;" onclick="tutupCustRoomMenuV31(); refreshAplikasiCust();">
         <span>🔄</span><span>Refresh</span>
       </button>
+      <button type="button" id="btnRoomDriverRatingV3122" class="wa-drop-item" style="color:#b45309; font-weight:800;" onclick="tutupCustRoomMenuV31(); bukaRatingDriverDariRoomV3122();">
+        <span>⭐</span><span>Rating &amp; Histori Driver</span>
+      </button>
       <button type="button" class="wa-drop-item" onclick="tutupCustRoomMenuV31(); bukaModalProfilCustomer(false);">
         <span>👤</span><span>Edit Profil &amp; Alamat Saya</span>
       </button>
@@ -4695,6 +4777,10 @@
           <span class="attach-circle" style="background:#f97316;">🎥</span>
           <span>Video</span>
         </label>
+        <button type="button" class="attach-btn" onclick="tutupPanelChatBawahCust(); bukaKatalogMenuDariChatV3122();">
+          <span class="attach-circle" style="background:#ea580c;">🍽️</span>
+          <span>Katalog Menu</span>
+        </button>
       </div>
 
       <div id="custEmojiDrawer" class="emoji-drawer">
@@ -6195,6 +6281,7 @@ function initHistoryBackHandlerCust() {
   window.addEventListener('popstate', () => {
     /* 1. Tutup modal yang sedang terbuka */
     const modalHandlers = [
+      { id: 'modalDriverContactsV3122', fn: () => tutupDaftarKontakDriverV3122() },
       { id: 'modalSimulasiStrukV30', fn: () => tutupModalStrukSimulasiV30() },
       { id: 'modalWaSayaHubV29', fn: () => tutupSheetSayaHubV29() },
       { id: 'modalMenuDetailCust', fn: () => tutupModalMenuDetailCust() },
@@ -9033,7 +9120,7 @@ function mulaiDengarkanProfilDanOrderCustomer() {
     renderProfileElements();
   });
 
-  myOrderIdsRef = db.ref(`customers/${key}/orderIds`).limitToLast(CUST_INBOX_LIMIT);
+  myOrderIdsRef = db.ref(`customers/${key}/orderIds`).orderByValue().limitToLast(40);
   myOrderIdsRef.on('value', (snap) => {
     const idsObj = snap.val() || {}, orderIds = Object.keys(idsObj);
     Object.keys(myOrderListeners).forEach(existingId => {
@@ -9267,7 +9354,9 @@ function bukaRuangChatCust(orderId) {
     if (!val || activeOrderId !== orderId) return;
     const prevSt = activeOrderData ? activeOrderData.status : '';
     activeOrderData = { ...val, id: orderId };
+    if (myOrdersMap) myOrdersMap[orderId] = { ...val, id: orderId };
     updateChatRoomHeaderCust();
+    jadwalkanRenderInboxCust();
     markDriverMessagesAsRead();
     if (val.status === 'selesai' && !val.reviewSubmitted && prevSt !== 'selesai') {
       bukaKuesionerOtomatisJikaPerlu(activeOrderData);
@@ -9275,7 +9364,7 @@ function bukaRuangChatCust(orderId) {
   });
 
   activeRoomMsgRef = db.ref(`${MESSAGES_NODE}/${orderId}`).limitToLast(ROOM_MSG_LIMIT);
-  activeRoomMsgRef.on('child_added', (snap) => { const v = snap.val(); if (!v || activeOrderId !== orderId) return; activeMessagesMap[snap.key] = { ...v, _key: snap.key }; renderChatMessagesCust(); markDriverMessagesAsRead(); });
+  activeRoomMsgRef.on('child_added', (snap) => { const v = snap.val(); if (!v || activeOrderId !== orderId) return; activeMessagesMap[snap.key] = { ...v, _key: snap.key }; if (myOrdersMap && myOrdersMap[orderId] && (v.timestamp || 0) >= (myOrdersMap[orderId].lastTimestamp || 0)) { myOrdersMap[orderId].lastMessage = v.text || (v.mediaType === 'image' ? '📷 Foto' : (v.mediaType === 'audio' ? '🎙️ Pesan Suara' : myOrdersMap[orderId].lastMessage)); myOrdersMap[orderId].time = v.time || myOrdersMap[orderId].time; myOrdersMap[orderId].lastTimestamp = v.timestamp || Date.now(); myOrdersMap[orderId].lastSender = v.sender || myOrdersMap[orderId].lastSender; } renderChatMessagesCust(); markDriverMessagesAsRead(); });
   activeRoomMsgRef.on('child_changed', (snap) => { const v = snap.val(); if (!v || activeOrderId !== orderId) return; activeMessagesMap[snap.key] = { ...v, _key: snap.key }; renderChatMessagesCust(); });
 
   activeRoomDriverTypingRef = db.ref(`${ORDERS_NODE}/${orderId}/typing/driver`);
@@ -16415,7 +16504,7 @@ renderNcChatMessages = function() {
           : (m.read === false ? '<span class="check-gray" title="Terkirim">✓✓</span>' : '<span class="check-blue" title="Dibaca">✓✓</span>'))
       : '';
     const retryBtnHtml = (isOut && m.failed)
-      ? `<div><button type="button" class="btn-retry-single-tick" onclick="ncRetryPendingMessageV239('${escapeHtml(m.id || '')}')">↻ Belum terkirim • Ketuk coba lagi</button></div>`
+      ? `<div class="retry-fail-box-v3122"><div class="retry-fail-note-v3122">📶 Coba kirim ulang Kak, barusan sinyalnya lagi jelek.</div><button type="button" class="btn-retry-single-tick" onclick="ncRetryPendingMessageV239('${escapeHtml(m.id || '')}')">🔄 Kirim Ulang Pesan Ini</button></div>`
       : '';
     const safeMid = escapeHtml(m.id || ('ncm_idx_' + idx));
     return `<div class="bubble ${cls}" data-msg-id="${safeMid}" data-reply-scope="nc">${sLabel}${quoteHtml}${mediaHtml}${bodyTxt}${extraHtml}${retryBtnHtml}<div class="bubble-meta"><button type="button" class="bubble-reply-btn" onclick="ncSetReplyTargetByIdV239('${safeMid}')" title="Balas / Kutip pesan ini">↩️</button><span>${escapeHtml(m.time || '')}</span>${chk}</div></div>`;
@@ -17875,7 +17964,7 @@ renderNcChatMessages = function() {
           : (m.read === false ? '<span class="check-gray" title="Terkirim">✓✓</span>' : '<span class="check-blue" title="Dibaca">✓✓</span>'))
       : '';
     const retryBtnHtml = (isOut && m.failed)
-      ? `<div><button type="button" class="btn-retry-single-tick" onclick="ncRetryPendingMessageV239('${escapeHtml(m.id || '')}')">↻ Belum terkirim • Ketuk coba lagi</button></div>`
+      ? `<div class="retry-fail-box-v3122"><div class="retry-fail-note-v3122">📶 Coba kirim ulang Kak, barusan sinyalnya lagi jelek.</div><button type="button" class="btn-retry-single-tick" onclick="ncRetryPendingMessageV239('${escapeHtml(m.id || '')}')">🔄 Kirim Ulang Pesan Ini</button></div>`
       : '';
     const safeMid = escapeHtml(m.id || ('ncm_idx_' + idx));
     return `<div class="bubble ${cls}" data-msg-id="${safeMid}" data-reply-scope="nc">${sLabel}${quoteHtml}${mediaHtml}${bodyTxt}${extraHtml}${retryBtnHtml}<div class="bubble-meta"><button type="button" class="bubble-reply-btn" onclick="ncSetReplyTargetByIdV239('${safeMid}')" title="Balas / Kutip pesan ini">↩️</button><span>${escapeHtml(m.time || '')}</span>${chk}</div></div>`;
@@ -27269,6 +27358,866 @@ async function fbGetRestCustV3111(relPath, timeoutMs = 6000) {
   return { ok: !!((a && a.ok) || (b && b.ok)), val: null };
 }
 
+
+/* ==================== REVISI V31.22 CUSTOMER: KONTAK DRIVER ALA WA, RATING VIA ⋮, KATALOG DI KLIP, HAPUS GERBANG WA, GRUP PERMANEN, STATUS ANTREAN/HANDLE AKURAT, KONFIRMASI WILAYAH LAIN, POSTER ANTI-503 & PUSH CEPAT ==================== */
+const V3122_SKEMA_URIS = {
+  fee: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNzgwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9Ijc4MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhkciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM5OTFiMWIiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNkYzI2MjYiLz48L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQwIiBoZWlnaHQ9Ijc4MCIgcng9IjI2IiBmaWxsPSIjZmZmZGY3Ii8+CiAgPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSIxMTgiIHJ4PSIyNiIgZmlsbD0idXJsKCNoZHIpIi8+CiAgPHJlY3QgeT0iOTAiIHdpZHRoPSI2NDAiIGhlaWdodD0iMjgiIGZpbGw9InVybCgjaGRyKSIvPgogIDx0ZXh0IHg9IjMyMCIgeT0iNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZmRlMDQ3Ij5TT1AgUkVTTUkgTkVYVCBMRVZFTDwvdGV4dD4KICA8dGV4dCB4PSIzMjAiIHk9IjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNyIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iI2ZmZmZmZiI+U0tFTUEgRkVFIFBFUiBQUk9EVUs8L3RleHQ+CiAgPHRleHQgeD0iMzIwIiB5PSIxMDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmVlMmUyIj5UcmFuc3BhcmFuc2kgVGFyaWYgUGVuYW5nYW5hbiBCZWxhbmphICZhbXA7IEphc3RpcDwvdGV4dD4KCiAgPGcgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPgogICAgPHJlY3QgeD0iMjgiIHk9IjEzOCIgd2lkdGg9IjU4NCIgaGVpZ2h0PSI3OCIgcng9IjE0IiBmaWxsPSIjZmVmMmYyIiBzdHJva2U9IiNmY2E1YTUiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iNDgiIHk9IjE2NiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzk5MWIxYiI+R1JVUCBBIOKAlCBIYXJnYSBQcm9kdWsgJmx0OyBScCAzLjAwMDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ4IiB5PSIxOTEiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPlRvdGFsICZsdDsgUnAgNXJiOiBScCA1MDAvcGNzIOKAoiA1cmLigJM5Ljk5OTogUnAgMi4wMDAg4oCiIOKJpSAxMHJiOiBScCAyMDAvcGNzPC90ZXh0PgoKICAgIDxyZWN0IHg9IjI4IiB5PSIyMjgiIHdpZHRoPSI1ODQiIGhlaWdodD0iNzgiIHJ4PSIxNCIgZmlsbD0iI2ZmZjdlZCIgc3Ryb2tlPSIjZmRiYTc0IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDx0ZXh0IHg9IjQ4IiB5PSIyNTYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiM5YTM0MTIiPkdSVVAgQiDigJQgSGFyZ2EgUnAgMy4wMDAg4oCTIFJwIDQuOTk5PC90ZXh0PgogICAgPHRleHQgeD0iNDgiIHk9IjI4MSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+MSBwY3M6IFJwIDEuMDAwIOKAoiBUb3RhbCA1cmLigJM5Ljk5OTogUnAgMi4wMDAg4oCiIOKJpSAxMHJiOiBScCA1MDAvcGNzPC90ZXh0PgoKICAgIDxyZWN0IHg9IjI4IiB5PSIzMTgiIHdpZHRoPSI1ODQiIGhlaWdodD0iNzIiIHJ4PSIxNCIgZmlsbD0iI2ZlZmNlOCIgc3Ryb2tlPSIjZmFjYzE1IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDx0ZXh0IHg9IjQ4IiB5PSIzNDYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiM4NTRkMGUiPkdSVVAgQyDigJQgSGFyZ2EgUnAgNS4wMDAg4oCTIFJwIDkuOTk5PC90ZXh0PgogICAgPHRleHQgeD0iNDgiIHk9IjM3MSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+MSBwY3M6IFJwIDIuMDAwIOKAoiAyIHBjcyBhdGF1IGxlYmloOiBScCAxLjAwMCAvIHBjczwvdGV4dD4KCiAgICA8cmVjdCB4PSIyOCIgeT0iNDAyIiB3aWR0aD0iNTg0IiBoZWlnaHQ9IjcyIiByeD0iMTQiIGZpbGw9IiNmMGZkZjQiIHN0cm9rZT0iIzg2ZWZhYyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8dGV4dCB4PSI0OCIgeT0iNDMwIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMTY2NTM0Ij5HUlVQIEQg4oCUIEhhcmdhIFJwIDEwLjAwMCDigJMgUnAgNDkuOTk5PC90ZXh0PgogICAgPHRleHQgeD0iNDgiIHk9IjQ1NSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+MSBzL2QgMTAgcGNzOiBScCAyLjAwMCAvIHBjcyDigKIgRGkgYXRhcyAxMCBwY3M6IFJwIDEuMDAwIC8gcGNzPC90ZXh0PgoKICAgIDxyZWN0IHg9IjI4IiB5PSI0ODYiIHdpZHRoPSI1ODQiIGhlaWdodD0iNzIiIHJ4PSIxNCIgZmlsbD0iI2VmZjZmZiIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDx0ZXh0IHg9IjQ4IiB5PSI1MTQiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMxZTQwYWYiPlRJRVIgS0hVU1VTIDEg4oCUIEhhcmdhIFJwIDUwLjAwMCDigJMgUnAgOTkuOTk5PC90ZXh0PgogICAgPHRleHQgeD0iNDgiIHk9IjUzOSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+RmVlIFBlbmFuZ2FuYW46IFJwIDQuMDAwIC8gcGNzPC90ZXh0PgoKICAgIDxyZWN0IHg9IjI4IiB5PSI1NzAiIHdpZHRoPSI1ODQiIGhlaWdodD0iNzgiIHJ4PSIxNCIgZmlsbD0iI2ZhZjVmZiIgc3Ryb2tlPSIjYzRiNWZkIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDx0ZXh0IHg9IjQ4IiB5PSI1OTgiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiM2ZDI4ZDkiPlRJRVIgS0hVU1VTIDIg4oCUIEhhcmdhIOKJpSBScCAxMDAuMDAwPC90ZXh0PgogICAgPHRleHQgeD0iNDgiIHk9IjYyMyIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+UnAgOC4wMDAgLyBwY3MgKGJlcmxha3Uga2VsaXBhdGFuIHRpYXAgUnAgMTAwLjAwMCk8L3RleHQ+CgogICAgPHJlY3QgeD0iMjgiIHk9IjY2NiIgd2lkdGg9IjU4NCIgaGVpZ2h0PSI4NiIgcng9IjE0IiBmaWxsPSIjMGYxNzJhIi8+CiAgICA8dGV4dCB4PSIzMjAiIHk9IjY5OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iI2ZkZTA0NyI+T05HS09TIEtJUklNIERBU0FSIE5FWFQgTEVWRUw8L3RleHQ+CiAgICA8dGV4dCB4PSIzMjAiIHk9IjcyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+SmFyYWsg4omkIDMsMyBrbSA9IFJwIDEwLjAwMCAgfCAgJmd0OyAzLDMga20gPSBScCAzLjAwMCAvIGttPC90ZXh0PgogICAgPHRleHQgeD0iMzIwIiB5PSI3NDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM5NGEzYjgiPlNlbHVydWggYmlheWEgZGloaXR1bmcgdHJhbnNwYXJhbiBvdG9tYXRpcyBkaSBCaWxsIFJlc21pIE5FWFQgTEVWRUw8L3RleHQ+CiAgPC9nPgo8L3N2Zz4=",
+  tunggu: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNjIwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjYyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhkcjIiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjYjQ1MzA5Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZjU5ZTBiIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2MjAiIHJ4PSIyNiIgZmlsbD0iI2ZmZmRmNyIvPgogIDxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iMTE4IiByeD0iMjYiIGZpbGw9InVybCgjaGRyMikiLz4KICA8cmVjdCB5PSI5MCIgd2lkdGg9IjY0MCIgaGVpZ2h0PSIyOCIgZmlsbD0idXJsKCNoZHIyKSIvPgogIDx0ZXh0IHg9IjMyMCIgeT0iNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZmVmMDhhIj5TT1AgUkVTTUkgTkVYVCBMRVZFTDwvdGV4dD4KICA8dGV4dCB4PSIzMjAiIHk9IjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iI2ZmZmZmZiI+U0tFTUEgVUFORyBUVU5HR1UgJmFtcDsgS0VTRVBBS0FUQU48L3RleHQ+CiAgPHRleHQgeD0iMzIwIiB5PSIxMDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmYmViIj5LZWFkaWxhbiBXYWt0dSBEcml2ZXIgJmFtcDsgVHJhbnNwYXJhbnNpIEJpYXlhIEN1c3RvbWVyPC90ZXh0PgoKICA8ZyBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+CiAgICA8cmVjdCB4PSIyOCIgeT0iMTQwIiB3aWR0aD0iNTg0IiBoZWlnaHQ9Ijk2IiByeD0iMTQiIGZpbGw9IiNmMGZkZjQiIHN0cm9rZT0iIzRhZGU4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDx0ZXh0IHg9IjQ4IiB5PSIxNzQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMxNjY1MzQiPjEuIFdha3R1IFR1bmdndSAmbHQ7IDMwIE1lbml0ID0gR1JBVElTIChScCAwKTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ4IiB5PSIyMDIiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPkFudHJlYW4gd2FqYXIgZGkgYmF3YWggMzAgbWVuaXQgdGlkYWsgZGlrZW5ha2FuIGJpYXlhIHR1bmdndS48L3RleHQ+CiAgICA8dGV4dCB4PSI0OCIgeT0iMjIyIiBmb250LXNpemU9IjEzIiBmaWxsPSIjNDc1NTY5Ij5Ecml2ZXIgc2VsYWx1IG1lbWJlcmkga2FiYXIgamlrYSBhbnRyZWFuIG11bGFpIHBhbmphbmcuPC90ZXh0PgoKICAgIDxyZWN0IHg9IjI4IiB5PSIyNTIiIHdpZHRoPSI1ODQiIGhlaWdodD0iMTE2IiByeD0iMTQiIGZpbGw9IiNmZmZiZWIiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDx0ZXh0IHg9IjQ4IiB5PSIyODYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNiNDUzMDkiPjIuIFdha3R1IFR1bmdndSDiiaUgMzAgTWVuaXQgPSBScCA1LjAwMCAvIDMwIE1lbml0PC90ZXh0PgogICAgPHRleHQgeD0iNDgiIHk9IjMxNCIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+4oCiIDMwIG1lbml0ID0gUnAgNS4wMDAgICB8ICAgNDUgbWVuaXQgPSBScCA3LjUwMCAgIHwgICA2MCBtZW5pdCA9IFJwIDEwLjAwMDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ4IiB5PSIzMzgiIGZvbnQtc2l6ZT0iMTMuNSIgZmlsbD0iIzQ3NTU2OSI+RGloaXR1bmcgcHJvLXJhdGEgb3RvbWF0aXMgZGkgYXBsaWthc2kgKGtlbGlwYXRhbiBScCAxMDApLjwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ4IiB5PSIzNTciIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM0NzU1NjkiPkJlcmxha3Ugc2FhdCBhbnRyZSB0b2tvL3dhcnVuZywgbWFzYWsgbGFtYSwgYXRhdSBtZW51bmdndSBjdXN0b21lci48L3RleHQ+CgogICAgPHJlY3QgeD0iMjgiIHk9IjM4NCIgd2lkdGg9IjU4NCIgaGVpZ2h0PSIxMDYiIHJ4PSIxNCIgZmlsbD0iI2VmZjZmZiIgc3Ryb2tlPSIjNjBhNWZhIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDx0ZXh0IHg9IjQ4IiB5PSI0MTgiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMxZTQwYWYiPjMuIEZlZSBLZXNlcGFrYXRhbiAoT3JkZXIgS2h1c3VzIC8gQ3VzdG9tKTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ4IiB5PSI0NDUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPlVudHVrIGphc2Ega2h1c3VzICh0ZW1hbmkgZGkgUlMsIGJhcmFuZyBiZXNhci9iZXJhdCwgYmVsYW5qYSBwYXNhcjwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ4IiB5PSI0NjciIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPmJhbnlhaywgZGxsLikgbm9taW5hbCBkaXNlcGFrYXRpIHRlcmxlYmloIGRhaHVsdSBkaSBydWFuZyBjaGF0LjwvdGV4dD4KCiAgICA8cmVjdCB4PSIyOCIgeT0iNTEwIiB3aWR0aD0iNTg0IiBoZWlnaHQ9IjgyIiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz4KICAgIDx0ZXh0IHg9IjMyMCIgeT0iNTQ0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE1LjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZGUwNDciPlRSQU5TUEFSQU4gJmFtcDsgVEVSQ0FUQVQgREkgU1RSVUsgUkVTTUk8L3RleHQ+CiAgICA8dGV4dCB4PSIzMjAiIHk9IjU3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMy41IiBmaWxsPSIjZTJlOGYwIj5UZXJpbWEga2FzaWggYXRhcyBwZW5nZXJ0aWFuICZhbXA7IGFwcmVzaWFzaSBLYWthayB1bnR1ayByZWthbiBkcml2ZXIga2FtaTwvdGV4dD4KICA8L2c+Cjwvc3ZnPg==",
+  luar: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNjIwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjYyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhkcjMiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWUzYThhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMjU2M2ViIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2MjAiIHJ4PSIyNiIgZmlsbD0iI2Y4ZmFmYyIvPgogIDxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iMTE4IiByeD0iMjYiIGZpbGw9InVybCgjaGRyMykiLz4KICA8cmVjdCB5PSI5MCIgd2lkdGg9IjY0MCIgaGVpZ2h0PSIyOCIgZmlsbD0idXJsKCNoZHIzKSIvPgogIDx0ZXh0IHg9IjMyMCIgeT0iNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZmRlMDQ3Ij5TT1AgUkVTTUkgTkVYVCBMRVZFTDwvdGV4dD4KICA8dGV4dCB4PSIzMjAiIHk9IjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iI2ZmZmZmZiI+S0VURU5UVUFOIFBFU0FOQU4gTFVBUiBBUkVBPC90ZXh0PgogIDx0ZXh0IHg9IjMyMCIgeT0iMTA0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2RiZWFmZSI+UnV0ZSBMaW50YXMgV2lsYXlhaCAmYW1wOyBQZW55ZXN1YWlhbiBKYXJhayBUZW1wdWg8L3RleHQ+CgogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIj4KICAgIDxyZWN0IHg9IjI4IiB5PSIxNDAiIHdpZHRoPSI1ODQiIGhlaWdodD0iOTgiIHJ4PSIxNCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDx0ZXh0IHg9IjQ4IiB5PSIxNzIiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMxZTQwYWYiPjEuIFBlcmhpdHVuZ2FuIEphcmFrICZhbXA7IE9uZ2tvcyBSaWlsPC90ZXh0PgogICAgPHRleHQgeD0iNDgiIHk9IjE5OSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+4oCiIFRhcmlmIGRhc2FyIHRldGFwIFJwIDEwLjAwMCAo4omkIDMsMyBrbSkgJmFtcDsgUnAgMy4wMDAgLyBrbSAoJmd0OyAzLDMga20pLjwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ4IiB5PSIyMjEiIGZvbnQtc2l6ZT0iMTMuNSIgZmlsbD0iIzQ3NTU2OSI+4oCiIEphcmFrIHBlbmplbXB1dGFuIGRhcmkgYXJlYSBzdGFuZGJ5IGRyaXZlciBkaWluZm9rYW4gZGkgYXdhbCBjaGF0LjwvdGV4dD4KCiAgICA8cmVjdCB4PSIyOCIgeT0iMjU0IiB3aWR0aD0iNTg0IiBoZWlnaHQ9IjEwMiIgcng9IjE0IiBmaWxsPSIjZmZmYmViIiBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iNDgiIHk9IjI4NiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iI2I0NTMwOSI+Mi4gUGVyamFsYW5hbiBQdWxhbmctUGVyZ2kgKFBQKSAmYW1wOyBNdWx0aS1UaXRpazwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ4IiB5PSIzMTMiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPuKAoiBQZXNhbmFuIGJvbGFrLWJhbGlrIChQUCkgZGloaXR1bmcgMnggamFyYWsgcGVyamFsYW5hbi48L3RleHQ+CiAgICA8dGV4dCB4PSI0OCIgeT0iMzM2IiBmb250LXNpemU9IjEzLjUiIGZpbGw9IiM0NzU1NjkiPuKAoiBKaWthIGFkYSBiZWJlcmFwYSB0b2tvL3R1anVhbiwgcnV0ZSBkaWhpdHVuZyBiZXJ1cnV0YW4gdmlhIEdvb2dsZSBNYXBzLjwvdGV4dD4KCiAgICA8cmVjdCB4PSIyOCIgeT0iMzcyIiB3aWR0aD0iNTg0IiBoZWlnaHQ9IjExNCIgcng9IjE0IiBmaWxsPSIjZmVmMmYyIiBzdHJva2U9IiNmY2E1YTUiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iNDgiIHk9IjQwNCIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzk5MWIxYiI+My4gS2VhbWFuYW4gUnV0ZSBKYXVoIC8gVGFsYW5nYW4gQmVzYXI8L3RleHQ+CiAgICA8dGV4dCB4PSI0OCIgeT0iNDMxIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWUyOTNiIj7igKIgVW50dWsgcnV0ZSBqYXVoIGF0YXUgYmVsYW5qYSB0YWxhbmdhbiBiZXNhciwgZHJpdmVyIGJlcmhhayBtZW1pbnRhPC90ZXh0PgogICAgPHRleHQgeD0iNDgiIHk9IjQ1MyIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+ICBEUCBhdGF1IFZlcmlmaWthc2kgS2VhbWFuYW4gc2luZ2thdCAoUHJldmVudGlmKSBzZWJlbHVtIG1lbHVuY3VyLjwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ4IiB5PSI0NzQiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM0NzU1NjkiPuKAoiBTZW11YSB0cmFuc2Frc2kgdGV0YXAgbWVsYWx1aSBydWFuZyBjaGF0IHJlc21pIEFwbGlrYXNpIE5FWFQgTEVWRUwuPC90ZXh0PgoKICAgIDxyZWN0IHg9IjI4IiB5PSI1MDYiIHdpZHRoPSI1ODQiIGhlaWdodD0iODQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogICAgPHRleHQgeD0iMzIwIiB5PSI1NDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTUuNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzRhZGU4MCI+S0VTRUxBTUFUQU4gJmFtcDsgS0VKVUpVUkFOIFBSSU9SSVRBUyBVVEFNQTwvdGV4dD4KICAgIDx0ZXh0IHg9IjMyMCIgeT0iNTY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzLjUiIGZpbGw9IiNlMmU4ZjAiPkJ1dHVoIGJhbnR1YW4gcnV0ZSBraHVzdXM/IEh1YnVuZ2kgQWRtaW4gTkVYVCBMRVZFTCBrYXBhbiBzYWphPC90ZXh0PgogIDwvZz4KPC9zdmc+",
+  sop1: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNjgwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjY4MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhkcjQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjN2YxZDFkIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZGMyNjI2Ii8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2ODAiIHJ4PSIyNCIgZmlsbD0iI2ZmZmRmNyIvPgogIDxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iMTE0IiByeD0iMjQiIGZpbGw9InVybCgjaGRyNCkiLz4KICA8cmVjdCB5PSI4NiIgd2lkdGg9IjY0MCIgaGVpZ2h0PSIyOCIgZmlsbD0idXJsKCNoZHI0KSIvPgogIDx0ZXh0IHg9IjMyMCIgeT0iNDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZmRlMDQ3Ij5TT1AgRFJJVkVSIDEvMiDigJQgV0FKSUIgRElQQVRVSEk8L3RleHQ+CiAgPHRleHQgeD0iMzIwIiB5PSI3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmZmZmYiPkFUVVJBTiBBTUJJTCAmYW1wOyBDQU5DRUwgT1JERVJBTjwvdGV4dD4KICA8dGV4dCB4PSIzMjAiIHk9IjEwMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZlZTJlMiI+S29taXRtZW4gUHJvZmVzaW9uYWwgJmFtcDsgU3VtcGFoIE1pdHJhIERyaXZlciBORVhUIExFVkVMPC90ZXh0PgoKICA8ZyBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+CiAgICA8cmVjdCB4PSIyNiIgeT0iMTMyIiB3aWR0aD0iNTg4IiBoZWlnaHQ9Ijg2IiByeD0iMTQiIGZpbGw9IiNmZWYyZjIiIHN0cm9rZT0iI2Y4NzE3MSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8dGV4dCB4PSI0NiIgeT0iMTYyIiBmb250LXNpemU9IjE2LjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiM5OTFiMWIiPjEuIFNpYXAgSmFsYW4gU2ViZWx1bSBBbWJpbCBPcmRlcjwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ2IiB5PSIxODciIGZvbnQtc2l6ZT0iMTMuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+UGFzdGlrYW4gbW90b3IsIEhQLCBkYW4gd2FrdHUgc2lhcC4gSmFuZ2FuIGFtYmlsIG9yZGVyIGthbGF1IHNlZGFuZzwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ2IiB5PSIyMDYiIGZvbnQtc2l6ZT0iMTMuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+dGlkYWsgYmlzYSBtZWx1bmN1ciBhZ2FyIGN1c3RvbWVyIHRpZGFrIG1lbnVuZ2d1IGxhbWEuPC90ZXh0PgoKICAgIDxyZWN0IHg9IjI2IiB5PSIyMzAiIHdpZHRoPSI1ODgiIGhlaWdodD0iOTIiIHJ4PSIxNCIgZmlsbD0iI2ZmZjdlZCIgc3Ryb2tlPSIjZmI5MjNjIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDx0ZXh0IHg9IjQ2IiB5PSIyNjAiIGZvbnQtc2l6ZT0iMTYuNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzlhMzQxMiI+Mi4gRGlsYXJhbmcgVHVrYXIgTm9tb3IgV0EgUHJpYmFkaSAoU3VtcGFoIERyaXZlcik8L3RleHQ+CiAgICA8dGV4dCB4PSI0NiIgeT0iMjg1IiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPkRpbGFyYW5nIG1lbWludGEvbWVtYmVyaSBub21vciBXQSBhdGF1IGxhbmp1dCBjaGF0IGRpIGx1YXIgYXBsaWthc2kuPC90ZXh0PgogICAgPHRleHQgeD0iNDYiIHk9IjMwNSIgZm9udC1zaXplPSIxMy41IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWUyOTNiIj5TZW11YSBrb211bmlrYXNpICZhbXA7IHBlbmVyaW1hIDMgcGloYWsgd2FqaWIgbGV3YXQgcnVhbmcgY2hhdCBORVhUIExFVkVMLjwvdGV4dD4KCiAgICA8cmVjdCB4PSIyNiIgeT0iMzM0IiB3aWR0aD0iNTg4IiBoZWlnaHQ9Ijg2IiByeD0iMTQiIGZpbGw9IiNmZWZjZTgiIHN0cm9rZT0iI2ZhY2MxNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8dGV4dCB4PSI0NiIgeT0iMzY0IiBmb250LXNpemU9IjE2LjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiM4NTRkMGUiPjMuIEppa2EgQmVyaGFsYW5nYW4sIFdhamliIFBha2FpIFRvbWJvbCAiT3BlciI8L3RleHQ+CiAgICA8dGV4dCB4PSI0NiIgeT0iMzg5IiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPkphbmdhbiBjYW5jZWwgc2VwaWhhayBhdGF1IG1lbmdoaWxhbmchIEJlcmkgdGFodSBjdXN0b21lciBkZW5nYW4gc29wYW48L3RleHQ+CiAgICA8dGV4dCB4PSI0NiIgeT0iNDA4IiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPmxhbHUgdGVrYW4gdG9tYm9sIE9wZXIgYWdhciBzZWdlcmEgZGl0YW5nYW5pIHJla2FuIGRyaXZlciBsYWluLjwvdGV4dD4KCiAgICA8cmVjdCB4PSIyNiIgeT0iNDMyIiB3aWR0aD0iNTg4IiBoZWlnaHQ9Ijg2IiByeD0iMTQiIGZpbGw9IiNlZmY2ZmYiIHN0cm9rZT0iIzYwYTVmYSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8dGV4dCB4PSI0NiIgeT0iNDYyIiBmb250LXNpemU9IjE2LjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMxZTQwYWYiPjQuIEd1bmFrYW4gVG9tYm9sIFByZXZlbnRpZiB1bnR1ayBPcmRlciBCZXJpc2lrbzwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ2IiB5PSI0ODciIGZvbnQtc2l6ZT0iMTMuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+VW50dWsgcGVsYW5nZ2FuIGJhcnUgZGVuZ2FuIGJlbGFuamEgdGFsYW5nYW4gYmVzYXIgLyBydXRlIGphdWggLyBtYWxhbSw8L3RleHQ+CiAgICA8dGV4dCB4PSI0NiIgeT0iNTA2IiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPm1pbnRhIGtvbmZpcm1hc2kgRFAgLyBWaWRlbyBLZWRpcCAvIFN0cnVrIExhbWEgbGV3YXQgdG9tYm9sIFByZXZlbnRpZi48L3RleHQ+CgogICAgPHJlY3QgeD0iMjYiIHk9IjUzMCIgd2lkdGg9IjU4OCIgaGVpZ2h0PSI4NiIgcng9IjE0IiBmaWxsPSIjZjBmZGY0IiBzdHJva2U9IiM0YWRlODAiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iNDYiIHk9IjU2MCIgZm9udC1zaXplPSIxNi41IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMTY2NTM0Ij41LiBXYWppYiBCdWF0IEJpbGwgUmVzbWkgJmFtcDsgS2xpayBTZWxlc2FpPC90ZXh0PgogICAgPHRleHQgeD0iNDYiIHk9IjU4NSIgZm9udC1zaXplPSIxMy41IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWUyOTNiIj5TZXRpYXAgb3JkZXJhbiB3YWppYiBkaWJ1YXRrYW4gQmlsbCByZXNtaSBkaSBhcGxpa2FzaSBhZ2FyIG5vbW9yIExPVCw8L3RleHQ+CiAgICA8dGV4dCB4PSI0NiIgeT0iNjA0IiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPnJla2FwIHBlbmRhcGF0YW4sIGRhbiBzZXRvcmFuIHdhamliIChLL0EvRi9UKSB0ZXJjYXRhdCBqdWp1ciAmYW1wOyBhbWFuLjwvdGV4dD4KCiAgICA8dGV4dCB4PSIzMjAiIHk9IjY1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzdmMWQxZCI+QW1hbmFoICZhbXA7IEp1anVyID0gUmV6ZWtpIEJlcmthaCDigKIgTkVYVCBMRVZFTDwvdGV4dD4KICA8L2c+Cjwvc3ZnPg==",
+  sop2: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNjgwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjY4MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhkcjUiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDY1ZjQ2Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTBiOTgxIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2ODAiIHJ4PSIyNCIgZmlsbD0iI2ZmZmRmNyIvPgogIDxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iMTE0IiByeD0iMjQiIGZpbGw9InVybCgjaGRyNSkiLz4KICA8cmVjdCB5PSI4NiIgd2lkdGg9IjY0MCIgaGVpZ2h0PSIyOCIgZmlsbD0idXJsKCNoZHI1KSIvPgogIDx0ZXh0IHg9IjMyMCIgeT0iNDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZmRlMDQ3Ij5TT1AgRFJJVkVSIDIvMiDigJQgUEVMQVlBTkFOIFBSSU1BPC90ZXh0PgogIDx0ZXh0IHg9IjMyMCIgeT0iNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZmZmZmZmIj5TT1AgQ0hBVCAmYW1wOyBQRUxBWUFOQU4gQ1VTVE9NRVI8L3RleHQ+CiAgPHRleHQgeD0iMzIwIiB5PSIxMDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNkMWZhZTUiPlJhbWFoLCBDZXBhdCBUYW5nZ2FwLCBKdWp1ciAmYW1wOyBSYXBpIGRpIFNldGlhcCBQZXNhbmFuPC90ZXh0PgoKICA8ZyBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiI+CiAgICA8cmVjdCB4PSIyNiIgeT0iMTMyIiB3aWR0aD0iNTg4IiBoZWlnaHQ9Ijg2IiByeD0iMTQiIGZpbGw9IiNmMGZkZjQiIHN0cm9rZT0iIzRhZGU4MCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8dGV4dCB4PSI0NiIgeT0iMTYyIiBmb250LXNpemU9IjE2LjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMwNjVmNDYiPjEuIFNhcGEgUmFtYWggQmVnaXR1IE9yZGVyIE1hc3VrPC90ZXh0PgogICAgPHRleHQgeD0iNDYiIHk9IjE4NyIgZm9udC1zaXplPSIxMy41IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWUyOTNiIj5MYW5nc3VuZyBraXJpbSBzYWxhbSBwZXJrZW5hbGFuICZhbXA7IGtvbmZpcm1hc2kgYmFod2EgcGVzYW5hbiBzZWRhbmc8L3RleHQ+CiAgICA8dGV4dCB4PSI0NiIgeT0iMjA2IiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPmRpdGFuZ2FuaSBhZ2FyIGN1c3RvbWVyIG1lcmFzYSBueWFtYW4gZGFuIHRlbmFuZy48L3RleHQ+CgogICAgPHJlY3QgeD0iMjYiIHk9IjIzMCIgd2lkdGg9IjU4OCIgaGVpZ2h0PSI4NiIgcng9IjE0IiBmaWxsPSIjZWZmNmZmIiBzdHJva2U9IiM2MGE1ZmEiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iNDYiIHk9IjI2MCIgZm9udC1zaXplPSIxNi41IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMWU0MGFmIj4yLiBQYXN0aWthbiBEZXRhaWwgUGVzYW5hbiAmYW1wOyBMb2thc2kgSmVsYXM8L3RleHQ+CiAgICA8dGV4dCB4PSI0NiIgeT0iMjg1IiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPkNlayB1bGFuZyBpdGVtL3ZhcmlhbiwgZXN0aW1hc2kgaGFyZ2EsIGRhbiBsaW5rIEdvb2dsZSBNYXBzIHR1anVhbi48L3RleHQ+CiAgICA8dGV4dCB4PSI0NiIgeT0iMzA0IiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPkJpbGEgdG9rbyB0dXR1cC9oYWJpcywgc2VnZXJhIGthYmFyaSBjdXN0b21lciBzZWJlbHVtIGdhbnRpIG1lbnUuPC90ZXh0PgoKICAgIDxyZWN0IHg9IjI2IiB5PSIzMjgiIHdpZHRoPSI1ODgiIGhlaWdodD0iODYiIHJ4PSIxNCIgZmlsbD0iI2ZmZmJlYiIgc3Ryb2tlPSIjZmJiZjI0IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDx0ZXh0IHg9IjQ2IiB5PSIzNTgiIGZvbnQtc2l6ZT0iMTYuNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iI2I0NTMwOSI+My4gUnV0aW4gVXBkYXRlIFByb2dyZXMgZGkgUnVhbmcgQ2hhdDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ2IiB5PSIzODMiIGZvbnQtc2l6ZT0iMTMuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+R3VuYWthbiB0b21ib2wgY2VwYXQ6IE9UVyBUb2tvIOKGkiBTZWRhbmcgQW50cmUg4oaSIE9UVyBBbnRhci48L3RleHQ+CiAgICA8dGV4dCB4PSI0NiIgeT0iNDAyIiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPkppa2EgYnV0dWgga2lyaW0ga2UgcGVuZXJpbWEgbGFpbiwga2xpayB0b21ib2wgTGluayBQZW5lcmltYS48L3RleHQ+CgogICAgPHJlY3QgeD0iMjYiIHk9IjQyNiIgd2lkdGg9IjU4OCIgaGVpZ2h0PSI4NiIgcng9IjE0IiBmaWxsPSIjZmFmNWZmIiBzdHJva2U9IiNjNGI1ZmQiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iNDYiIHk9IjQ1NiIgZm9udC1zaXplPSIxNi41IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjNmQyOGQ5Ij40LiBLaXJpbSBCaWxsIFRyYW5zcGFyYW4gJmFtcDsgU3RydWsgQmVsYW5qYTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ2IiB5PSI0ODEiIGZvbnQtc2l6ZT0iMTMuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+S2lyaW0gQmlsbCByZXNtaSBsYW5nc3VuZyBrZSBjaGF0IGN1c3RvbWVyLiBMYW1waXJrYW4gZm90byBzdHJ1azwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ2IiB5PSI1MDAiIGZvbnQtc2l6ZT0iMTMuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+dG9rby93YXJ1bmcgYmlsYSBhZGEgYWdhciBrZXBlcmNheWFhbiBwZWxhbmdnYW4gbWFraW4gdGluZ2dpLjwvdGV4dD4KCiAgICA8cmVjdCB4PSIyNiIgeT0iNTI0IiB3aWR0aD0iNTg4IiBoZWlnaHQ9Ijg2IiByeD0iMTQiIGZpbGw9IiNlY2ZkZjUiIHN0cm9rZT0iIzEwYjk4MSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8dGV4dCB4PSI0NiIgeT0iNTU0IiBmb250LXNpemU9IjE2LjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMwNDc4NTciPjUuIFR1dHVwIGRlbmdhbiBTb3BhbiAmYW1wOyBLbGlrIFNlbGVzYWk8L3RleHQ+CiAgICA8dGV4dCB4PSI0NiIgeT0iNTc5IiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTI5M2IiPlVjYXBrYW4gdGVyaW1hIGthc2loIHNldGVsYWggcGVzYW5hbiBkaXRlcmltYSBkZW5nYW4gYmFpaywgbGFsdTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ2IiB5PSI1OTgiIGZvbnQtc2l6ZT0iMTMuNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlMjkzYiI+dGVrYW4gdG9tYm9sIFNlbGVzYWkgc3VwYXlhIHJhdGluZyBiaW50YW5nIDUgc2VnZXJhIG1hc3VrIGtlIGFrdW4gQW5kYS48L3RleHQ+CgogICAgPHRleHQgeD0iMzIwIiB5PSI2NDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMwNjVmNDYiPlBlbGF5YW5hbiBUZXJiYWlrID0gUGVsYW5nZ2FuIFNldGlhIOKAoiBORVhUIExFVkVMPC90ZXh0PgogIDwvZz4KPC9zdmc+"
+};
+
+function healBrokenSkemaImgUrlCustV3122(rawUrl) {
+  const s = String(rawUrl || '');
+  if (!s || s.startsWith('data:')) return s;
+  if (s.includes('sDYMhyx2')) return V3122_SKEMA_URIS.fee;
+  if (s.includes('hvFGX3q0')) return V3122_SKEMA_URIS.tunggu;
+  if (s.includes('MTtmmRdg')) return V3122_SKEMA_URIS.luar;
+  if (s.includes('7ZDBYzQV')) return V3122_SKEMA_URIS.sop2;
+  if (s.includes('SRJCLPX0')) return V3122_SKEMA_URIS.sop1;
+  return s;
+}
+
+// 1. HAPUS TOTAL GERBANG MINTA NOMOR WA DI AWAL (Keamanan cukup lewat tombol Preventif Driver bila diperlukan)
+isCustomerVerifiedForDispatchV28 = function() {
+  return true;
+};
+bukaModalVerifyPilihDriverV28 = function() {
+  document.getElementById('modalV28PickDriverVerify')?.classList.remove('open');
+};
+
+// 2. HELPER DETEKSI CHAT GRUP PERMANEN (Agar histori Grup tidak pernah hilang/ketimpa saat chat pribadi lagi)
+function isOrderGroupChatCustV3122(o) {
+  if (!o || typeof o !== 'object') return false;
+  if (o.isGroupChat || o.isGroupOrder) return true;
+  if (o.guestAccess && (o.guestAccess.joined || o.guestAccess.token || o.guestAccess.active)) return true;
+  return false;
+}
+
+// 3. PERCEPAT PENGIRIMAN PUSH FCM KE DRIVER (keepalive + priority high + 1x retry cepat 800ms)
+kirimFcmPushDariCustomer = async function(targetType, targetId, title, body, url = 'https://nextleveldriver.my.id/', orderId = '') {
+  if (!targetType || !targetId) return;
+  if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
+  const payloadStr = JSON.stringify({ targetType, targetId, title, body, url, orderId, priority: 'high' });
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const tmr = ctrl ? setTimeout(() => ctrl.abort(), 7000) : null;
+    try {
+      const resp = await fetch('/api/send-push', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        ...(ctrl ? { signal: ctrl.signal } : {}),
+        body: payloadStr
+      });
+      if (tmr) clearTimeout(tmr);
+      if (resp && resp.ok) return;
+    } catch (e) {
+      if (tmr) clearTimeout(tmr);
+    }
+    if (attempt === 0) await new Promise(r => setTimeout(r, 800));
+  }
+};
+
+// 4. KONFIRMASI DULU SEBELUM TAMPILKAN DRIVER WILAYAH LAIN (Contoh: minta Padalarang -> jangan langsung tampilkan Batujajar!)
+buildRichDriverCardsHtmlV23 = function(areaName, excludeNrps = [], cardGroupPrefix = 'drv', opts = {}) {
+  const allowOther = !!(opts && (opts.allowOtherArea || opts.showNearbyFallback || ncOrderDraft.allowOtherArea));
+  const kwList = (opts && Array.isArray(opts.areaKeywords)) ? opts.areaKeywords : (ncOrderDraft.areaKeywords || []);
+  const exactStats = getAllDriversByAreaV234(allowOther ? '' : areaName, excludeNrps, allowOther ? [] : kwList);
+  const exactOnline = [...exactStats.free, ...exactStats.busy];
+
+  if (exactOnline.length > 0 && !allowOther) {
+    return _v28OrigBuildCards(areaName, excludeNrps, cardGroupPrefix, { ...opts, allowOtherArea: false });
+  }
+
+  const allAnywhere = getAllDriversByAreaV234('', excludeNrps, []);
+  const allOnline = [...allAnywhere.free, ...allAnywhere.busy];
+
+  if (allOnline.length === 0) {
+    return `<div style="margin-top:8px; padding:9px 10px; background:#fffbeb; border:1.5px solid #f59e0b; border-radius:10px; font-size:11.5px; color:#92400e; line-height:1.45;">
+      ℹ️ Saat ini belum ada driver yang sedang online. Hubungi Admin Resmi agar segera dibantu ya Kak 😊
+    </div>
+    <div class="nc-inline-actions">
+      <a class="nc-inline-btn wa" href="https://wa.me/62881023696881?text=${encodeURIComponent('Halo Admin NEXT LEVEL, saat ini belum ada driver online di daerah ' + (areaName || '') + ', mohon bantuannya 🙏')}" target="_blank">💬 Hubungi Admin Resmi (0881-0236-96881)</a>
+    </div>`;
+  }
+
+  const onlineAreas = getOnlineAreasSummaryTextV234();
+  const areasStr = onlineAreas.length > 0 ? onlineAreas.join(', ') : 'area terdekat';
+
+  // JIKA CUSTOMER BELUM SETUJU / MEMINTA DRIVER DAERAH LAIN -> TANYA DULU, JANGAN TAMPILKAN KARTU DRIVER BATUJAJAR!
+  if (areaName && !allowOther) {
+    const isOfflineInArea = exactStats.off.length > 0;
+    const statusReason = isOfflineInArea
+      ? `Mohon maaf Kak 🙏 driver khusus wilayah <b>${escapeHtml(areaName)}</b> saat ini sedang <b>Offline (istirahat)</b> semua.`
+      : `Mohon maaf Kak 🙏 untuk wilayah <b>${escapeHtml(areaName)}</b> saat ini <b>belum ada driver yang standby / online</b>.`;
+
+    return `<div style="margin-top:8px; padding:10px 11px; background:#fffbeb; border:1.5px solid #f59e0b; border-radius:11px; font-size:11.8px; color:#92400e; line-height:1.48;">
+      ℹ️ ${statusReason}<br><br>
+      Saat ini driver kami yang sedang online ada <b>${allOnline.length} driver</b> di wilayah <b>${escapeHtml(areasStr)}</b>.<br>
+      Apakah Kakak mau melihat daftar driver dari wilayah <b>${escapeHtml(areasStr)}</b>? <i>(ongkir menyesuaikan jarak)</i>
+    </div>
+    <div class="nc-inline-actions">
+      <button type="button" class="nc-inline-btn green" onclick="ncSetujuLihatDriverDaerahLain()"><span>✅ Ya, Tampilkan Driver ${escapeHtml(areasStr)}</span><span>➔</span></button>
+      <button type="button" class="nc-inline-btn" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1;" onclick="bukaDaftarKontakDriverV3122()"><span>📒 Lihat Semua Kontak Driver</span><span>➔</span></button>
+    </div>`;
+  }
+
+  return _v28OrigBuildCards('', excludeNrps, cardGroupPrefix, { ...opts, allowOtherArea: true });
+};
+
+// 5. PERBAIKI HEADER & BANNER RUANG CHAT (BEDAKAN "MENUNGGU KONFIRMASI" VS "ANTREAN" + MODE KONTAK BARU)
+let v3122PendingDirectDriver = null;
+
+function isDriverActuallyQueuedForOrderV3122(ord, drvLive) {
+  if (!ord) return false;
+  if (ord.requestStatus === 'queued') return true;
+  if (ord.requestStatus === 'pending_driver' || ord.requestStatus === 'pending') {
+    if (drvLive && drvLive.isOnline && !drvLive.isFree) {
+      const actId = String((onlineDriversMap && onlineDriversMap[String(ord.targetDriverNrp || ord.driverNrp || '')]?.activeOrderId) || '');
+      if (actId && actId !== String(ord.id || '')) return true;
+    }
+    return false;
+  }
+  return !!(drvLive && drvLive.isOnline && !drvLive.isFree);
+}
+
+const _v3122OrigUpdateRoomHdr = updateChatRoomHeaderCust;
+updateChatRoomHeaderCust = function() {
+  _v3122OrigUpdateRoomHdr();
+  if (!activeOrderData) return;
+
+  const st = activeOrderData.status || 'antrean';
+  const drvNrp = String(activeOrderData.driverNrp || activeOrderData.targetDriverNrp || (v3122PendingDirectDriver && v3122PendingDirectDriver.nrp) || '').trim();
+  const drvLive = getLiveDriverColorInfoV31(drvNrp);
+  const drvNm = activeOrderData.driverName || activeOrderData.targetDriverName || drvLive.name || 'Driver NEXT LEVEL';
+  const hdrName = document.getElementById('chatHeaderName');
+  const hdrStat = document.getElementById('chatHeaderStatus');
+  const banTxt = document.getElementById('cancelOrderBannerTxt');
+  const banEl = document.getElementById('cancelOrderBanner');
+
+  // Mode buka kontak driver baru yang belum punya chat
+  if (activeOrderData._isNewDirectContactV3122) {
+    if (banEl) banEl.classList.add('hidden');
+    document.getElementById('chatComposerWrap')?.classList.remove('hidden');
+    document.getElementById('chatClosedBar')?.classList.add('hidden');
+    document.getElementById('btnCallDriverHeader')?.classList.add('hidden');
+    if (hdrName) hdrName.innerText = drvNm;
+    if (hdrStat) {
+      const clr = drvLive.code === 'green' ? '#16a34a' : (drvLive.code === 'red' ? '#dc2626' : '#475569');
+      const subTxt = drvLive.isOnline
+        ? (drvLive.isFree ? 'Online • Siap melayani pesanan Anda' : 'Sedang Handle • Bisa chat / antre')
+        : 'Offline (Istirahat)';
+      hdrStat.innerHTML = `<span style="color:${clr}; font-weight:700;">● ${escapeHtml(subTxt)}</span>`;
+    }
+    return;
+  }
+
+  if (st === 'antrean') {
+    const queued = isDriverActuallyQueuedForOrderV3122(activeOrderData, drvLive);
+    if (queued) {
+      if (hdrName) hdrName.innerText = drvNm ? `${drvNm} (Antrean)` : 'Menunggu Konfirmasi Driver';
+      if (hdrStat) hdrStat.innerText = 'Sedang mengantre — driver melayani pesanan lain';
+      if (banTxt) banTxt.innerText = '⏳ Status Antrean — Driver sedang melayani pesanan lain. Bisa pindah driver atau batal kapan saja';
+    } else {
+      if (hdrName) hdrName.innerText = drvNm || 'Menunggu Konfirmasi Driver';
+      if (hdrStat) hdrStat.innerHTML = `<span style="color:#d97706; font-weight:700;">Menunggu konfirmasi driver...</span>`;
+      if (banTxt) banTxt.innerText = `⏳ Menunggu konfirmasi ${drvNm || 'driver'} — bisa pindah driver atau batal kapan saja`;
+    }
+  }
+};
+
+// 6. PERBAIKI REPEAT ORDER / CHAT LANGSUNG KE DRIVER: ID lowercase ord-..., requestStatus akurat, attach live listener, & push FCM paralel!
+buatRepeatOrderLangsungKeDriverV31 = async function(drvNrp, drvName, firstText, rawMsgPayload = null) {
+  if (window._isCreatingRepeatOrderV3120) return;
+  window._isCreatingRepeatOrderV3120 = true;
+  const drvLive = getLiveDriverColorInfoV31(drvNrp);
+  const nowTs = Date.now(), jam = getJam();
+  const isFree = drvLive.isFree;
+  const newOrderId = `ord-${nowTs}-${Math.floor(100 + Math.random() * 900)}`;
+  const nrp = await pastikanCustomerNrpTersedia();
+  const nrpKey = toFbKey(nrp);
+  const prevArea = (activeOrderData && activeOrderData.pickupArea) || 'Batujajar';
+  const cleanPreview = String((rawMsgPayload && rawMsgPayload.preview) || firstText || 'Pesan baru').slice(0, 120);
+  const orderRoot = {
+    id: newOrderId,
+    customerNrp: nrp,
+    customerName: getCustomerDisplayLabel(),
+    customerPhoto: customerProfile.photo || '',
+    customerWaPhone: customerProfile.waPhone || '',
+    customerIsTrustedWa: !!customerProfile.isTrustedWa,
+    service: 'Pesanan Langsung',
+    isDirectRepeatOrder: true,
+    pickupArea: prevArea,
+    targetDriverNrp: String(drvNrp),
+    targetDriverName: drvName,
+    driverNrp: '',
+    driverName: '',
+    status: 'antrean',
+    requestStatus: isFree ? 'pending_driver' : 'queued',
+    requestedAt: nowTs,
+    createdAt: nowTs,
+    lastTimestamp: nowTs,
+    time: jam,
+    lastSender: 'customer',
+    lastMessage: cleanPreview,
+    orderSummaryPreview: cleanPreview,
+    unreadDriver: 1,
+    unreadCustomer: 0
+  };
+  const msgObjFirst = {
+    sender: 'customer',
+    senderName: getCustomerDisplayLabel(),
+    text: (rawMsgPayload && rawMsgPayload.text !== undefined) ? rawMsgPayload.text : firstText,
+    ...(rawMsgPayload && rawMsgPayload.media ? { media: rawMsgPayload.media } : {}),
+    ...(rawMsgPayload && rawMsgPayload.mediaType ? { mediaType: rawMsgPayload.mediaType } : {}),
+    ...(rawMsgPayload && rawMsgPayload.mediaData ? { mediaData: rawMsgPayload.mediaData } : {}),
+    ...(rawMsgPayload && rawMsgPayload.fileName ? { fileName: rawMsgPayload.fileName } : {}),
+    ...(rawMsgPayload && rawMsgPayload.lat ? { lat: rawMsgPayload.lat, lng: rawMsgPayload.lng } : {}),
+    time: jam,
+    timestamp: nowTs,
+    delivered: true,
+    read: false
+  };
+
+  setLoader(true, 'Menghubungi ' + drvName + '...', 'Mengirim pesan & pesanan baru Anda');
+  try {
+    const rRp1 = await fbSetRestCustV3111(`${ORDERS_NODE}/${newOrderId}`, orderRoot, 9000, 14000);
+    if (!rRp1.ok) throw new Error(rRp1.error || 'Gagal membuat pesanan');
+
+    // Tembak notifikasi FCM paralel TANPA menunggu semua write selesai agar langsung masuk HP driver!
+    if (typeof kirimFcmPushDariCustomer === 'function') {
+      kirimFcmPushDariCustomer('driver', String(drvNrp), `🛵 PESAN LANGSUNG: ${getCustomerDisplayLabel()}`, cleanPreview, `https://nextleveldriver.my.id/?page=chat-room&orderId=${encodeURIComponent(newOrderId)}`, newOrderId);
+    }
+
+    await Promise.all([
+      fbPushRestCustV3111(`${MESSAGES_NODE}/${newOrderId}`, msgObjFirst, 8500),
+      fbSetRestCustV3111(`${QUEUES_NODE}/${drvNrp}/${newOrderId}`, {
+        orderId: newOrderId,
+        driverNrp: String(drvNrp),
+        customerNrp: nrp,
+        customerName: getCustomerDisplayLabel(),
+        customerPhoto: customerProfile.photo || '',
+        service: 'Pesanan Langsung',
+        orderSummaryPreview: cleanPreview,
+        orderPayload: {},
+        queueStatus: 'waiting',
+        createdAt: nowTs,
+        updatedAt: nowTs
+      }, 8500),
+      fbSetRestCustV3111(`customers/${nrpKey}/orderIds/${newOrderId}`, nowTs, 8500)
+    ]);
+
+    if (typeof kirimNotifGrupWaFonnteCust === 'function') {
+      kirimNotifGrupWaFonnteCust({ orderId: newOrderId, eventType: isFree ? 'new_order' : 'queue_order', queueNum: 1 });
+    }
+
+    v3122PendingDirectDriver = null;
+    myOrdersMap[newOrderId] = orderRoot;
+    // Pasang live listener langsung agar balasan & unreadCustomer dari driver langsung update di Beranda!
+    if (typeof myOrderListeners === 'object' && !myOrderListeners[newOrderId]) {
+      const liveRef = db.ref(`${ORDERS_NODE}/${newOrderId}`);
+      liveRef.on('value', (s) => {
+        const v = s.val();
+        if (v) myOrdersMap[newOrderId] = { ...v, id: newOrderId };
+        jadwalkanRenderInboxCust();
+      });
+      myOrderListeners[newOrderId] = liveRef;
+    }
+    bukaRuangChatCust(newOrderId);
+    showToast(`✅ Pesan dikirim langsung ke ${drvName}!`);
+  } catch (e) {
+    alert('❌ Gagal mengirim pesan ke driver. Periksa sinyal Anda ya Kak.');
+  } finally {
+    window._isCreatingRepeatOrderV3120 = false;
+    setLoader(false);
+  }
+};
+
+// Hook pushPesanCustomer -> dukung mode kontak baru (_isNewDirectContactV3122) & repeat order (termasuk kirim foto Katalog Menu!)
+const _v3122OrigPushPesanCust = pushPesanCustomer;
+pushPesanCustomer = function(payload) {
+  if (currentActiveScreenId === 'screen-chat-room' && activeOrderData && (activeOrderData._isNewDirectContactV3122 || activeOrderData.status === 'selesai')) {
+    const txt = String((payload && (payload.text || payload.preview)) || '').trim();
+    const hasMedia = !!(payload && (payload.media || payload.mediaData));
+    if (!txt && !hasMedia) return;
+    const drvNrp = String(activeOrderData.driverNrp || activeOrderData.targetDriverNrp || (v3122PendingDirectDriver && v3122PendingDirectDriver.nrp) || '').trim();
+    const drvLive = getLiveDriverColorInfoV31(drvNrp);
+    const drvNm = activeOrderData.driverName || activeOrderData.targetDriverName || drvLive.name || 'Driver';
+    if (!drvLive.isOnline) {
+      const localKey = activeOrderId || ('new_' + drvNrp);
+      if (!v31OfflineLocalMsgsByOrder[localKey]) v31OfflineLocalMsgsByOrder[localKey] = [];
+      const jam = getJam();
+      v31OfflineLocalMsgsByOrder[localKey].push({ isOut: true, text: txt || '📷 Foto Menu', time: jam });
+      v31OfflineLocalMsgsByOrder[localKey].push({
+        isOut: false,
+        text: `Halo Kak 😊 mohon maaf, saat ini *${drvNm}* sedang *Offline* (istirahat).\n\nSilakan ketuk panah kembali (←) di pojok kiri atas lalu buka *+ Kontak Driver* atau *Admin NEXT LEVEL* untuk pilih driver lain yang sedang Online ya Kak 🙏`,
+        time: jam
+      });
+      renderChatMessagesCust();
+      return;
+    }
+    buatRepeatOrderLangsungKeDriverV31(drvNrp, drvNm, txt || (payload.preview || '📷 Foto'), payload);
+    return;
+  }
+  return _v3122OrigPushPesanCust(payload);
+};
+
+// 7. AUTO-HEAL BROKEN POSTIMAGE IMAGES IN CUSTOMER CHAT ROOM + DUKUNG PREVIEW KONTAK BARU
+const _v3122OrigRenderChatMsgs = renderChatMessagesCust;
+renderChatMessagesCust = function() {
+  if (activeOrderData && activeOrderData._isNewDirectContactV3122) {
+    const box = document.getElementById('chatMessagesBox');
+    if (box) {
+      const drvNrp = String(activeOrderData.targetDriverNrp || '').trim();
+      const drvLive = getLiveDriverColorInfoV31(drvNrp);
+      const drvNm = activeOrderData.targetDriverName || drvLive.name || 'Driver NEXT LEVEL';
+      const localKey = activeOrderId || ('new_' + drvNrp);
+      const extras = v31OfflineLocalMsgsByOrder[localKey] || [];
+      let html = `<div class="bubble-sys">💬 Mulai percakapan langsung dengan <b>${escapeHtml(drvNm)}</b>.<br>Ketik kebutuhan pesanan Kakak di bawah, atau ketuk <b>📎 Katalog Menu</b> untuk kirim menu warung.</div>`;
+      extras.forEach((em) => {
+        if (em.isOut) {
+          html += `<div class="bubble bubble-out"><div>${escapeHtml(em.text).replace(/\n/g, '<br>')}</div><div class="bubble-meta"><span>${escapeHtml(em.time)}</span><span class="check-gray">✓</span></div></div>`;
+        } else {
+          html += `<div class="bubble bubble-in"><div class="bubble-sender"><img class="bubble-sender-mini-logo" src="${LOGO_NEXT_LEVEL}" onerror="this.onerror=null;this.src=NL_LOGO_FALLBACK_V31" alt="Admin" style="background:#141414;"><span>Admin NEXT LEVEL</span></div><div>${formatRichTextWithLinks(em.text || '')}</div><div class="nc-inline-actions" style="margin-top:7px;"><button type="button" class="nc-inline-btn green" onclick="bukaDaftarKontakDriverV3122()"><span>📒 Pilih Kontak Driver Online</span><span>➔</span></button></div><div class="bubble-meta"><span>${escapeHtml(em.time)}</span></div></div>`;
+        }
+      });
+      box.innerHTML = html;
+      box.scrollTop = box.scrollHeight;
+    }
+    return;
+  }
+  _v3122OrigRenderChatMsgs();
+  try {
+    const box = document.getElementById('chatMessagesBox');
+    if (!box) return;
+    box.querySelectorAll('img').forEach((img) => {
+      const curSrc = img.getAttribute('src') || '';
+      const healed = healBrokenSkemaImgUrlCustV3122(curSrc);
+      if (healed && healed !== curSrc) img.src = healed;
+    });
+  } catch (e) {}
+};
+
+const _v3122OrigFullImgCust = bukaFullImgCust;
+bukaFullImgCust = function(src) {
+  return _v3122OrigFullImgCust(healBrokenSkemaImgUrlCustV3122(src));
+};
+
+// 8. BERANDA WHATSAPP CUSTOMER: PERBAIKI BADGE "● Pesanan Anda" (BUKAN "Sedang Handle" MERAH!), GRUP PERMANEN TERPISAH, PREVIEW & BULATAN UNREAD LIVE
+const _v3122OrigRenderInbox = renderCustomerInboxList;
+renderCustomerInboxList = function() {
+  const container = document.getElementById('custOrderListContainer');
+  if (!container) return;
+
+  const hiddenCount = Object.keys(custHiddenOrders || {}).length;
+  const btnRestore = document.getElementById('btnRestoreHiddenCust');
+  const cntHidden = document.getElementById('countHiddenCust');
+  if (btnRestore && cntHidden) {
+    cntHidden.innerText = hiddenCount;
+    btnRestore.classList.toggle('hidden', hiddenCount === 0);
+  }
+
+  const allVisible = Object.values(myOrdersMap || {})
+    .filter(o => o && !custHiddenOrders[o.id] && o.status !== 'dibatalkan')
+    .sort((a, b) => (b.lastTimestamp || b.createdAt || 0) - (a.lastTimestamp || a.createdAt || 0));
+
+  const driverMap = {};
+  const dedupDriverOrders = [];
+  allVisible.forEach((o) => {
+    const isNelaQueued = (o.id === nelaPendingWatcherV31.orderId) || !!(o.orderPayload && o.orderPayload.viaNelaConcierge);
+    if (o.status === 'antrean' && isNelaQueued && !o.isDirectRepeatOrder) return;
+    const isGroup = isOrderGroupChatCustV3122(o);
+    // Setiap riwayat GRUP punya kunci unik permanen agar TIDAK PERNAH ketimpa chat pribadi driver yang sama!
+    const drvKey = isGroup ? ('grp_' + o.id) : String(o.driverNrp || o.targetDriverNrp || o.id);
+    if (!driverMap[drvKey]) {
+      driverMap[drvKey] = o;
+      dedupDriverOrders.push(o);
+    } else if (o.status === 'aktif' && driverMap[drvKey].status !== 'aktif') {
+      const idx = dedupDriverOrders.indexOf(driverMap[drvKey]);
+      driverMap[drvKey] = o;
+      if (idx !== -1) dedupDriverOrders[idx] = o;
+    }
+  });
+  dedupDriverOrders.sort((a, b) => (b.lastTimestamp || b.createdAt || 0) - (a.lastTimestamp || a.createdAt || 0));
+
+  const adminOrderUnread = nelaPendingWatcherV31.unreadAlert || 0;
+  const unreadDriverOrdersCount = dedupDriverOrders.filter(o => parseInt(o.unreadCustomer || 0, 10) > 0).length;
+  const totalUnreadMsgs = adminOrderUnread + (adminInfoUnreadV31 || 0) + (teknisiInfoUnreadV31 || 0) + dedupDriverOrders.reduce((acc, o) => acc + (parseInt(o.unreadCustomer || 0, 10) || 0), 0);
+  const activeOrdersCount = dedupDriverOrders.filter(o => o.status === 'aktif').length + (nelaPendingWatcherV31.orderId ? 1 : 0);
+  const groupOrdersCount = dedupDriverOrders.filter(o => isOrderGroupChatCustV3122(o)).length;
+
+  const setChipCnt = (id, val) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerText = String(val);
+    el.classList.toggle('hidden', val <= 0);
+  };
+  setChipCnt('waChipCnt_unread', unreadDriverOrdersCount + (adminOrderUnread > 0 ? 1 : 0) + (adminInfoUnreadV31 > 0 ? 1 : 0) + (teknisiInfoUnreadV31 > 0 ? 1 : 0));
+  setChipCnt('waChipCnt_active', activeOrdersCount);
+  setChipCnt('waChipCnt_group', groupOrdersCount);
+
+  const navBadge = document.getElementById('waNavChatBadgeV29');
+  if (navBadge) {
+    navBadge.innerText = totalUnreadMsgs > 99 ? '99+' : String(totalUnreadMsgs);
+    navBadge.classList.toggle('hidden', totalUnreadMsgs <= 0);
+  }
+
+  const rawQuery = (document.getElementById('custInboxSearchInput')?.value || '').trim();
+  const query = rawQuery.toLowerCase();
+
+  let htmlRows = '';
+
+  // BARIS #1 (DI-PIN): ADMIN NEXT LEVEL
+  const lastNcMsg = (Array.isArray(ncMessages) && ncMessages.length > 0) ? ncMessages[ncMessages.length - 1] : null;
+  const adminOrderPreview = nelaPendingWatcherV31.orderId
+    ? (nelaPendingWatcherV31.statusText || '⏳ Menunggu konfirmasi driver...')
+    : (lastNcMsg ? String(lastNcMsg.text || '').replace(/\*/g, '').replace(/\s+/g, ' ').trim() : 'Halo Kak, mau cari driver? Pesan jasa di sini ya 😊');
+  const adminOrderTime = lastNcMsg ? (lastNcMsg.time || '') : (ncWelcomeTimeV306 || '');
+  const showAdminOrdByFilter = (custInboxFilterV29 === 'all') || (custInboxFilterV29 === 'unread' && adminOrderUnread > 0) || (custInboxFilterV29 === 'active' && !!nelaPendingWatcherV31.orderId);
+  const showAdminOrdByQuery = !query || ('admin next level pesan order cari driver jastip ojek ' + adminOrderPreview).toLowerCase().includes(query);
+  if (showAdminOrdByFilter && showAdminOrdByQuery) {
+    htmlRows += `<div class="inbox-row is-pinned-v31" onclick="bukaChatAdminOrderV315()">
+      <div class="wa-driver-avatar" style="width:48px; height:48px; border:2px solid #facc15; background:#141414; cursor:pointer;" onclick="bukaZoomFotoProfilCust(LOGO_NEXT_LEVEL, 'Admin NEXT LEVEL (Pemesanan)', event)">
+        <img src="${LOGO_NEXT_LEVEL}" onerror="this.onerror=null;this.src=NL_LOGO_FALLBACK_V31" alt="Admin NEXT LEVEL">
+      </div>
+      <div class="inbox-row-main">
+        <div class="inbox-row-top">
+          <div class="inbox-row-title" style="color:#111b21; display:flex; align-items:center; gap:4px;">
+            <span>Admin NEXT LEVEL</span>
+            <span class="nc-verified-tick" style="width:14px; height:14px; font-size:9px;">✓</span>
+          </div>
+          <div class="inbox-row-time" style="color:${adminOrderUnread > 0 ? '#1daa61' : '#667781'};">${escapeHtml(adminOrderTime)}</div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:3px;">
+          <div class="inbox-row-msg ${adminOrderUnread > 0 ? 'unread-bold' : ''}" style="flex:1; min-width:0;">${escapeHtml(adminOrderPreview)}</div>
+          <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+            ${adminOrderUnread > 0 ? `<span class="unread-badge">${adminOrderUnread}</span>` : ''}
+            <span class="wa-pin-ico-v31" title="Disematkan">📌</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // BARIS #2 (DI-PIN): CUSTOMER SERVICE
+  const lastCs = adminInfoMsgsV31.length > 0 ? adminInfoMsgsV31[adminInfoMsgsV31.length - 1] : null;
+  const csPreview = lastCs ? String(lastCs.text || '').replace(/\*/g, '').replace(/\s+/g, ' ').trim() : 'Halo Kak, mau tanya-tanya seputar jasa atau cara pesan? 😊';
+  const csTime = lastCs ? (lastCs.time || '') : '';
+  const showCsByFilter = (custInboxFilterV29 === 'all') || (custInboxFilterV29 === 'unread' && adminInfoUnreadV31 > 0);
+  const showCsByQuery = !query || ('customer service nela cs tanya tarif cara pesan keluhan bantuan ' + csPreview).toLowerCase().includes(query);
+  if (showCsByFilter && showCsByQuery) {
+    htmlRows += `<div class="inbox-row is-pinned-v31" onclick="bukaChatAdminInfoV31()">
+      <div class="wa-driver-avatar" style="width:48px; height:48px; border:2px solid #22c55e; background:#0f172a; cursor:pointer;" onclick="bukaZoomFotoProfilCust(NELA_AVATAR_URL_V29, 'Customer Service NEXT LEVEL', event)">
+        <img src="${NELA_AVATAR_URL_V29}" onerror="this.onerror=null;this.src=NL_LOGO_FALLBACK_V31" alt="Customer Service">
+      </div>
+      <div class="inbox-row-main">
+        <div class="inbox-row-top">
+          <div class="inbox-row-title" style="color:#111b21; display:flex; align-items:center; gap:4px;">
+            <span>Customer Service</span>
+            <span class="nc-verified-tick" style="width:14px; height:14px; font-size:9px;">✓</span>
+          </div>
+          <div class="inbox-row-time" style="color:${adminInfoUnreadV31 > 0 ? '#1daa61' : '#667781'};">${escapeHtml(csTime)}</div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:3px;">
+          <div class="inbox-row-msg ${adminInfoUnreadV31 > 0 ? 'unread-bold' : ''}" style="flex:1; min-width:0;">${escapeHtml(csPreview)}</div>
+          <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+            ${adminInfoUnreadV31 > 0 ? `<span class="unread-badge">${adminInfoUnreadV31}</span>` : ''}
+            <span class="wa-pin-ico-v31" title="Disematkan">📌</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // BARIS #3 (DI-PIN): TEKNISI NEXT LEVEL
+  const lastTek = teknisiInfoMsgsV31.length > 0 ? teknisiInfoMsgsV31[teknisiInfoMsgsV31.length - 1] : null;
+  const tekPreview = lastTek ? String(lastTek.text || '').replace(/\*/g, '').replace(/\s+/g, ' ').trim() : 'Kendala notif, instal layar depan, GPS, atau aplikasi error? Siap bantu';
+  const tekTime = lastTek ? (lastTek.time || '') : '';
+  const showTekByFilter = (custInboxFilterV29 === 'all') || (custInboxFilterV29 === 'unread' && teknisiInfoUnreadV31 > 0);
+  const showTekByQuery = !query || ('teknisi next level maintenance perbaikan notifikasi instal shortcut gps sinyal error ' + tekPreview).toLowerCase().includes(query);
+  if (showTekByFilter && showTekByQuery) {
+    htmlRows += `<div class="inbox-row is-pinned-v31" onclick="bukaChatTeknisiInfoV31()">
+      <div class="wa-driver-avatar" style="width:48px; height:48px; border:2px solid #38bdf8; background:#0284c7; cursor:pointer;" onclick="bukaZoomFotoProfilCust(TEKNISI_AVATAR_URL_V31, 'Teknisi NEXT LEVEL (Resmi)', event)">
+        <img src="${TEKNISI_AVATAR_URL_V31}" alt="Teknisi NEXT LEVEL">
+      </div>
+      <div class="inbox-row-main">
+        <div class="inbox-row-top">
+          <div class="inbox-row-title" style="color:#111b21; display:flex; align-items:center; gap:4px;">
+            <span>Teknisi NEXT LEVEL</span>
+            <span class="nc-verified-tick" style="width:14px; height:14px; font-size:9px;">✓</span>
+          </div>
+          <div class="inbox-row-time" style="color:${teknisiInfoUnreadV31 > 0 ? '#1daa61' : '#667781'};">${escapeHtml(tekTime)}</div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:3px;">
+          <div class="inbox-row-msg ${teknisiInfoUnreadV31 > 0 ? 'unread-bold' : ''}" style="flex:1; min-width:0;">${escapeHtml(tekPreview)}</div>
+          <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+            ${teknisiInfoUnreadV31 > 0 ? `<span class="unread-badge">${teknisiInfoUnreadV31}</span>` : ''}
+            <span class="wa-pin-ico-v31" title="Disematkan">📌</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // BARIS RIWAYAT DRIVER & GRUP
+  let list = dedupDriverOrders.filter((o) => {
+    if (custInboxFilterV29 === 'unread') return parseInt(o.unreadCustomer || 0, 10) > 0;
+    if (custInboxFilterV29 === 'active') return o.status === 'aktif' || o.status === 'antrean';
+    if (custInboxFilterV29 === 'done') return o.status === 'selesai';
+    if (custInboxFilterV29 === 'group') return isOrderGroupChatCustV3122(o);
+    return true;
+  });
+
+  if (query) {
+    list = list.filter((o) => `${o.driverName || ''} ${o.targetDriverName || ''} ${o.lastMessage || ''} ${isOrderGroupChatCustV3122(o) ? 'grup' : ''}`.toLowerCase().includes(query));
+  }
+
+  htmlRows += list.map((ord) => {
+    const unread = parseInt(ord.unreadCustomer || 0, 10);
+    const isGroup = isOrderGroupChatCustV3122(ord);
+    const drvNrp = String(ord.driverNrp || ord.targetDriverNrp || '');
+    const drvLive = getLiveDriverColorInfoV31(drvNrp);
+    const rawDrvName = ord.driverName || ord.targetDriverName || drvLive.name || 'Driver NEXT LEVEL';
+    const guestNm = (ord.guestAccess && ord.guestAccess.guestName) ? ` & ${ord.guestAccess.guestName}` : '';
+    const dispTitle = escapeHtml(isGroup ? (`👥 Grup • ${rawDrvName}${guestNm}`) : rawDrvName);
+
+    // Status chip pintar: JANGAN tampilkan merah "Sedang Handle" untuk pesanan customer ini sendiri!
+    let chipCls = drvLive.chipCls;
+    let chipLabel = drvLive.label;
+    if (ord.status === 'aktif') {
+      chipCls = 'st-my-order';
+      chipLabel = 'Pesanan Anda';
+    } else if (ord.status === 'antrean') {
+      const queued = isDriverActuallyQueuedForOrderV3122(ord, drvLive);
+      chipCls = 'st-wait';
+      chipLabel = queued ? 'Antrean' : 'Menunggu Konfirmasi';
+    }
+    const statusChip = isGroup
+      ? (ord.status === 'aktif' ? `<span class="wa-status-chip-v31 st-my-order">● Aktif</span>` : `<span class="wa-status-chip-v31 st-offline">● Grup</span>`)
+      : `<span class="wa-status-chip-v31 ${chipCls}">● ${escapeHtml(chipLabel)}</span>`;
+
+    const lastCheckPrefix = (ord.lastSender === 'customer') ? renderCheckCust(ord.lastDelivered !== false, !!ord.lastRead) + ' ' : '';
+    const lastPreviewTxt = String(ord.lastMessage || '').replace(/\*/g, '').replace(/\s+/g, ' ').trim() || 'Ketuk untuk mulai chat';
+    const avSrc = isGroup ? LOGO_NEXT_LEVEL : (drvLive.photo || LOGO_NEXT_LEVEL);
+
+    return `<div class="inbox-row" onclick="bukaRuangChatCust('${ord.id}')">
+      <div class="wa-driver-avatar" style="width:48px; height:48px; cursor:pointer; ${isGroup ? 'border:2px solid #0284c7;' : ''}" onclick="bukaInfoProfilDriverV31('${escapeHtml(drvNrp)}', event)" title="Ketuk untuk lihat profil &amp; rating driver">
+        <img src="${avSrc}" alt="Driver" onerror="this.src=LOGO_NEXT_LEVEL">
+      </div>
+      <div class="inbox-row-main">
+        <div class="inbox-row-top">
+          <div class="inbox-row-title" style="color:#111b21; display:flex; align-items:center; gap:6px; min-width:0;">
+            <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${dispTitle}</span>
+            ${statusChip}
+          </div>
+          <div class="inbox-row-time" style="color:${unread > 0 ? '#1daa61' : '#667781'}; flex-shrink:0;">${escapeHtml(ord.time || '')}</div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:3px;">
+          <div class="inbox-row-msg ${unread > 0 ? 'unread-bold' : ''}" style="flex:1; min-width:0;">${lastCheckPrefix}${escapeHtml(lastPreviewTxt)}</div>
+          ${unread > 0 ? `<span class="unread-badge">${unread}</span>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  if (!htmlRows) {
+    container.innerHTML = `<div style="text-align:center; padding:42px 22px; color:#667781;">
+      <img src="${LOGO_NEXT_LEVEL}" alt="NEXT LEVEL" style="width:60px; height:60px; border-radius:50%; object-fit:cover; border:2.5px solid #facc15; margin-bottom:10px;">
+      <div style="font-size:14.5px; font-weight:800; color:#111b21; margin-bottom:6px;">${rawQuery ? 'Tidak ditemukan hasil' : 'Tidak ada chat di filter ini'}</div>
+      <div style="font-size:12px;">${rawQuery ? 'Coba kata kunci lain atau hapus pencarian.' : 'Ketuk <b>+ Kontak Driver</b> di kanan bawah atau buka <b>Admin NEXT LEVEL</b> untuk mulai pesan.'}</div>
+    </div>`;
+    return;
+  }
+  container.innerHTML = htmlRows;
+};
+
+// 9. LAYAR PENUH "+ KONTAK DRIVER" ALA WHATSAPP (TAMPILKAN SEMUA DRIVER ONLINE, HANDLE & OFFLINE + SEARCH NAMA/DAERAH)
+function bukaDaftarKontakDriverV3122() {
+  const modal = document.getElementById('modalDriverContactsV3122');
+  if (!modal) return;
+  const inp = document.getElementById('drvContactsSearchInpV3122');
+  if (inp) inp.value = '';
+  renderDaftarKontakDriverV3122();
+  modal.classList.add('open');
+  dorongStateHistoryCust('modal-drv-contacts');
+}
+
+function tutupDaftarKontakDriverV3122() {
+  document.getElementById('modalDriverContactsV3122')?.classList.remove('open');
+}
+
+function getSemuaDriverTerdaftarUntukKontakV3122() {
+  const keySet = new Set([
+    ...Object.keys(allRegisteredDriversMapCust || {}),
+    ...Object.keys(onlineDriversMap || {})
+  ]);
+  const arr = [];
+  keySet.forEach((nrp) => {
+    const dr = (allRegisteredDriversMapCust && allRegisteredDriversMapCust[nrp]) || {};
+    const sb = (onlineDriversMap && onlineDriversMap[nrp]) || {};
+    if (dr.archived || dr.deleted) return;
+    const nm = String(sb.driverName || dr.driver || dr.name || '').trim();
+    if (!nm) return;
+    const info = getLiveDriverColorInfoV31(nrp);
+    const locs = [];
+    if (sb.locations && typeof sb.locations === 'object') {
+      Object.values(sb.locations).forEach(l => { if (l) locs.push(l); });
+    } else if (Array.isArray(dr.standbyLocations)) {
+      dr.standbyLocations.forEach(l => { if (l) locs.push(l); });
+    }
+    const areaParts = [];
+    locs.forEach((l) => {
+      const s = [l.kecamatan, l.desa, l.jalan, l.kota].filter(Boolean).join(', ');
+      if (s) areaParts.push(s);
+    });
+    const primaryArea = (locs[0] && (locs[0].kecamatan || locs[0].desa)) || dr.currentArea || (dr.ktpData && dr.ktpData.kecamatan) || 'Batujajar';
+    const areaDisp = areaParts.length > 0 ? areaParts[0] : primaryArea;
+    const searchBlob = `${nm} ${nrp} ${info.motor} ${primaryArea} ${areaParts.join(' ')}`.toLowerCase();
+    const rank = info.code === 'green' ? 0 : (info.code === 'red' ? 1 : 2);
+    arr.push({
+      nrp: String(nrp),
+      name: nm,
+      motor: info.motor || '-',
+      photo: info.photo || LOGO_NEXT_LEVEL,
+      code: info.code,
+      label: info.label,
+      chipCls: info.chipCls,
+      isOnline: info.isOnline,
+      isFree: info.isFree,
+      ratingAvg: Number(info.ratingAvg || 5.0),
+      ratingCount: parseInt(info.ratingCount || 0, 10) || 0,
+      areaDisp,
+      primaryArea,
+      searchBlob,
+      rank
+    });
+  });
+  arr.sort((a, b) => (a.rank - b.rank) || a.name.localeCompare(b.name));
+  return arr;
+}
+
+function renderDaftarKontakDriverV3122() {
+  const box = document.getElementById('drvContactsListContainerV3122');
+  const sub = document.getElementById('drvContactsCountSubV3122');
+  if (!box) return;
+  const q = (document.getElementById('drvContactsSearchInpV3122')?.value || '').trim().toLowerCase();
+  const all = getSemuaDriverTerdaftarUntukKontakV3122();
+  const onlineCnt = all.filter(d => d.isOnline).length;
+  if (sub) sub.innerText = `${all.length} driver terdaftar • ${onlineCnt} sedang online`;
+
+  const filtered = q ? all.filter(d => d.searchBlob.includes(q)) : all;
+  if (filtered.length === 0) {
+    box.innerHTML = `<div style="text-align:center; padding:38px 20px; color:#667781; font-size:13px;">
+      Tidak ditemukan driver untuk pencarian "<b>${escapeHtml(q)}</b>".<br>
+      <span style="font-size:11.5px; display:inline-block; margin-top:6px;">Coba ketik nama driver atau nama kecamatan/desa lain (contoh: Batujajar).</span>
+    </div>`;
+    return;
+  }
+
+  box.innerHTML = filtered.map((d) => {
+    const starTxt = d.ratingCount > 0 ? `⭐ ${d.ratingAvg.toFixed(1)} (${d.ratingCount})` : '⭐ 5.0';
+    return `<div class="drv-contact-row-v3122" onclick="pilihKontakDriverLangsungV3122('${escapeHtml(d.nrp)}')">
+      <div class="wa-driver-avatar" style="width:48px; height:48px; cursor:pointer;" onclick="bukaInfoProfilDriverV31('${escapeHtml(d.nrp)}', event)">
+        <img src="${d.photo}" alt="${escapeHtml(d.name)}" onerror="this.src=LOGO_NEXT_LEVEL">
+      </div>
+      <div style="flex:1; min-width:0;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+          <div style="font-size:14.5px; font-weight:800; color:#111b21; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(d.name)}</div>
+          <span class="wa-status-chip-v31 ${d.chipCls}" style="flex-shrink:0;">● ${escapeHtml(d.label)}</span>
+        </div>
+        <div style="font-size:11.8px; color:#54656f; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          📍 ${escapeHtml(d.areaDisp)}
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:3px; font-size:11px; color:#667781;">
+          <span>🏍️ ${escapeHtml(d.motor)}</span>
+          <span style="color:#b45309; font-weight:800;">${starTxt}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function pilihKontakDriverLangsungV3122(drvNrp) {
+  const cleanNrp = String(drvNrp || '').trim();
+  if (!cleanNrp) return;
+  tutupDaftarKontakDriverV3122();
+
+  // Cek apakah sudah ada chat pribadi (bukan grup) dengan driver ini
+  const existing = Object.values(myOrdersMap || {})
+    .filter(o => o && o.status !== 'dibatalkan' && !isOrderGroupChatCustV3122(o) && String(o.driverNrp || o.targetDriverNrp || '') === cleanNrp)
+    .sort((a, b) => {
+      const score = (s) => s === 'aktif' ? 3 : (s === 'antrean' ? 2 : 1);
+      return (score(b.status) - score(a.status)) || ((b.lastTimestamp || b.createdAt || 0) - (a.lastTimestamp || a.createdAt || 0));
+    });
+
+  if (existing.length > 0) {
+    v3122PendingDirectDriver = null;
+    bukaRuangChatCust(existing[0].id);
+    return;
+  }
+
+  // Belum pernah chat -> buka ruang chat bersih siap kirim pesan langsung ke driver ini!
+  const info = getLiveDriverColorInfoV31(cleanNrp);
+  bersihkanListenerRuangChatCust();
+  v3122PendingDirectDriver = { nrp: cleanNrp, name: info.name || ('Driver ' + cleanNrp) };
+  activeOrderId = null;
+  activeMessagesMap = {};
+  activeOrderData = {
+    id: '',
+    status: 'selesai',
+    _isNewDirectContactV3122: true,
+    targetDriverNrp: cleanNrp,
+    targetDriverName: info.name || ('Driver ' + cleanNrp),
+    driverNrp: cleanNrp,
+    driverName: info.name || ('Driver ' + cleanNrp),
+    driverMotor: info.motor || ''
+  };
+  switchScreen('screen-chat-room');
+  updateChatRoomHeaderCust();
+  updateTombolPintarCust();
+  renderChatMessagesCust();
+}
+
+// 10. MENU ⋮ RATING & HISTORI DRIVER + PROFIL ZOOM + FALLBACK DRIVER OFFLINE DI MODAL ULASAN
+function bukaRatingDriverDariRoomV3122() {
+  const drvNrp = String(
+    (activeOrderData && (activeOrderData.driverNrp || activeOrderData.targetDriverNrp)) ||
+    (v3122PendingDirectDriver && v3122PendingDirectDriver.nrp) || ''
+  ).trim();
+  if (!drvNrp) {
+    showToast('⚠️ Belum ada driver yang terhubung di ruang chat ini.');
+    return;
+  }
+  bukaModalUlasanDriver(drvNrp);
+}
+
+const _v3122OrigBukaInfoProfDrv = bukaInfoProfilDriverV31;
+bukaInfoProfilDriverV31 = function(drvNrp, ev = null) {
+  _v3122OrigBukaInfoProfDrv(drvNrp, ev);
+  const bar = document.getElementById('zoomProfCustInfoBar');
+  const cleanNrp = String(drvNrp || '').trim();
+  if (bar && cleanNrp) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.style.cssText = 'margin-top:9px; width:100%; background:#facc15; color:#713f12; border:none; border-radius:9px; padding:8px 12px; font-size:12px; font-weight:900; cursor:pointer;';
+    btn.innerText = '⭐ Lihat Rating & Histori Ulasan Driver';
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      tutupZoomFotoProfilCust();
+      bukaModalUlasanDriver(cleanNrp);
+    };
+    bar.appendChild(btn);
+  }
+};
+
+const _v3122OrigBukaModalUlasan = bukaModalUlasanDriver;
+bukaModalUlasanDriver = async function(driverNrp) {
+  const key = String(driverNrp || '').trim();
+  await _v3122OrigBukaModalUlasan(key);
+  const info = getLiveDriverColorInfoV31(key);
+  const tEl = document.getElementById('drvRevModalTitle');
+  const sEl = document.getElementById('drvRevModalSub');
+  if (tEl && info.name) tEl.innerText = `⭐ Rating & Histori • ${info.name}`;
+  if (sEl) sEl.innerText = `Rating: ★ ${Number(info.ratingAvg || 5).toFixed(1)} / 5.0 • ${info.ratingCount || 0} ulasan layanan selesai`;
+};
+
+// 11. KLIP 📎 KATALOG MENU DI RUANG CHAT -> LANGSUNG KIRIM FOTO MENU KE DRIVER!
+let v3122KatalogOpenedFromDriverRoom = false;
+
+function bukaKatalogMenuDariChatV3122() {
+  v3122KatalogOpenedFromDriverRoom = (currentActiveScreenId === 'screen-chat-room');
+  bukaModalKatalogMenuCust();
+}
+
+const _v3122OrigTutupKatalog = tutupModalKatalogMenuCust;
+tutupModalKatalogMenuCust = function() {
+  _v3122OrigTutupKatalog();
+};
+
+const _v3122OrigRenderKatalog = renderKatalogMenuCust;
+renderKatalogMenuCust = function() {
+  _v3122OrigRenderKatalog();
+  if (v3122KatalogOpenedFromDriverRoom && currentActiveScreenId === 'screen-chat-room') {
+    const grid = document.getElementById('katalogGridContainerCust');
+    if (grid) {
+      grid.querySelectorAll('button[onclick*="pesanDariKatalogMenuCust"]').forEach((b) => {
+        b.innerText = '📤 Kirim ke Driver';
+      });
+    }
+  }
+};
+
+const _v3122OrigPesanKatalog = pesanDariKatalogMenuCust;
+pesanDariKatalogMenuCust = function(menuId) {
+  const m = custBankMenuList.find(x => x.id === menuId);
+  if (!m) return;
+  if (v3122KatalogOpenedFromDriverRoom && currentActiveScreenId === 'screen-chat-room' && activeOrderData) {
+    v3122KatalogOpenedFromDriverRoom = false;
+    tutupModalKatalogMenuCust();
+    const teksMenu = `🍽️ *Menu Pilihan dari Katalog NEXT LEVEL:*\n• Warung: *${m.warungName || 'Warung'}*\n• Wilayah: ${m.kecamatan || '-'}${m.note ? `\n• Catatan: ${m.note}` : ''}\n\nKak, saya mau pesan dari menu ini ya 🙏`;
+    pushPesanCustomer({
+      text: teksMenu,
+      media: m.imageData || '',
+      mediaType: m.imageData ? 'image' : '',
+      preview: `🍽️ Menu ${m.warungName || 'Warung'}`
+    });
+    showToast(`✅ Menu ${m.warungName || 'Warung'} dikirim ke chat driver!`);
+    return;
+  }
+  v3122KatalogOpenedFromDriverRoom = false;
+  return _v3122OrigPesanKatalog(menuId);
+};
+
+// 12. UPDATE WELCOME BUBBLE ADMIN NEXT LEVEL AGAR JUGA ARAHKAN KE TOMBOL + KONTAK DRIVER
+const _v3122OrigBuildWelcome = buildNcWelcomeBubbleHtmlV306;
+buildNcWelcomeBubbleHtmlV306 = function() {
+  const base = _v3122OrigBuildWelcome();
+  return base.replace(
+    'nanti Admin langsung carikan drivernya 😊',
+    'nanti Admin langsung carikan drivernya 😊<br><br>💡 <i>Atau kalau sudah punya driver langganan, Kakak bisa langsung ketuk tombol hijau <b>+ Kontak Driver</b> di pojok kanan bawah Beranda untuk cari nama driver atau daerah standby-nya.</i>'
+  );
+};
+
+// Segarkan layar kontak driver secara live jika status online driver berubah
+const _v3122OrigBootCust = bootCustApp;
+bootCustApp = function() {
+  _v3122OrigBootCust();
+  db.ref('driver_standby_locations').on('value', () => {
+    if (document.getElementById('modalDriverContactsV3122')?.classList.contains('open')) {
+      renderDaftarKontakDriverV3122();
+    }
+  });
+  db.ref('drivers').on('value', (snap) => {
+    const val = snap.val();
+    if (val && typeof val === 'object') allRegisteredDriversMapCust = val;
+    if (document.getElementById('modalDriverContactsV3122')?.classList.contains('open')) {
+      renderDaftarKontakDriverV3122();
+    }
+  });
+};
+
+const _v3123OrigKeluarRoomCust = keluarDariRuangChatCust;
+keluarDariRuangChatCust = function() {
+  v3122PendingDirectDriver = null;
+  v3122KatalogOpenedFromDriverRoom = false;
+  return _v3123OrigKeluarRoomCust();
+};
+
+if (typeof bukaDetailMenuCust === 'function') {
+  const _v3123OrigDetailMenu = bukaDetailMenuCust;
+  bukaDetailMenuCust = function(menuId) {
+    _v3123OrigDetailMenu(menuId);
+    const btn = document.getElementById('btnMenuDetOrderCust');
+    if (btn) {
+      btn.innerText = (v3122KatalogOpenedFromDriverRoom && currentActiveScreenId === 'screen-chat-room')
+        ? '📤 Kirim Menu Ini ke Driver'
+        : '🛍️ Pesan Menu Ini Sekarang';
+    }
+  };
+}
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCustApp);
 else bootCustApp();
 </script>
@@ -27761,6 +28710,33 @@ Kebutuhan/keperluan: Antar pesanan</div>
       <button type="button" class="btn-primary-green" style="flex:1.1; padding:11px 10px; font-size:12px;" onclick="lanjutPesanKeNelaDariSimulasiV30()">💬 Lanjut Pesan ke Nela ➔</button>
     </div>
   </div>
+</div>
+
+
+<!-- ==================== V31.22 LAYAR PENUH PILIH KONTAK DRIVER ALA WHATSAPP ==================== -->
+<div id="modalDriverContactsV3122" class="drv-contacts-full-v3122">
+  <header class="drv-contacts-hdr-v3122">
+    <button type="button" class="wa-back-btn" onclick="tutupDaftarKontakDriverV3122()" aria-label="Kembali">←</button>
+    <div style="flex:1; min-width:0;">
+      <div style="font-size:16.5px; font-weight:800; color:#111b21; line-height:1.2;">Pilih Kontak Driver</div>
+      <div id="drvContactsCountSubV3122" style="font-size:11.5px; color:#667781; font-weight:600;">Memuat daftar driver...</div>
+    </div>
+    <button type="button" class="wa-header-icon-btn" onclick="renderDaftarKontakDriverV3122()" title="Segarkan" style="font-size:17px;">↻</button>
+  </header>
+
+  <div class="drv-contacts-search-v3122">
+    <div class="wa-search-pill">
+      <span style="color:#667781; font-size:14px;">🔍</span>
+      <input type="text" id="drvContactsSearchInpV3122" placeholder="Cari nama driver atau daerah standby..." oninput="renderDaftarKontakDriverV3122()">
+    </div>
+  </div>
+
+  <div style="padding:8px 14px; background:#f0fdf4; border-bottom:1px solid #dcfce7; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0;">
+    <div style="font-size:11.2px; color:#166534; font-weight:700; line-height:1.35;">Bingung pilih driver? Minta Admin carikan otomatis:</div>
+    <button type="button" onclick="tutupDaftarKontakDriverV3122(); bukaChatAdminOrderV315();" style="background:#1daa61; color:#ffffff; border:none; border-radius:999px; padding:6px 11px; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap; flex-shrink:0;">💬 Chat Admin</button>
+  </div>
+
+  <div id="drvContactsListContainerV3122" class="drv-contacts-list-v3122"></div>
 </div>
 
 </body>
